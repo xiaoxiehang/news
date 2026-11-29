@@ -129,6 +129,7 @@ def build_prompt(cands):
         '4. point：这条新闻讲了什么，1-2 句大白话，不超过 60 字，不要极客梗。\n'
         '5. usage：一句话"普通人能怎么用"，必须具体可操作；纯资讯类可写"适合谁关注"。\n'
         '6. comment：一句话点评，大白话、有态度，15-30 字，不要带"鸡仔说"前缀。\n'
+        '6b. usage、comment 各不超过 20 字，必须是完整的一句话，以 。/！/？ 结尾，绝不能写到一半断掉。\n'
         '7. tags：首位必须是"鸡仔AI早报"，再加 7-9 个相关标签（含"一周盘点"），总共 8-10 个。\n'
         '8. question：结尾互动提问，问本周相关的问题。\n'
         '9. jinju：一句本周金句，20 字以内。\n'
@@ -199,18 +200,34 @@ def main():
         it, k, v = target
         cut = v[:max(20, int(len(v) * 0.7))]
         # 避免半句截断：回退到切片内最后一个句读（2026-10-11 修：此前曾截出"……更直观，"类半句）
-        # 2026-11-22 补：句读集合追加 ，、——此前只有 。！？；，LLM 写的 usage 多用 ，断句，
-        # 切片内无句读时直接保留半词截断（本周 8 条 usage 全被截成"让模型""审稿结"等半句）。
-        # ，、 排最后，仅在无句读可用时兜底，截出半句也好过截出半词。
-        for sep in ('。', '！', '？', '；', '，', '、'):
+        # 2026-11-22 曾把 ，、 追加进句读集合当兜底，结果 2026-11-28 期 15/16 条 usage/comment
+        # 全被截成以 ， 结尾的半句（998 字擦线过质检，发布前人工修包才补成完整句）。
+        # 2026-11-29 改：兜底只认句末标点 。！？；；切片内无句末标点时，退到最后一个 ，/、
+        # 处断句并补 。，绝不让以 ，/、 结尾的半句流出（宁可短一句，不留半句）。
+        done = False
+        for sep in ('。', '！', '？', '；'):
             j = cut.rfind(sep)
             if j >= 10:
                 cut = cut[:j + 1]
+                done = True
                 break
+        if not done:
+            for sep in ('，', '、'):
+                j = cut.rfind(sep)
+                if j >= 10:
+                    cut = cut[:j] + '。'
+                    done = True
+                    break
         it[k] = cut
         body = assemble_body(dict(post, items=slim_items), picks, include_point=False,
                              list_title='本周 8 大看点',
                              fav_line='收藏这篇，下周接着看')
+    # 兜底压缩后仍有半句残留时，在 Actions 日志里大声报警（质检也会拦），别再静默流出
+    for i, it in enumerate(slim_items):
+        for k in ('usage', 'comment'):
+            v = (it.get(k) or '').strip()
+            if v and v[-1] not in '。！？':
+                print('WARN: 第 %d 条 %s 仍不是完整句: %r' % (i + 1, k, v))
     if _pub_len(body) > 1000:
         # 最后一道防线：硬截断正文（保留标签行），绝不让超长包流到质检
         tags_line = ' '.join('#' + t for t in (post.get('tags') or []))

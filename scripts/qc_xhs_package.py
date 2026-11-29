@@ -96,6 +96,17 @@ def check_package(date, root="xhs"):
         if not (usage and str(usage).strip()):
             fails.append(f"FAIL: usage 非空 - 第 {i + 1} 条 item 的 usage 为空")
 
+    # d2. 周盘点包：usage/comment 必须是完整句（2026-11-29 补：2026-11-28 期兜底压缩
+    # 曾把 15/16 条截成以 ， 结尾的半句却擦线过质检；此后半句包直接 FAIL，不许静默流出）
+    if root == "xhs_weekly":
+        for i, item in enumerate(items):
+            for k in ("usage", "comment"):
+                v = str((item or {}).get(k) or "").strip()
+                if v and v[-1] not in "。！？":
+                    fails.append(
+                        f"FAIL: 完整句 - 第 {i + 1} 条 {k} 不是完整句（以 {v[-1]} 结尾）: {v}"
+                    )
+
     # e. 卡片文件：cover.png、end.png、card_01..NN.png；PIL 可打开；尺寸恰为 (1080, 1440)
     try:
         from PIL import Image
