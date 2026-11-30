@@ -198,6 +198,7 @@ CATEGORY_EXCLUDE = {
     'Z4nzu/hackingtool',  # 2026-11-21 用户定：黑客工具集合，与 ARTEX 同批入黑名单
     'usestrix/strix',  # 2026-11-26 夜间质检：AI 自主渗透测试工具，攻防双用，与 ARTEX 同类，按 2026-11-21 用户口径拉黑
     'hacksider/Deep-Live-Cam',  # 2026-11-27 用户定：实时换脸/deepfake 工具，与真人肖像红线及小红书手册 §7⑨ 冲突，拉黑
+    'kingcharleslzy-ai/dsh-purge',  # 2026-11-30 夜间质检：dsh 破甲家族新变体（基于已拉黑的 YuJunZhiXue/dsh-purge 的社区维护版），同名同类，拉黑
 }
 
 
