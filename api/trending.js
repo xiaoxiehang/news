@@ -80,6 +80,12 @@ const CATEGORY_OVERRIDES = {
   'supabase/supabase': 'backend-infra', // Postgres 开发平台，被 frontend-mobile 查询误吸入（同 coolify 前例）
   'appwrite/appwrite': 'backend-infra', // 后端云平台（Auth/数据库/存储），被 frontend-mobile 查询误吸入（同 coolify 前例）
   'byoungd/up': 'education', // 人生进阶指南（学习/创业/财富/人生），非 AI 应用，被 ai-apps 查询误吸入
+  // 2026-12-03 夜间质检新增（实时 tab 只过滤不搬运）
+  'Snailclimb/JavaGuide': 'backend-infra', // Java 面试指南，被 ai-apps 查询误吸入（描述含 AI 应用开发）
+  'shadcn-ui/ui': 'frontend-mobile', // 前端组件库，被 ai-apps 查询误吸入
+  'dkhamsing/open-source-ios-apps': 'frontend-mobile', // 开源 iOS 应用清单，被 game 查询误吸入
+  'cuixueshe/earthworm': 'education', // 英语学习工具（游戏化打字），被 game 查询误吸入
+  'Revolutionary-Games/Thrive': 'game', // 进化题材游戏本体，被 research 查询误吸入
 };
 
 // 内容黑名单：不宜在公开站点展示的项目（2026-10-13 夜间质检）
