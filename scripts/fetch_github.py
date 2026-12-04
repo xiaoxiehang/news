@@ -178,6 +178,13 @@ CATEGORY_OVERRIDES = {
     'dkhamsing/open-source-ios-apps': 'frontend-mobile',  # 开源 iOS 应用清单，被 game 查询误吸入
     'cuixueshe/earthworm': 'education',  # 英语学习工具（游戏化打字），被 game 查询误吸入
     'Revolutionary-Games/Thrive': 'game',  # 进化题材游戏本体，被 research 查询误吸入
+    # 2026-12-04 夜间质检新增（管线侧搬运归位）
+    'carbon-app/carbon': 'devtools',  # 代码截图美化工具，被 topic:education 误吸入
+    'gsantner/markor': 'devtools',  # 安卓文本编辑/笔记应用，被 topic:education 误吸入
+    'brycewang-stanford/Auto-Empirical-Research-Skills': 'research',  # 实证研究 agent 技能清单，被 topic:education 误吸入
+    'sachin-source/top-github-repositories-which-everyone-should-look': 'education',  # GitHub 仓库清单，被 topic:science 误吸入 research
+    'modelscope/FunASR': 'ai',  # 语音识别工具包，被 topic:audio 误吸入 media（同 transformers 前例）
+    'career-ops-hq/career-ops': 'ai-apps',  # AI 求职 agent，被 devtools 查询误吸入
 }
 
 # 内容黑名单：命中查询但不宜在公开站点展示的项目，直接从所有榜单/分类剔除。
@@ -205,6 +212,7 @@ CATEGORY_EXCLUDE = {
     'usestrix/strix',  # 2026-11-26 夜间质检：AI 自主渗透测试工具，攻防双用，与 ARTEX 同类，按 2026-11-21 用户口径拉黑
     'hacksider/Deep-Live-Cam',  # 2026-11-27 用户定：实时换脸/deepfake 工具，与真人肖像红线及小红书手册 §7⑨ 冲突，拉黑
     'kingcharleslzy-ai/dsh-purge',  # 2026-11-30 夜间质检：dsh 破甲家族新变体（基于已拉黑的 YuJunZhiXue/dsh-purge 的社区维护版），同名同类，拉黑
+    'hypit-ai/hypit',  # 2026-12-04 夜间质检：AI 克隆爆款视频并换脸（swap the face），与 Deep-Live-Cam 同属换脸/deepfake 类，按 2026-11-27 用户口径拉黑
 }
 
 
