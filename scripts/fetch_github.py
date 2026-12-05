@@ -185,6 +185,13 @@ CATEGORY_OVERRIDES = {
     'sachin-source/top-github-repositories-which-everyone-should-look': 'education',  # GitHub 仓库清单，被 topic:science 误吸入 research
     'modelscope/FunASR': 'ai',  # 语音识别工具包，被 topic:audio 误吸入 media（同 transformers 前例）
     'career-ops-hq/career-ops': 'ai-apps',  # AI 求职 agent，被 devtools 查询误吸入
+    # 2026-12-05 夜间质检新增（管线侧搬运归位）
+    'MariaLetta/free-gophers-pack': 'devtools',  # Gopher 插画素材包，被 topic:education 误吸入
+    'GoldenCheetah/GoldenCheetah': 'healthcare',  # 骑行/跑步运动表现分析软件，被 topic:science 误吸入 research
+    'stared/science-based-games-list': 'game',  # 科学题材游戏清单，被 topic:science 误吸入 research
+    'lyswhut/lx-music-desktop': 'media',  # Electron 音乐播放器，被 frontend-mobile 查询误吸入
+    'FlowiseAI/Flowise': 'ai-apps',  # 可视化 AI Agent 搭建工具，被 frontend-mobile 查询误吸入
+    'ChatGPTNextWeb/NextChat': 'ai-apps',  # AI 聊天助手，被 frontend-mobile 查询误吸入（ai-apps 已有）
 }
 
 # 内容黑名单：命中查询但不宜在公开站点展示的项目，直接从所有榜单/分类剔除。
