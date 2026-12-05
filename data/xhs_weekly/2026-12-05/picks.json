@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-05",
+  "picks": [
+    {
+      "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+      "summary": "OpenAI and Anthropic report weaknesses in some cryptography used online and support faster adoption of NIST’s post-quantum standards, which are unaffected.",
+      "source": "OpenAI 官方",
+      "url": "https://openai.com/index/joint-statement-recent-advances-cryptography"
+    },
+    {
+      "title": "Bringing dots to more people in ChatGPT",
+      "summary": "Dots are now available with ChatGPT Plus worldwide. Get a proactive assistant that handles everyday tasks, works across your apps, and helps at home and at work.",
+      "source": "OpenAI 官方",
+      "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt"
+    },
+    {
+      "title": "工信部起草人形机器人人机关系伦理标准",
+      "summary": "工信部发布了关于公开征求《人形机器人 电气安全要求》等 9 项强制性国家标准制修订计划项目意见的公示，其中一个标准是关于人形机器人的伦理设计要求，该标准旨在遏制人类与人形机器人之间的过度情感陪伴，机器人需定期提醒用户它并非人类，在与人类进行身体接触前征得用户同意。新标准还要求设置一键关闭情感模式的功能，要求基本的安全与陪伴功能保持免费，不设任何付费门槛。中国是全球最大的人形机器人生产国，预计今年产",
+      "source": "Solidot",
+      "url": "https://www.solidot.org/story?sid=86074"
+    },
+    {
+      "title": "谷歌发布 Agent Compute Engine，用于安全运行 AI 智能体",
+      "summary": "谷歌最近发布了 Agent Compute Engine ，这是一项托管服务，可在隔离的微虚拟机中运行 AI 智能体，并具备检查点能力，可挂起和恢复执行环境。该架构将凭证、API 密钥和 OAuth 刷新令牌置于智能体沙箱之外，通过外部 Agent Gateway 对请求进行认证，并按需注入密钥。 谷歌推出 Agent Compute Engine 是为了面向全球规模满足三大需求：即使智能体出现异",
+      "source": "InfoQ 推荐",
+      "url": "https://www.infoq.cn/article/rgfVjeeVZC3SWmwoZyF3"
+    },
+    {
+      "title": "加州居民有权要求与大公司的真人客服对话",
+      "summary": "根据名为《The Right to Human Customer Service Act》的法律，从 2027 年 1 月 1 日起，加州居民将有权要求与真人客服进行通话。企业必须在用户提出与人工客服对话请求后的 15 分钟内给予响应，或者在随后的一个工作日内安排通话。这项新法律仅适用于年营收至少 5 亿美元的大型公司，它使加州居民能绕过纯 AI 聊天机器人。法律还规定，在加州运营的企业不得将客服",
+      "source": "Solidot",
+      "url": "https://www.solidot.org/story?sid=86086"
+    },
+    {
+      "title": "WorkBuddy 应用生成背后的数据层：腾讯云 PG",
+      "summary": "数据库的新用户，是 Agent 9 月 17 日，腾讯 WorkBuddy 发布 5.5.6 版本，上线全栈「应用」生成能力：用户用一句话描述需求，就能生成一个带云数据库、文件存储、注册登录的完整网页应用，免部署，发布即得访问链接。 每一个开启云服务的 WorkBuddy 应用，它的表、它的行、它的用户权限、它未来可能长出来的向量索引，都跑在腾讯云数据库 PostgreSQL 上。 一句话的背后：",
+      "source": "InfoQ 推荐",
+      "url": "https://www.infoq.cn/article/bchowKxa8389jb948X23"
+    },
+    {
+      "title": "Notion Notetaker",
+      "summary": "Meeting memory for you, your team and your AI agents Discussion | Link",
+      "source": "Product Hunt",
+      "url": "https://www.producthunt.com/products/notion"
+    },
+    {
+      "title": "连评判 AI 的 AI 都不可靠！如何将“天生不确定”的大模型装进金融级生产系统？",
+      "summary": "核心要点 当缺少必要证据时，报告起草 Agent 应当拒绝生成报告。明确提示“上下文不足”并停止生成，比围绕信息缺口编造一份看似流畅的报告更安全。LLM 评判器本身也具有非确定性。因此，需要固定其版本，并配合确定性的事实核查工具，对姓名、日期和金额进行校验。基于概率性 LLM 构建 Agent 系统，需要围绕其非确定性进行工程设计。通过评估（Evals）、上下文工程、可观测性、回归测试和人在回路（",
+      "source": "InfoQ 推荐",
+      "url": "https://www.infoq.cn/article/HJAvAfamzoHPhfUBc0sN"
+    }
+  ]
+}
