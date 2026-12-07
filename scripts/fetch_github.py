@@ -192,6 +192,19 @@ CATEGORY_OVERRIDES = {
     'lyswhut/lx-music-desktop': 'media',  # Electron 音乐播放器，被 frontend-mobile 查询误吸入
     'FlowiseAI/Flowise': 'ai-apps',  # 可视化 AI Agent 搭建工具，被 frontend-mobile 查询误吸入
     'ChatGPTNextWeb/NextChat': 'ai-apps',  # AI 聊天助手，被 frontend-mobile 查询误吸入（ai-apps 已有）
+    # 2026-12-07 夜间质检新增（管线侧搬运归位；前 8 项 12-06 只改快照未入表，今日复发）
+    'justjavac/free-programming-books-zh_CN': 'education',  # 免费编程中文书籍清单，被 frontend-mobile 查询误吸入
+    'ohmyzsh/ohmyzsh': 'devtools',  # zsh 配置框架，被 backend-infra 查询误吸入（devtools 已有）
+    'penecho/penecho': 'ai-apps',  # 多智能体协作工具，被 topic:education 误吸入
+    'LuckSiege/PictureSelector': 'frontend-mobile',  # Android 图片选择器库，被 topic:video 误吸入 media
+    'speechbrain/speechbrain': 'ai',  # PyTorch 语音工具包，被 topic:audio 误吸入 media（同 FunASR 前例）
+    'SFML/SFML': 'game',  # 多媒体/游戏开发库，被 topic:audio 误吸入 media
+    'PrejudiceNeutrino/YouTube_Channels': 'education',  # YouTube 频道资源清单，被 topic:science 误吸入 research
+    'IridiumIO/CompactGUI': 'devtools',  # Windows 磁盘压缩工具，被 game 查询误吸入
+    'apache/superset': 'backend-infra',  # 数据可视化与探索平台，被 frontend-mobile 查询误吸入
+    'twentyhq/twenty': 'backend-infra',  # 开源 CRM 系统，被 frontend-mobile 查询误吸入
+    'ruvnet/RuView': 'healthcare',  # WiFi 信号生命体征监测，被 frontend-mobile 查询误吸入
+    'OpenMontageInc/OpenMontage': 'ai-apps',  # 智能体视频生产系统，被 devtools 查询误吸入（ai-apps 已有）
 }
 
 # 内容黑名单：命中查询但不宜在公开站点展示的项目，直接从所有榜单/分类剔除。
