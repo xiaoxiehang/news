@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="light dark"/>
 <link rel="icon" href="data:,"/>
-<title>GCP 免费机节点部署图文教程</title>
+<title>Ultra 20x 专属：GCP 免费机节点部署图文教程（每月 $100 云赠金）</title>
 <style>
 :root{
   --bg:#ffffff; --bg2:#f5f5f7; --bg3:#fbfbfd; --card:#ffffff;
@@ -113,96 +113,102 @@ footer p{max-width:760px}
 <body>
 
 <nav class="topbar"><div class="wrap topbar-in">
-  <a href="#prep"><b>0</b>准备</a><a href="#apply"><b>1</b>申请账号</a><a href="#credit"><b>2</b>赠金绑定</a><a href="#project"><b>3</b>建项目</a><a href="#vm"><b>4</b>开免费机</a><a href="#deploy"><b>5</b>部署节点</a><a href="#client"><b>6</b>导入客户端</a><a href="#billing"><b>7</b>查账单</a><a href="#faq"><b>?</b>常见问题</a>
+  <a href="#prep"><b>0</b>准备</a><a href="#apply"><b>1</b>登录确认</a><a href="#credit"><b>2</b>领 $100 赠金</a><a href="#project"><b>3</b>建项目</a><a href="#vm"><b>4</b>开免费机</a><a href="#deploy"><b>5</b>部署节点</a><a href="#client"><b>6</b>导入客户端</a><a href="#billing"><b>7</b>查账单</a><a href="#faq"><b>?</b>常见问题</a>
 </div></nav>
 
 <header class="hero"><div class="wrap">
-  <h1>GCP 免费机<br/>从申请到节点跑通，<span>一步不漏。</span></h1>
-  <p class="lead">写给完全没碰过云服务器的人：申请入口在哪、点哪个按钮、每一项填什么、看到什么算成功、哪里最容易被扣费——全写清楚。照着做，大约 30–45 分钟跑通。</p>
+  <h1>写给 Ultra 20x 用户：<br/>每月 $100 云赠金，<span>养一台 GCP 免费机。</span></h1>
+  <p class="lead">这篇教程只针对一种人：已经订阅了 <b style="color:var(--text)">Google AI Ultra 20x</b> 的账号。你的订阅每月自带 $100 Google Cloud 赠金——领出来、绑到结算账号，这台 e2-micro 免费机的 IP 费和流量费就全由赠金抵掉。默认你已有账号，从登录开始讲，每一步点哪里、填什么、看到什么算成功，全写清楚，约 30–45 分钟跑通。</p>
   <div class="hero-meta">
-    <span class="pill green">● 永久免费额度 Always Free</span><span class="pill">机器：e2-micro · 1 台</span><span class="pill">硬盘：30 GB 标准盘</span><span class="pill">难度：零基础可跟做</span><span class="pill">预计耗时：30–45 分钟</span>
+    <span class="pill green">● Ultra 20x 专属 · 每月 $100 云赠金</span><span class="pill">机器：e2-micro · 走免费额度 $0</span><span class="pill">硬盘：30 GB 标准盘</span><span class="pill">难度：零基础可跟做</span><span class="pill">预计耗时：30–45 分钟</span>
   </div>
   <div class="cta-row">
-    <a class="btn btn-primary" href="https://cloud.google.com/free" target="_blank" rel="noopener">打开 GCP 免费申请入口 →</a>
+    <a class="btn btn-primary" href="https://console.cloud.google.com" target="_blank" rel="noopener">用 Ultra 20x 账号打开 GCP 控制台 →</a>
     <a class="btn btn-ghost" href="#apply">先看完整步骤 ↓</a>
   </div>
   <div class="hero-grid">
     <div class="box">
       <h3>开始前，先搞懂这 3 件事</h3>
       <ul>
-        <li><b style="color:var(--text)">免费机 ≠ 完全不花钱。</b>机器本身在免费额度内，但公网 IP 和出站流量可能产生小额账单，靠赠金抵扣或自己付。</li>
-        <li><b style="color:var(--text)">一个结算账号 = 一台免费机。</b>不是一个 Google 账号无限开；免费额度按结算账号算。</li>
-        <li><b style="color:var(--text)">地区选错就不免费。</b>只有美国 3 个地区在 Always Free 范围内，教程里会标死，别选亚洲。</li>
+        <li><b style="color:var(--text)">你的钱袋子是每月 $100 赠金。</b>Ultra 20x 经 Google 开发者计划每月送 $100 云赠金，要去福利页手动领、绑到 GCP 结算账号才会抵扣；每笔发放后 1 年过期。</li>
+        <li><b style="color:var(--text)">机器本身不花赠金。</b>e2-micro 和 30 GB 硬盘走 Always Free 永久免费额度，赠金只用来抵公网 IP 费和超额流量费——一个月根本用不完 $100。</li>
+        <li><b style="color:var(--text)">一个结算账号 = 一台免费机，地区选错就不免费。</b>只有美国 3 个地区在 Always Free 范围内，教程里会标死，别选亚洲。</li>
       </ul>
     </div>
     <div class="box">
-      <h3 style="margin-bottom:6px">每月成本速算</h3>
+      <h3 style="margin-bottom:6px">每月 $100 赠金能跑多少流量</h3>
       <table class="cost-table">
         <tr><th>项目</th><th>价格</th></tr>
-        <tr><td>e2-micro 机器（免费区内）</td><td>$0</td></tr>
-        <tr><td>30 GB 标准硬盘</td><td>$0</td></tr>
-        <tr><td>公网 IPv4（约 $0.005/小时）</td><td>≈ $3.65 / 月</td></tr>
-        <tr><td>流量 · Standard 线路</td><td>前 200 GB 免费</td></tr>
-        <tr><td>流量 · Premium 线路回中国</td><td>$0.23 / GB</td></tr>
+        <tr><td>e2-micro 机器（免费区内）</td><td>$0 · 走免费额度</td></tr>
+        <tr><td>30 GB 标准硬盘</td><td>$0 · 走免费额度</td></tr>
+        <tr><td>公网 IPv4（约 $0.005/小时）</td><td>≈ $3.65 / 月 · 赠金抵</td></tr>
+        <tr><td>流量 · Premium 回中国 $0.23/GB</td><td>$100 约够 419 GB</td></tr>
+        <tr><td>流量 · Standard（前 200 GB 免费）</td><td>$100 约够 1333 GB</td></tr>
       </table>
-      <p class="small" style="margin:10px 0 0">省钱关键在第 7 步：选 Standard 线路，并设置预算提醒。</p>
+      <p class="small" style="margin:10px 0 0">算法：先扣 IP 费 $3.65，剩 $96.35 再除以流量单价（Standard 还要先加上每月免费的 200 GB）。省钱关键在第 7 步：选 Standard 线路，并按 $100 赠金设预算提醒防超支。</p>
     </div>
   </div>
 </div></header>
 
 <section id="prep"><div class="wrap">
-  <div class="sec-head"><div class="step-no">0</div><div><h2>准备清单</h2><p>先备齐这 4 样，中途不用停下来找。没有的先去办，尤其是支付方式那一步卡住的人最多。</p></div></div>
+  <div class="sec-head"><div class="step-no">0</div><div><h2>准备清单</h2><p>本教程默认你已经有订阅了 Ultra 20x 的 Google 账号，不讲怎么注册账号、怎么订阅。开工前只需要备齐下面两样。</p></div></div>
   <div class="grid2">
-    <div class="card"><h3>你需要准备</h3><ul>
-      <li><b class="strong">一个 Google 账号</b> —— 平时用的 Gmail 就行，建议开启两步验证。</li>
-      <li><b class="strong">一张支持外币的信用卡 / 借记卡</b> —— Visa、Mastercard 最稳。仅用于身份验证和超额扣费，免费试用期内不会主动扣款；部分国内卡可能验证失败，换一张或确认发卡行允许境外线上支付。</li>
-      <li><b class="strong">一台电脑 + 稳定的网络</b> —— 注册和控制台操作在电脑上做最不容易点错；手机只用来装客户端。</li>
-      <li><b class="strong">能打开 GCP 控制台的网络环境</b> —— 控制台在国内直连通常打不开，先连好你现有的工具再开始。</li>
+    <div class="card"><h3>你需要准备（只有 2 样）</h3><ul>
+      <li><b class="strong">你的 Ultra 20x 账号</b> —— 就是订阅了 Google AI Ultra 20x 的那个 Google 账号。全程只用它登录：领赠金、开 GCP、绑结算都必须是同一个账号，换号赠金就对不上。</li>
+      <li><b class="strong">一张可绑定的卡</b> —— Visa、Mastercard 最稳的支持外币信用卡 / 借记卡。GCP 结算账号第一次开通时要绑卡验证身份；每月费用先由 $100 赠金抵扣，赠金不够或过期时差额才扣这张卡。部分国内卡可能验证失败，换一张或确认发卡行允许境外线上支付。</li>
+      <li>外加一台电脑和能打开 GCP 控制台的网络环境（控制台在国内直连通常打不开，先连好你现有的工具再开始；手机只用来装客户端）。</li>
     </ul></div>
-    <div class="card"><h3>全程会用到的 4 个入口（先收藏）</h3><ul>
-      <li>免费申请页：cloud.google.com/free</li>
+    <div class="card"><h3>全程会用到的 5 个入口（先收藏）</h3><ul>
+      <li>领赠金：Google 开发者计划「福利 / My Benefits」页（第 2 步有具体点法）</li>
       <li>控制台首页：console.cloud.google.com</li>
       <li>结算 / 账单页：console.cloud.google.com/billing</li>
       <li>虚拟机列表：console.cloud.google.com/compute/instances</li>
+      <li>订阅确认：Google One 订阅管理页（第 1 步确认 Ultra 20x 用）</li>
     </ul><p>语言看不懂英文？进控制台后点右上角设置里的语言选项，可切换为简体中文，本教程按钮名按中英对照写。</p></div>
   </div>
-  <div class="callout warn"><span>⚠️</span><p><b>先说清风险：</b>免费试用有 $300 赠金（新账号、90 天有效，以申请页当时显示为准）；Always Free 是长期免费层，和试用赠金是两回事。试用结束或赠金用完后，只要你不手动点「升级为付费账号」，Google 不会自动扣费；但如果你已经是付费账号，IP 费和超额流量费会真实出账——所以第 7 步的预算提醒必须做。</p></div>
+  <div class="callout warn"><span>⚠️</span><p><b>先说清钱的规则：</b>① Ultra 20x 每月 $100 赠金<b>不会自动到账</b>，要去开发者计划福利页领取并绑定结算账号（第 2 步），每笔自发放起 <b>1 年过期</b>；② 机器和硬盘走 Always Free 永久免费额度，不占赠金；③ IP 费和超额流量费会真实出账，先用赠金抵、不够才扣卡——所以第 7 步按 $100 设的预算提醒必须做，赠金快用完你会先收到邮件。</p></div>
 </div></section>
 
 <section id="apply"><div class="wrap">
-  <div class="sec-head"><div class="step-no">1</div><div><h2>申请 GCP 账号</h2><p>目标：开通免费试用，拿到一个可用的结算账号。看到控制台首页能打开、右上角没有红色报错，就算成功。</p></div></div>
-  <div class="entry"><span class="entry-label">申请入口 · 只认这个官方地址</span><a class="link" href="https://cloud.google.com/free" target="_blank" rel="noopener">cloud.google.com/free</a><span class="small">→ 点页面上的「免费开始使用 / Get started for free」</span></div>
-  <div class="figure"><div class="figure-head"><span>真截图 · 申请入口页长这样</span><span class="badge">官方页面实拍</span></div><div class="figure-body"><img src="/gcp-assets/step-01.jpg" alt="Google Cloud 免费申请页 cloud.google.com/free 截图：点「免费开始使用」注册，新客户可获 300 美元赠金" loading="lazy"/><p class="shot-cap">实拍：cloud.google.com/free 官方申请页（2026-12-06，未登录状态）。点页面中间的蓝色「免费开始使用」按钮开始注册；新客户 300 美元赠金也写在这一页上。</p></div></div>
+  <div class="sec-head"><div class="step-no">1</div><div><h2>登录并确认 Ultra 20x 订阅</h2><p>不用注册新账号。用你订阅了 Ultra 20x 的 Google 账号登录 GCP，先确认订阅档位没错，再开通结算账号——赠金只认这个账号、只绑这个结算账号。</p></div></div>
+  <div class="entry"><span class="entry-label">登录入口 · 用 Ultra 20x 账号进控制台</span><a class="link" href="https://console.cloud.google.com" target="_blank" rel="noopener">console.cloud.google.com</a><span class="small">→ 右上角头像确认登录的是订阅了 Ultra 20x 的那个账号</span></div>
+  <div class="figure"><div class="figure-head"><span>真截图 · GCP 官方入口页长这样</span><span class="badge">官方页面实拍</span></div><div class="figure-body"><img src="/gcp-assets/step-01.jpg" alt="Google Cloud 官方页 cloud.google.com/free 截图：已有 Ultra 20x 账号从这里点登录进入控制台" loading="lazy"/><p class="shot-cap">实拍：cloud.google.com/free 官方页（2026-12-06，未登录状态）。你不用走新客户注册流程：点页面上的按钮或直接打开控制台，用 Ultra 20x 账号登录即可；页面上写的 $300 是新客户试用赠金，和你的 Ultra 每月 $100 赠金是两回事，不用管它。</p></div></div>
   <ol class="steps">
-    <li><div><h4>登录 Google 账号</h4><p>点「免费开始使用」后，用你准备好的 Gmail 登录。如果提示需要验证手机号，按页面提示完成短信验证。</p></div></li>
-    <li><div><h4>填写国家 / 地区和条款</h4><p>国家/地区按你银行卡的实际归属如实选（选错后面绑卡会失败），勾选同意服务条款，点「继续」。</p></div></li>
-    <li><div><h4>填写付款资料（最关键一步）</h4><p>填姓名、地址和卡号。Google 可能发起一笔小额临时授权验证（通常 $0–$1，会自动撤销，不是扣款）。地址要和发卡行预留信息尽量一致，否则容易被拒。</p><p>被拒怎么办：① 换一张 Visa/Mastercard；② 确认卡已开通境外线上支付；③ 不要连续狂点重试，等几小时再试，避免触发风控。</p></div></li>
-    <li><div><h4>点「开始免费试用」</h4><p>提交后跳转到控制台欢迎页，顶部通常会显示试用赠金额度和剩余天数。截一张图留底，记住到期日。</p></div></li>
-    <li><div><h4>确认成功标志</h4><p>打开结算页面，能看到一个「结算账号」且状态为启用，试用赠金余额可见 —— 第 1 步完成。</p></div></li>
+    <li><div><h4>先确认订阅真是 Ultra 20x</h4><p>打开 Google One（one.google.com）→「设置 / 管理订阅」，确认当前套餐写的是 <b class="strong">Google AI Ultra 20x</b>，而不是 Pro 或 Ultra 5x——只有 20x 每月送 $100 云赠金（5x 是 $40、Pro 是 $10）。注意：赠金只发给订阅主账号本人，家庭组里被共享的成员账号领不到，全程务必用主账号操作。</p></div></li>
+    <li><div><h4>用这个账号登录 GCP 控制台</h4><p>打开 console.cloud.google.com，登录的就是刚才确认过的 Ultra 20x 账号。浏览器里登着多个 Google 账号时最容易串号：点右上角头像，核对邮箱再继续。</p></div></li>
+    <li><div><h4>首次使用：开通结算账号并绑卡</h4><p>第一次进控制台，点任意付费服务或进「结算」页时，会引导你创建结算账号：国家/地区按银行卡实际归属如实选，填姓名、地址和第 0 步准备的卡。Google 可能发起一笔小额临时授权验证（通常 $0–$1，会自动撤销，不是扣款）；地址与发卡行预留信息尽量一致。</p><p>绑卡被拒怎么办：① 换一张 Visa/Mastercard；② 确认卡已开通境外线上支付；③ 不要连续狂点重试，等几小时再试，避免触发风控。以前开过结算账号的，这一步直接跳过。</p></div></li>
+    <li><div><h4>确认成功标志</h4><p>打开结算页面，能看到一个「结算账号」且状态为启用 —— 第 1 步完成。赠金还没进来是正常的，下一步才去领。</p></div></li>
   </ol>
-  <div class="figure"><div class="figure-head"><span>图示 · 结算账号长这样就算开通成功</span><span class="badge">成功标志</span></div><div class="figure-body"><div class="mock">
-    <div class="mock-row"><span>结算账号</span><span>我的结算账号（已启用）</span></div>
-    <div class="mock-row"><span>试用赠金</span><span>$300 · 剩余约 90 天（以页面为准）</span></div>
-    <div class="mock-row"><span>账号状态</span><span>免费试用中 · 未升级付费</span></div>
+  <div class="figure"><div class="figure-head"><span>图示 · 这三项对上，第 1 步就算完成</span><span class="badge">成功标志</span></div><div class="figure-body"><div class="mock">
+    <div class="mock-row"><span>订阅套餐</span><span>Google AI Ultra 20x（生效中）</span></div>
+    <div class="mock-row"><span>登录账号</span><span>订阅主账号本人（非家庭组成员）</span></div>
+    <div class="mock-row"><span>结算账号</span><span>已创建 · 状态启用 · 已绑卡</span></div>
   </div></div></div>
 </div></section>
 
 <section id="credit"><div class="wrap">
-  <div class="sec-head"><div class="step-no">2</div><div><h2>领取并绑定云赠金</h2><p>赠金的作用只有一个：抵扣 IP 费和超额流量费。没领、领了没绑到同一个结算账号，都等于没领——扣费时直接扣卡。</p></div></div>
-  <div class="grid2">
-    <div class="card"><h3>赠金从哪来</h3><ul>
-      <li><b class="strong">新账号试用赠金：</b>第 1 步自动到账，无需单独领，在结算页就能看到。</li>
-      <li><b class="strong">活动 / 套餐赠金</b>（如 AI Pro / Ultra 等活动送的云赠金）：按活动邮件或活动页的领取链接操作，领取时<b class="strong">必须登录同一个 Google 账号</b>。</li>
-      <li><b class="strong">优惠码 / Credits 页：</b>控制台通知或邮件里若有「领取赠金」按钮，点进去按提示兑换。</li>
+  <div class="sec-head"><div class="step-no">2</div><div><h2>领取每月 $100 云赠金并绑定</h2><p>这是 Ultra 20x 最值钱的一步：你的订阅每月送 $100 Google Cloud 赠金，但不会自动到账——要去 Google 开发者计划福利页领取、选对结算账号、打开自动应用。没领、领错账号，都等于没领，扣费时直接扣卡。</p></div></div>
+  <ol class="steps">
+    <li><div><h4>打开开发者计划福利页</h4><p>入口：登录 <b class="strong">Google 开发者计划（Google Developer Program）</b>，进「福利 / My Benefits」页（developers.google.com 登录后从个人资料进福利页）。必须用 Ultra 20x 主账号登录，页面上会显示你可领取的每月赠金卡片，金额应为 <b class="strong">$100</b>。另一个等效入口：打开 Google AI Studio，左下角账号上方若有「Redeem … API credits」按钮，点进去是同一个领取流程。</p></div></li>
+    <li><div><h4>选对结算账号并领取</h4><p>在每月赠金卡片上点领取，结算账号下拉里选<b class="strong">第 1 步开通的那个 GCP 结算账号</b>——之后开机器的项目也会绑它，三者必须是同一个。选错账号，赠金会躺在另一个结算账号里抵不到这台机器的账。</p></div></li>
+    <li><div><h4>打开自动应用（关键，别漏）</h4><p>领取时勾选「始终使用此结算账号 / Always use this billing account」（AI Studio 入口里叫「Auto apply future offers / 自动应用今后的赠金」）。打开后，以后每个月的 $100 会自动发放到这个结算账号，不用每月手动领；不打开，就得每月回来点一次，漏领当月不补。</p></div></li>
+    <li><div><h4>回结算页核对到账</h4><p>打开结算页 → 你的结算账号 → 看「赠金 / Credits」或概览里的抵扣余额，应能看到 $100（按你结算账号币种折算显示也正常）。同时记下<b class="strong">到期日：每笔赠金自发放起 1 年过期</b>——每月新发的 $100 各有各的到期日，系统抵扣时先用最早到期的那笔。</p></div></li>
+  </ol>
+  <div class="grid2" style="margin-top:20px">
+    <div class="card"><h3>分工要分清：谁付什么</h3><ul>
+      <li><b class="strong">Always Free 免费额度付：</b>e2-micro 机器本身 + 30 GB 标准硬盘，长期 $0，不动用赠金。</li>
+      <li><b class="strong">每月 $100 赠金付：</b>公网 IP 费（约 $3.65/月）和超额出站流量费——这台机器每月实际账单就这两项。</li>
+      <li><b class="strong">你的卡付：</b>只有当账单超过赠金余额（或赠金已过期）时，差额才扣卡。正常用，卡永远不会被扣到。</li>
     </ul></div>
-    <div class="card"><h3>绑定检查（领完必做）</h3><ol>
-      <li>打开结算页，点你的结算账号。</li>
-      <li>左侧看「赠金 / Credits」或在「概览」里看抵扣余额是否大于 $0。</li>
-      <li>确认赠金挂着的结算账号，和你准备开机器的项目所绑的是<b class="strong">同一个</b>。</li>
-    </ol></div>
+    <div class="card"><h3>$100 到底够跑多少</h3><ul>
+      <li>先扣 IP 费约 $3.65，剩 <b class="strong">$96.35</b> 全部留给流量。</li>
+      <li><b class="strong">Premium 线路</b>（默认，回中国 $0.23/GB）：$96.35 ÷ $0.23 ≈ <b class="strong">419 GB</b>/月。</li>
+      <li><b class="strong">Standard 线路</b>（每月前 200 GB 免费，超出 $0.085/GB）：200 + $96.35 ÷ $0.085 ≈ <b class="strong">1333 GB</b>/月。</li>
+      <li>轻量自用一个月通常几十 GB——$100 绰绰有余，用不完的会滚存，但每笔仍按各自 1 年期限过期。</li>
+    </ul></div>
   </div>
-  <div class="figure"><div class="figure-head"><span>真截图 · 官方「免费层级」说明页（Compute Engine 一节）</span><span class="badge">官方页面实拍</span></div><div class="figure-body"><img src="/gcp-assets/step-02.jpg" alt="Google Cloud 官方免费层级说明页截图：Compute Engine 每月 1 台 e2-micro、30 GB 标准永久性磁盘，仅限 us-west1、us-central1、us-east1 三个区域" loading="lazy"/><p class="shot-cap">实拍：Google Cloud 官方「免费层级」说明页。注意区分：试用赠金是新账号一次性的 $300；Always Free 免费层是长期有效的额度（图中这台 e2-micro + 30 GB 硬盘），两者以官方这页为准。</p></div></div>
-  <div class="callout warn"><span>💡</span><p><b>抵扣顺序看懂就行：</b>每月先出账单（比如 IP + 流量共 $26.65），系统先用免费额度抵，再用赠金抵（比如 $40 赠金抵掉 $26.65，还剩 $13.35），赠金不够的部分才扣卡。所以「有账单」不等于「被扣钱」，看结算页的<b>应付金额</b>才是最终结果。</p></div>
+  <div class="figure"><div class="figure-head"><span>真截图 · 官方「免费层级」说明页（Compute Engine 一节）</span><span class="badge">官方页面实拍</span></div><div class="figure-body"><img src="/gcp-assets/step-02.jpg" alt="Google Cloud 官方免费层级说明页截图：Compute Engine 每月 1 台 e2-micro、30 GB 标准永久性磁盘，仅限 us-west1、us-central1、us-east1 三个区域" loading="lazy"/><p class="shot-cap">实拍：Google Cloud 官方「免费层级」说明页。图中这台 e2-micro + 30 GB 硬盘走的是 Always Free 长期免费额度，不花你的 $100 赠金；赠金只负责 IP 和超额流量，两笔钱分工不同，别混为一谈。</p></div></div>
+  <div class="callout warn"><span>💡</span><p><b>抵扣顺序看懂就行：</b>每月先出账单（比如 IP $3.65 + 流量 $20 = $23.65），系统先用免费额度抵机器和硬盘，再用赠金抵剩下的（$100 赠金抵掉 $23.65，还剩 $76.35），赠金不够的部分才扣卡。所以「有账单」不等于「被扣钱」，看结算页的<b>应付金额</b>才是最终结果。</p></div>
 </div></section>
 
 <section id="project"><div class="wrap">
@@ -360,10 +366,10 @@ rules:
     <div class="card"><h3>② 费用是怎么算的</h3><p><b class="strong">IP 费：</b>占用公网 IPv4 约 $0.005/小时 ≈ $3.65/月，机器开着就计。</p><p><b class="strong">流量费：</b>只算出站（从 GCP 发出），入站免费。Standard 线路每月前 200 GB 免费，超出 $0.085/GB；Premium 回中国 $0.23/GB、无免费量——这就是让你选 Standard 的原因。</p></div>
     <div class="card"><h3>③ 确认你的线路</h3><p>账单明细里若流量单价异常高，多半还在 Premium。网络层级是按 VPC 网络设的：控制台「VPC 网络」里可查看当前层级；改层级会影响现有外部 IP，新手改之前先在结算页确认单价，拿不准就小流量用、靠预算报警兜底。</p></div>
   </div>
-  <div class="figure"><div class="figure-head"><span>真截图 · 控制台「预算和提醒」页面</span><span class="badge">官方文档图</span></div><div class="figure-body"><img src="/gcp-assets/step-10.jpg" alt="Google Cloud 控制台预算和提醒页面截图（官方文档示例）：列表显示每条预算的周期、提醒阈值和已用进度" loading="lazy"/><p class="shot-cap">图：Google Cloud 官方文档中的「预算和提醒」控制台页面（示例账号数据，与你的账单无关）。你自己的页面点上方「创建预算」，按下面第 1 步设 $5 报警即可。</p></div></div>
+  <div class="figure"><div class="figure-head"><span>真截图 · 控制台「预算和提醒」页面</span><span class="badge">官方文档图</span></div><div class="figure-body"><img src="/gcp-assets/step-10.jpg" alt="Google Cloud 控制台预算和提醒页面截图（官方文档示例）：列表显示每条预算的周期、提醒阈值和已用进度" loading="lazy"/><p class="shot-cap">图：Google Cloud 官方文档中的「预算和提醒」控制台页面（示例账号数据，与你的账单无关）。你自己的页面点上方「创建预算」，按下面第 1 步以 $100 赠金额度为界设报警即可。</p></div></div>
   <ol class="steps" style="margin-top:20px">
-    <li><div><h4>设置预算报警（必做，2 分钟）</h4><p>结算页左侧「预算和提醒」→「创建预算」→ 范围选这个结算账号 → 金额填 <b class="strong">$5</b> → 提醒阈值勾 50% / 90% / 100% → 通知勾选你的邮箱 → 保存。以后花费接近 $5 你会先收到邮件，不会等到扣卡才知道。</p></div></li>
-    <li><div><h4>每月固定看一次</h4><p>每月 1 号花 1 分钟打开结算「概览」：看上月应付金额是不是 $0、赠金还剩多少、流量用了多少。赠金快到期或快用完时，提前决定是续、是省着用，还是删机停掉。</p></div></li>
+    <li><div><h4>设置预算报警（必做，2 分钟）</h4><p>结算页左侧「预算和提醒」→「创建预算」→ 范围选这个结算账号 → 金额填 <b class="strong">$100</b>（正好等于每月赠金额度）→ 提醒阈值勾 50% / 90% / 100% → 通知勾选你的邮箱 → 保存。逻辑是：月花费在 $100 以内全由赠金抵、实付 $0；一旦逼近或超过 $100，说明赠金要兜不住了，你会先收到邮件，而不是等扣卡账单出来才发现。</p></div></li>
+    <li><div><h4>每月固定看一次</h4><p>每月花 1 分钟打开结算「概览」：看上月应付金额是不是 $0、赠金还剩多少、最近一批赠金什么时候到期、流量用了多少。赠金快到期或快用完时，提前决定是省着用，还是删机停掉。</p></div></li>
     <li><div><h4>不用了怎么彻底停掉</h4><p>实例列表 → 机器右侧菜单 →「删除」（不是「停止」：停止只停机器，硬盘和保留的 IP 还可能计费）。删除后再去结算页确认次月无新增费用，才算干净退出。</p></div></li>
   </ol>
   <h3 style="margin:26px 0 12px">完工自查清单</h3>
@@ -374,7 +380,8 @@ rules:
     <li>面板已改掉默认用户名和密码</li>
     <li>防火墙只放行了面板端口和 443</li>
     <li>客户端能连接，出口 IP 是 GCP 的 IP</li>
-    <li>预算提醒已设（$5 报警到邮箱）</li>
+    <li>每月 $100 赠金已领、已绑同一结算账号、自动应用已打开</li>
+    <li>预算提醒已设（$100 报警到邮箱，防赠金超支）</li>
     <li>节点链接和面板密码已存进密码管理器</li>
   </ul>
 </div></section>
@@ -387,12 +394,13 @@ rules:
   <details><summary>客户端导入了但连不上 / 超时</summary><ul><li>防火墙是否放行 443；入站是否启用。</li><li>Reality 的 Dest/SNI 是否一致（都用 www.microsoft.com），客户端链接是否是面板里最新复制的那条（改过入站要重新复制）。</li><li>先在客户端测延迟：有延迟没网，多半是系统代理没开；延迟都测不出，多半是端口/防火墙问题。</li></ul></details>
   <details><summary>突然收到账单或扣费变多</summary><p>去结算「报告」按服务排序看是哪一项涨了：流量涨 = 有设备在大量走这台机器（查面板在线客户端和流量统计）；多出一台机器费 = 检查是不是误开了第二台或选错地区/机型，立刻删除多余实例。赠金到期也会让原本 $0 的 IP 费开始实扣，对照第 2 步看赠金余额和到期日。</p></details>
   <details><summary>IP 被封 / 速度变慢怎么办</summary><p>先确认是 IP 问题还是本地网络问题（换网络测一次）。可以在实例的网络设置里释放并重新获取外部 IP（地址会变，客户端链接要同步更新，重新从面板复制链接导入）。长期慢多半是线路问题，Standard 线路本身不保证对华速度，预期管理：这台免费机适合轻量使用。</p></details>
-  <details><summary>试用期结束会怎样</summary><p>90 天试用或 $300 赠金用完后，免费试用账号会被暂停，需要手动升级为付费账号才能继续；Always Free 额度在付费账号下继续有效。不升级不会自动扣费；升级后 IP 费和超额流量按第 7 步规则真实出账，预算报警就是为这一刻设的。</p></details>
+  <details><summary>福利页没有 $100 赠金卡片 / 领不到</summary><p>按顺序查：① 登录的是不是订阅主账号（家庭组成员领不到）；② 第 1 步确认的套餐是不是 Ultra 20x（5x 每月只有 $40、Pro 只有 $10，卡片金额会不一样）；③ 是不是刚订阅/刚续费，赠金按月发放，等到发放日再看；④ 换 AI Studio 入口试一次：左下角「Redeem … API credits」按钮和福利页是同一笔赠金。</p></details>
+  <details><summary>赠金过期或取消 Ultra 订阅会怎样</summary><p>每笔赠金自发放起 1 年过期，过期部分直接作废，之后新账单没有赠金可抵，IP 费和超额流量就开始实扣绑定的卡——第 7 步的 $100 预算报警就是为这一刻设的。取消 Ultra 20x 订阅后，后续月份不再发新的 $100；已领到账的赠金按各自到期日继续有效。机器和硬盘的 Always Free 免费额度与订阅无关，不受影响。</p></details>
 </div></section>
 
 <footer><div class="wrap">
-  <p><strong style="color:var(--text)">说明：</strong>本教程基于 Google Cloud 官方免费层（Always Free）规则整理：每结算账号 1 台 e2-micro（限 us-west1 / us-central1 / us-east1）、30 GB 标准永久性磁盘；价格（IP 约 $0.005/小时、Standard 出站前 200 GB/月免费、Premium 回中国 $0.23/GB）为整理时口径，Google 可能调整，以申请页和结算页实时显示为准。节点仅供个人学习与自用，请遵守所在地法律法规和 Google Cloud 服务条款。3x-ui 为第三方开源项目，安装命令请以其官方仓库 README 的最新说明为准。</p>
-  <p>入口汇总：免费申请 cloud.google.com/free · 控制台 console.cloud.google.com · 结算 console.cloud.google.com/billing · 实例 console.cloud.google.com/compute/instances</p>
+  <p><strong style="color:var(--text)">说明：</strong>本教程写给 Google AI Ultra 20x 订阅用户：Ultra 20x 经 Google 开发者计划每月发放 $100 Google Cloud 赠金（福利页领取、绑定结算账号后抵扣，每笔自发放起 1 年有效），以 Google 开发者计划福利说明和福利页实时显示为准。机器部分基于 Google Cloud 官方免费层（Always Free）规则：每结算账号 1 台 e2-micro（限 us-west1 / us-central1 / us-east1）、30 GB 标准永久性磁盘；价格（IP 约 $0.005/小时、Standard 出站前 200 GB/月免费、Premium 回中国 $0.23/GB）为整理时口径，Google 可能调整，以控制台和结算页实时显示为准。节点仅供个人学习与自用，请遵守所在地法律法规和 Google Cloud 服务条款。3x-ui 为第三方开源项目，安装命令请以其官方仓库 README 的最新说明为准。</p>
+  <p>入口汇总：领赠金 Google 开发者计划「福利 / My Benefits」页 · 控制台 console.cloud.google.com · 结算 console.cloud.google.com/billing · 实例 console.cloud.google.com/compute/instances</p>
 </div></footer>
 
 <script>
