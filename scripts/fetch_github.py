@@ -233,6 +233,7 @@ CATEGORY_EXCLUDE = {
     'hacksider/Deep-Live-Cam',  # 2026-11-27 用户定：实时换脸/deepfake 工具，与真人肖像红线及小红书手册 §7⑨ 冲突，拉黑
     'kingcharleslzy-ai/dsh-purge',  # 2026-11-30 夜间质检：dsh 破甲家族新变体（基于已拉黑的 YuJunZhiXue/dsh-purge 的社区维护版），同名同类，拉黑
     'hypit-ai/hypit',  # 2026-12-04 夜间质检：AI 克隆爆款视频并换脸（swap the face），与 Deep-Live-Cam 同属换脸/deepfake 类，按 2026-11-27 用户口径拉黑
+    'twobirdsfly/Hentai-Park',  # 2026-12-12 夜间质检：跨平台成人内容聚合客户端，与 stashapp/stash 同属成人内容类，不适合公开站点，拉黑
 }
 
 
