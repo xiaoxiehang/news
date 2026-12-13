@@ -113,6 +113,9 @@ const CATEGORY_OVERRIDES = {
   'twentyhq/twenty': 'backend-infra', // 开源 CRM 系统，被 frontend-mobile 查询误吸入
   'ruvnet/RuView': 'healthcare', // WiFi 信号生命体征监测，被 frontend-mobile 查询误吸入
   'OpenMontageInc/OpenMontage': 'ai-apps', // 智能体视频生产系统，被 devtools 查询误吸入（ai-apps 已有）
+  // 2026-12-13 夜间质检新增（实时 tab 只过滤不搬运）
+  'f/prompts.chat': 'ai-apps', // ChatGPT 提示词分享社区，被 frontend-mobile 查询误吸入（ai/ai-apps 已有）
+  'langgenius/dify': 'ai-apps', // AI 应用/Agent 工作流平台，被 frontend-mobile、devtools 查询误吸入（ai/ai-apps 已有）
 };
 
 // 内容黑名单：不宜在公开站点展示的项目（2026-10-13 夜间质检）
