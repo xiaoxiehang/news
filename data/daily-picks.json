@@ -1,86 +1,91 @@
 {
- "date": "2026-12-14",
+ "date": "2026-12-15",
+ "updated_at": "2026-12-15T08:40:33+08:00",
+ "note": "以上价格为今早实测，下单前可以再确认一眼。",
  "groups": [
   {
+   "name": "游戏",
    "items": [
     {
      "name": "生化危机4 Resident Evil 4",
-     "note": "Steam国区特别好评，优惠至12月18日",
-     "origin": "原价 ¥198，-75%",
      "price": "¥49.5",
-     "source": "Steam",
-     "url": "https://store.steampowered.com/app/2050650/?cc=cn"
+     "origin": "原价 ¥198，-75%",
+     "note": "Steam国区好评如潮，优惠至12月17日",
+     "url": "https://store.steampowered.com/app/2050650/",
+     "source": "Steam"
     },
     {
-     "name": "Don't Starve: Pocket Edition（美区）",
-     "note": "经典生存手游白菜价",
-     "origin": "美区原价 $4.99，-80%",
-     "price": "$0.99",
-     "source": "App Store",
-     "url": "https://apps.apple.com/us/app/dont-starve-pocket-edition/id1012298403"
-    },
-    {
-     "name": "LumaFusion（国区）",
-     "note": "专业剪辑工具难得降价，限时活动",
-     "origin": "国区原价 ¥198，约-49%",
-     "price": "¥100",
-     "source": "App Store",
-     "url": "https://apps.apple.com/cn/app/lumafusion/id1062022008"
+     "name": "MEGA MAN X DiVE Offline（美区）",
+     "price": "$2.99",
+     "origin": "美区原价 $29.99，-90%",
+     "note": "洛克人X离线版一折，优惠至1月5日",
+     "url": "https://apps.apple.com/us/app/mega-man-x-dive-offline/id6446021269",
+     "source": "App Store"
     }
-   ],
-   "name": "游戏"
+   ]
   },
   {
+   "name": "会员",
    "items": [
     {
-     "name": "芒果TV会员连续包月",
-     "note": "官方开通页价，第三个月起¥22/月",
-     "origin": "原价 ¥22/月，首两月特惠",
-     "price": "¥12/月",
-     "source": "芒果TV官网",
-     "url": "https://lego.mgtv.com/tpl/vip_pc_page/page/open_vip.html"
+     "name": "优酷VIP连续包年",
+     "price": "¥118",
+     "origin": "原价 ¥238，首年特惠",
+     "note": "四家年卡最低，官网会员特惠价",
+     "url": "https://www.youku.com/ku/webhome",
+     "source": "优酷官网"
     },
     {
-     "name": "爱奇艺黄金VIP新人首月",
-     "note": "官方页横幅价，拼团低至¥10.8/月需APP确认",
-     "origin": "新人首月特惠",
-     "price": "¥12",
-     "source": "爱奇艺官网",
-     "url": "https://www.iqiyi.com/vip/"
+     "name": "爱奇艺黄金VIP连续包年",
+     "price": "¥148",
+     "origin": "原价 ¥238，双12特惠",
+     "note": "加赠15天，特惠最后3天，记得关自动续费",
+     "url": "https://www.iqiyi.com/vip/",
+     "source": "爱奇艺官网"
     }
-   ],
-   "name": "会员"
+   ]
   },
   {
+   "name": "机票酒店",
    "items": [
     {
-     "name": "杭州→广州 单程机票",
-     "note": "12月14日22:10九元航空AQ1072，余票2张",
-     "origin": "飞猪特价，不含税",
-     "price": "¥200起",
-     "source": "飞猪",
-     "url": "https://sjipiao.fliggy.com/flight_search_result.htm?depCity=HGH&arrCity=CAN&tripType=0&depDate=2026-12-14"
+     "name": "杭州→重庆 单程机票",
+     "price": "¥260",
+     "origin": "飞猪特价1.2折，不含机建燃油",
+     "note": "12月20日06:40吉祥航空GJ8691，余票少量",
+     "url": "https://sjipiao.fliggy.com/flight_search_result.htm?tripType=0&depCity=HGH&arrCity=CKG&depDate=2026-12-20",
+     "source": "飞猪"
     },
     {
-     "name": "北京→重庆 单程机票",
-     "note": "12月14日18:35厦门航空MF8453出发",
-     "origin": "飞猪特价，不含税",
-     "price": "¥200起",
-     "source": "飞猪",
-     "url": "https://sjipiao.fliggy.com/flight_search_result.htm?depCity=BJS&arrCity=CKG&tripType=0&depDate=2026-12-14"
-    },
-    {
-     "name": "成都→北京 单程机票",
-     "note": "12月16日22:00中国联合航空KN5158出发",
-     "origin": "飞猪特价，不含税",
-     "price": "¥250起",
-     "source": "飞猪",
-     "url": "https://sjipiao.fliggy.com/flight_search_result.htm?depCity=CTU&arrCity=BJS&tripType=0&depDate=2026-12-16"
+     "name": "上海→西安 单程机票",
+     "price": "¥228",
+     "origin": "飞猪特价1.1折，不含机建燃油",
+     "note": "12月20日21:05吉祥航空HO1235晚班，余票少量",
+     "url": "https://sjipiao.fliggy.com/flight_search_result.htm?tripType=0&depCity=SHA&arrCity=XIY&depDate=2026-12-20",
+     "source": "飞猪"
     }
-   ],
-   "name": "机票酒店"
+   ]
+  },
+  {
+   "name": "实体好价",
+   "items": [
+    {
+     "name": "晨光手摇削笔器（5档可调）",
+     "price": "¥9.7",
+     "origin": "拼多多百亿补贴包邮",
+     "note": "晨光官方旗舰店，文具小件白菜价",
+     "url": "https://mobile.yangkeduo.com/duo_coupon_landing.html?goods_id=990610943907",
+     "source": "拼多多"
+    },
+    {
+     "name": "德佑婴童湿巾80抽大包",
+     "price": "¥9.89",
+     "origin": "拼多多百亿补贴包邮",
+     "note": "日用消耗品9.9元档",
+     "url": "https://mobile.yangkeduo.com/duo_coupon_landing.html?goods_id=700016678350",
+     "source": "拼多多"
+    }
+   ]
   }
- ],
- "note": "以上价格为今早实测，下单前可以再确认一眼。",
- "updated_at": "2026-12-14T08:37:52+08:00"
+ ]
 }
