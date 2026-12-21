@@ -240,6 +240,14 @@ CATEGORY_EXCLUDE = {
     'kingcharleslzy-ai/dsh-purge',  # 2026-11-30 夜间质检：dsh 破甲家族新变体（基于已拉黑的 YuJunZhiXue/dsh-purge 的社区维护版），同名同类，拉黑
     'hypit-ai/hypit',  # 2026-12-04 夜间质检：AI 克隆爆款视频并换脸（swap the face），与 Deep-Live-Cam 同属换脸/deepfake 类，按 2026-11-27 用户口径拉黑
     'twobirdsfly/Hentai-Park',  # 2026-12-12 夜间质检：跨平台成人内容聚合客户端，与 stashapp/stash 同属成人内容类，不适合公开站点，拉黑
+    'binkljinokef/tesla-stock',  # 2026-12-21 夜间质检：fintech 刷星集群（同日创建、星数雷同），拉黑
+    'yyexee/nasdaq',  # 2026-12-21 夜间质检：fintech 刷星集群（同日创建、星数雷同），拉黑
+    'bharinosha/stock-market',  # 2026-12-21 夜间质检：fintech 刷星集群（同日创建、星数雷同），拉黑
+    'joranemla/tradingview',  # 2026-12-21 夜间质检：fintech 刷星集群（同日创建、星数雷同），拉黑
+    'zeeekh35k/nvidia-stock',  # 2026-12-21 夜间质检：fintech 刷星集群（同日创建、星数雷同），拉黑
+    'vunokfertoas/ai-stocks',  # 2026-12-21 夜间质检：fintech 刷星集群（同日创建、星数雷同），拉黑
+    'khang99kl/dow-jones',  # 2026-12-21 夜间质检：fintech 刷星集群（同日创建、星数雷同），拉黑
+    'biomklfasery/stock-market-news',  # 2026-12-21 夜间质检：fintech 刷星集群（同日创建、星数雷同），拉黑
 }
 
 
