@@ -3,38 +3,65 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="shortcut icon" href="/favicon.ico">
 <title>鸡仔浏览器 · Android TV 大屏浏览器</title>
 <meta name="description" content="鸡仔浏览器：Android TV 上的轻量开源浏览器。遥控器原生导航、多标签页、语音搜索、去广告、投屏推送、视频源，免费开源。">
+<meta name="theme-color" content="#06070a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@700;900&display=swap">
 <link rel="stylesheet" href="/tv/tv.css">
 </head>
 <body>
+<div class="film-grain" aria-hidden="true"></div>
+<div class="scroll-rail" aria-hidden="true"><div class="scroll-rail-fill" id="scroll-rail-fill"></div></div>
 
-<!-- 入夜 21:30 · 独立产品页：整页就是一块亮着的电视屏幕 -->
-<nav class="tv-nav">
+<!-- 独立产品顶栏（不加主站导航） -->
+<nav class="tv-nav" aria-label="鸡仔浏览器页内导航">
   <div class="tv-nav-inner">
-    <a class="tv-brand" href="/"><span class="tv-brand-mark">鸡</span>鸡仔浏览器</a>
+    <a class="tv-brand" href="/">
+      <span class="tv-brand-name">鸡仔浏览器<span class="tv-brand-dot" aria-hidden="true"></span></span>
+      <span class="tv-brand-tag">TV.XIAOJJ.PRO</span>
+    </a>
     <div class="tv-nav-links">
       <a class="nav-link" href="#features">功能</a>
       <a class="nav-link" href="#install">安装</a>
     </div>
     <div class="tv-nav-spacer"></div>
-    <span class="nav-clock" aria-hidden="true">21:30 · 入夜</span>
+    <span class="nav-ver" aria-hidden="true">v0.6.0</span>
     <a class="nav-link nav-cta" href="#download">下载 APK</a>
   </div>
 </nav>
 
-<header class="tv-hero">
+<header class="tv-hero" id="tv-hero">
+  <div class="head-fallback" aria-hidden="true"></div>
+  <canvas id="head-canvas" aria-hidden="true"></canvas>
+  <div class="head-scrim" aria-hidden="true"></div>
+
   <div class="tv-hero-inner">
-    <p class="kicker">21:30 入夜 · ANDROID TV · 客厅大屏</p>
-    <h1>把浏览器<br>装进电视<span class="dot">。</span></h1>
+    <div class="hero-eyebrow">
+      <span class="hero-num" aria-hidden="true">00</span>
+      <span class="hero-rule" aria-hidden="true"></span>
+      <span class="kicker">ANDROID TV · 客厅大屏浏览器</span>
+    </div>
+
+    <h1>把浏览器装进电视<span class="dot">。</span></h1>
+
     <div class="hero-row">
       <p class="tv-sub">为 Android TV 而生：方向键丝滑导航，语音搜、去广告、后台听、视频源，一个不少。</p>
       <div class="hero-cta">
         <div class="tv-actions">
-          <a class="btn btn-primary" href="https://github.com/xiaoxiehang/tv-browser/releases/download/latest/jizai-tv-browser.apk">下载 APK</a>
-          <a class="btn btn-soft" href="#install">安装指南</a>
+          <a class="pill-btn btn-primary" href="https://github.com/xiaoxiehang/tv-browser/releases/download/latest/jizai-tv-browser.apk">
+            <span>下载 APK</span>
+            <span class="pill-btn-disc" aria-hidden="true">↓</span>
+          </a>
+          <a class="btn-soft" href="#install">安装指南 ↓</a>
         </div>
-        <div class="tv-meta"><b>免费 · 开源</b> · 适用于 Android TV / Google TV · 当前版本 v0.6.0</div>
+        <div class="tv-meta"><b>免费 · 开源</b> · 适用于 Android TV / Google TV · <span class="tv-meta-ver">当前版本 v0.6.0</span></div>
       </div>
     </div>
 
@@ -54,12 +81,17 @@
 </header>
 
 <main>
-  <section class="tv-section" id="features">
+  <section class="tv-section tv-section--ink" id="features">
     <div class="wrap">
       <div class="sec-head">
-        <p class="sec-en">HOME SCREEN · 功能磁贴</p>
-        <h2>为沙发场景打磨</h2>
-        <p>v0.6.0 全部功能，一个不少。每一块磁贴，都为三米外的眼睛而排。</p>
+        <span class="sec-index" aria-hidden="true">01</span>
+        <div class="sec-head-main">
+          <div class="sec-title-wrap">
+            <h2>为沙发场景打磨</h2>
+            <span class="sec-en">FEATURES · V0.6.0</span>
+          </div>
+          <p>v0.6.0 全部功能，一个不少。每一项交互都按客厅三米外的观看距离排布。</p>
+        </div>
       </div>
       <div class="feat-grid">
         <div class="feat feat-lead reveal">
@@ -116,12 +148,17 @@
     </div>
   </section>
 
-  <section class="tv-section">
+  <section class="tv-section tv-section--obsidian">
     <div class="wrap">
       <div class="sec-head">
-        <p class="sec-en">ON SCREEN · 界面预览</p>
-        <h2>界面预览</h2>
-        <p>示意图，实际以电视端运行效果为准</p>
+        <span class="sec-index" aria-hidden="true">02</span>
+        <div class="sec-head-main">
+          <div class="sec-title-wrap">
+            <h2>界面预览</h2>
+            <span class="sec-en">ON SCREEN</span>
+          </div>
+          <p>示意图，实际以电视端运行效果为准。</p>
+        </div>
       </div>
       <div class="shot-grid">
         <div class="shot reveal">
@@ -136,31 +173,36 @@
     </div>
   </section>
 
-  <section class="tv-section" id="install">
+  <section class="tv-section tv-section--ink" id="install">
     <div class="wrap">
       <div class="sec-head">
-        <p class="sec-en">SETUP · 四个频道</p>
-        <h2>四步装好</h2>
-        <p>适用于 Android TV / Google TV（海信 VIDAA 系统暂不支持）</p>
+        <span class="sec-index" aria-hidden="true">03</span>
+        <div class="sec-head-main">
+          <div class="sec-title-wrap">
+            <h2>四步装好</h2>
+            <span class="sec-en">SETUP GUIDE</span>
+          </div>
+          <p>适用于 Android TV / Google TV（海信 VIDAA 系统暂不支持）。</p>
+        </div>
       </div>
       <div class="step-grid">
         <div class="step reveal">
-          <div class="ghost" aria-hidden="true">CH 01</div>
+          <div class="ghost" aria-hidden="true">01</div>
           <h3>下载 APK</h3>
           <p>在本页点击下载按钮，获取 <code>jizai-tv-browser.apk</code>。</p>
         </div>
         <div class="step reveal">
-          <div class="ghost" aria-hidden="true">CH 02</div>
+          <div class="ghost" aria-hidden="true">02</div>
           <h3>传到电视</h3>
           <p>用 U 盘拷贝，或通过局域网把 APK 传到电视上。</p>
         </div>
         <div class="step reveal">
-          <div class="ghost" aria-hidden="true">CH 03</div>
+          <div class="ghost" aria-hidden="true">03</div>
           <h3>允许安装未知应用</h3>
           <p>电视进入「设置 → 应用 → 特殊应用权限 → 安装未知应用」，给文件管理器开启权限。</p>
         </div>
         <div class="step reveal">
-          <div class="ghost" aria-hidden="true">CH 04</div>
+          <div class="ghost" aria-hidden="true">04</div>
           <h3>打开</h3>
           <p>用文件管理器找到 APK 点击安装，完成后在应用列表打开「鸡仔浏览器」。</p>
         </div>
@@ -168,7 +210,7 @@
     </div>
   </section>
 
-  <section class="tv-section">
+  <section class="tv-section tv-section--obsidian">
     <div class="wrap">
       <div class="buddy">
         <div>
@@ -197,13 +239,16 @@
     </div>
   </section>
 
-  <section class="tv-section" id="download">
+  <section class="tv-section tv-section--ink" id="download">
     <div class="wrap">
       <div class="dl-panel">
-        <p class="sec-en">POWER ON</p>
+        <p class="sec-en">DOWNLOAD · V0.6.0</p>
         <h2>下载鸡仔浏览器</h2>
         <p>免费、开源、无广告。当前版本 v0.6.0，源码公开在 GitHub，欢迎试用和反馈。</p>
-        <a class="btn btn-accent" href="https://github.com/xiaoxiehang/tv-browser/releases/download/latest/jizai-tv-browser.apk">下载 APK</a>
+        <a class="pill-btn btn-accent" href="https://github.com/xiaoxiehang/tv-browser/releases/download/latest/jizai-tv-browser.apk">
+          <span>下载 APK</span>
+          <span class="pill-btn-disc" aria-hidden="true">↓</span>
+        </a>
         <div class="dl-note">约 9 MB · Android 7.0 及以上 · 电视 / 盒子通用</div>
       </div>
     </div>
@@ -250,13 +295,14 @@
   });
   // 焦点停靠点（相对截图的百分比位置与尺寸）与对应方向键
   var stops = [
-    { x: 6,  y: 10, w: 34, h: 13, key: null },
-    { x: 46, y: 10, w: 22, h: 13, key: 'right' },
-    { x: 46, y: 34, w: 22, h: 24, key: 'down' },
-    { x: 72, y: 34, w: 22, h: 24, key: 'right' },
-    { x: 72, y: 34, w: 22, h: 24, key: 'ok' },
-    { x: 6,  y: 64, w: 28, h: 24, key: 'left' },
-    { x: 6,  y: 10, w: 34, h: 13, key: 'up' }
+    { x: 7.4,  y: 15.2, w: 85.2, h: 8.6,  key: null },
+    { x: 7.4,  y: 27.4, w: 42.1, h: 9.5,  key: 'down' },
+    { x: 50.7, y: 27.4, w: 42.1, h: 9.5,  key: 'right' },
+    { x: 7.4,  y: 45.2, w: 15.8, h: 35.2, key: 'down' },
+    { x: 23.8, y: 45.2, w: 15.8, h: 35.2, key: 'right' },
+    { x: 40.2, y: 45.2, w: 15.8, h: 35.2, key: 'right' },
+    { x: 40.2, y: 45.2, w: 15.8, h: 35.2, key: 'ok' },
+    { x: 7.4,  y: 15.2, w: 85.2, h: 8.6,  key: 'up' }
   ];
   function place(s) {
     if (!ring) return;
@@ -286,6 +332,141 @@
   } else {
     timer = setInterval(tick, 1400);
   }
+})();
+</script>
+<script>
+/* 页头暗房聚光 Canvas（弱化轻盈版）+ 顶部细进度条 */
+(function () {
+  var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var railFill = document.getElementById('scroll-rail-fill');
+  function updateRail() {
+    if (!railFill) return;
+    var y = window.scrollY || window.pageYOffset || 0;
+    var maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    railFill.style.transform = 'scaleX(' + Math.min(1, y / maxScroll).toFixed(4) + ')';
+  }
+  updateRail();
+  window.addEventListener('scroll', updateRail, { passive: true });
+
+  var canvas = document.getElementById('head-canvas');
+  var host = document.getElementById('tv-hero');
+  if (!canvas || !host) return;
+  var ctx;
+  try { ctx = canvas.getContext('2d', { alpha: true }); } catch (e) { ctx = null; }
+  if (!ctx) return;
+
+  var w = 0, h = 0, dpr = 1, rays = [], visible = true, rafId = null;
+  var RAY_COUNT = 40;
+  for (var i = 0; i < RAY_COUNT; i++) {
+    var isAccent = (i % 5 === 0);
+    rays.push({
+      angle: (i / RAY_COUNT) * Math.PI * 2 + Math.sin(i * 6.7) * 0.14,
+      spread: 0.65 + (i % 6) * 0.08,
+      curve: (i % 2 === 0 ? 1 : -1) * (0.12 + (i % 4) * 0.045),
+      accent: isAccent,
+      width: isAccent ? 1.15 : 0.65,
+      alpha: isAccent ? 0.34 : 0.14
+    });
+  }
+
+  function resize() {
+    var rect = host.getBoundingClientRect();
+    w = Math.max(1, Math.floor(rect.width));
+    h = Math.max(1, Math.floor(rect.height));
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(w * dpr);
+    canvas.height = Math.floor(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw(0);
+  }
+
+  function draw(ms) {
+    var t = ms * 0.001;
+    ctx.clearRect(0, 0, w, h);
+    var fx = w < 745 ? w * 0.82 : w * 0.78;
+    var fy = w < 745 ? 160 : 210;
+    var maxR = Math.hypot(w, Math.min(h, 640)) * 0.72;
+
+    var halo = ctx.createRadialGradient(fx, fy, 2, fx, fy, Math.min(w, 560) * 0.68);
+    halo.addColorStop(0, 'rgba(255, 90, 31, 0.22)');
+    halo.addColorStop(0.32, 'rgba(255, 90, 31, 0.06)');
+    halo.addColorStop(1, 'rgba(6, 7, 10, 0)');
+    ctx.fillStyle = halo;
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.save();
+    ctx.lineCap = 'round';
+    for (var i = 0; i < rays.length; i++) {
+      var r = rays[i];
+      var a = r.angle + (reducedMotion ? 0 : Math.sin(t * 0.28 + i) * 0.03);
+      var dist = maxR * r.spread;
+      var sx = fx + Math.cos(a) * dist;
+      var sy = fy + Math.sin(a) * dist * 0.56;
+      var cx = fx + Math.cos(a + r.curve) * dist * 0.44;
+      var cy = fy + Math.sin(a + r.curve) * dist * 0.30;
+      var grad = ctx.createLinearGradient(sx, sy, fx, fy);
+      if (r.accent) {
+        grad.addColorStop(0, 'rgba(255, 90, 31, 0)');
+        grad.addColorStop(1, 'rgba(255, 118, 66, ' + r.alpha + ')');
+      } else {
+        grad.addColorStop(0, 'rgba(243, 238, 229, 0)');
+        grad.addColorStop(1, 'rgba(243, 238, 229, ' + r.alpha + ')');
+      }
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = r.width;
+      ctx.beginPath();
+      ctx.moveTo(sx, sy);
+      ctx.quadraticCurveTo(cx, cy, fx, fy);
+      ctx.stroke();
+    }
+    var flareW = w * 0.22;
+    var fg = ctx.createLinearGradient(fx - flareW, fy, fx + flareW, fy);
+    fg.addColorStop(0, 'rgba(255, 90, 31, 0)');
+    fg.addColorStop(0.5, 'rgba(243, 238, 229, 0.45)');
+    fg.addColorStop(1, 'rgba(255, 90, 31, 0)');
+    ctx.strokeStyle = fg;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(fx - flareW, fy);
+    ctx.lineTo(fx + flareW, fy);
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = 'rgba(243, 238, 229, 0.85)';
+    ctx.beginPath();
+    ctx.arc(fx, fy, 2.3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255, 90, 31, 0.36)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.arc(fx, fy, 15, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+
+  function loop(ts) {
+    if (!visible || document.hidden) { rafId = null; return; }
+    draw(ts);
+    rafId = requestAnimationFrame(loop);
+  }
+  function start() {
+    if (reducedMotion || rafId !== null) return;
+    rafId = requestAnimationFrame(loop);
+  }
+
+  resize();
+  if (!reducedMotion) {
+    start();
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+        if (visible) start();
+      }, { threshold: 0.02 }).observe(host);
+    }
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden && visible) start();
+    });
+  }
+  window.addEventListener('resize', resize, { passive: true });
 })();
 </script>
 </body>
