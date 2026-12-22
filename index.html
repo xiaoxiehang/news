@@ -8,175 +8,273 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="shortcut icon" href="/favicon.ico">
-<title>鸡仔 · 今日简报</title>
-<meta name="description" content="鸡仔的今日简报：AI 早报头条、GitHub 趋势、股市、降价雷达、电影发现、电视浏览器。打开就是今天。">
+<title>鸡仔 · 破晓简报</title>
+<meta name="description" content="鸡鸣破晓，简报先行。AI 早报、GitHub 趋势、股市、降价雷达、电影发现、电视浏览器——一天的信号，从这里开始。">
 <style>
+  /* ══ 破晓 DAWN ══
+     艺术方向：鸡仔 = 破晓。产品按一天的光排布——
+     早报在日出、趋势在上午、股市在正午、降价在下午、电影在黄昏、电视在入夜。
+     太阳的位置由访客的本地时间驱动；页面本身就是一台日晷。 */
   :root{
-    --ink:#1d1d1f; --grey:#6e6e73; --hair:#d2d2d7; --wash:#f5f5f7;
-    --seal:#c8401f; --pad-x:6vw; --ease:cubic-bezier(.32,.72,0,1);
+    --night:#0a0e1a; --deep:#0e1428; --panel:#131a33; --line:rgba(244,241,234,.14);
+    --paper:#f4f1ea; --muted:#9aa3b8; --amber:#ffb347; --coral:#ff6b4a;
+    --teal:#4ad8c2; --violet:#9d8cff; --pad-x:6vw; --ease:cubic-bezier(.32,.72,0,1);
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
   }
   *{margin:0;padding:0;box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
   body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
-    color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+    background:var(--night);color:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:hidden}
   a{color:inherit;text-decoration:none}
-  :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  :focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:4px}
+  ::selection{background:var(--amber);color:var(--night)}
+
+  /* 天空：黎明辉光 + 星尘 + 噪点 */
+  .sky{position:fixed;inset:0;z-index:-2;background:
+    radial-gradient(120% 70% at 50% 115%,rgba(255,107,74,.34) 0%,rgba(255,179,71,.16) 34%,transparent 62%),
+    radial-gradient(80% 50% at 85% -10%,rgba(74,216,194,.10),transparent 60%),
+    linear-gradient(180deg,#070b16 0%,var(--night) 42%,#101736 78%,#1a1f3d 100%)}
+  .grain{position:fixed;inset:0;z-index:-1;opacity:.05;pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
 
   /* ── 顶栏 ── */
-  .topbar{display:flex;align-items:baseline;justify-content:space-between;padding:24px var(--pad-x) 0}
-  .brand{font-size:20px;font-weight:700;letter-spacing:.01em}
-  .brand i{font-style:normal;color:var(--seal)}
-  .topnav{display:flex;gap:32px;font-size:16px;color:var(--grey)}
-  .topnav a{position:relative;padding:4px 0;transition:color .3s var(--ease)}
-  .topnav a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--ink);
-    transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
-  .topnav a:hover{color:var(--ink)}
-  .topnav a:hover::after{transform:scaleX(1);transform-origin:left}
+  .topbar{display:flex;align-items:baseline;justify-content:space-between;padding:26px var(--pad-x) 0}
+  .brand{font-size:22px;font-weight:800;letter-spacing:.02em}
+  .brand i{font-style:normal;color:var(--amber)}
+  .brand small{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.22em;margin-left:12px;font-weight:400}
+  .topnav{display:flex;gap:30px;font-size:15px;color:var(--muted)}
+  .topnav a{padding:4px 0;transition:color .3s var(--ease)}
+  .topnav a:hover{color:var(--amber)}
+  .clock{font-family:var(--mono);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .clock b{color:var(--amber);font-weight:600}
 
-  /* ── 今日头条 ── */
-  .lead{padding:8vh var(--pad-x) 0;display:grid;grid-template-columns:1fr 340px;gap:6vw}
-  .date-rail{display:flex;align-items:center;gap:14px;margin-bottom:28px}
-  .date-rail .dot{width:9px;height:9px;border-radius:50%;background:var(--seal);flex:none}
-  .date-rail .date{font-size:13px;color:var(--grey);letter-spacing:.06em;font-variant-numeric:tabular-nums}
-  .pill{display:inline-block;padding:4px 12px;border:1px solid var(--hair);border-radius:999px;
-    font-size:12px;font-weight:600;background:var(--wash)}
-  .lead-title{font-size:clamp(40px,4.6vw,68px);line-height:1.16;font-weight:700;letter-spacing:-.01em}
+  /* ── 破晓首屏 ── */
+  .hero{min-height:calc(100svh - 60px);display:flex;flex-direction:column;justify-content:flex-end;
+    padding:4vh var(--pad-x) 0;position:relative}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:4vw;align-items:end;flex:1}
+  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.28em;color:var(--amber);margin-bottom:26px}
+  .kicker::before{content:"";display:inline-block;width:34px;height:1px;background:var(--amber);
+    vertical-align:middle;margin-right:14px}
+  .lead-title{font-size:clamp(42px,4.9vw,74px);line-height:1.14;font-weight:800;letter-spacing:-.01em}
   .lead-title a{transition:color .3s var(--ease)}
-  .lead-title a:hover{color:#3a3a3c}
-  .lead-sub{margin-top:24px;font-size:19px;line-height:1.75;color:var(--grey);max-width:34em}
-  .lead-cta{margin-top:36px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-  .btn{background:var(--ink);color:#fff;padding:13px 26px;border-radius:999px;font-weight:600;font-size:15px;
-    transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
-  .btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(0,0,0,.16)}
-  .ghost{padding:13px 22px;border:1px solid var(--hair);border-radius:999px;font-size:15px;transition:background .3s var(--ease)}
-  .ghost:hover{background:var(--wash)}
-  .more-headlines{margin-top:44px;border-top:1px solid var(--hair)}
-  .more-headlines a{display:flex;gap:18px;align-items:baseline;padding:16px 8px;margin:0 -8px;
-    border-bottom:1px solid var(--hair);transition:background .3s var(--ease)}
-  .more-headlines a:hover{background:var(--wash)}
-  .more-headlines .tag{font-size:12px;color:var(--seal);font-weight:700;letter-spacing:.06em;flex:none}
-  .more-headlines .t{font-size:17px;font-weight:500;line-height:1.5}
+  .lead-title a:hover{color:var(--amber)}
+  .lead-sub{margin-top:26px;font-size:18px;line-height:1.8;color:var(--muted);max-width:32em}
+  .lead-cta{margin-top:38px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .btn{background:linear-gradient(120deg,var(--amber),var(--coral));color:#1a1005;font-weight:700;font-size:15px;
+    padding:15px 30px;border-radius:999px;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(255,140,70,.35)}
+  .ghost{padding:14px 26px;border:1px solid var(--line);border-radius:999px;font-size:15px;color:var(--paper);
+    transition:border-color .3s,background .3s}
+  .ghost:hover{border-color:var(--amber);background:rgba(255,179,71,.08)}
 
-  /* ── 今日速览 ── */
-  .rail{border-left:1px solid var(--hair);padding-left:32px}
-  .rail h2{font-size:13px;letter-spacing:.08em;color:var(--grey);font-weight:600;margin-bottom:8px}
-  .rrow{display:flex;justify-content:space-between;gap:16px;align-items:baseline;
-    padding:16px 8px;margin:0 -8px;border-bottom:1px solid var(--hair);transition:background .3s var(--ease)}
-  .rrow:hover{background:var(--wash)}
-  .rrow b{font-size:16px;white-space:nowrap}
-  .rrow span{color:var(--grey);font-size:14px;text-align:right}
+  /* 日晷弧 */
+  .sundial{position:relative}
+  .sundial svg{width:100%;height:auto;display:block;overflow:visible}
+  .arc{fill:none;stroke:rgba(244,241,234,.28);stroke-width:1;stroke-dasharray:3 7}
+  .arc-lit{fill:none;stroke:url(#dawnGrad);stroke-width:2.5;stroke-linecap:round}
+  .horizon{stroke:rgba(244,241,234,.35);stroke-width:1}
+  .node circle{fill:var(--deep);stroke:rgba(244,241,234,.5);stroke-width:1.2;transition:.3s var(--ease)}
+  .node text{fill:var(--paper);font-size:15px;font-weight:600}
+  .node .t{fill:var(--muted);font-family:var(--mono);font-size:11px;font-weight:400}
+  .node:hover circle{fill:var(--amber);stroke:var(--amber)}
+  .node:hover text{fill:var(--amber)}
+  .sun-core{fill:var(--amber)}
+  .sun-halo{fill:rgba(255,179,71,.22)}
+  .dial-note{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--muted);
+    text-align:center;margin-top:6px}
 
-  /* ── 产品索引 ── */
-  .index{margin:9vh var(--pad-x) 0;border-top:2px solid var(--ink)}
-  .irow{display:grid;grid-template-columns:64px 1fr 1.2fr 32px;gap:24px;align-items:baseline;
-    padding:26px 8px;margin:0 -8px;border-bottom:1px solid var(--hair);transition:background .3s var(--ease)}
-  .irow:hover{background:var(--wash)}
-  .irow .no{color:var(--grey);font-variant-numeric:tabular-nums;font-size:15px}
-  .irow b{font-size:clamp(24px,2vw,29px);letter-spacing:.005em}
-  .irow p{color:var(--grey);font-size:16px}
-  .irow .arr{font-size:22px;line-height:1;transition:transform .35s var(--ease)}
-  .irow:hover .arr{transform:translateX(6px)}
+  /* 信号跑马灯 */
+  .ticker{margin:6vh calc(var(--pad-x) * -1) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    overflow:hidden;white-space:nowrap;padding:14px 0;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+            mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+  .ticker-track{display:inline-block;animation:tick 30s linear infinite}
+  .ticker span{font-family:var(--mono);font-size:13px;letter-spacing:.24em;color:var(--muted);margin:0 26px}
+  .ticker b{color:var(--amber);font-weight:600}
+  @keyframes tick{to{transform:translateX(-50%)}}
 
-  /* ── 全部子域名 ── */
-  .domains{padding:64px var(--pad-x) 72px}
-  .domains-title{font-size:14px;color:var(--grey);letter-spacing:.04em;margin-bottom:12px;font-weight:500}
-  .domains-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));border-top:1px solid var(--hair)}
-  .domain{display:flex;flex-direction:column;gap:4px;padding:16px 24px 16px 0;border-bottom:1px solid var(--hair)}
-  .domain-host{font-size:16px;font-weight:500}
-  .domain-desc{font-size:12px;color:var(--grey)}
-  .domain:hover .domain-host{text-decoration:underline;text-underline-offset:3px}
+  /* ── 今日信号 ── */
+  section{padding:11vh var(--pad-x) 0}
+  .sec-head{display:flex;align-items:baseline;gap:22px;margin-bottom:8px}
+  .sec-head h2{font-size:clamp(30px,3.2vw,44px);font-weight:800;letter-spacing:-.01em}
+  .sec-head .en{font-family:var(--mono);font-size:12px;letter-spacing:.28em;color:var(--amber)}
+  .sec-sub{color:var(--muted);font-size:16px;line-height:1.8;margin-bottom:40px;max-width:44em}
+  .signal{display:grid;grid-template-columns:76px 1fr 40px;gap:26px;align-items:baseline;
+    padding:28px 14px;margin:0 -14px;border-top:1px solid var(--line);
+    transition:background .35s var(--ease)}
+  .signal:last-child{border-bottom:1px solid var(--line)}
+  .signal:hover{background:rgba(244,241,234,.045)}
+  .signal .no{font-family:var(--mono);font-size:15px;color:var(--amber);font-variant-numeric:tabular-nums}
+  .signal .t{font-size:clamp(20px,2vw,27px);font-weight:700;line-height:1.45;transition:transform .35s var(--ease)}
+  .signal:hover .t{transform:translateX(10px)}
+  .signal .s{color:var(--muted);font-size:15px;line-height:1.75;margin-top:8px;max-width:52em}
+  .signal .arr{font-size:24px;color:var(--muted);transition:.35s var(--ease)}
+  .signal:hover .arr{color:var(--amber);transform:translateX(6px)}
+  .signals-empty{color:var(--muted);font-size:16px;line-height:1.9;padding:28px 0;border-top:1px solid var(--line)}
 
-  .footer{padding:0 var(--pad-x) 40px}
-  .footer-inner{display:flex;gap:8px;align-items:baseline;font-size:14px;color:var(--grey)}
-  .footer-inner a{transition:color .3s var(--ease)}
-  .footer-inner a:hover{color:var(--ink)}
+  /* ── 一天的六个时辰（产品） ── */
+  .day{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+  .hour{position:relative;border:1px solid var(--line);border-radius:22px;padding:30px 28px 34px;
+    min-height:300px;display:flex;flex-direction:column;overflow:hidden;isolation:isolate;
+    transition:transform .45s var(--ease),border-color .45s var(--ease)}
+  .hour:hover{transform:translateY(-6px);border-color:rgba(255,179,71,.55)}
+  .hour::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.9;
+    background:radial-gradient(130% 90% at 50% 118%,var(--glow) 0%,transparent 58%)}
+  .hour .glyph{position:absolute;right:-8px;top:-26px;font-size:150px;font-weight:800;line-height:1;
+    color:transparent;-webkit-text-stroke:1px rgba(244,241,234,.13);z-index:-1;user-select:none}
+  .hour time{font-family:var(--mono);font-size:13px;color:var(--amber);letter-spacing:.14em}
+  .hour h3{font-size:30px;font-weight:800;margin-top:auto;padding-top:90px}
+  .hour p{color:var(--muted);font-size:15px;line-height:1.75;margin-top:10px}
+  .hour .go{margin-top:20px;font-size:14px;font-weight:600;color:var(--paper)}
+  .hour .go i{font-style:normal;color:var(--amber);display:inline-block;transition:transform .35s var(--ease)}
+  .hour:hover .go i{transform:translateX(6px)}
+  .h1{grid-column:span 3;--glow:rgba(255,107,74,.34)}
+  .h2{grid-column:span 3;--glow:rgba(255,179,71,.28)}
+  .h3{grid-column:span 2;--glow:rgba(255,214,120,.22)}
+  .h4{grid-column:span 2;--glow:rgba(74,216,194,.20)}
+  .h5{grid-column:span 2;--glow:rgba(157,140,255,.24)}
+  .h6{grid-column:span 6;min-height:210px;--glow:rgba(90,110,255,.26)}
+  .h6 h3{padding-top:36px}
 
-  .rise{opacity:0;transform:translateY(22px);animation:rise .85s var(--ease) forwards}
-  .d1{animation-delay:.05s}.d2{animation-delay:.16s}.d3{animation-delay:.27s}
+  /* ── 子域名星图 ── */
+  .stars{padding-bottom:40px}
+  .star-grid{display:flex;flex-wrap:wrap;gap:10px}
+  .star{border:1px solid var(--line);border-radius:999px;padding:10px 20px;font-size:14px;color:var(--muted);
+    transition:.3s var(--ease)}
+  .star b{color:var(--paper);font-weight:600;margin-right:8px}
+  .star:hover{border-color:var(--amber);color:var(--paper);transform:translateY(-2px)}
+  .footer{padding:0 var(--pad-x) 44px}
+  .footer-inner{display:flex;gap:8px;align-items:baseline;font-size:14px;color:var(--muted)}
+  .footer-inner a:hover{color:var(--amber)}
+
+  .rise{opacity:0;transform:translateY(26px);animation:rise .9s var(--ease) forwards}
+  .d1{animation-delay:.05s}.d2{animation-delay:.17s}.d3{animation-delay:.29s}.d4{animation-delay:.42s}
   @keyframes rise{to{opacity:1;transform:none}}
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
 
   @media(max-width:1024px){
-    .lead{grid-template-columns:1fr;gap:48px}
-    .rail{border-left:0;padding-left:0}
+    .hero-grid{grid-template-columns:1fr;gap:36px}
+    .sundial{max-width:620px}
+    .day{grid-template-columns:repeat(2,1fr)}
+    .h1,.h2,.h3,.h4,.h5{grid-column:span 1}
+    .h6{grid-column:span 2}
   }
   @media(max-width:744px){
     :root{--pad-x:24px}
-    .topnav{gap:16px;font-size:14px}
-    .topnav a:nth-child(1){display:none}
-    .lead{padding-top:6vh}
-    .lead-sub{font-size:17px}
-    .irow{grid-template-columns:40px 1fr 28px;gap:8px 16px}
-    .irow p{grid-column:2;font-size:15px}
-    .irow .arr{grid-row:1;grid-column:3}
+    .topnav{display:none}
+    .brand small{display:none}
+    .signal{grid-template-columns:44px 1fr;gap:14px}
+    .signal .arr{display:none}
+    .day{grid-template-columns:1fr}
+    .h6{grid-column:span 1}
+    .hour{min-height:230px}
   }
   @media(prefers-reduced-motion:reduce){
-    .rise{opacity:1;transform:none;animation:none}
-    .btn:hover,.irow:hover .arr{transform:none}
+    html{scroll-behavior:auto}
+    .rise,.reveal{opacity:1;transform:none;animation:none;transition:none}
+    .ticker-track{animation:none}
+    .hour:hover,.btn:hover{transform:none}
   }
 </style>
 </head>
 <body>
+<div class="sky" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
 
 <header class="topbar">
-  <a class="brand" href="index.html">鸡仔<i>。</i></a>
+  <a class="brand" href="index.html">鸡仔<i>。</i><small>DAWN BRIEFING</small></a>
   <nav class="topnav">
-    <a href="news.html">AI 早报</a>
-    <a href="github.html">GitHub</a>
-    <a href="stock.html">股市</a>
-    <a href="https://price.xiaojj.pro">降价</a>
-    <a href="https://video.xiaojj.pro">电影</a>
+    <a href="news.html">早报</a><a href="github.html">GitHub</a><a href="stock.html">股市</a>
+    <a href="https://price.xiaojj.pro">降价</a><a href="https://video.xiaojj.pro">电影</a>
     <a href="https://tv.xiaojj.pro">电视</a>
   </nav>
+  <span class="clock" id="clock"></span>
 </header>
 
 <main>
-  <section class="lead">
-    <div>
-      <div class="date-rail rise d1">
-        <span class="dot" aria-hidden="true"></span>
-        <span class="date" id="today-date">今日简报</span>
-        <span class="pill">实时</span>
+  <!-- 破晓首屏：左边是今天的头条，右边是这台日晷 -->
+  <div class="hero">
+    <div class="hero-grid">
+      <div>
+        <p class="kicker rise d1" id="kicker">DAWN BRIEFING</p>
+        <h1 class="lead-title rise d2"><a href="news.html" id="lead-title">鸡鸣破晓，<br>简报先行。</a></h1>
+        <p class="lead-sub rise d3" id="lead-sub">48 小时内的真新闻，每天早上排好。没有账号，没有广告——太阳升起之前，先知道今天发生了什么。</p>
+        <div class="lead-cta rise d4">
+          <a class="btn" href="news.html" id="lead-cta">看今日早报 →</a>
+          <a class="ghost" href="#day">一天的六个时辰</a>
+        </div>
       </div>
-      <h1 class="lead-title rise d2"><a href="news.html" id="lead-title">今天，先看这 8 条。</a></h1>
-      <p class="lead-sub rise d3" id="lead-sub">48 小时内的真新闻，每天早上排好。没有账号，没有广告，没有多余的按钮——打开就是今天。</p>
-      <div class="lead-cta rise d3">
-        <a class="btn" href="news.html" id="lead-cta">看今日早报 →</a>
-        <a class="ghost" href="github.html">GitHub 热榜</a>
+
+      <div class="sundial rise d3" aria-label="日晷：六个产品按一天的时间排布">
+        <svg viewBox="0 0 560 330" role="img" aria-label="太阳沿弧线运行，六个产品分布在一天的不同时刻">
+          <defs>
+            <linearGradient id="dawnGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#ff6b4a"/><stop offset=".55" stop-color="#ffb347"/>
+              <stop offset="1" stop-color="#9d8cff"/>
+            </linearGradient>
+          </defs>
+          <path class="arc" d="M40 300 A240 240 0 0 1 520 300"/>
+          <path class="arc-lit" id="arc-lit" d="M40 300 A240 240 0 0 1 520 300"/>
+          <line class="horizon" x1="8" y1="300" x2="552" y2="300"/>
+          <g id="sun"><circle class="sun-halo" r="30"/><circle class="sun-core" r="11"/></g>
+          <g id="nodes"></g>
+        </svg>
+        <p class="dial-note" id="dial-note">太阳的位置，就是你此刻的时间</p>
       </div>
-      <div class="more-headlines" id="more-headlines" hidden></div>
     </div>
 
-    <aside class="rail rise d2" aria-label="今日速览">
-      <h2>今日速览</h2>
-      <a class="rrow" href="github.html"><b>GitHub 趋势</b><span>总榜 · 新星 · 11 分类</span></a>
-      <a class="rrow" href="stock.html"><b>股市</b><span>实时行情</span></a>
-      <a class="rrow" href="https://price.xiaojj.pro"><b>降价雷达</b><span>App / 游戏 / 会员比价</span></a>
-      <a class="rrow" href="https://video.xiaojj.pro"><b>电影发现</b><span>热门 · 高分 · 即将上映</span></a>
-      <a class="rrow" href="https://tv.xiaojj.pro"><b>电视浏览器</b><span>客厅大屏</span></a>
-    </aside>
+    <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+  </div>
+
+  <!-- 今日信号：早报条目 -->
+  <section id="signals">
+    <div class="sec-head reveal"><h2>今日信号</h2><span class="en">TODAY'S SIGNALS</span></div>
+    <p class="sec-sub reveal">从 48 小时内的真新闻里挑出的条目，实时生成。点任意一条进早报看全文与原文链接。</p>
+    <div id="signal-list"><p class="signals-empty">信号接收中……</p></div>
   </section>
 
-  <section class="index" aria-label="全部产品">
-    <a class="irow" href="news.html"><span class="no">01</span><b>AI 早报</b><p>每天 8 条，48 小时内的真新闻</p><span class="arr">→</span></a>
-    <a class="irow" href="github.html"><span class="no">02</span><b>GitHub 趋势</b><p>实时查询，星数一眼可比</p><span class="arr">→</span></a>
-    <a class="irow" href="https://price.xiaojj.pro"><span class="no">03</span><b>降价雷达</b><p>三区比价，只推真便宜</p><span class="arr">→</span></a>
-    <a class="irow" href="https://video.xiaojj.pro"><span class="no">04</span><b>电影发现</b><p>今晚看什么，一屏决定</p><span class="arr">→</span></a>
-    <a class="irow" href="https://tv.xiaojj.pro"><span class="no">05</span><b>电视浏览器</b><p>为客厅大屏做的浏览器</p><span class="arr">→</span></a>
+  <!-- 一天的六个时辰 -->
+  <section id="day">
+    <div class="sec-head reveal"><h2>一天的六个时辰</h2><span class="en">SIX HOURS OF THE DAY</span></div>
+    <p class="sec-sub reveal">六个为自己打磨的小产品，按一天的光排布。时刻是叙事，产品全天可用。</p>
+    <div class="day">
+      <a class="hour h1 reveal" href="news.html"><span class="glyph">晨</span><time>08:00 · 日出</time>
+        <h3>AI 早报</h3><p>每天 8 条，48 小时内的真新闻。配咖啡，3 分钟知道今天 AI 圈发生了什么。</p>
+        <span class="go">打开早报 <i>→</i></span></a>
+      <a class="hour h2 reveal" href="github.html"><span class="glyph">码</span><time>10:00 · 上午</time>
+        <h3>GitHub 趋势</h3><p>总榜、新星、11 个分类，全部实时查询。今天什么项目在涨，星数一眼可比。</p>
+        <span class="go">看热榜 <i>→</i></span></a>
+      <a class="hour h3 reveal" href="stock.html"><span class="glyph">市</span><time>12:00 · 正午</time>
+        <h3>股市</h3><p>实时行情，不回退旧数据。午休时瞄一眼，心里有数。</p>
+        <span class="go">看行情 <i>→</i></span></a>
+      <a class="hour h4 reveal" href="https://price.xiaojj.pro"><span class="glyph">价</span><time>15:00 · 下午</time>
+        <h3>降价雷达</h3><p>App、游戏、会员三区比价。只推真便宜，摸鱼时捡漏。</p>
+        <span class="go">捡便宜 <i>→</i></span></a>
+      <a class="hour h5 reveal" href="https://video.xiaojj.pro"><span class="glyph">影</span><time>20:00 · 黄昏</time>
+        <h3>电影发现</h3><p>热门、高分、即将上映。今晚看什么，一屏决定。</p>
+        <span class="go">选电影 <i>→</i></span></a>
+      <a class="hour h6 reveal" href="https://tv.xiaojj.pro"><span class="glyph">屏</span><time>21:30 · 入夜</time>
+        <h3>电视浏览器</h3><p>坐回沙发，大屏打开。为客厅和遥控器做的浏览器，一天在这里收尾。</p>
+        <span class="go">上大屏 <i>→</i></span></a>
+    </div>
   </section>
 
-  <section class="domains">
-    <h2 class="domains-title">全部子域名</h2>
-    <div class="domains-grid">
-      <a class="domain" href="https://xiaojj.pro/"><span class="domain-host">xiaojj.pro</span><span class="domain-desc">主页</span></a>
-      <a class="domain" href="https://1.xiaojj.pro/"><span class="domain-host">1.xiaojj.pro</span><span class="domain-desc">本站 · 今日简报</span></a>
-      <a class="domain" href="https://price.xiaojj.pro/"><span class="domain-host">price.xiaojj.pro</span><span class="domain-desc">降价雷达</span></a>
-      <a class="domain" href="https://video.xiaojj.pro/"><span class="domain-host">video.xiaojj.pro</span><span class="domain-desc">电影发现</span></a>
-      <a class="domain" href="https://tv.xiaojj.pro/"><span class="domain-host">tv.xiaojj.pro</span><span class="domain-desc">电视浏览器</span></a>
-      <a class="domain" href="https://hub.xiaojj.pro/"><span class="domain-host">hub.xiaojj.pro</span><span class="domain-desc">JJ 的总览</span></a>
-      <a class="domain" href="https://motion.xiaojj.pro/"><span class="domain-host">motion.xiaojj.pro</span><span class="domain-desc">玄天 · 四十秒动效</span></a>
-      <a class="domain" href="https://img.xiaojj.pro/"><span class="domain-host">img.xiaojj.pro</span><span class="domain-desc">Gemini 生图</span></a>
-      <a class="domain" href="https://moss.xiaojj.pro/"><span class="domain-host">moss.xiaojj.pro</span><span class="domain-desc">MOSS 生图</span></a>
-      <a class="domain" href="https://flow.xiaojj.pro/"><span class="domain-host">flow.xiaojj.pro</span><span class="domain-desc">tb-dev-hub 产品流程</span></a>
+  <!-- 子域名星图 -->
+  <section class="stars">
+    <div class="sec-head reveal"><h2>星图</h2><span class="en">ALL DOMAINS</span></div>
+    <p class="sec-sub reveal">全部子域名，像星星一样挂在这里，需要时抬头找。</p>
+    <div class="star-grid reveal">
+      <a class="star" href="https://xiaojj.pro/"><b>xiaojj.pro</b>主页</a>
+      <a class="star" href="https://1.xiaojj.pro/"><b>1.xiaojj.pro</b>本站 · 破晓简报</a>
+      <a class="star" href="https://price.xiaojj.pro/"><b>price</b>降价雷达</a>
+      <a class="star" href="https://video.xiaojj.pro/"><b>video</b>电影发现</a>
+      <a class="star" href="https://tv.xiaojj.pro/"><b>tv</b>电视浏览器</a>
+      <a class="star" href="https://hub.xiaojj.pro/"><b>hub</b>JJ 的总览</a>
+      <a class="star" href="https://motion.xiaojj.pro/"><b>motion</b>玄天 · 动效</a>
+      <a class="star" href="https://img.xiaojj.pro/"><b>img</b>Gemini 生图</a>
+      <a class="star" href="https://moss.xiaojj.pro/"><b>moss</b>MOSS 生图</a>
+      <a class="star" href="https://flow.xiaojj.pro/"><b>flow</b>产品流程</a>
     </div>
   </section>
 </main>
@@ -184,36 +282,96 @@
 <footer class="footer"></footer>
 <script src="scripts/footer.js"></script>
 <script>
-// 日期轨：本地日期 + 星期
 (function(){
-  var d=new Date(), wk=['周日','周一','周二','周三','周四','周五','周六'][d.getDay()];
-  document.getElementById('today-date').textContent=(d.getMonth()+1)+' 月 '+d.getDate()+' 日 · '+wk+' · 今日简报';
+  var now=new Date(), h=now.getHours(), m=now.getMinutes();
+  var wk=['周日','周一','周二','周三','周四','周五','周六'][now.getDay()];
+  var greet=h<5?'夜深了':h<9?'早上好':h<12?'上午好':h<14?'中午好':h<18?'下午好':h<23?'晚上好':'夜深了';
+  document.getElementById('kicker').textContent='DAWN BRIEFING · '+(now.getMonth()+1)+' 月 '+now.getDate()+' 日 '+wk+' · '+greet;
+  function pad(n){return (n<10?'0':'')+n}
+  document.getElementById('clock').innerHTML='本地时间 <b>'+pad(h)+':'+pad(m)+'</b>';
+
+  /* 日晷：06:00 日出在左端，18:00 日落在右端；夜间太阳沉到地平线下 */
+  var cx=280, cy=300, R=240;
+  var frac=(h+m/60-6)/12;                       // 0=日出 1=日落
+  var clamped=Math.max(0,Math.min(1,frac));
+  var ang=Math.PI*(1-clamped);                  // π → 0
+  var sx=cx+R*Math.cos(ang), sy=cy-R*Math.sin(ang);
+  var sun=document.getElementById('sun');
+  sun.setAttribute('transform','translate('+sx+','+(frac<0||frac>1?cy+26:sy)+')');
+  sun.style.opacity=(frac<0||frac>1)?.35:1;
+  var lit=document.getElementById('arc-lit'), len=lit.getTotalLength();
+  lit.style.strokeDasharray=len; lit.style.strokeDashoffset=len*(1-clamped);
+  if(frac<0||frac>1) document.getElementById('dial-note').textContent='太阳已落山 · 明早 08:00 早报见';
+
+  /* 六个时辰节点 */
+  var stops=[
+    {t:'08:00',name:'早报',href:'news.html'},
+    {t:'10:00',name:'GitHub',href:'github.html'},
+    {t:'12:00',name:'股市',href:'stock.html'},
+    {t:'15:00',name:'降价',href:'https://price.xiaojj.pro'},
+    {t:'20:00',name:'电影',href:'https://video.xiaojj.pro'},
+    {t:'21:30',name:'电视',href:'https://tv.xiaojj.pro'}
+  ];
+  var g=document.getElementById('nodes'), NS='http://www.w3.org/2000/svg';
+  stops.forEach(function(s,i){
+    var a=Math.PI*(1-(i+0.5)/stops.length);
+    var x=cx+R*Math.cos(a), y=cy-R*Math.sin(a);
+    var link=document.createElementNS(NS,'a'); link.setAttribute('href',s.href); link.setAttribute('class','node');
+    var c=document.createElementNS(NS,'circle');
+    c.setAttribute('cx',x); c.setAttribute('cy',y); c.setAttribute('r',7);
+    var label=document.createElementNS(NS,'text');
+    label.setAttribute('x',x); label.setAttribute('y',y-20); label.setAttribute('text-anchor','middle');
+    label.textContent=s.name;
+    var time=document.createElementNS(NS,'text');
+    time.setAttribute('x',x); time.setAttribute('y',y+26); time.setAttribute('text-anchor','middle');
+    time.setAttribute('class','t'); time.textContent=s.t;
+    link.appendChild(c); link.appendChild(label); link.appendChild(time); g.appendChild(link);
+  });
+
+  /* 跑马灯 */
+  var items=['<b>08:00</b> AI 早报','<b>10:00</b> GITHUB 趋势','<b>12:00</b> 股市','<b>15:00</b> 降价雷达','<b>20:00</b> 电影发现','<b>21:30</b> 电视浏览器','少，但更好'];
+  var half=items.map(function(s){return '<span>'+s+'</span>'}).join('<span>·</span>');
+  document.getElementById('ticker').innerHTML=half+'<span>·</span>'+half+'<span>·</span>';
+
+  /* 滚动显现 */
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+  }else{
+    document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')});
+  }
 })();
-// 今日头条：实时早报接口，第一条作头条、接下来两条作次条。
-// 接口失败或超时（60 秒）保留通用文案，绝不展示旧数据。
+
+/* 今日信号：实时早报接口。失败或超时保留通用文案，绝不展示旧数据。 */
 (function(){
   var ctrl=('AbortController' in window)?new AbortController():null, timer=null;
   if(ctrl) timer=setTimeout(function(){ctrl.abort()},60000);
   fetch('https://mu-node.xiaomuhe.cn/api/briefing-live',{cache:'no-store',signal:ctrl?ctrl.signal:undefined})
     .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
     .then(function(b){
-      var picks=(b&&b.picks)||[]; if(!picks.length)return;
+      var picks=(b&&b.picks)||[]; if(!picks.length)throw new Error('empty');
       if(picks[0].title) document.getElementById('lead-title').textContent=picks[0].title;
       if(picks[0].summary) document.getElementById('lead-sub').textContent=picks[0].summary;
       document.getElementById('lead-cta').textContent='看今日早报 · '+picks.length+' 条 →';
-      var box=document.getElementById('more-headlines'), html='';
-      picks.slice(1,3).forEach(function(p){
+      var list=document.getElementById('signal-list'); list.innerHTML='';
+      picks.forEach(function(p,i){
         if(!p.title)return;
-        html+='<a href="news.html"><span class="tag">早报</span><span class="t"></span></a>';
+        var a=document.createElement('a'); a.className='signal reveal in'; a.href='news.html';
+        var no=document.createElement('span'); no.className='no';
+        no.textContent=('0'+(i+1)).slice(-2);
+        var body=document.createElement('span');
+        var t=document.createElement('span'); t.className='t'; t.textContent=p.title; body.appendChild(t);
+        if(p.summary){var s=document.createElement('span'); s.className='s'; s.style.display='block';
+          s.textContent=p.summary; body.appendChild(s);}
+        var arr=document.createElement('span'); arr.className='arr'; arr.textContent='→';
+        a.appendChild(no); a.appendChild(body); a.appendChild(arr); list.appendChild(a);
       });
-      if(html){
-        box.innerHTML=html;
-        var ts=box.querySelectorAll('.t'), i=1;
-        ts.forEach(function(el){ el.textContent=picks[i++].title; });
-        box.hidden=false;
-      }
     })
-    .catch(function(){/* 实时接口失败时保留通用文案 */})
+    .catch(function(){
+      document.getElementById('signal-list').innerHTML=
+        '<p class="signals-empty">今日信号暂时接收不到——实时接口无响应时，这里宁可空着，也不拿旧新闻充数。<br><a href="news.html" style="color:var(--amber)">去早报页看看 →</a></p>';
+    })
     .finally(function(){if(timer)clearTimeout(timer)});
 })();
 </script>
