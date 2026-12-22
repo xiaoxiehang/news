@@ -8,179 +8,200 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="shortcut icon" href="/favicon.ico">
-<title>GitHub 热门项目 - 鸡仔</title>
-<meta name="description" content="GitHub 热门项目每日速览，附 AI 一句话点评。">
+<title>GitHub 星图轨道 - 鸡仔</title>
+<meta name="description" content="GitHub 趋势实时查询：仓库是星，涨星是升轨。总榜、新星、11 个分类，附 AI 点评。">
 <style>
-  :root {
-    --ink: #1d1d1f;
-    --grey: #6e6e73;
-    --hair: #d2d2d7;
-    --wash: #f5f5f7;
-    --pad-x: 6vw;
-    --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  /* ══ 星图轨道 ORBIT · 10:00 上午 ══
+     仓库是星，涨星是升轨。分类切换是换轨道，
+     列表是一条纵贯全页的轨道线，每颗星挂在自己的节点上。 */
+  :root{
+    --night:#0a0e1a; --deep:#0e1428; --panel:#131a33; --line:rgba(244,241,234,.14);
+    --paper:#f4f1ea; --muted:#9aa3b8; --amber:#ffb347; --coral:#ff6b4a;
+    --teal:#4ad8c2; --violet:#9d8cff; --pad-x:6vw; --ease:cubic-bezier(.32,.72,0,1);
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
   }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
-    color: var(--ink);
-    background: #fff;
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-  }
-  a { color: inherit; text-decoration: none; }
-  button { font-family: inherit; }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--night);color:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit}
+  :focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:4px}
+  ::selection{background:var(--amber);color:var(--night)}
 
-  /* ── 顶栏（全站统一，绝对链接） ─────── */
-  .topbar {
-    display: flex; align-items: baseline; justify-content: space-between;
-    padding: 24px var(--pad-x) 16px;
-  }
-  .brand { font-size: 20px; font-weight: 700; letter-spacing: .01em; }
-  .topnav { display: flex; gap: 32px; font-size: 16px; color: var(--grey); }
-  .topnav a { position: relative; padding: 4px 0; transition: color .3s var(--ease); }
-  .topnav a::after {
-    content: ""; position: absolute; left: 0; bottom: 0; height: 1px; width: 100%;
-    background: var(--ink); transform: scaleX(0); transform-origin: right;
-    transition: transform .45s var(--ease);
-  }
-  .topnav a:hover { color: var(--ink); }
-  .topnav a:hover::after { transform: scaleX(1); transform-origin: left; }
-  .topnav a.active { color: var(--ink); }
-  .topnav a.active::after { transform: scaleX(1); }
+  .sky{position:fixed;inset:0;z-index:-2;background:
+    radial-gradient(90% 55% at 88% -8%,rgba(255,179,71,.20) 0%,rgba(255,107,74,.08) 38%,transparent 64%),
+    radial-gradient(70% 50% at 4% 30%,rgba(74,216,194,.09),transparent 60%),
+    radial-gradient(100% 60% at 50% 118%,rgba(157,140,255,.14),transparent 62%),
+    linear-gradient(180deg,#080c18 0%,var(--night) 45%,#0d1330 100%)}
+  .grain{position:fixed;inset:0;z-index:-1;opacity:.05;pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
 
-  /* ── 早报导语（保留类） ─────────────── */
-  .lede {
-    padding: 0 var(--pad-x) 8px;
-    font-size: 20px; line-height: 1.8; color: var(--ink);
-    letter-spacing: -0.01em;
-  }
+  /* ── 顶栏 ── */
+  .topbar{display:flex;align-items:baseline;justify-content:space-between;padding:26px var(--pad-x) 0;gap:20px}
+  .brand{font-size:22px;font-weight:800;letter-spacing:.02em;white-space:nowrap}
+  .brand i{font-style:normal;color:var(--amber)}
+  .brand small{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.22em;margin-left:12px;font-weight:400}
+  .topnav{display:flex;gap:30px;font-size:15px;color:var(--muted)}
+  .topnav a{padding:4px 0;transition:color .3s var(--ease);white-space:nowrap}
+  .topnav a:hover{color:var(--amber)}
+  .topnav a.active{color:var(--amber);font-weight:600}
 
-  /* ── 分类条 ─────────────────────────── */
-  .filter-bar {
-    position: sticky; top: 0; z-index: 60;
-    background: rgba(255,255,255,.88);
-    -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
-    border-bottom: 1px solid var(--hair);
-    padding: 12px var(--pad-x); margin-bottom: 8px;
-  }
-  .categories { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
-  .categories::-webkit-scrollbar { display: none; }
-  .category-btn {
-    font-size: 14px; font-weight: 500; padding: 8px 16px;
-    background: #fff; border: 1px solid var(--hair); border-radius: 999px;
-    color: var(--grey); cursor: pointer; white-space: nowrap; flex-shrink: 0;
-    transition: color .35s var(--ease), border-color .35s var(--ease), background .35s var(--ease);
-  }
-  .category-btn:hover { color: var(--ink); border-color: var(--ink); }
-  .category-btn.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+  /* ── 轨道首屏 ── */
+  .hero{position:relative;padding:7vh var(--pad-x) 5vh;overflow:hidden}
+  .hero .glyph{position:absolute;right:2vw;top:-40px;font-size:clamp(180px,24vw,340px);font-weight:800;line-height:1;
+    color:transparent;-webkit-text-stroke:1px rgba(244,241,234,.09);user-select:none;pointer-events:none}
+  .orbits{position:absolute;right:-140px;top:-190px;width:560px;height:560px;pointer-events:none;opacity:.8}
+  .orbits circle{fill:none;stroke:rgba(244,241,234,.13);stroke-dasharray:3 8}
+  .orbits .lit{stroke:rgba(255,179,71,.5);stroke-dasharray:none;stroke-width:1.6}
+  .orbits .sat{fill:var(--amber);stroke:none}
+  .orbits .sat2{fill:var(--teal);stroke:none}
+  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.28em;color:var(--amber);margin-bottom:24px;position:relative}
+  .kicker::before{content:"";display:inline-block;width:34px;height:1px;background:var(--amber);vertical-align:middle;margin-right:14px}
+  .hero h1{font-size:clamp(48px,6.4vw,96px);font-weight:800;line-height:1.06;letter-spacing:-.01em;position:relative}
+  .hero h1 .grad{background:linear-gradient(100deg,var(--amber),var(--coral) 60%,var(--violet));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero-sub{margin-top:24px;font-size:18px;line-height:1.8;color:var(--muted);max-width:36em;position:relative}
+  .hero-sub b{color:var(--paper);font-weight:600}
+  .hero-meta{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap;position:relative}
+  .chip{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--muted);
+    border:1px solid var(--line);border-radius:999px;padding:8px 16px;background:rgba(19,26,51,.55)}
+  .chip b{color:var(--amber);font-weight:600}
 
-  /* ── 工具条：创建时间筛选 + 计数 ────── */
-  .gh-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 2px var(--pad-x) 12px; flex-wrap: wrap; }
-  .gh-created-filter { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--grey); flex-wrap: wrap; }
-  .cf-btn {
-    font-size: 12px; font-weight: 500; padding: 8px 16px; border-radius: 999px;
-    border: 1px solid var(--hair); background: #fff; color: var(--grey);
-    cursor: pointer; white-space: nowrap;
-    transition: color .35s var(--ease), border-color .35s var(--ease), background .35s var(--ease);
-  }
-  .cf-btn:hover { color: var(--ink); border-color: var(--ink); }
-  .cf-btn.active { background: var(--ink); border-color: var(--ink); color: #fff; }
-  .gh-count { font-size: 12px; color: var(--grey); white-space: nowrap; }
+  /* ── 轨道选择（分类条） ── */
+  .filter-bar{position:sticky;top:0;z-index:60;padding:14px var(--pad-x);
+    background:rgba(10,14,26,.82);-webkit-backdrop-filter:saturate(160%) blur(18px);backdrop-filter:saturate(160%) blur(18px);
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .categories{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .categories::-webkit-scrollbar{display:none}
+  .category-btn{font-size:14px;font-weight:500;padding:9px 18px;border-radius:999px;cursor:pointer;
+    background:rgba(19,26,51,.7);border:1px solid var(--line);color:var(--muted);
+    white-space:nowrap;flex-shrink:0;transition:.35s var(--ease)}
+  .category-btn:hover{color:var(--paper);border-color:rgba(255,179,71,.6);transform:translateY(-1px)}
+  .category-btn.active{background:linear-gradient(120deg,var(--amber),var(--coral));border-color:transparent;
+    color:#1a1005;font-weight:700;box-shadow:0 8px 24px rgba(255,140,70,.28)}
 
-  /* ── 仓库行（方向 A：卡片海改单栏紧凑行） ── */
-  .projects-list { padding: 8px var(--pad-x) 64px; }
-  .project-row {
-    display: block; padding: 20px 12px; margin: 0 -12px;
-    border-bottom: 1px solid var(--hair);
-    position: relative; isolation: isolate;
-    animation: card-in .55s var(--ease) backwards;
-  }
-  .project-row::before {
-    content: ""; position: absolute; inset: 0; z-index: -1;
-    background: var(--wash); opacity: 0; transition: opacity .35s var(--ease);
-  }
-  a.project-row:hover::before { opacity: 1; }
-  @keyframes card-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-  .row-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
-  .row-name { font-size: 16px; font-weight: 600; word-break: break-word; }
-  .rank-num { font-weight: 800; margin-right: 8px; font-variant-numeric: tabular-nums; }
-  .new-dot {
-    display: inline-block; font-size: 12px; font-weight: 700; color: #fff;
-    background: var(--ink); border-radius: 4px; padding: 2px 4px; margin-left: 8px;
-    vertical-align: 2px;
-  }
-  .row-stars { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .gain { color: var(--ink); font-weight: 700; font-size: 12px; margin-left: 4px; }
-  .row-desc {
-    font-size: 14px; color: var(--ink); line-height: 1.6; margin: 6px 0 0;
-    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-  }
-  .row-insight { font-size: 12px; line-height: 1.6; color: var(--ink); margin: 8px 0 0; }
-  .insight-label { font-weight: 600; margin-right: 6px; }
-  .insight-meta { color: var(--grey); }
-  .row-meta {
-    display: flex; gap: 16px; row-gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--grey);
-    margin-top: 8px;
-  }
-  .meta-item { display: flex; align-items: center; gap: 4px; white-space: nowrap; }
-  .meta-value { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
-  .meta-label { color: var(--grey); font-weight: 400; }
-  .language-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  /* ── 工具条 ── */
+  .gh-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:18px var(--pad-x) 6px;flex-wrap:wrap}
+  .gh-created-filter{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);flex-wrap:wrap;
+    font-family:var(--mono);letter-spacing:.08em}
+  .cf-btn{font-size:12px;font-weight:500;padding:7px 15px;border-radius:999px;cursor:pointer;white-space:nowrap;
+    border:1px solid var(--line);background:transparent;color:var(--muted);transition:.35s var(--ease)}
+  .cf-btn:hover{color:var(--paper);border-color:rgba(255,179,71,.6)}
+  .cf-btn.active{background:var(--paper);border-color:var(--paper);color:var(--night);font-weight:700}
+  .gh-count{font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
 
-  /* ── 分页 / 重试 ────────────────────── */
-  .gh-end { text-align: center; color: var(--grey); font-size: 12px; padding: 8px 0 48px; }
-  .retry-btn {
-    height: 42px; padding: 0 24px; border-radius: 999px; border: 1px solid var(--hair);
-    background: #fff; color: var(--ink); font-size: 14px; cursor: pointer;
-    transition: border-color .35s var(--ease), color .35s var(--ease);
-  }
-  .retry-btn:hover { border-color: var(--ink); }
-  .pane-actions { display: flex; gap: 12px; justify-content: center; margin-bottom: 40px; flex-wrap: wrap; }
+  /* ── 轨道列表：纵贯的轨道线 + 星节点 ── */
+  .projects-list{position:relative;padding:18px var(--pad-x) 70px}
+  .projects-list::before{content:"";position:absolute;top:0;bottom:40px;left:calc(var(--pad-x) + 27px);
+    width:1px;background:repeating-linear-gradient(180deg,rgba(244,241,234,.28) 0 4px,transparent 4px 12px)}
+  .project-row{position:relative;display:block;padding:30px 22px 30px 76px;margin:0 0 14px;
+    border:1px solid transparent;border-radius:20px;isolation:isolate;
+    animation:orbit-in .6s var(--ease) backwards;transition:background .35s var(--ease),border-color .35s var(--ease),transform .35s var(--ease)}
+  .project-row::before{content:"";position:absolute;left:21px;top:42px;width:13px;height:13px;border-radius:50%;
+    background:var(--deep);border:2px solid rgba(244,241,234,.55);z-index:1;transition:.35s var(--ease)}
+  .project-row::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:20px;opacity:0;transition:opacity .35s var(--ease);
+    background:radial-gradient(90% 130% at 0% 0%,rgba(255,179,71,.13),transparent 55%),rgba(19,26,51,.72)}
+  a.project-row:hover{border-color:var(--line);transform:translateX(6px)}
+  a.project-row:hover::after{opacity:1}
+  a.project-row:hover::before{background:var(--amber);border-color:var(--amber);
+    box-shadow:0 0 0 7px rgba(255,179,71,.18),0 0 22px rgba(255,179,71,.55)}
+  .project-row:nth-child(2){animation-delay:.05s}.project-row:nth-child(3){animation-delay:.1s}
+  .project-row:nth-child(4){animation-delay:.15s}.project-row:nth-child(5){animation-delay:.2s}
+  .project-row:nth-child(6){animation-delay:.25s}.project-row:nth-child(7){animation-delay:.3s}
+  .project-row:nth-child(8){animation-delay:.35s}
+  @keyframes orbit-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  .row-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px}
+  .row-name{font-size:clamp(19px,1.9vw,25px);font-weight:700;letter-spacing:.002em;min-width:0;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rank-num{font-family:var(--mono);font-weight:700;margin-right:14px;color:var(--muted);
+    font-variant-numeric:tabular-nums;font-size:.82em}
+  .project-row:nth-child(-n+3) .rank-num{color:var(--amber)}
+  .new-dot{display:inline-block;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.14em;
+    color:#1a1005;background:linear-gradient(120deg,var(--amber),var(--coral));
+    border-radius:999px;padding:3px 9px;margin-left:12px;vertical-align:3px}
+  .row-stars{font-family:var(--mono);font-size:17px;font-weight:700;color:var(--amber);
+    white-space:nowrap;font-variant-numeric:tabular-nums}
+  .gain{display:inline-block;color:var(--coral);font-weight:700;font-size:13px;margin-left:10px;
+    border:1px solid rgba(255,107,74,.5);border-radius:999px;padding:2px 9px;vertical-align:2px;
+    background:rgba(255,107,74,.10)}
+  .row-desc{font-size:15px;color:#c9cede;line-height:1.75;margin-top:10px;max-width:62em;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .row-insight{font-size:14px;line-height:1.8;color:var(--paper);margin-top:16px;max-width:62em;
+    border-left:2px solid var(--amber);background:rgba(255,179,71,.06);
+    padding:12px 18px;border-radius:0 14px 14px 0}
+  .insight-label{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.2em;
+    color:var(--amber);margin-right:12px}
+  .insight-meta{color:var(--muted);margin-top:4px}
+  .row-meta{display:flex;gap:22px;row-gap:8px;flex-wrap:wrap;margin-top:16px;
+    font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .meta-item{display:flex;align-items:center;gap:7px;white-space:nowrap}
+  .meta-value{font-weight:600;color:var(--paper);font-variant-numeric:tabular-nums}
+  .meta-label{color:var(--muted)}
+  .language-dot{width:10px;height:10px;border-radius:50%;display:inline-block;
+    box-shadow:0 0 10px rgba(244,241,234,.25)}
 
-  /* ── 加载 / 空态 / Toast / 页脚 ─────── */
-  .loading { text-align: center; padding: 64px 16px; color: var(--grey); font-size: 14px; }
-  .empty-state { text-align: center; padding: 64px 16px; }
-  .empty-title { font-size: 20px; font-weight: 600; margin-bottom: 8px; color: var(--ink); }
-  .empty-desc { font-size: 14px; color: var(--grey); }
-  .toast {
-    position: fixed; bottom: 36px; left: 50%;
-    transform: translateX(-50%) translateY(20px);
-    background: var(--ink); color: #fff;
-    font-size: 14px; padding: 12px 24px; border-radius: 999px;
-    opacity: 0; pointer-events: none; z-index: 100;
-    transition: opacity .35s var(--ease), transform .35s var(--ease);
-  }
-  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-  .footer { padding: 0 var(--pad-x) 40px; }
-  .footer-inner { display: flex; gap: 8px; align-items: baseline; font-size: 14px; color: var(--grey); }
-  .footer-inner a { transition: color .3s var(--ease); }
-  .footer-inner a:hover { color: var(--ink); }
+  /* ── 状态 ── */
+  .gh-end{text-align:center;color:var(--muted);font-family:var(--mono);font-size:12px;
+    letter-spacing:.24em;padding:6px 0 56px}
+  .retry-btn{height:46px;padding:0 30px;border-radius:999px;cursor:pointer;font-size:15px;font-weight:700;
+    border:0;background:linear-gradient(120deg,var(--amber),var(--coral));color:#1a1005;transition:.3s var(--ease)}
+  .retry-btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(255,140,70,.32)}
+  .pane-actions{display:flex;gap:12px;justify-content:center;margin-bottom:40px;flex-wrap:wrap}
+  .loading{text-align:center;padding:90px 16px;color:var(--muted);font-family:var(--mono);
+    font-size:13px;letter-spacing:.28em}
+  .loading::before{content:"★";display:block;font-size:30px;color:var(--amber);margin-bottom:18px;
+    animation:pulse 1.4s var(--ease) infinite}
+  @keyframes pulse{0%,100%{opacity:.25;transform:scale(.86)}50%{opacity:1;transform:scale(1.12)}}
+  .empty-state{text-align:center;padding:90px 16px}
+  .empty-title{font-size:26px;font-weight:800;margin-bottom:10px}
+  .empty-desc{font-size:15px;color:var(--muted);line-height:1.8}
+  .toast{position:fixed;bottom:36px;left:50%;transform:translateX(-50%) translateY(20px);
+    background:var(--paper);color:var(--night);font-size:14px;font-weight:600;
+    padding:13px 26px;border-radius:999px;opacity:0;pointer-events:none;z-index:100;
+    transition:opacity .35s var(--ease),transform .35s var(--ease)}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .footer{padding:10px var(--pad-x) 44px;border-top:1px solid var(--line)}
+  .footer-inner{display:flex;gap:8px;align-items:baseline;font-size:14px;color:var(--muted)}
+  .footer-inner a{transition:color .3s var(--ease)}
+  .footer-inner a:hover{color:var(--amber)}
 
-  @media (max-width: 744px) {
-    :root { --pad-x: 24px; }
-    .topbar { padding-bottom: 12px; }
-    .topnav { gap: 16px; font-size: 14px; }
-    .topnav a:nth-child(1) { display: none; }
-    .projects-list { padding: 8px var(--pad-x) 48px; }
-    .project-row { padding: 20px 8px; margin: 0 -8px; }
-    .filter-bar { padding: 12px var(--pad-x); }
-    .lede { font-size: 18px; }
+  .rise{opacity:0;transform:translateY(26px);animation:rise .9s var(--ease) forwards}
+  .d1{animation-delay:.05s}.d2{animation-delay:.17s}.d3{animation-delay:.29s}
+  @keyframes rise{to{opacity:1;transform:none}}
+
+  @media(max-width:1024px){.orbits{opacity:.45}}
+  @media(max-width:744px){
+    :root{--pad-x:24px}
+    .topnav{display:none}
+    .brand small{display:none}
+    .hero{padding-top:5vh}
+    .hero .glyph{font-size:170px;top:-16px}
+    .orbits{width:380px;height:380px;right:-150px;top:-150px}
+    .projects-list::before{left:calc(var(--pad-x) + 19px)}
+    .project-row{padding:24px 14px 24px 56px}
+    .project-row::before{left:14px;top:34px;width:11px;height:11px}
+    .row-head{flex-direction:column;gap:6px}
+    .row-name{white-space:normal;word-break:break-word}
+    .gh-count{white-space:normal}
   }
-  @media (prefers-reduced-motion: reduce) {
-    .project-row { animation: none; transition: none; }
-    .topnav a::after { transition: none; }
-    .toast { transition: none; }
+  @media(prefers-reduced-motion:reduce){
+    .rise,.project-row{opacity:1;transform:none;animation:none;transition:none}
+    .loading::before{animation:none}
+    a.project-row:hover,.category-btn:hover,.retry-btn:hover{transform:none}
+    .toast{transition:none}
   }
-:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 </style>
 </head>
 <body>
+<div class="sky" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
 
 <header class="topbar">
-  <a class="brand" href="https://1.xiaojj.pro/">鸡仔</a>
+  <a class="brand" href="https://1.xiaojj.pro/">鸡仔<i>。</i><small>DAWN BRIEFING</small></a>
   <nav class="topnav">
-    <a href="https://1.xiaojj.pro/news.html">AI 早报</a>
+    <a href="https://1.xiaojj.pro/news.html">早报</a>
     <a href="https://1.xiaojj.pro/github.html" class="active">GitHub</a>
     <a href="https://1.xiaojj.pro/stock.html">股市</a>
     <a href="https://price.xiaojj.pro/">降价</a>
@@ -190,9 +211,28 @@
 </header>
 
 <main>
+  <div class="hero">
+    <span class="glyph" aria-hidden="true">码</span>
+    <svg class="orbits" viewBox="0 0 560 560" aria-hidden="true">
+      <circle cx="280" cy="280" r="120"/><circle cx="280" cy="280" r="190"/>
+      <circle class="lit" cx="280" cy="280" r="255"/>
+      <circle class="sat" cx="280" cy="25" r="7"/>
+      <circle class="sat2" cx="470" cy="280" r="5"/>
+      <circle class="sat" cx="160" cy="280" r="4"/>
+    </svg>
+    <p class="kicker rise d1">10:00 · MORNING ORBIT<span id="header-subtitle" style="margin-left:18px;color:var(--muted);letter-spacing:.14em"></span></p>
+    <h1 class="rise d2">仓库是星，<br><span class="grad">涨星是升轨。</span></h1>
+    <p class="hero-sub rise d3">GitHub 趋势<b>实时查询</b>，不缓存、不拿旧数据充数。换一条轨道，就是换一个分类；<b>+N</b> 是它正在升起的高度。</p>
+    <div class="hero-meta rise d3">
+      <span class="chip"><b>13</b> 条轨道</span>
+      <span class="chip">实时接口 · <b>无缓存</b></span>
+      <span class="chip">AI 点评 · 涨星徽章</span>
+    </div>
+  </div>
+
   <div class="filter-bar"><div class="categories" id="categories"></div></div>
   <div class="gh-toolbar" id="gh-toolbar" style="display:none;"></div>
-  <div id="projects-container"><div class="loading">加载中...</div></div>
+  <div id="projects-container"><div class="loading">正在观测轨道</div></div>
 </main>
 
 <footer class="footer"></footer>
