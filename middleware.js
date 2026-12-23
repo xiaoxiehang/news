@@ -46,6 +46,16 @@ export default function middleware(request) {
   } else if (host === 'video.xiaojj.pro') {
     prefix = '/video';
   } else if (host === 'tv.xiaojj.pro') {
+    // 电视上手动输入的短链：tv.xiaojj.pro/apk → 最新版安装包
+    if (/^\/(apk|download|dl)\/?$/i.test(pathname)) {
+      return new Response(null, {
+        status: 302,
+        headers: {
+          Location: 'https://github.com/xiaoxiehang/tv-browser/releases/download/latest/jizai-tv-browser.apk',
+          'Cache-Control': 'no-store',
+        },
+      });
+    }
     prefix = '/tv';
   } else {
     return next();

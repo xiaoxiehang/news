@@ -3,471 +3,500 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="shortcut icon" href="/favicon.ico">
-<title>鸡仔浏览器 · Android TV 大屏浏览器</title>
-<meta name="description" content="鸡仔浏览器：Android TV 上的轻量开源浏览器。遥控器原生导航、多标签页、语音搜索、去广告、投屏推送、视频源，免费开源。">
-<meta name="theme-color" content="#06070a">
+<title>鸡仔浏览器 — 为电视大屏而生的开源浏览器</title>
+<meta name="description" content="鸡仔浏览器：Android TV / Google TV 上的免费开源浏览器。遥控器方向键浏览任意网页，多标签页、语音搜索、去广告、后台音频、手机遥控与投屏推送，约 9 MB。">
+<meta name="theme-color" content="#EEEAE2">
+<link rel="canonical" href="https://tv.xiaojj.pro/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="鸡仔浏览器">
+<meta property="og:title" content="鸡仔浏览器 — 整个互联网，交给一个遥控器">
+<meta property="og:description" content="为 Android TV 打造的免费开源浏览器：方向键浏览、语音搜索、去广告、手机遥控。">
+<meta property="og:url" content="https://tv.xiaojj.pro/">
+<meta property="og:image" content="https://tv.xiaojj.pro/tv/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tv.xiaojj.pro/tv/og.png">
+<link rel="icon" type="image/svg+xml" href="/tv/favicon.svg">
+<link rel="apple-touch-icon" href="/tv/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@700;900&display=swap">
-<link rel="stylesheet" href="/tv/tv.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/tv/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"鸡仔浏览器","operatingSystem":"Android TV 7.0+","applicationCategory":"BrowserApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"downloadUrl":"https://github.com/xiaoxiehang/tv-browser/releases/download/latest/jizai-tv-browser.apk"}
+</script>
 </head>
-<body>
-<div class="film-grain" aria-hidden="true"></div>
-<div class="scroll-rail" aria-hidden="true"><div class="scroll-rail-fill" id="scroll-rail-fill"></div></div>
+<body class="is-loading">
+<a class="skip" href="#features">跳到功能介绍</a>
 
-<!-- 独立产品顶栏（不加主站导航） -->
-<nav class="tv-nav" aria-label="鸡仔浏览器页内导航">
-  <div class="tv-nav-inner">
-    <a class="tv-brand" href="/">
-      <span class="tv-brand-name">鸡仔浏览器<span class="tv-brand-dot" aria-hidden="true"></span></span>
-      <span class="tv-brand-tag">TV.XIAOJJ.PRO</span>
+<!-- 在电视上打开本页时出现：直接下载 -->
+<div class="tv-banner" id="tv-banner" hidden>
+  <span>看起来你正在电视上浏览本页</span>
+  <a class="btn btn-red btn-sm" id="tv-banner-dl" href="https://github.com/xiaoxiehang/tv-browser/releases/download/latest/jizai-tv-browser.apk">直接下载安装包</a>
+</div>
+
+<nav class="nav" id="nav" aria-label="主导航">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="鸡仔浏览器 首页">
+      <span class="brand-mark" aria-hidden="true"><i></i></span>
+      <span class="brand-name">鸡仔浏览器</span>
     </a>
-    <div class="tv-nav-links">
-      <a class="nav-link" href="#features">功能</a>
-      <a class="nav-link" href="#install">安装</a>
+    <div class="nav-links" id="nav-links">
+      <a href="#features">功能</a>
+      <a href="#remote">手机遥控</a>
+      <a href="#specs">参数</a>
+      <a href="#install">安装</a>
+      <a href="#faq">问答</a>
+      <a href="https://github.com/xiaoxiehang/tv-browser" target="_blank" rel="noopener">GitHub</a>
     </div>
-    <div class="tv-nav-spacer"></div>
-    <span class="nav-ver" aria-hidden="true">v0.6.0</span>
-    <a class="nav-link nav-cta" href="#download">下载 APK</a>
+    <a class="btn btn-sm btn-ink nav-cta" href="https://github.com/xiaoxiehang/tv-browser/releases/download/latest/jizai-tv-browser.apk" id="nav-download">下载</a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="打开菜单" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
   </div>
 </nav>
 
-<header class="tv-hero" id="tv-hero">
-  <div class="head-fallback" aria-hidden="true"></div>
-  <canvas id="head-canvas" aria-hidden="true"></canvas>
-  <div class="head-scrim" aria-hidden="true"></div>
-
-  <div class="tv-hero-inner">
-    <div class="hero-eyebrow">
-      <span class="hero-num" aria-hidden="true">00</span>
-      <span class="hero-rule" aria-hidden="true"></span>
-      <span class="kicker">ANDROID TV · 客厅大屏浏览器</span>
+<!-- ========== HERO ========== -->
+<header class="hero" id="top" data-bg="paper">
+  <div class="hero-copy">
+    <p class="eyebrow intro" style="--d:0"><span class="mono">ANDROID TV · GOOGLE TV</span><span class="eyebrow-sep" aria-hidden="true"></span><span>免费 · 开源 · 无广告</span></p>
+    <h1 class="hero-title">
+      <span class="ln"><span class="ln-in intro" style="--d:1">整个互联网，</span></span>
+      <span class="ln"><span class="ln-in intro" style="--d:2">交给一个<em>遥控器</em>。</span></span>
+    </h1>
+    <p class="hero-lede intro" style="--d:3">鸡仔浏览器为电视大屏重新设计：方向键逛遍任意网页，说一句话就能搜索，广告在加载前就被拦下。坐在沙发上，什么都不用接。</p>
+    <div class="hero-cta intro" style="--d:4">
+      <a class="btn btn-red btn-lg magnetic" id="hero-download" href="https://github.com/xiaoxiehang/tv-browser/releases/download/latest/jizai-tv-browser.apk">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
+        <span>下载 APK</span><span class="btn-meta" data-apk-size>9.3 MB</span>
+      </a>
+      <a class="btn btn-ghost btn-lg" href="#try" id="hero-try">在线试玩</a>
     </div>
+  </div>
 
-    <h1>把浏览器装进电视<span class="dot">。</span></h1>
-
-    <div class="hero-row">
-      <p class="tv-sub">为 Android TV 而生：方向键丝滑导航，语音搜、去广告、后台听、视频源，一个不少。</p>
-      <div class="hero-cta">
-        <div class="tv-actions">
-          <a class="pill-btn btn-primary" href="https://github.com/xiaoxiehang/tv-browser/releases/download/latest/jizai-tv-browser.apk">
-            <span>下载 APK</span>
-            <span class="pill-btn-disc" aria-hidden="true">↓</span>
-          </a>
-          <a class="btn-soft" href="#install">安装指南 ↓</a>
+  <div class="stage" id="try">
+    <div class="lamp" aria-hidden="true"></div>
+    <div class="tv-rig" id="hero-rig">
+      <div class="tv" id="hero-tv">
+        <div class="tv-glow" aria-hidden="true"></div>
+        <div class="tv-body">
+          <div class="screen" id="hero-screen" tabindex="0" role="application" aria-label="鸡仔浏览器交互演示。获得焦点后用方向键移动，回车确认，Esc 返回，V 键语音搜索。"></div>
         </div>
-        <div class="tv-meta"><b>免费 · 开源</b> · 适用于 Android TV / Google TV · <span class="tv-meta-ver">当前版本 v0.6.0</span></div>
+        <div class="tv-chin" aria-hidden="true"><span class="tv-led"></span></div>
+        <div class="tv-feet" aria-hidden="true"><i></i><i></i></div>
+      </div>
+
+      <div class="remote" id="hero-remote" aria-label="虚拟遥控器">
+        <div class="rm-shell">
+          <div class="rm-top">
+            <button class="rm-btn rm-power" data-key="power" aria-label="电源"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v7M7 6.4a7.5 7.5 0 1 0 10 0"/></svg></button>
+            <span class="rm-ir" aria-hidden="true"></span>
+          </div>
+          <button class="rm-btn rm-mic" data-key="mic" aria-label="语音搜索"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>
+          <div class="rm-dpad" data-dpad>
+            <button class="rm-arrow up" data-key="up" aria-label="上"><i></i></button>
+            <button class="rm-arrow right" data-key="right" aria-label="右"><i></i></button>
+            <button class="rm-arrow down" data-key="down" aria-label="下"><i></i></button>
+            <button class="rm-arrow left" data-key="left" aria-label="左"><i></i></button>
+            <button class="rm-btn rm-ok" data-key="ok" aria-label="确认">OK</button>
+          </div>
+          <div class="rm-row">
+            <button class="rm-btn" data-key="back" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4.5 11.5 9 16M5 11.5h9.5a4.5 4.5 0 0 1 0 9H12"/></svg></button>
+            <button class="rm-btn" data-key="home" aria-label="主页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8.5a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1V11Z"/></svg></button>
+          </div>
+          <div class="rm-vol">
+            <button class="rm-btn" data-key="volup" aria-label="音量加">+</button>
+            <span aria-hidden="true">VOL</span>
+            <button class="rm-btn" data-key="voldown" aria-label="音量减">−</button>
+          </div>
+          <span class="rm-brand" aria-hidden="true">JIZAI</span>
+        </div>
       </div>
     </div>
-
-    <!-- 电视屏幕本体：焦点环在界面上移动，演示遥控器导航 -->
-    <figure class="screen">
-      <div class="screen-bar" aria-hidden="true">
-        <span class="screen-dot"></span><span>鸡仔浏览器 · 电视端界面</span>
-        <span class="screen-keys">▲ ▼ ◀ ▶ &nbsp;OK</span>
-      </div>
-      <div class="tv-frame">
-        <img src="/assets/img/tv-home.png" alt="鸡仔浏览器电视端界面">
-        <span class="focus-ring" id="focus-ring" aria-hidden="true"></span>
-      </div>
-      <figcaption class="screen-cap">遥控器方向键移动焦点，OK 键打开——就像这样。</figcaption>
-    </figure>
+    <p class="stage-hint" id="stage-hint">
+      <span class="hint-auto"><i class="hint-dot" aria-hidden="true"></i>自动演示中 · 点击屏幕或遥控器接管</span>
+      <span class="hint-keys"><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> 移动 <kbd>Enter</kbd> 确认 <kbd>Esc</kbd> 返回 <kbd>V</kbd> 语音</span>
+    </p>
   </div>
 </header>
 
-<main>
-  <section class="tv-section tv-section--ink" id="features">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="sec-index" aria-hidden="true">01</span>
-        <div class="sec-head-main">
-          <div class="sec-title-wrap">
-            <h2>为沙发场景打磨</h2>
-            <span class="sec-en">FEATURES · V0.6.0</span>
-          </div>
-          <p>v0.6.0 全部功能，一个不少。每一项交互都按客厅三米外的观看距离排布。</p>
-        </div>
-      </div>
-      <div class="feat-grid">
-        <div class="feat feat-lead reveal">
-          <div class="feat-head"><div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="11" rx="5.5"/><path d="M7.5 10.5v5M5 13h5"/><circle cx="16" cy="11.8" r="1.15" fill="currentColor" stroke="none"/><circle cx="18.6" cy="14.2" r="1.15" fill="currentColor" stroke="none"/></svg></div>
-          <h3>遥控器原生导航</h3></div>
-          <p>D-pad 方向键移动焦点，OK 键模拟点击，虚拟光标浏览任意网页——再也不用接鼠标。</p>
-        </div>
-        <div class="feat feat-lead reveal">
-          <div class="feat-head"><div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></div>
-          <h3>多标签页</h3></div>
-          <p>顶部标签栏，多页面同时开，随手切换、随手关闭。</p>
-        </div>
-        <div class="feat reveal">
-          <div class="feat-head"><div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></div>
-          <h3>语音搜索</h3></div>
-          <p>遥控器麦克风说话即搜，中文识别，省去一个个选字母的痛苦。</p>
-        </div>
-        <div class="feat reveal">
-          <div class="feat-head"><div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 7 2.8v5.4c0 4.4-2.9 7.6-7 9.8-4.1-2.2-7-5.4-7-9.8V5.8L12 3Z"/><path d="m9.3 12 2 2 3.6-4.2"/></svg></div>
-          <h3>去广告</h3></div>
-          <p>内置广告域名拦截，浏览时自动过滤弹窗和横幅广告。</p>
-        </div>
-        <div class="feat reveal">
-          <div class="feat-head"><div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5V14m0 0 4-4m-4 4-4-4"/><path d="M4 16.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2.5"/></svg></div>
-          <h3>下载管理</h3></div>
-          <p>网页里的视频、文件一键下载，走系统下载器，通知栏看进度。</p>
-        </div>
-        <div class="feat reveal">
-          <div class="feat-head"><div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="11" rx="2.5"/><path d="M9.5 20h5"/><path d="M8.6 12.4a3.4 3.4 0 0 1 3.4-3.4"/><circle cx="8.8" cy="12.8" r="1.1" fill="currentColor" stroke="none"/></svg></div>
-          <h3>投屏推送</h3></div>
-          <p>手机上看到一半的视频，一键推到电视上自动全屏播放。</p>
-        </div>
-        <div class="feat reveal">
-          <div class="feat-head"><div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15.5v-2.3a8 8 0 0 1 16 0v2.3"/><rect x="2.8" y="14.5" width="4.4" height="6.5" rx="2.2"/><rect x="16.8" y="14.5" width="4.4" height="6.5" rx="2.2"/></svg></div>
-          <h3>后台音频</h3></div>
-          <p>切出页面声音继续播，通知栏可暂停、关闭，听播客、听小说都行。</p>
-        </div>
-        <div class="feat reveal">
-          <div class="feat-head"><div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.2 9.3v5.4l4.8-2.7-4.8-2.7Z" fill="currentColor" stroke="none"/></svg></div>
-          <h3>视频源</h3></div>
-          <p>开放的视频源框架：贴 JSON 配置即可加源，内置 TMDB 热门（需自填 Key），只收合法源。</p>
-        </div>
-        <div class="feat reveal">
-          <div class="feat-head"><div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.8 18.8h2.4"/></svg></div>
-          <h3>手机伴侣</h3></div>
-          <p>同一 Wi-Fi 下扫码配对，手机秒变遥控器：方向键、文字输入、网址一键推送。</p>
-        </div>
-        <div class="feat reveal">
-          <div class="feat-head"><div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h10a1 1 0 0 1 1 1V21l-6-4.2L6 21V4.5a1 1 0 0 1 1-1Z"/></svg></div>
-          <h3>书签收藏</h3></div>
-          <p>常用网站一键收藏，浏览历史随时找回，首页直达。</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="tv-section tv-section--obsidian">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="sec-index" aria-hidden="true">02</span>
-        <div class="sec-head-main">
-          <div class="sec-title-wrap">
-            <h2>界面预览</h2>
-            <span class="sec-en">ON SCREEN</span>
-          </div>
-          <p>示意图，实际以电视端运行效果为准。</p>
-        </div>
-      </div>
-      <div class="shot-grid">
-        <div class="shot reveal">
-          <img src="/assets/img/tv-home.png" alt="鸡仔浏览器首页示意图" loading="lazy">
-          <div class="cap"><b>首页</b> · 搜索框、书签、历史记录，遥控器方向键轻松聚焦</div>
-        </div>
-        <div class="shot reveal">
-          <img src="/assets/img/tv-browser.png" alt="鸡仔浏览器浏览页示意图" loading="lazy">
-          <div class="cap"><b>浏览页</b> · 标签栏 + 虚拟光标，视频自动全屏</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="tv-section tv-section--ink" id="install">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="sec-index" aria-hidden="true">03</span>
-        <div class="sec-head-main">
-          <div class="sec-title-wrap">
-            <h2>四步装好</h2>
-            <span class="sec-en">SETUP GUIDE</span>
-          </div>
-          <p>适用于 Android TV / Google TV（海信 VIDAA 系统暂不支持）。</p>
-        </div>
-      </div>
-      <div class="step-grid">
-        <div class="step reveal">
-          <div class="ghost" aria-hidden="true">01</div>
-          <h3>下载 APK</h3>
-          <p>在本页点击下载按钮，获取 <code>jizai-tv-browser.apk</code>。</p>
-        </div>
-        <div class="step reveal">
-          <div class="ghost" aria-hidden="true">02</div>
-          <h3>传到电视</h3>
-          <p>用 U 盘拷贝，或通过局域网把 APK 传到电视上。</p>
-        </div>
-        <div class="step reveal">
-          <div class="ghost" aria-hidden="true">03</div>
-          <h3>允许安装未知应用</h3>
-          <p>电视进入「设置 → 应用 → 特殊应用权限 → 安装未知应用」，给文件管理器开启权限。</p>
-        </div>
-        <div class="step reveal">
-          <div class="ghost" aria-hidden="true">04</div>
-          <h3>打开</h3>
-          <p>用文件管理器找到 APK 点击安装，完成后在应用列表打开「鸡仔浏览器」。</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="tv-section tv-section--obsidian">
-    <div class="wrap">
-      <div class="buddy">
-        <div>
-          <p class="sec-en">PHONE REMOTE</p>
-          <h2>手机秒变遥控器</h2>
-          <p>电视浏览器打开「手机遥控」，同一 Wi-Fi 下用手机扫码配对，不用装 App，浏览器里直接用。</p>
-          <ul>
-            <li><span class="tick">✓</span>方向键 + OK，沙发上盲操</li>
-            <li><span class="tick">✓</span>手机键盘打字，告别电视输入法</li>
-            <li><span class="tick">✓</span>网址、视频链接一键推送到电视</li>
-          </ul>
-        </div>
-        <div class="buddy-visual">
-          <div class="phone-bar"><span>鸡仔遥控器</span><span class="connected">● 已连接</span></div>
-          <div class="dpad" id="dpad" aria-hidden="true">
-            <span></span><span data-key="up"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 6-6 6 6"/></svg></span><span></span>
-            <span data-key="left"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"/></svg></span><span class="ok" data-key="ok">OK</span><span data-key="right"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m10 6 6 6-6 6"/></svg></span>
-            <span></span><span data-key="down"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 10 6 6 6-6"/></svg></span><span></span>
-          </div>
-          <div class="push-row">
-            <div class="fake-input">粘贴网址推送到电视…</div>
-            <div class="fake-btn">推送</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="tv-section tv-section--ink" id="download">
-    <div class="wrap">
-      <div class="dl-panel">
-        <p class="sec-en">DOWNLOAD · V0.6.0</p>
-        <h2>下载鸡仔浏览器</h2>
-        <p>免费、开源、无广告。当前版本 v0.6.0，源码公开在 GitHub，欢迎试用和反馈。</p>
-        <a class="pill-btn btn-accent" href="https://github.com/xiaoxiehang/tv-browser/releases/download/latest/jizai-tv-browser.apk">
-          <span>下载 APK</span>
-          <span class="pill-btn-disc" aria-hidden="true">↓</span>
-        </a>
-        <div class="dl-note">约 9 MB · Android 7.0 及以上 · 电视 / 盒子通用</div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer class="tv-footer">
-  <div class="row">
-    <span>© 2026 鸡仔</span>
-    <a href="https://xiaojj.pro/">鸡仔主页</a>
-    <a href="https://video.xiaojj.pro/">电影发现</a>
-    <a href="https://price.xiaojj.pro/">降价提醒</a>
-    <a href="https://github.com/xiaoxiehang/tv-browser" target="_blank" rel="noopener">GitHub 仓库</a>
-    <span class="ver">v0.6.0</span>
+<!-- ========== 入夜过渡 ========== -->
+<section class="dusk" id="dusk" data-bg="paper>night" aria-label="引言">
+  <div class="dusk-sticky">
+    <div class="dusk-sun" aria-hidden="true"></div>
+    <div class="dusk-stars" aria-hidden="true"></div>
+    <p class="dusk-text" id="dusk-text">天黑以后，客厅的主角是那块大屏。可它的浏览器，还停留在用遥控器一个个选字母的年代。</p>
   </div>
-</footer>
+</section>
 
-<script>
-// 入场显现
-(function() {
-  var els = document.querySelectorAll('.reveal');
-  if (!('IntersectionObserver' in window)) {
-    els.forEach(function(el) { el.classList.add('in'); });
-    return;
-  }
-  var io = new IntersectionObserver(function(entries) {
-    entries.forEach(function(e) {
-      if (e.isIntersecting) {
-        e.target.classList.add('in');
-        io.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.1 });
-  els.forEach(function(el) { io.observe(el); });
-})();
+<!-- ========== 功能叙事 ========== -->
+<section class="story" id="features" data-bg="night">
+  <div class="sec-head sec-head--dark">
+    <p class="mono kicker">01 / 功能</p>
+    <h2>为三米外的沙发，<br>重新做一遍浏览器。</h2>
+  </div>
 
-// 焦点环演示：遥控器焦点在电视界面上移动；D-pad 同步高亮按键。
-// prefers-reduced-motion 时静止停在第一格。
-(function() {
-  var ring = document.getElementById('focus-ring');
-  var keys = {};
-  document.querySelectorAll('#dpad [data-key]').forEach(function(el) {
-    keys[el.getAttribute('data-key')] = el;
-  });
-  // 焦点停靠点（相对截图的百分比位置与尺寸）与对应方向键
-  var stops = [
-    { x: 7.4,  y: 15.2, w: 85.2, h: 8.6,  key: null },
-    { x: 7.4,  y: 27.4, w: 42.1, h: 9.5,  key: 'down' },
-    { x: 50.7, y: 27.4, w: 42.1, h: 9.5,  key: 'right' },
-    { x: 7.4,  y: 45.2, w: 15.8, h: 35.2, key: 'down' },
-    { x: 23.8, y: 45.2, w: 15.8, h: 35.2, key: 'right' },
-    { x: 40.2, y: 45.2, w: 15.8, h: 35.2, key: 'right' },
-    { x: 40.2, y: 45.2, w: 15.8, h: 35.2, key: 'ok' },
-    { x: 7.4,  y: 15.2, w: 85.2, h: 8.6,  key: 'up' }
-  ];
-  function place(s) {
-    if (!ring) return;
-    ring.style.left = s.x + '%';
-    ring.style.top = s.y + '%';
-    ring.style.width = s.w + '%';
-    ring.style.height = s.h + '%';
-    Object.keys(keys).forEach(function(k) {
-      keys[k].classList.toggle('pressed', k === s.key);
-    });
-  }
-  place(stops[0]);
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var i = 0, timer = null;
-  function tick() {
-    i = (i + 1) % stops.length;
-    place(stops[i]);
-  }
-  if ('IntersectionObserver' in window && ring) {
-    var io = new IntersectionObserver(function(entries) {
-      entries.forEach(function(e) {
-        if (e.isIntersecting && !timer) timer = setInterval(tick, 1400);
-        if (!e.isIntersecting && timer) { clearInterval(timer); timer = null; }
-      });
-    }, { threshold: 0.25 });
-    io.observe(ring.parentElement);
-  } else {
-    timer = setInterval(tick, 1400);
-  }
-})();
-</script>
-<script>
-/* 页头暗房聚光 Canvas（弱化轻盈版）+ 顶部细进度条 */
-(function () {
-  var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var railFill = document.getElementById('scroll-rail-fill');
-  function updateRail() {
-    if (!railFill) return;
-    var y = window.scrollY || window.pageYOffset || 0;
-    var maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    railFill.style.transform = 'scaleX(' + Math.min(1, y / maxScroll).toFixed(4) + ')';
-  }
-  updateRail();
-  window.addEventListener('scroll', updateRail, { passive: true });
+  <div class="story-body">
+    <div class="story-stage" aria-hidden="true">
+      <div class="story-glow" id="story-glow"></div>
+      <div class="story-tv">
+        <div class="screen story-screen" id="story-screen">
 
-  var canvas = document.getElementById('head-canvas');
-  var host = document.getElementById('tv-hero');
-  if (!canvas || !host) return;
-  var ctx;
-  try { ctx = canvas.getContext('2d', { alpha: true }); } catch (e) { ctx = null; }
-  if (!ctx) return;
+          <!-- 场景 1：方向键 + 虚拟光标 -->
+          <div class="scene sc-nav is-active" data-scene="nav">
+            <div class="sc-chrome"><i></i><span>zhihu.com/question/客厅</span><b>3</b></div>
+            <div class="sc-article">
+              <div class="sk sk-h"></div>
+              <div class="sk sk-meta"></div>
+              <div class="sc-links">
+                <span class="sc-link l1">有哪些相见恨晚的客厅好物？</span>
+                <span class="sc-link l2">为什么电视打字这么难？</span>
+                <span class="sc-link l3">Android TV 值得折腾吗？</span>
+              </div>
+              <div class="sk sk-p"></div><div class="sk sk-p s2"></div><div class="sk sk-p s3"></div>
+            </div>
+            <div class="sc-cursor"><svg viewBox="0 0 24 24"><path d="M5 3.5 19 12l-6.2 1.5L9.6 19.6 5 3.5Z"/></svg><i class="sc-click"></i></div>
+            <div class="sc-dpad"><i class="u"></i><i class="r"></i><i class="d"></i><i class="l"></i><b></b></div>
+          </div>
 
-  var w = 0, h = 0, dpr = 1, rays = [], visible = true, rafId = null;
-  var RAY_COUNT = 40;
-  for (var i = 0; i < RAY_COUNT; i++) {
-    var isAccent = (i % 5 === 0);
-    rays.push({
-      angle: (i / RAY_COUNT) * Math.PI * 2 + Math.sin(i * 6.7) * 0.14,
-      spread: 0.65 + (i % 6) * 0.08,
-      curve: (i % 2 === 0 ? 1 : -1) * (0.12 + (i % 4) * 0.045),
-      accent: isAccent,
-      width: isAccent ? 1.15 : 0.65,
-      alpha: isAccent ? 0.34 : 0.14
-    });
-  }
+          <!-- 场景 2：多标签页 -->
+          <div class="scene sc-tabs" data-scene="tabs">
+            <div class="tb-strip">
+              <span class="tb t1"><i style="--c:#00A1D6"></i>哔哩哔哩</span>
+              <span class="tb t2"><i style="--c:#2E963D"></i>豆瓣电影</span>
+              <span class="tb t3"><i style="--c:#0066FF"></i>知乎</span>
+              <span class="tb t4"><i style="--c:#F5A524"></i>新标签页</span>
+              <span class="tb-plus">+</span>
+              <span class="tb-ind"></span>
+            </div>
+            <div class="tb-url"><span></span></div>
+            <div class="tb-pages">
+              <div class="tb-page p1"><div class="tbp-hero"></div><div class="tbp-grid"><i></i><i></i><i></i><i></i></div></div>
+              <div class="tb-page p2"><div class="tbp-hero"></div><div class="tbp-list"><i></i><i></i><i></i></div></div>
+              <div class="tb-page p3"><div class="tbp-hero"></div><div class="tbp-list"><i></i><i></i><i></i></div></div>
+              <div class="tb-page p4"><div class="tbp-new">鸡仔浏览器</div></div>
+            </div>
+          </div>
 
-  function resize() {
-    var rect = host.getBoundingClientRect();
-    w = Math.max(1, Math.floor(rect.width));
-    h = Math.max(1, Math.floor(rect.height));
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.floor(w * dpr);
-    canvas.height = Math.floor(h * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    draw(0);
-  }
+          <!-- 场景 3：语音搜索 -->
+          <div class="scene sc-voice" data-scene="voice">
+            <div class="vc-orb"><i></i><i></i><i></i><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></div>
+            <div class="vc-bars"></div>
+            <p class="vc-text"><span>“打开 B 站，搜索深海纪录片”</span></p>
+            <div class="vc-result"><i></i><div><b>深海探秘 · 第一集</b><small>bilibili.com · 4K</small></div></div>
+          </div>
 
-  function draw(ms) {
-    var t = ms * 0.001;
-    ctx.clearRect(0, 0, w, h);
-    var fx = w < 745 ? w * 0.82 : w * 0.78;
-    var fy = w < 745 ? 160 : 210;
-    var maxR = Math.hypot(w, Math.min(h, 640)) * 0.72;
+          <!-- 场景 4：去广告 -->
+          <div class="scene sc-ads" data-scene="ads">
+            <div class="ad-counter">已拦截 <b id="ad-count">1,284</b></div>
+            <div class="ad-page">
+              <div class="sk sk-h"></div>
+              <div class="ad-box a1"><span>广告</span>限时领取 648 元宝！</div>
+              <div class="sk sk-p"></div><div class="sk sk-p s2"></div>
+              <div class="ad-box a2"><span>广告</span>你的电视需要清理！</div>
+              <div class="sk sk-p s3"></div><div class="sk sk-p"></div>
+            </div>
+            <div class="ad-pop"><span>广告</span>恭喜你中奖了<i>×</i></div>
+            <div class="ad-sweep"></div>
+          </div>
 
-    var halo = ctx.createRadialGradient(fx, fy, 2, fx, fy, Math.min(w, 560) * 0.68);
-    halo.addColorStop(0, 'rgba(255, 90, 31, 0.22)');
-    halo.addColorStop(0.32, 'rgba(255, 90, 31, 0.06)');
-    halo.addColorStop(1, 'rgba(6, 7, 10, 0)');
-    ctx.fillStyle = halo;
-    ctx.fillRect(0, 0, w, h);
+          <!-- 场景 5：后台音频 -->
+          <div class="scene sc-audio" data-scene="audio">
+            <div class="au-page">
+              <div class="au-art"></div>
+              <div class="au-info"><b>晚安电台 · 第 42 期</b><small>播客 · 38:20</small><div class="au-prog"><i></i></div></div>
+            </div>
+            <div class="au-home">
+              <div class="au-tile"></div><div class="au-tile"></div><div class="au-tile"></div><div class="au-tile"></div>
+            </div>
+            <div class="au-pill"><span class="au-eq"><i></i><i></i><i></i><i></i></span><span><b>后台播放中</b><small>晚安电台 · 第 42 期</small></span><span class="au-pause"></span></div>
+          </div>
 
-    ctx.save();
-    ctx.lineCap = 'round';
-    for (var i = 0; i < rays.length; i++) {
-      var r = rays[i];
-      var a = r.angle + (reducedMotion ? 0 : Math.sin(t * 0.28 + i) * 0.03);
-      var dist = maxR * r.spread;
-      var sx = fx + Math.cos(a) * dist;
-      var sy = fy + Math.sin(a) * dist * 0.56;
-      var cx = fx + Math.cos(a + r.curve) * dist * 0.44;
-      var cy = fy + Math.sin(a + r.curve) * dist * 0.30;
-      var grad = ctx.createLinearGradient(sx, sy, fx, fy);
-      if (r.accent) {
-        grad.addColorStop(0, 'rgba(255, 90, 31, 0)');
-        grad.addColorStop(1, 'rgba(255, 118, 66, ' + r.alpha + ')');
-      } else {
-        grad.addColorStop(0, 'rgba(243, 238, 229, 0)');
-        grad.addColorStop(1, 'rgba(243, 238, 229, ' + r.alpha + ')');
-      }
-      ctx.strokeStyle = grad;
-      ctx.lineWidth = r.width;
-      ctx.beginPath();
-      ctx.moveTo(sx, sy);
-      ctx.quadraticCurveTo(cx, cy, fx, fy);
-      ctx.stroke();
-    }
-    var flareW = w * 0.22;
-    var fg = ctx.createLinearGradient(fx - flareW, fy, fx + flareW, fy);
-    fg.addColorStop(0, 'rgba(255, 90, 31, 0)');
-    fg.addColorStop(0.5, 'rgba(243, 238, 229, 0.45)');
-    fg.addColorStop(1, 'rgba(255, 90, 31, 0)');
-    ctx.strokeStyle = fg;
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(fx - flareW, fy);
-    ctx.lineTo(fx + flareW, fy);
-    ctx.stroke();
-    ctx.restore();
+          <!-- 场景 6：视频源 -->
+          <div class="scene sc-src" data-scene="src">
+            <pre class="src-code"><code><span class="c1">{</span>
+<span class="c2">  "name": <em>"我的片库"</em>,</span>
+<span class="c3">  "type": <em>"json"</em>,</span>
+<span class="c4">  "api":  <em>"https://…/list"</em>,</span>
+<span class="c5">  "tmdb": <em>"你的 API Key"</em></span>
+<span class="c6">}</span></code></pre>
+            <div class="src-grid">
+              <i style="--h:12"></i><i style="--h:205"></i><i style="--h:150"></i><i style="--h:40"></i>
+              <i style="--h:280"></i><i style="--h:330"></i><i style="--h:180"></i><i style="--h:60"></i>
+            </div>
+          </div>
 
-    ctx.fillStyle = 'rgba(243, 238, 229, 0.85)';
-    ctx.beginPath();
-    ctx.arc(fx, fy, 2.3, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(255, 90, 31, 0.36)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.arc(fx, fy, 15, 0, Math.PI * 2);
-    ctx.stroke();
-  }
+        </div>
+      </div>
+    </div>
 
-  function loop(ts) {
-    if (!visible || document.hidden) { rafId = null; return; }
-    draw(ts);
-    rafId = requestAnimationFrame(loop);
-  }
-  function start() {
-    if (reducedMotion || rafId !== null) return;
-    rafId = requestAnimationFrame(loop);
-  }
+    <article class="chapter is-active" data-scene="nav">
+      <p class="mono ch-no">01</p>
+      <h3>方向键，就是你的鼠标。</h3>
+      <p>上下左右移动焦点，OK 就是点击。碰到不适配遥控器的网页，切到虚拟光标，照样指哪点哪。</p>
+      <ul class="chips"><li>焦点导航</li><li>虚拟光标</li><li>不用接鼠标</li></ul>
+    </article>
+    <article class="chapter" data-scene="tabs">
+      <p class="mono ch-no">02</p>
+      <h3>像电脑一样，多开标签页。</h3>
+      <p>顶部标签栏同时开多个页面。一边看攻略一边查资料，随手切换，随手关闭。</p>
+      <ul class="chips"><li>标签栏</li><li>快速切换</li></ul>
+    </article>
+    <article class="chapter" data-scene="voice">
+      <p class="mono ch-no">03</p>
+      <h3>说出来，就搜到了。</h3>
+      <p>按住遥控器的麦克风键说话，中文识别直接上屏，不用再对着屏幕一个个选字母。</p>
+      <ul class="chips"><li>中文识别</li><li>一键搜索</li></ul>
+    </article>
+    <article class="chapter" data-scene="ads">
+      <p class="mono ch-no">04</p>
+      <h3>广告，在加载前就没了。</h3>
+      <p>内置广告域名拦截，弹窗、横幅、贴片在请求阶段就被拦下。页面更干净，打开也更快。</p>
+      <ul class="chips"><li>域名级拦截</li><li>弹窗过滤</li></ul>
+    </article>
+    <article class="chapter" data-scene="audio">
+      <p class="mono ch-no">05</p>
+      <h3>切出页面，声音不停。</h3>
+      <p>播客、有声书、音乐，切到别的应用也照常播放，通知栏里随时暂停或关闭。</p>
+      <ul class="chips"><li>后台播放</li><li>通知栏控制</li></ul>
+    </article>
+    <article class="chapter" data-scene="src">
+      <p class="mono ch-no">06</p>
+      <h3>视频源，贴段 JSON 就能加。</h3>
+      <p>开放的视频源框架：粘贴配置即可接入，内置 TMDB 热门榜（需自填 API Key）。只收录合法来源。</p>
+      <ul class="chips"><li>JSON 配置</li><li>TMDB 热门</li><li>合法来源</li></ul>
+    </article>
+  </div>
 
-  resize();
-  if (!reducedMotion) {
-    start();
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (entries) {
-        visible = entries[0].isIntersecting;
-        if (visible) start();
-      }, { threshold: 0.02 }).observe(host);
-    }
-    document.addEventListener('visibilitychange', function () {
-      if (!document.hidden && visible) start();
-    });
-  }
-  window.addEventListener('resize', resize, { passive: true });
-})();
-</script>
+  <div class="more">
+    <p class="mono kicker">还有这些</p>
+    <ul class="more-list">
+      <li><b>下载管理</b><span>网页里的视频与文件一键下载，走系统下载器，通知栏看进度。</span></li>
+      <li><b>视频自动全屏</b><span>网页视频点开即全屏，遥控器左右快进，上下调音量。</span></li>
+      <li><b>书签与历史</b><span>常用网站一键收藏，首页直达；浏览历史随时找回。</span></li>
+      <li><b>投屏推送</b><span>手机上看到一半的视频，一键推到电视自动播放。</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ========== 手机遥控 ========== -->
+<section class="phone-sec" id="remote" data-bg="night">
+  <div class="sec-head sec-head--dark">
+    <p class="mono kicker">02 / 手机遥控</p>
+    <h2><span class="nw">手机，</span><span class="nw">秒变遥控器。</span></h2>
+    <p class="sec-lede">电视上打开「手机遥控」，手机扫码即连。不用装 App，手机浏览器里直接用。下面这台是真的能操作的。</p>
+  </div>
+
+  <div class="duo">
+    <div class="duo-tv">
+      <div class="tv tv--flat">
+        <div class="tv-body"><div class="screen" id="duo-screen" aria-label="被手机控制的电视演示"></div></div>
+        <div class="tv-chin" aria-hidden="true"><span class="tv-led"></span></div>
+      </div>
+      <div class="fly-card" id="fly-card" aria-hidden="true"></div>
+    </div>
+
+    <div class="phone" id="phone">
+      <div class="phone-frame">
+        <div class="phone-notch" aria-hidden="true"></div>
+        <div class="phone-screen">
+          <div class="ph-pair" id="ph-pair">
+            <div class="ph-cam"><div class="ph-qr" id="ph-qr"></div><i class="ph-scan"></i></div>
+            <p id="ph-pair-text">对准电视上的二维码…</p>
+          </div>
+          <div class="ph-app" id="ph-app">
+            <div class="ph-bar"><b>鸡仔遥控</b><span class="ph-conn"><i></i>已连接 · 客厅电视</span></div>
+            <div class="ph-dpad" data-dpad>
+              <button class="ph-arrow up" data-key="up" aria-label="上"><i></i></button>
+              <button class="ph-arrow right" data-key="right" aria-label="右"><i></i></button>
+              <button class="ph-arrow down" data-key="down" aria-label="下"><i></i></button>
+              <button class="ph-arrow left" data-key="left" aria-label="左"><i></i></button>
+              <button class="ph-ok" data-key="ok" aria-label="确认">OK</button>
+            </div>
+            <div class="ph-keys">
+              <button data-key="back" aria-label="返回">返回</button>
+              <button data-key="home" aria-label="主页">主页</button>
+              <button data-key="mic" aria-label="语音">语音</button>
+            </div>
+            <form class="ph-push" id="ph-push" autocomplete="off">
+              <label class="sr-only" for="ph-input">输入文字或网址，推送到电视</label>
+              <input id="ph-input" type="text" maxlength="40" placeholder="打字或粘贴网址…" enterkeyhint="send">
+              <button type="submit" id="ph-send">推送</button>
+            </form>
+            <div class="ph-sugs" id="ph-sugs">
+              <button type="button" data-push="bilibili.com">bilibili.com</button>
+              <button type="button" data-push="movie.douban.com">豆瓣电影</button>
+              <button type="button" data-push="深海纪录片">深海纪录片</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <ol class="duo-steps">
+    <li><span class="mono">1</span>电视打开「手机遥控」</li>
+    <li><span class="mono">2</span>手机扫码，同一 Wi-Fi 自动配对</li>
+    <li><span class="mono">3</span>方向键盲操、键盘打字、链接一键推送</li>
+  </ol>
+</section>
+
+<!-- ========== 参数 + 兼容性 ========== -->
+<section class="specs" id="specs" data-bg="paper">
+  <div class="sec-head">
+    <p class="mono kicker">03 / 参数</p>
+    <h2><span class="nw">小，干净，</span><span class="nw">而且完全公开。</span></h2>
+  </div>
+  <div class="specs-grid">
+    <dl class="spec-table">
+      <div class="spec"><dt>安装包</dt><dd><b data-count="9.3" data-dec="1" data-apk-mb>9.3</b><span>MB</span></dd></div>
+      <div class="spec"><dt>系统要求</dt><dd><span class="pre">Android</span><b data-count="7" data-dec="1">7.0</b><span>及以上</span></dd></div>
+      <div class="spec"><dt>广告</dt><dd><b data-count="0">0</b><span>条，永远</span></dd></div>
+      <div class="spec"><dt>价格</dt><dd><span class="pre">¥</span><b data-count="0">0</b><span>免费</span></dd></div>
+      <div class="spec"><dt>源代码</dt><dd><b data-count="100">100</b><span>% 公开在 GitHub</span></dd></div>
+      <div class="spec"><dt>输入方式</dt><dd><b data-count="3">3</b><span>种：遥控器 · 语音 · 手机</span></dd></div>
+    </dl>
+
+    <div class="compat" id="compat">
+      <h3>我的电视能装吗？</h3>
+      <p class="compat-sub">选一下你的电视系统或盒子：</p>
+      <div class="compat-opts" role="radiogroup" aria-label="电视系统">
+        <button role="radio" aria-checked="false" data-os="atv">Android TV</button>
+        <button role="radio" aria-checked="false" data-os="gtv">Google TV</button>
+        <button role="radio" aria-checked="false" data-os="mi">小米 · 红米</button>
+        <button role="radio" aria-checked="false" data-os="cn">TCL · 创维 · 长虹</button>
+        <button role="radio" aria-checked="false" data-os="box">当贝 · 天猫 · 腾讯盒子</button>
+        <button role="radio" aria-checked="false" data-os="shield">NVIDIA Shield</button>
+        <button role="radio" aria-checked="false" data-os="vidaa">海信 VIDAA</button>
+        <button role="radio" aria-checked="false" data-os="webos">LG webOS</button>
+        <button role="radio" aria-checked="false" data-os="tizen">三星 Tizen</button>
+        <button role="radio" aria-checked="false" data-os="apple">Apple TV</button>
+      </div>
+      <div class="compat-result" id="compat-result" aria-live="polite">
+        <span class="cr-ico" aria-hidden="true"></span>
+        <div><b id="cr-title">选择后显示结果</b><p id="cr-text">鸡仔浏览器是 Android 应用，能跑 APK 的电视和盒子基本都能装。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 安装 ========== -->
+<section class="install" id="install" data-bg="paper">
+  <div class="sec-head">
+    <p class="mono kicker">04 / 安装</p>
+    <h2><span class="nw">三分钟，</span><span class="nw">装到电视上。</span></h2>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="安装方式">
+    <button role="tab" id="tab-link" aria-selected="true" aria-controls="pane-link">短链直装<em>推荐</em></button>
+    <button role="tab" id="tab-usb" aria-selected="false" aria-controls="pane-usb" tabindex="-1">U 盘拷贝</button>
+    <button role="tab" id="tab-adb" aria-selected="false" aria-controls="pane-adb" tabindex="-1">ADB 命令</button>
+    <span class="tabs-ind" aria-hidden="true"></span>
+  </div>
+
+  <div class="panes">
+    <div class="pane is-active" role="tabpanel" id="pane-link" aria-labelledby="tab-link">
+      <div class="shortlink">
+        <p class="mono">在电视上的任意浏览器，或 Downloader 应用里输入</p>
+        <div class="sl-box">
+          <span class="sl-url" id="sl-url">tv.xiaojj.pro/apk</span><i class="sl-caret" aria-hidden="true"></i>
+          <button class="copy" data-copy="tv.xiaojj.pro/apk">复制</button>
+        </div>
+        <p class="sl-note">会自动跳转到最新版安装包。比在电视上敲一长串 GitHub 地址省事得多。</p>
+      </div>
+      <ol class="steps">
+        <li><b>打开下载工具</b><span>电视自带浏览器，或在应用商店装一个「Downloader」。</span></li>
+        <li><b>输入短链</b><span>输入 <code>tv.xiaojj.pro/apk</code>，安装包开始下载。</span></li>
+        <li><b>允许未知来源</b><span>首次安装时按提示，为该应用开启「安装未知应用」。</span></li>
+        <li><b>打开鸡仔</b><span>安装完成，在应用列表里找到「鸡仔浏览器」。</span></li>
+      </ol>
+    </div>
+    <div class="pane" role="tabpanel" id="pane-usb" aria-labelledby="tab-usb" hidden>
+      <ol class="steps">
+        <li><b>电脑下载 APK</b><span>点本页的下载按钮，得到 <code>jizai-tv-browser.apk</code>。</span></li>
+        <li><b>拷进 U 盘</b><span>把文件放到 U 盘根目录，插到电视或盒子上。</span></li>
+        <li><b>允许未知来源</b><span>设置 → 应用 → 特殊应用权限 → 安装未知应用，给文件管理器开启。</span></li>
+        <li><b>点击安装</b><span>用文件管理器打开 U 盘里的 APK，安装后即可使用。</span></li>
+      </ol>
+    </div>
+    <div class="pane" role="tabpanel" id="pane-adb" aria-labelledby="tab-adb" hidden>
+      <p class="adb-note">电视开启「开发者选项 → USB / 网络调试」，电脑和电视在同一局域网：</p>
+      <div class="term">
+        <div class="term-bar"><i></i><i></i><i></i><span>Terminal</span></div>
+        <div class="term-line"><span class="pr">$</span><code>adb connect 192.168.1.23:5555</code><button class="copy" data-copy="adb connect 192.168.1.23:5555">复制</button></div>
+        <div class="term-line"><span class="pr">$</span><code>adb install -r jizai-tv-browser.apk</code><button class="copy" data-copy="adb install -r jizai-tv-browser.apk">复制</button></div>
+        <div class="term-line out"><span class="pr"> </span><code>Performing Streamed Install<br>Success</code></div>
+      </div>
+      <p class="adb-note small">把 IP 换成电视在「设置 → 网络」里显示的地址。<code>-r</code> 表示覆盖安装，升级时也用这条。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 问答 ========== -->
+<section class="faq" id="faq" data-bg="paper">
+  <div class="sec-head">
+    <p class="mono kicker">05 / 问答</p>
+    <h2><span class="nw">装之前，</span><span class="nw">你可能想问。</span></h2>
+  </div>
+  <div class="faq-list">
+    <details><summary>安装时提示「来源未知」，安全吗？</summary><div class="faq-a"><p>鸡仔浏览器没有上架应用商店，所以系统会照例提醒。安装包由 GitHub Actions 从公开源码自动构建，任何人都能查看代码和构建记录。</p></div></details>
+    <details><summary>和电视自带的浏览器有什么不同？</summary><div class="faq-a"><p>大多数电视浏览器是把手机浏览器搬上大屏。鸡仔从遥控器出发设计：焦点导航、虚拟光标、语音输入、手机打字，再加上去广告和后台音频。</p></div></details>
+    <details><summary>遥控器没有麦克风怎么办？</summary><div class="faq-a"><p>用「手机遥控」：手机扫码连上后，直接用手机键盘打字，或把链接推到电视。</p></div></details>
+    <details><summary>视频源能看什么？</summary><div class="faq-a"><p>视频源是一个开放框架，本身不带任何片源。你可以粘贴 JSON 配置接入自己的合法来源，或填入自己的 TMDB API Key 查看热门榜。我们不收录、不推荐任何盗版来源。</p></div></details>
+    <details><summary>怎么升级到新版本？</summary><div class="faq-a"><p>重新输入 <code>tv.xiaojj.pro/apk</code> 下载并安装即可，会直接覆盖旧版本，书签和设置都会保留。</p></div></details>
+    <details><summary>收费吗？会收集我的数据吗？</summary><div class="faq-a"><p>完全免费，没有广告，没有账号系统。书签和历史只存在你的电视上。</p></div></details>
+  </div>
+</section>
+
+<!-- ========== 更新足迹 ========== -->
+<section class="log" id="log" data-bg="paper">
+  <div class="log-inner">
+    <div class="log-head">
+      <p class="mono kicker">06 / 开源</p>
+      <h2>每一行代码，<br>都在 GitHub 上。</h2>
+      <p class="sec-lede">每次提交都会自动构建出新的安装包。最近一次构建：<b id="log-built">2026-10-18</b></p>
+      <a class="btn btn-ink" href="https://github.com/xiaoxiehang/tv-browser" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="gh"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.7-.2.7-.5v-1.7c-2.7.6-3.2-1.2-3.2-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.1-.2-4.4-1.1-4.4-4.7 0-1 .4-1.9 1-2.6-.1-.2-.4-1.2.1-2.5 0 0 .8-.3 2.6 1a9 9 0 0 1 4.8 0c1.8-1.3 2.6-1 2.6-1 .5 1.3.2 2.3.1 2.5.6.7 1 1.6 1 2.6 0 3.7-2.3 4.5-4.4 4.7.3.3.7.9.7 1.8v2.7c0 .3.2.6.7.5A9.5 9.5 0 0 0 12 2.5Z"/></svg>
+        查看源码
+      </a>
+    </div>
+    <ol class="timeline" id="timeline">
+      <li><time>2026-10-18</time><span>界面改版「暗夜沉浸」：深色 TV 主题</span></li>
+      <li><time>2026-10-06</time><span>视频嗅探 + M3U 直播源，ExoPlayer 播放器</span></li>
+      <li><time>2026-10-06</time><span>视频源：源管理（TMDB / 通用 JSON）+ 内容宫格</span></li>
+      <li><time>2026-10-06</time><span>多标签页 / 语音搜索 / 去广告 / 下载管理 / 投屏推送 / 后台音频</span></li>
+      <li><time>2026-10-06</time><span>自动发布：APK 挂到 latest release，固定下载地址</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ========== 结尾 CTA ========== -->
+<section class="finale" id="download" data-bg="night">
+  <div class="finale-glow" id="finale-glow" aria-hidden="true"></div>
+  <div class="finale-inner">
+    <p class="mono kicker">今晚就能用上</p>
+    <h2 class="finale-title">让电视，<br>聪明一点。</h2>
+    <a class="btn btn-red btn-xl magnetic" id="finale-download" href="https://github.com/xiaoxiehang/tv-browser/releases/download/latest/jizai-tv-browser.apk">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
+      <span>下载鸡仔浏览器</span>
+    </a>
+    <p class="finale-meta"><span class="nw"><span data-apk-size>9.3 MB</span> · Android 7.0+ · 电视与盒子通用</span> · <span class="nw">或在电视上输入 <code>tv.xiaojj.pro/apk</code></span></p>
+  </div>
+  <footer class="footer">
+    <div class="footer-row">
+      <span class="brand brand--foot"><span class="brand-mark" aria-hidden="true"><i></i></span><span class="brand-name">鸡仔浏览器</span></span>
+      <nav class="footer-links" aria-label="站点链接">
+        <a href="https://xiaojj.pro/">鸡仔主页</a>
+        <a href="https://video.xiaojj.pro/">电影发现</a>
+        <a href="https://price.xiaojj.pro/">降价提醒</a>
+        <a href="https://github.com/xiaoxiehang/tv-browser" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <span class="footer-copy">© 2026 鸡仔 · 开源软件</span>
+    </div>
+  </footer>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="/tv/app.js" defer></script>
 </body>
 </html>
