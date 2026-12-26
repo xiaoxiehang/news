@@ -1,0 +1,7 @@
+# Archive / generation assets kept in Git but not needed by the deployed site.
+# Excluding them keeps each Vercel deployment small (was ~209MB, mostly these dirs).
+data/xhs
+data/xhs-drafts
+data/video
+data/xhs_weekly
+scripts/fonts
