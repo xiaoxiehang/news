@@ -1,12 +1,19 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#020407">
+<meta name="theme-color" content="#020408">
 <title>·</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2303060a'/%3E%3Cpath d='M16 5 L18.2 16 L16 27 L13.8 16 Z' fill='%23cbe8e4'/%3E%3Ccircle cx='16' cy='16' r='1.8' fill='%23d14e3d'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23020408'/%3E%3Cpath d='M16 3 L18.4 16 L16 29 L13.6 16 Z' fill='%23d8f4f0'/%3E%3Ccircle cx='16' cy='14' r='2' fill='%23d94e3b'/%3E%3C/svg%3E">
+<script>
+(function () {
+  var d = document.documentElement;
+  var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  d.className = rm ? 'reduced-motion' : 'motion-ready';
+})();
+</script>
 <style>
   *, *::before, *::after {
     box-sizing: border-box;
@@ -14,13 +21,22 @@
     padding: 0;
   }
 
+  :root {
+    --bg-void: #020408;
+    --ink-sub: rgba(236, 246, 245, 0.90);
+    --seal-line: rgba(176, 228, 224, 0.44);
+    --seal-crimson: rgba(224, 82, 62, 0.78);
+  }
+
   html, body {
     width: 100%;
     height: 100%;
-    background: #020407;
+    background-color: var(--bg-void);
+    color: #eef8f7;
     overflow: hidden;
     overscroll-behavior: none;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   body {
@@ -29,6 +45,8 @@
     width: 100%;
     height: 100vh;
     height: 100dvh;
+    display: grid;
+    place-items: center;
     touch-action: none;
     user-select: none;
     -webkit-user-select: none;
@@ -40,6 +58,7 @@
     inset: 0;
     width: 100%;
     height: 100%;
+    pointer-events: none;
     overflow: hidden;
   }
 
@@ -51,61 +70,380 @@
     display: block;
   }
 
-  #world-gl {
+  #rift-gl {
     z-index: 1;
   }
 
-  #fx-canvas {
+  #seal-canvas {
     z-index: 2;
-    pointer-events: none;
   }
 
-  /* Subtle cinema anamorphic frame vignette */
-  .frame-vignette {
+  .vignette {
     position: fixed;
     inset: 0;
     z-index: 3;
     pointer-events: none;
     background:
-      radial-gradient(125% 100% at 50% 48%, rgba(2, 4, 7, 0) 46%, rgba(2, 4, 7, 0.44) 80%, rgba(1, 2, 4, 0.88) 100%);
+      radial-gradient(110% 92% at 50% 50%, rgba(2, 4, 8, 0) 42%, rgba(2, 4, 8, 0.56) 78%, rgba(1, 2, 5, 0.94) 100%);
+  }
+
+  /* Center brand sanctum locked to optical center with soft obsidian contrast veil */
+  main.sanctum {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 36px;
+    will-change: transform;
+    transform: translate3d(0, 0, 0);
+  }
+
+  main.sanctum::before {
+    content: "";
+    position: absolute;
+    inset: -26px -56px;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(50% 50% at 50% 50%, rgba(2, 5, 10, 0.72) 0%, rgba(2, 5, 10, 0.42) 56%, rgba(2, 5, 10, 0) 100%);
+  }
+
+  .brand {
+    position: relative;
+    margin: 0;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .wordmark {
+    display: block;
+    width: clamp(250px, 34vw, 528px);
+    height: auto;
+    overflow: visible;
+    filter:
+      drop-shadow(0 8px 28px rgba(0, 0, 0, 0.96))
+      drop-shadow(0 2px 6px rgba(0, 0, 0, 0.92))
+      drop-shadow(0 0 26px rgba(156, 230, 224, 0.16));
+  }
+
+  .wordmark .glyph {
+    transform-box: fill-box;
+    transform-origin: center center;
+  }
+
+  .subtitle-row {
+    margin-top: clamp(20px, 2.8vh, 30px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(12px, 1.8vw, 20px);
+  }
+
+  .seal-tick {
+    position: relative;
+    display: block;
+    width: clamp(24px, 3.6vw, 48px);
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--seal-line));
+    transform-origin: right center;
+  }
+
+  .seal-tick::after {
+    content: "";
+    position: absolute;
+    right: -2px;
+    top: -1.5px;
+    width: 4px;
+    height: 4px;
+    background: var(--seal-crimson);
+    transform: rotate(45deg);
+  }
+
+  .seal-tick.right {
+    background: linear-gradient(90deg, var(--seal-line), transparent);
+    transform-origin: left center;
+  }
+
+  .seal-tick.right::after {
+    right: auto;
+    left: -2px;
+  }
+
+  .subtitle {
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+    font-size: clamp(12px, 0.96vw, 13.5px);
+    font-weight: 500;
+    letter-spacing: 0.46em;
+    text-indent: 0.46em;
+    text-transform: uppercase;
+    color: var(--ink-sub);
+    text-shadow:
+      0 2px 10px rgba(0, 0, 0, 0.98),
+      0 0 22px rgba(0, 0, 0, 0.94);
+    white-space: nowrap;
+  }
+
+  /* Ceremonial Brand Entrance:
+     After the Sky-Rift & Great Sword-Seal ignite (0.0s -> 1.45s),
+     XIAOJJ expands its tracking outward from the central sword spine while a sword-light gleam sweeps across it. */
+  html.motion-ready .wordmark .glyph {
+    opacity: 0;
+    transform: translate3d(calc(var(--dx, 0) * -26px), 0, 0) scaleX(0.88);
+    filter: blur(9px);
+    animation: word-expand 1.45s cubic-bezier(0.16, 1, 0.3, 1) 1.42s forwards;
+  }
+
+  html.motion-ready .subtitle {
+    opacity: 0;
+    letter-spacing: 0.14em;
+    text-indent: 0.14em;
+    filter: blur(4px);
+    animation: sub-expand 1.35s cubic-bezier(0.16, 1, 0.3, 1) 2.05s forwards;
+  }
+
+  html.motion-ready .seal-tick {
+    opacity: 0;
+    transform: scaleX(0);
+    animation: tick-unfurl 1.15s cubic-bezier(0.16, 1, 0.3, 1) 2.15s forwards;
+  }
+
+  @keyframes word-expand {
+    0% {
+      opacity: 0;
+      transform: translate3d(calc(var(--dx, 0) * -26px), 0, 0) scaleX(0.88);
+      filter: blur(9px);
+    }
+    45% {
+      opacity: 1;
+      filter: blur(0px);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scaleX(1);
+      filter: blur(0px);
+    }
+  }
+
+  @keyframes sub-expand {
+    0% {
+      opacity: 0;
+      letter-spacing: 0.14em;
+      text-indent: 0.14em;
+      filter: blur(4px);
+      transform: translate3d(0, 5px, 0);
+    }
+    100% {
+      opacity: 1;
+      letter-spacing: 0.46em;
+      text-indent: 0.46em;
+      filter: blur(0px);
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes tick-unfurl {
+    0% {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+    100% {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+  }
+
+  /* Mobile 390x844 Balanced Center Composition */
+  @media (max-width: 640px) {
+    main.sanctum {
+      padding: 22px 28px;
+    }
+    main.sanctum::before {
+      inset: -20px -32px;
+    }
+    .wordmark {
+      width: min(64vw, 252px);
+    }
+    .subtitle-row {
+      margin-top: 20px;
+      gap: 12px;
+    }
+    .subtitle {
+      font-size: 12px;
+      letter-spacing: 0.38em;
+      text-indent: 0.38em;
+    }
+    html.motion-ready .subtitle {
+      animation-name: sub-expand-mobile;
+    }
+    .seal-tick {
+      width: 22px;
+    }
+  }
+
+  @keyframes sub-expand-mobile {
+    0% {
+      opacity: 0;
+      letter-spacing: 0.12em;
+      text-indent: 0.12em;
+      filter: blur(4px);
+      transform: translate3d(0, 5px, 0);
+    }
+    100% {
+      opacity: 1;
+      letter-spacing: 0.38em;
+      text-indent: 0.38em;
+      filter: blur(0px);
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @media (max-height: 440px) and (orientation: landscape) {
+    .wordmark {
+      width: min(42vw, 310px);
+    }
+    .subtitle-row {
+      margin-top: 12px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wordmark .glyph,
+    .subtitle,
+    .seal-tick {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+      filter: none !important;
+    }
   }
 </style>
 </head>
 <body>
   <div class="stage" aria-hidden="true">
-    <canvas id="world-gl"></canvas>
-    <canvas id="fx-canvas"></canvas>
-    <div class="frame-vignette"></div>
+    <canvas id="rift-gl"></canvas>
+    <canvas id="seal-canvas"></canvas>
+    <div class="vignette"></div>
   </div>
+
+  <main class="sanctum" id="sanctum">
+    <h1 class="brand" aria-label="XIAOJJ">
+      <span class="sr-only">XIAOJJ</span>
+      <svg class="wordmark" viewBox="0 0 554 120" aria-hidden="true" focusable="false">
+        <defs>
+          <!-- Cold celadon-platinum & moonlit-jade brushed sword-metal body -->
+          <linearGradient id="metal-base" gradientUnits="userSpaceOnUse" x1="-60" y1="8" x2="620" y2="112">
+            <stop offset="0%" stop-color="#9ab4bc"/>
+            <stop offset="22%" stop-color="#e3f3f1"/>
+            <stop offset="40%" stop-color="#ffffff"/>
+            <stop offset="56%" stop-color="#c4e2df"/>
+            <stop offset="74%" stop-color="#9cb5be"/>
+            <stop offset="92%" stop-color="#eef9f8"/>
+            <stop offset="100%" stop-color="#cde6e3"/>
+          </linearGradient>
+
+          <!-- Ceremonial & interactive Sword-Light Sweep across letter faces -->
+          <linearGradient id="sword-sweep" gradientUnits="userSpaceOnUse" x1="180" y1="0" x2="360" y2="120">
+            <stop offset="0%" stop-color="#9ee2dc" stop-opacity="0"/>
+            <stop offset="38%" stop-color="#d2f7f4" stop-opacity="0.32"/>
+            <stop offset="50%" stop-color="#ffffff" stop-opacity="0.96"/>
+            <stop offset="60%" stop-color="#ffd9cf" stop-opacity="0.42"/>
+            <stop offset="100%" stop-color="#9ee2dc" stop-opacity="0"/>
+          </linearGradient>
+
+          <!-- Razor bevel rim catchlight -->
+          <linearGradient id="jade-rim" gradientUnits="userSpaceOnUse" x1="60" y1="4" x2="494" y2="116">
+            <stop offset="0%" stop-color="#b4e8e3" stop-opacity="0.28"/>
+            <stop offset="48%" stop-color="#ffffff" stop-opacity="0.92"/>
+            <stop offset="64%" stop-color="#f28472" stop-opacity="0.58"/>
+            <stop offset="100%" stop-color="#b4e8e3" stop-opacity="0.25"/>
+          </linearGradient>
+        </defs>
+
+        <g fill-rule="evenodd">
+          <g class="glyph" style="--dx:-2.5">
+            <path fill="url(#metal-base)" d="M 17.93 10.00 L 32.07 10.00 L 58.48 50.02 L 84.89 10.00 L 97.11 10.00 L 64.59 59.27 L 98.07 110.00 L 83.93 110.00 L 57.52 69.98 L 31.11 110.00 L 18.89 110.00 L 51.41 60.73 Z"/>
+            <path fill="url(#sword-sweep)" d="M 17.93 10.00 L 32.07 10.00 L 58.48 50.02 L 84.89 10.00 L 97.11 10.00 L 64.59 59.27 L 98.07 110.00 L 83.93 110.00 L 57.52 69.98 L 31.11 110.00 L 18.89 110.00 L 51.41 60.73 Z"/>
+            <path fill="none" stroke="url(#jade-rim)" stroke-width="0.95" d="M 17.93 10.00 L 32.07 10.00 L 58.48 50.02 L 84.89 10.00 L 97.11 10.00 L 64.59 59.27 L 98.07 110.00 L 83.93 110.00 L 57.52 69.98 L 31.11 110.00 L 18.89 110.00 L 51.41 60.73 Z"/>
+          </g>
+          <g class="glyph" style="--dx:-1.5">
+            <path fill="url(#metal-base)" d="M 136.00 10.00 H 148.00 V 110.00 H 136.00 Z"/>
+            <path fill="url(#sword-sweep)" d="M 136.00 10.00 H 148.00 V 110.00 H 136.00 Z"/>
+            <path fill="none" stroke="url(#jade-rim)" stroke-width="0.95" d="M 136.00 10.00 H 148.00 V 110.00 H 136.00 Z"/>
+          </g>
+          <g class="glyph" style="--dx:-0.5">
+            <path fill="url(#metal-base)" d="M 216.98 10.00 L 229.87 10.00 L 265.77 110.00 L 253.23 110.00 L 243.11 81.80 L 202.04 81.80 L 191.92 110.00 L 181.08 110.00 Z M 222.58 24.61 L 205.38 72.50 L 239.77 72.50 Z"/>
+            <path fill="url(#sword-sweep)" d="M 216.98 10.00 L 229.87 10.00 L 265.77 110.00 L 253.23 110.00 L 243.11 81.80 L 202.04 81.80 L 191.92 110.00 L 181.08 110.00 Z M 222.58 24.61 L 205.38 72.50 L 239.77 72.50 Z"/>
+            <path fill="none" stroke="url(#jade-rim)" stroke-width="0.95" d="M 216.98 10.00 L 229.87 10.00 L 265.77 110.00 L 253.23 110.00 L 243.11 81.80 L 202.04 81.80 L 191.92 110.00 L 181.08 110.00 Z M 222.58 24.61 L 205.38 72.50 L 239.77 72.50 Z"/>
+          </g>
+          <g class="glyph" style="--dx:0.5">
+            <path fill="url(#metal-base)" d="M 340.00 8.20 C 364.73 8.20 384.00 31.20 384.00 60.00 C 384.00 88.80 364.73 111.80 340.00 111.80 C 315.27 111.80 296.00 88.80 296.00 60.00 C 296.00 31.20 315.27 8.20 340.00 8.20 Z M 340.00 17.60 C 322.24 17.60 308.40 36.43 308.40 60.00 C 308.40 83.57 322.24 102.40 340.00 102.40 C 357.76 102.40 371.60 83.57 371.60 60.00 C 371.60 36.43 357.76 17.60 340.00 17.60 Z"/>
+            <path fill="url(#sword-sweep)" d="M 340.00 8.20 C 364.73 8.20 384.00 31.20 384.00 60.00 C 384.00 88.80 364.73 111.80 340.00 111.80 C 315.27 111.80 296.00 88.80 296.00 60.00 C 296.00 31.20 315.27 8.20 340.00 8.20 Z M 340.00 17.60 C 322.24 17.60 308.40 36.43 308.40 60.00 C 308.40 83.57 322.24 102.40 340.00 102.40 C 357.76 102.40 371.60 83.57 371.60 60.00 C 371.60 36.43 357.76 17.60 340.00 17.60 Z"/>
+            <path fill="none" stroke="url(#jade-rim)" stroke-width="0.95" d="M 340.00 8.20 C 364.73 8.20 384.00 31.20 384.00 60.00 C 384.00 88.80 364.73 111.80 340.00 111.80 C 315.27 111.80 296.00 88.80 296.00 60.00 C 296.00 31.20 315.27 8.20 340.00 8.20 Z M 340.00 17.60 C 322.24 17.60 308.40 36.43 308.40 60.00 C 308.40 83.57 322.24 102.40 340.00 102.40 C 357.76 102.40 371.60 83.57 371.60 60.00 C 371.60 36.43 357.76 17.60 340.00 17.60 Z"/>
+          </g>
+          <g class="glyph" style="--dx:1.5">
+            <path fill="url(#metal-base)" d="M 448.00 10.00 H 460.00 V 78.50 C 460.00 96.95 448.40 111.80 434.00 111.80 C 419.60 111.80 408.00 97.84 408.00 80.50 H 419.20 C 419.20 92.52 425.80 102.20 434.00 102.20 C 441.76 102.20 448.00 91.63 448.00 78.50 Z"/>
+            <path fill="url(#sword-sweep)" d="M 448.00 10.00 H 460.00 V 78.50 C 460.00 96.95 448.40 111.80 434.00 111.80 C 419.60 111.80 408.00 97.84 408.00 80.50 H 419.20 C 419.20 92.52 425.80 102.20 434.00 102.20 C 441.76 102.20 448.00 91.63 448.00 78.50 Z"/>
+            <path fill="none" stroke="url(#jade-rim)" stroke-width="0.95" d="M 448.00 10.00 H 460.00 V 78.50 C 460.00 96.95 448.40 111.80 434.00 111.80 C 419.60 111.80 408.00 97.84 408.00 80.50 H 419.20 C 419.20 92.52 425.80 102.20 434.00 102.20 C 441.76 102.20 448.00 91.63 448.00 78.50 Z"/>
+          </g>
+          <g class="glyph" style="--dx:2.5">
+            <path fill="url(#metal-base)" d="M 524.00 10.00 H 536.00 V 78.50 C 536.00 96.95 524.40 111.80 510.00 111.80 C 495.60 111.80 484.00 97.84 484.00 80.50 H 495.20 C 495.20 92.52 501.80 102.20 510.00 102.20 C 517.76 102.20 524.00 91.63 524.00 78.50 Z"/>
+            <path fill="url(#sword-sweep)" d="M 524.00 10.00 H 536.00 V 78.50 C 536.00 96.95 524.40 111.80 510.00 111.80 C 495.60 111.80 484.00 97.84 484.00 80.50 H 495.20 C 495.20 92.52 501.80 102.20 510.00 102.20 C 517.76 102.20 524.00 91.63 524.00 78.50 Z"/>
+            <path fill="none" stroke="url(#jade-rim)" stroke-width="0.95" d="M 524.00 10.00 H 536.00 V 78.50 C 536.00 96.95 524.40 111.80 510.00 111.80 C 495.60 111.80 484.00 97.84 484.00 80.50 H 495.20 C 495.20 92.52 501.80 102.20 510.00 102.20 C 517.76 102.20 524.00 91.63 524.00 78.50 Z"/>
+          </g>
+        </g>
+      </svg>
+    </h1>
+    <div class="subtitle-row">
+      <span class="seal-tick left" aria-hidden="true"></span>
+      <p class="subtitle">COMING SOON</p>
+      <span class="seal-tick right" aria-hidden="true"></span>
+    </div>
+  </main>
 
 <script>
 (function () {
   'use strict';
 
-  var glCanvas = document.getElementById('world-gl');
-  var fxCanvas = document.getElementById('fx-canvas');
-  var fx = fxCanvas.getContext('2d');
+  var glCanvas = document.getElementById('rift-gl');
+  var sealCanvas = document.getElementById('seal-canvas');
+  var ctx = sealCanvas.getContext('2d');
+  var sanctum = document.getElementById('sanctum');
+  var metalBase = document.getElementById('metal-base');
+  var swordSweep = document.getElementById('sword-sweep');
+  var jadeRim = document.getElementById('jade-rim');
 
   var mqlReduced = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   var reducedMotion = !!mqlReduced.matches;
 
-  var vw = Math.max(window.innerWidth || 1280, 1);
-  var vh = Math.max(window.innerHeight || 800, 1);
+  var vw = Math.max(window.innerWidth || 1600, 1);
+  var vh = Math.max(window.innerHeight || 1000, 1);
   var minDim = Math.min(vw, vh);
-  var fxDpr = Math.min(window.devicePixelRatio || 1, 2.0);
-  var glScale = Math.min(window.devicePixelRatio || 1, 1.4);
-  var maxGlScale = 1.45;
+  var dpr = Math.min(window.devicePixelRatio || 1, 2.0);
+  var glScale = Math.min(window.devicePixelRatio || 1, 1.35);
+  var maxGlScale = 1.4;
 
-  // ---------------------------------------------------------------------------
-  // Camera, Pointer & Celestial Strike State
-  // ---------------------------------------------------------------------------
   var input = {
     active: false,
     down: false,
     x: vw * 0.5,
-    y: vh * 0.46,
+    y: vh * 0.5,
     ndcX: 0.0,
-    ndcY: 0.08,
+    ndcY: 0.0,
     camX: 0.0,
     camY: 0.0,
     targetCamX: 0.0,
@@ -115,7 +453,6 @@
     lastMoveSec: -10.0
   };
 
-  // Up to 4 cloud-cleaving thunder/sword strikes passed to WebGL: [aspectX, aspectY, age, amp]
   var MAX_STRIKES = 4;
   var strikeUniforms = new Float32Array(MAX_STRIKES * 4);
   var strikeCursor = 0;
@@ -124,55 +461,49 @@
     strikeUniforms[si * 4 + 3] = 0.0;
   }
 
-  var thunderFlash = 0.0;
-  var thunderPos = { x: 0.0, y: 0.45 };
-  var sealSpinBoost = 0.0;
-
-  // Visual lightning bolts & 3D perspective shock-rings rendered on Retina fxCanvas
+  var swordResonance = 0.0;
+  var spinBoost = 0.0;
   var bolts = [];
   var shockRings = [];
 
-  // Deterministic PRNG for procedural rock/bolt repeatability
-  var seedState = 918273645;
+  var rng = 73918273;
   function rand() {
-    seedState ^= seedState << 13;
-    seedState ^= seedState >>> 17;
-    seedState ^= seedState << 5;
-    return ((seedState >>> 0) / 4294967296);
+    rng ^= rng << 13;
+    rng ^= rng >>> 17;
+    rng ^= rng << 5;
+    return ((rng >>> 0) / 4294967296);
   }
 
   // ---------------------------------------------------------------------------
-  // Stage 1: Fullscreen WebGL Volumetric World
-  //   - Heaven-Splitting Celestial Rift & Volumetric Crepuscular God-Rays
-  //   - Colossal Cloud-Veiled Eastern Dragon Silhouette in Upper Storm Strata
-  //   - 4 Depth Planes of Craggy Ridged-Multifractal Floating Immortal Peaks
-  //   - Churning Multi-Layer Volumetric Sea of Clouds & Sword-Cleaving Wakes
+  // Stage 1: Dark-Obsidian Volumetric Rift & Sword-Lit Abyss Shader (#rift-gl)
+  //   Strictly dark sky (#020408) — ALL light emanates ONLY from:
+  //   1) The vertical Heaven-Splitting Rift & Colossal Sword Spine axis (top-to-bottom)
+  //   2) The central Astral Sword-Seal & lower Abyssal Reflection Pool (no dead black bottom!)
+  //   3) Interactive Flying Sword-Qi wakes & click lightning strikes
   // ---------------------------------------------------------------------------
   var gl = null;
   var glReady = false;
-  var worldProg = null;
+  var riftProg = null;
   var quadBuf = null;
-  var uWorld = {};
+  var uRift = {};
 
-  var WORLD_VERT = [
+  var RIFT_VERT = [
     'attribute vec2 aPos;',
     'void main() {',
     '  gl_Position = vec4(aPos, 0.0, 1.0);',
     '}'
   ].join('\n');
 
-  var WORLD_FRAG = [
+  var RIFT_FRAG = [
     'precision highp float;',
     'uniform vec2 uRes;',
     'uniform float uTime;',
     'uniform float uRiftOpen;',
-    'uniform float uPeakRise;',
-    'uniform float uSealAwake;',
+    'uniform float uArrayOpen;',
+    'uniform float uResonance;',
     'uniform vec2 uCam;',
-    'uniform vec2 uSwordPos;',
+    'uniform vec2 uSwordLead;',
     'uniform float uSwordEnergy;',
-    'uniform float uThunder;',
-    'uniform vec2 uThunderOrigin;',
     'uniform vec4 uStrikes[4];',
     '',
     'float hash12(vec2 p) {',
@@ -185,11 +516,8 @@
     '  vec2 i = floor(p);',
     '  vec2 f = fract(p);',
     '  vec2 u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);',
-    '  float a = hash12(i);',
-    '  float b = hash12(i + vec2(1.0, 0.0));',
-    '  float c = hash12(i + vec2(0.0, 1.0));',
-    '  float d = hash12(i + vec2(1.0, 1.0));',
-    '  return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);',
+    '  return mix(mix(hash12(i), hash12(i + vec2(1.0, 0.0)), u.x),',
+    '             mix(hash12(i + vec2(0.0, 1.0)), hash12(i + vec2(1.0, 1.0)), u.x), u.y);',
     '}',
     '',
     'const mat2 ROT = mat2(0.80, -0.60, 0.60, 0.80);',
@@ -198,115 +526,10 @@
     '  float s = 0.0, a = 0.5;',
     '  for (int i = 0; i < 4; i++) {',
     '    s += a * vnoise(p);',
-    '    p = ROT * p * 2.03 + vec2(17.1, 31.7);',
+    '    p = ROT * p * 2.04 + vec2(13.7, 29.3);',
     '    a *= 0.5;',
     '  }',
     '  return s;',
-    '}',
-    '',
-    '// 1D/2D Ridged Multifractal for razor-sharp Chinese granite cliff crags',
-    'float ridgeProfile(float x, float seed) {',
-    '  float s = 0.0, a = 0.52, freq = 1.0;',
-    '  for (int i = 0; i < 5; i++) {',
-    '    float n = vnoise(vec2(x * freq + seed, seed * 0.37 + float(i) * 7.3));',
-    '    float r = 1.0 - abs(n * 2.0 - 1.0);',
-    '    s += a * r * r;',
-    '    freq *= 2.18;',
-    '    a *= 0.48;',
-    '  }',
-    '  return s;',
-    '}',
-    '',
-    'float rockTexture(vec2 p) {',
-    '  // Fine vertical axe-cut granite fracture grain (斧劈皴)',
-    '  float f1 = fbm4(vec2(p.x * 16.0, p.y * 4.2));',
-    '  float f2 = vnoise(vec2(p.x * 38.0 + f1 * 2.5, p.y * 9.5));',
-    '  return f1 * 0.72 + f2 * 0.28;',
-    '}',
-    '',
-    '// Colossal sinuous Eastern Dragon silhouette gliding deep inside upper storm clouds',
-    'float dragonMask(vec2 p, float t, bool portrait, out float depthVeil) {',
-    '  float cycle = mod(t * 0.055 + 0.36, 2.2) - 1.1;',
-    '  float yBase = portrait ? 0.44 : 0.31;',
-    '  float scale = portrait ? 0.78 : 0.95;',
-    '  vec2 lp = (p - vec2(cycle, yBase)) / scale;',
-    '',
-    '  if (lp.x < -0.78 || lp.x > 0.32 || abs(lp.y) > 0.28) {',
-    '    depthVeil = 0.0;',
-    '    return 0.0;',
-    '  }',
-    '',
-    '  float s = clamp((0.20 - lp.x) / 0.88, 0.0, 1.0);',
-    '  float wavePhase = lp.x * 8.4 - t * 1.45;',
-    '  float spineY = 0.068 * sin(wavePhase) + 0.026 * cos(lp.x * 15.0 - t * 2.1) - s * 0.04;',
-    '  float spineZ = sin(wavePhase - 0.85);',
-    '  depthVeil = smoothstep(-0.55, 0.45, spineZ);',
-    '',
-    '  float bodyRadius = (0.024 * pow(1.0 - s, 0.62) + 0.004) * (1.0 + 0.25 * exp(-pow((s - 0.04) * 24.0, 2.0)));',
-    '  float snoutTaper = smoothstep(-0.04, 0.03, s);',
-    '  bodyRadius *= (0.45 + 0.55 * snoutTaper);',
-    '  if (lp.x > 0.225) bodyRadius *= exp(-(lp.x - 0.225) * 95.0);',
-    '',
-    '  float dy = lp.y - spineY;',
-    '  float finWave = pow(max(0.0, sin(lp.x * 58.0 - 0.6)), 2.5) * 0.013 * (1.0 - s * 0.8) * smoothstep(0.04, 0.12, s);',
-    '  float dUpper = (dy - (bodyRadius + finWave));',
-    '  float bodyMask = smoothstep(0.005, -0.003, max(dy > 0.0 ? dUpper : -dy - bodyRadius, abs(lp.x + 0.26) - 0.49));',
-    '',
-    '  vec2 hp = lp - vec2(0.18, spineY + 0.012);',
-    '  float horn1 = abs(hp.y - (0.012 - hp.x * 0.68 + hp.x * hp.x * 2.4)) - 0.0032;',
-    '  float horn2 = abs(hp.y - (0.005 - hp.x * 0.42 + hp.x * hp.x * 1.8)) - 0.0024;',
-    '  float hornBox = max(-hp.x - 0.095, hp.x - 0.01);',
-    '  float horns = smoothstep(0.003, -0.001, max(min(horn1, horn2), hornBox));',
-    '',
-    '  return clamp(bodyMask + horns, 0.0, 1.0);',
-    '}',
-    '',
-    '// Sheer Vertical Zhangjiajie-style Floating Immortal Pillar (steep craggy cliff walls + hanging stalactite roots)',
-    'float floatingPillar(vec2 p, vec2 base, float halfW, float hTop, float hRoot, float seed, out float innerLit, out float mistFade) {',
-    '  vec2 rel = p - base;',
-    '  if (abs(rel.x) > halfW * 1.45 || rel.y > hTop * 1.35 || rel.y < -hRoot * 1.25) {',
-    '    innerLit = 0.0; mistFade = 0.0; return 0.0;',
-    '  }',
-    '',
-    '  // Sheer stepped vertical cliff walls (narrows slightly upward, tapers into stalactite cone below)',
-    '  float ledgeL = (vnoise(vec2(rel.y * 18.0 + seed, seed * 1.3)) - 0.5) * 0.22;',
-    '  float ledgeR = (vnoise(vec2(rel.y * 18.0 + seed + 7.4, seed * 2.1)) - 0.5) * 0.22;',
-    '  float taperProfile = rel.y >= 0.0',
-    '    ? (1.0 - 0.20 * clamp(rel.y / max(hTop, 0.001), 0.0, 1.0))',
-    '    : pow(max(0.0, 1.0 - (-rel.y) / max(hRoot, 0.001)), 0.68);',
-    '',
-    '  float wallL = -halfW * (taperProfile + ledgeL * taperProfile);',
-    '  float wallR =  halfW * (taperProfile + ledgeR * taperProfile);',
-    '  if (rel.x < wallL || rel.x > wallR) {',
-    '    innerLit = 0.0; mistFade = 0.0; return 0.0;',
-    '  }',
-    '',
-    '  float nx = rel.x / max(halfW, 0.001);',
-    '  // Asymmetric twin-pinnacle craggy summit',
-    '  float towerMain = exp(-pow((nx + 0.14) * 1.85, 2.0));',
-    '  float towerSub  = exp(-pow((nx - 0.42) * 3.10, 2.0)) * 0.68;',
-    '  float summitCrag = ridgeProfile(nx * 2.4, seed);',
-    '  float topY = hTop * (0.34 + 0.66 * max(towerMain, towerSub)) * (0.68 + 0.46 * summitCrag);',
-    '',
-    '  // Jagged hanging stalactite rock roots underneath',
-    '  float stalactite = 0.42 + 0.72 * pow(ridgeProfile(nx * 4.2 + 2.7, seed + 11.3), 1.3);',
-    '  float botY = -hRoot * pow(max(0.0, 1.0 - abs(nx) * 0.88), 0.85) * stalactite;',
-    '',
-    '  float dVert = min(topY - rel.y, rel.y - botY);',
-    '  float dWall = min(rel.x - wallL, wallR - rel.x);',
-    '  float dEdge = min(dVert, dWall);',
-    '  if (dEdge <= 0.0) {',
-    '    innerLit = 0.0; mistFade = 0.0; return 0.0;',
-    '  }',
-    '',
-    '  // Rim & planar lighting on the cliff wall facing the central Sky Rift (x = 0)',
-    '  float towardCenter = base.x < 0.0 ? (wallR - rel.x) : (rel.x - wallL);',
-    '  float sideRim = exp(-max(towardCenter, 0.0) / max(halfW * 0.34, 0.002));',
-    '  float topRim  = exp(-max(topY - rel.y, 0.0) * 58.0);',
-    '  innerLit = clamp(sideRim * 0.85 + topRim * 0.65, 0.0, 1.2);',
-    '  // Atmospheric mist wrapping around hanging roots',
-    '  mistFade = smoothstep(-hRoot * 0.92, -hRoot * 0.05, rel.y);',
-    '  return smoothstep(0.0, 0.005, dEdge);',
     '}',
     '',
     'vec3 aces(vec3 x) {',
@@ -318,182 +541,102 @@
     '  vec2 p = (gl_FragCoord.xy - 0.5 * uRes) / minRes;',
     '  bool portrait = uRes.y > uRes.x;',
     '',
-    '  // Cloud-cleaving shockwaves from clicks/taps & flying sword wake',
-    '  vec2 shockPush = vec2(0.0);',
-    '  float shockGlow = 0.0;',
+    '  // Radial shockwaves from click/tap lightning strikes',
+    '  vec2 shockDisp = vec2(0.0);',
+    '  float shockRing = 0.0;',
     '  for (int i = 0; i < 4; i++) {',
     '    vec4 st = uStrikes[i];',
-    '    if (st.w > 0.001 && st.z < 2.8) {',
+    '    if (st.w > 0.001 && st.z < 2.6) {',
     '      vec2 d = p - st.xy;',
     '      float r = length(d) + 0.0001;',
-    '      float front = st.z * 0.82;',
-    '      float env = exp(-abs(r - front) * 9.5) * exp(-st.z * 1.28) * st.w;',
-    '      shockPush += (d / r) * env * 0.085;',
-    '      shockGlow += exp(-abs(r - front) * 28.0) * exp(-st.z * 1.45) * st.w;',
+    '      float front = st.z * 0.85;',
+    '      float env = exp(-abs(r - front) * 10.5) * exp(-st.z * 1.3) * st.w;',
+    '      shockDisp += (d / r) * env * 0.07;',
+    '      shockRing += exp(-abs(r - front) * 30.0) * exp(-st.z * 1.4) * st.w;',
     '    }',
     '  }',
-    '  vec2 swordDelta = p - uSwordPos;',
-    '  float swordCleaving = exp(-dot(swordDelta, swordDelta) * 20.0) * uSwordEnergy;',
-    '  vec2 cleaveOffset = normalize(swordDelta + vec2(0.0001)) * swordCleaving * 0.048 + shockPush;',
     '',
-    '  // 1. Deep Dark Brooding Storm Firmament & Heaven-Splitting Celestial Rift (暗夜天裂)',
-    '  vec2 skyP = p - uCam * 0.035;',
-    '  vec3 skyDark = mix(vec3(0.007, 0.013, 0.021), vec3(0.002, 0.004, 0.008), smoothstep(-0.35, 0.88, skyP.y));',
+    '  vec2 swD = p - uSwordLead;',
+    '  float swWake = exp(-dot(swD, swD) * 20.0) * uSwordEnergy;',
+    '  vec2 warpP = p + shockDisp + normalize(swD + vec2(0.0001)) * swWake * 0.04;',
     '',
-    '  float riftCenterY = portrait ? 0.45 : 0.34;',
-    '  vec2 riftOrigin = vec2(uCam.x * 0.03, riftCenterY);',
-    '  float riftJagged = (vnoise(vec2(skyP.y * 9.5, 3.7)) - 0.5) * 0.052',
-    '                   + (vnoise(vec2(skyP.y * 23.0, 9.1)) - 0.5) * 0.020;',
-    '  float riftX = skyP.x - riftOrigin.x + riftJagged + (skyP.y - riftCenterY) * 0.075;',
-    '  float riftHalfH = (portrait ? 0.35 : 0.28) * uRiftOpen;',
-    '  float dyRift = abs(skyP.y - riftCenterY);',
-    '  float vEnv = smoothstep(riftHalfH + 0.07, 0.0, dyRift) * uRiftOpen;',
-    '  float riftWidth = (0.0035 + 0.016 * pow(max(0.0, 1.0 - dyRift / max(riftHalfH, 0.001)), 1.7)) * uRiftOpen;',
+    '  // Pitch-dark obsidian night sky — ZERO overexposed gray corners!',
+    '  vec3 col = vec3(0.004, 0.007, 0.013);',
     '',
-    '  float riftCore = exp(-abs(riftX) / max(riftWidth, 0.0008)) * vEnv;',
-    '  float riftAura = exp(-abs(riftX) * 7.8) * vEnv;',
+    '  vec3 jadeCore  = vec3(0.84, 0.98, 0.96);',
+    '  vec3 jadeMist  = vec3(0.18, 0.48, 0.54);',
+    '  vec3 deepTeal  = vec3(0.05, 0.16, 0.22);',
+    '  vec3 cinnabar  = vec3(0.88, 0.28, 0.20);',
     '',
-    '  // Focused Volumetric Crepuscular God-Rays (leaves outer storm sky brooding & dark!)',
-    '  vec2 rayVec = skyP - vec2(riftOrigin.x, riftCenterY + 0.09);',
-    '  float rayDist = length(rayVec) + 0.001;',
-    '  float rayAng = atan(rayVec.x, -rayVec.y);',
-    '  float rayStreaks = 0.42 + 0.58 * pow(0.5 + 0.5 * sin(rayAng * 14.0 + uTime * 0.16 + vnoise(vec2(rayAng * 5.0, uTime * 0.12)) * 3.2), 1.6);',
-    '  rayStreaks *= 0.55 + 0.45 * cos(rayAng * 26.0 - uTime * 0.22);',
-    '  float coneTightness = portrait ? 3.8 : 2.6;',
-    '  float downwardCone = smoothstep(0.32, -0.14, rayVec.y) * exp(-rayAng * rayAng * coneTightness);',
-    '  float godRays = downwardCone * rayStreaks * exp(-rayDist * 1.05) * uRiftOpen;',
+    '  // Central Sword-Rift Axis (runs vertically through the Colossal Great Sword from top to bottom!)',
+    '  float axisX = uCam.x * 0.06;',
+    '  float dx = warpP.x - axisX;',
+    '  float vSpan = portrait ? 0.82 : 0.46;',
     '',
-    '  // High-contrast dark thundercloud billows & sub-cloud lightning',
-    '  vec2 stormUv = (skyP + cleaveOffset * 0.5) * vec2(1.45, 2.25) + vec2(uTime * 0.024, -uTime * 0.01);',
-    '  float stormFbm = fbm4(stormUv);',
-    '  float thunderGlow = uThunder * exp(-length(skyP - uThunderOrigin) * 2.3) * (0.35 + 0.95 * stormFbm);',
+    '  // Turbulent spirit-mist fields at two depths',
+    '  float mistNear = fbm4(warpP * vec2(2.1, 2.8) + vec2(uTime * 0.045, -uTime * 0.03));',
+    '  float mistDeep = fbm4(warpP * vec2(3.6, 4.4) - vec2(uTime * 0.032, uTime * 0.05));',
+    '  float cloudTex = mistNear * 0.65 + mistDeep * 0.35;',
     '',
-    '  vec3 jadeLight = vec3(0.70, 0.92, 0.90);',
-    '  vec3 coldMoon  = vec3(0.24, 0.46, 0.55);',
-    '  vec3 cinnabar  = vec3(0.86, 0.30, 0.22);',
+    '  // 1. Vertical Heaven-Splitting Light Fissure strictly hugging the Sword Spine',
+    '  float jagged = (vnoise(vec2(warpP.y * 8.5, uTime * 0.25)) - 0.5) * 0.026',
+    '               + (vnoise(vec2(warpP.y * 21.0, 5.2)) - 0.5) * 0.010;',
+    '  float riftDist = abs(dx + jagged);',
+    '  float vertMask = smoothstep(vSpan + 0.12, vSpan * 0.15, abs(warpP.y)) * uRiftOpen;',
     '',
-    '  vec3 col = skyDark;',
-    '  // Dark storm-cloud depth pockets in upper sky',
-    '  col += coldMoon * (pow(stormFbm, 1.7) * 0.075 * smoothstep(-0.2, 0.65, skyP.y)) * uRiftOpen;',
-    '  col += mix(coldMoon, jadeLight, 0.52) * godRays * 0.36;',
-    '  col += mix(coldMoon, jadeLight, 0.72) * riftAura * 0.34;',
-    '  col += cinnabar * riftAura * 0.05 * (0.6 + 0.4 * sin(uTime * 1.4));',
-    '  col += vec3(0.95, 1.00, 0.99) * riftCore * 1.22;',
-    '  col += vec3(0.76, 0.93, 0.96) * thunderGlow * 0.88;',
+    '  // Tight exponential falloff so light ONLY radiates from the rift & sword body!',
+    '  float spineLaser = exp(-riftDist * 68.0) * vertMask;',
+    '  float bladeHalo  = exp(-riftDist * 11.5) * vertMask * (0.62 + 0.55 * cloudTex);',
+    '  float chamberFog = exp(-riftDist * 3.8) * exp(-abs(warpP.y) * (portrait ? 1.35 : 1.95)) * (0.40 + 0.85 * pow(cloudTex, 1.6)) * uRiftOpen;',
     '',
-    '  // 2. Colossal Cloud-Veiled Dragon Silhouette inside Upper Thunderclouds (云中苍龙剪影)',
-    '  float dVeil = 0.0;',
-    '  float dSil = dragonMask(skyP - uCam * 0.02, uTime, portrait, dVeil);',
-    '  if (dSil > 0.001) {',
-    '    float cloudCover = smoothstep(0.30, 0.74, fbm4(stormUv * 1.6 + vec2(3.1, 1.7)));',
-    '    float visibleDragon = dSil * mix(0.22, 0.92, dVeil) * (1.0 - cloudCover * 0.65) * uRiftOpen;',
-    '    col = mix(col, vec3(0.003, 0.006, 0.011), visibleDragon * 0.90);',
-    '    col += jadeLight * visibleDragon * (0.045 + uThunder * 0.28) * dVeil;',
-    '  }',
+    '  col += deepTeal * chamberFog * 0.52;',
+    '  col += jadeMist * bladeHalo * (0.38 + 0.28 * uResonance);',
+    '  col += jadeCore * spineLaser * (0.68 + 0.45 * uResonance);',
     '',
-    '  // Dramatic Act II ascent from deep storm mist (0.55s -> 2.45s)',
-    '  float riseDrop = (1.0 - uPeakRise) * 0.36;',
+    '  // Focused diagonal Tyndall rays emerging ONLY from the central sword guard / rift core',
+    '  vec2 guardOrigin = vec2(axisX, (portrait ? 0.14 : 0.11) + uCam.y * 0.04);',
+    '  vec2 rv = warpP - guardOrigin;',
+    '  float rLen = length(rv) + 0.001;',
+    '  float rAng = atan(rv.x, rv.y);',
+    '  float spokes = pow(0.5 + 0.5 * sin(rAng * 10.0 + uTime * 0.15 + mistNear * 2.2), 3.0);',
+    '  float rayMask = exp(-rLen * (portrait ? 2.45 : 2.75)) * spokes * uArrayOpen;',
+    '  col += mix(jadeMist, jadeCore, 0.42) * rayMask * 0.17;',
     '',
-    '  // 3. Far-Plane Mist & Distant Jagged Mountain Range (远景群峰)',
-    '  vec2 farP = p - uCam * 0.075;',
-    '  float farBase = (portrait ? -0.19 : -0.16) - riseDrop * 0.55;',
-    '  float farArch = exp(-pow((farP.x + 0.22) * 1.6, 2.0)) * 0.20 + exp(-pow((farP.x - 0.36) * 2.0, 2.0)) * 0.23;',
-    '  float farH = farBase + (0.05 + farArch) * (0.48 + 0.85 * ridgeProfile(farP.x * 2.5, 1.7));',
-    '  if (farP.y < farH) {',
-    '    float farDepth = clamp((farH - farP.y) * 5.2, 0.0, 1.0);',
-    '    vec3 farRock = mix(vec3(0.022, 0.042, 0.058), vec3(0.007, 0.014, 0.022), farDepth);',
-    '    farRock += jadeLight * exp(-(farH - farP.y) * 50.0) * 0.08 * uRiftOpen;',
-    '    col = mix(col, farRock, 0.90 * uPeakRise);',
-    '  }',
+    '  // 2. Center Great-Seal & Vermilion Sword-Heart Radiance',
+    '  vec2 heartPos = vec2(axisX, (portrait ? 0.10 : 0.08) + uCam.y * 0.05);',
+    '  float dHeart = length(warpP - heartPos);',
+    '  col += cinnabar * exp(-dHeart * 7.2) * (0.20 + 0.22 * uResonance) * uArrayOpen;',
     '',
-    '  // Mid-Far Churning Sea of Clouds Stratum A',
-    '  vec2 cloudUvA = (p - uCam * 0.10 + cleaveOffset * 0.7) * vec2(1.8, 3.4) + vec2(-uTime * 0.045, 0.0);',
-    '  float cNoiseA = fbm4(cloudUvA);',
-    '  float cBandA = exp(-pow((p.y - (portrait ? -0.17 : -0.16) + cNoiseA * 0.18) * 3.8, 2.0));',
-    '  float cloudA = smoothstep(0.32, 0.78, cNoiseA) * cBandA * uPeakRise;',
-    '  vec3 cloudColA = mix(vec3(0.016, 0.030, 0.045), vec3(0.28, 0.48, 0.55), pow(cNoiseA, 1.9) * (0.40 + 0.60 * uRiftOpen));',
-    '  col = mix(col, cloudColA, cloudA * 0.76);',
+    '  // Elliptical glow along the Colossal Center 3D Armillary Seal plane',
+    '  vec2 midRingP = (warpP - vec2(axisX, uCam.y * 0.05)) * vec2(portrait ? 1.18 : 0.74, 3.0);',
+    '  float midRingDist = abs(length(midRingP) - 0.36);',
+    '  float midPlaneGlow = exp(-midRingDist * 11.0) * (0.50 + 0.65 * cloudTex) * uArrayOpen;',
+    '  col += jadeMist * midPlaneGlow * 0.26;',
     '',
-    '  // 4. Mid-Plane Sheer Vertical Floating Immortal Pillars (悬空千仞奇峰 — spacious asymmetric arena)',
-    '  vec2 midP = p - uCam * 0.145 + vec2(0.0, riseDrop);',
-    '  float levA = sin(uTime * 0.55) * 0.009;',
-    '  float levB = cos(uTime * 0.48 + 1.4) * 0.010;',
+    '  // 3. Lower Half: Sword-Lit Abyssal Cloud Basin & Ground Reflection Seal Pool (strictly lit from the plunging blade!)',
+    '  float poolY = portrait ? -0.52 : -0.34;',
+    '  vec2 poolCenter = vec2(axisX, poolY + uCam.y * 0.08);',
+    '  vec2 poolRel = (warpP - poolCenter) * vec2(portrait ? 1.45 : 1.05, 3.8);',
+    '  float poolR = length(poolRel);',
+    '  float poolRipples = 0.52 + 0.48 * sin(poolR * 28.0 - uTime * 2.2 + mistNear * 3.8);',
+    '  float poolGlow = exp(-poolR * 3.1) * (0.50 + 0.50 * poolRipples) * uArrayOpen;',
     '',
-    '  vec2 posL  = portrait ? vec2(-0.39,  0.11 + levA) : vec2(-0.63,  0.05 + levA);',
-    '  vec2 posR  = portrait ? vec2( 0.39, -0.07 + levB) : vec2( 0.61, -0.04 + levB);',
-    '  vec2 posML = portrait ? vec2(-0.22,  0.25 - levB * 0.7) : vec2(-0.36,  0.18 - levB * 0.7);',
-    '  vec2 posMR = portrait ? vec2( 0.24,  0.21 + levA * 0.7) : vec2( 0.37,  0.15 + levA * 0.7);',
+    '  vec2 lowMistUv = vec2(warpP.x * 2.4 + uTime * 0.06, warpP.y * 4.2 - uTime * 0.03);',
+    '  float lowMist = fbm4(lowMistUv) * 0.65 + fbm4(lowMistUv * 2.1 - vec2(uTime * 0.08, 0.0)) * 0.35;',
+    '  float lowZone = smoothstep(0.06, portrait ? -0.76 : -0.45, warpP.y) * smoothstep(portrait ? -1.12 : -0.62, poolY, warpP.y);',
+    '  float swordBottomLight = exp(-abs(dx) * (portrait ? 2.55 : 1.95));',
+    '  vec3 abyssMistCol = mix(vec3(0.010, 0.028, 0.040), vec3(0.22, 0.54, 0.60), pow(lowMist, 1.6) * swordBottomLight);',
+    '  col += abyssMistCol * lowZone * swordBottomLight * (0.45 + 0.75 * lowMist) * uRiftOpen;',
+    '  col += mix(jadeMist, jadeCore, 0.52) * poolGlow * (0.30 + 0.24 * uResonance);',
     '',
-    '  float litL = 0.0, mfL = 0.0, litR = 0.0, mfR = 0.0, litML = 0.0, mfML = 0.0, litMR = 0.0, mfMR = 0.0;',
-    '  float mL  = floatingPillar(midP, posL,  portrait ? 0.082 : 0.125, portrait ? 0.23 : 0.28, portrait ? 0.21 : 0.25, 3.1,  litL,  mfL);',
-    '  float mR  = floatingPillar(midP, posR,  portrait ? 0.076 : 0.115, portrait ? 0.19 : 0.24, portrait ? 0.18 : 0.22, 8.7,  litR,  mfR);',
-    '  float mML = floatingPillar(midP, posML, portrait ? 0.030 : 0.042, 0.085, 0.095, 15.4, litML, mfML);',
-    '  float mMR = floatingPillar(midP, posMR, portrait ? 0.025 : 0.036, 0.072, 0.082, 23.9, litMR, mfMR);',
+    '  // Interactive Flying Sword-Qi illumination & Click Shockwave Glint',
+    '  col += mix(jadeMist, jadeCore, 0.6) * swWake * 0.24;',
+    '  col += jadeCore * shockRing * 0.34;',
     '',
-    '  // Render distant smaller floating monoliths first (half-shrouded in upper mist)',
-    '  float subMask = clamp(mML + mMR, 0.0, 1.0) * uPeakRise;',
-    '  if (subMask > 0.001) {',
-    '    float subLit = litML * mML + litMR * mMR;',
-    '    float subMist = (mfML * mML + mfMR * mMR) / max(mML + mMR, 0.001);',
-    '    vec3 subCol = vec3(0.012, 0.024, 0.035) + mix(coldMoon, jadeLight, 0.5) * subLit * 0.22 * uRiftOpen;',
-    '    col = mix(col, subCol, subMask * (0.45 + 0.40 * subMist));',
-    '  }',
-    '',
-    '  // Render main flanking sheer granite pillars',
-    '  float mainPillarMask = clamp(mL + mR, 0.0, 1.0) * uPeakRise;',
-    '  if (mainPillarMask > 0.001) {',
-    '    float gran = rockTexture(midP);',
-    '    float pLit = litL * mL + litR * mR;',
-    '    float pMist = (mfL * mL + mfR * mR) / max(mL + mR, 0.001);',
-    '    vec3 rockDark = mix(vec3(0.004, 0.008, 0.014), vec3(0.018, 0.034, 0.048), gran * 0.75);',
-    '    rockDark += mix(coldMoon, jadeLight, 0.68) * pLit * (0.16 + 0.26 * gran) * (0.35 + 0.65 * uRiftOpen + uThunder * 0.45);',
-    '    col = mix(col, rockDark, mainPillarMask * (0.52 + 0.48 * pMist));',
-    '  }',
-    '',
-    '  // 5. Main Billowing Foreground Sea of Clouds (主云海翻涌 + 剑气破云)',
-    '  vec2 seaP = p - uCam * 0.21 + cleaveOffset * 1.25;',
-    '  vec2 seaUv1 = seaP * vec2(2.0, 4.0) + vec2(uTime * 0.072, -uTime * 0.018);',
-    '  vec2 seaUv2 = seaP * vec2(3.7, 6.2) - vec2(uTime * 0.050, uTime * 0.024);',
-    '  float seaFbm = fbm4(seaUv1) * 0.68 + fbm4(seaUv2) * 0.32;',
-    '  float seaHorizon = portrait ? -0.24 : -0.22;',
-    '  float seaHeightMask = smoothstep(seaHorizon + 0.22, seaHorizon - 0.36, seaP.y + (seaFbm - 0.5) * 0.24);',
-    '  float cloudDensity = clamp(seaFbm * 1.24 - 0.22 - swordCleaving * 0.58, 0.0, 1.0) * seaHeightMask * uPeakRise;',
-    '',
-    '  float centerLit = exp(-seaP.x * seaP.x * (portrait ? 2.4 : 1.45));',
-    '  float crest = smoothstep(0.38, 0.85, seaFbm);',
-    '  vec3 seaShadow = vec3(0.007, 0.013, 0.021);',
-    '  vec3 seaLit = mix(vec3(0.11, 0.22, 0.30), vec3(0.56, 0.78, 0.82), crest * centerLit);',
-    '  vec3 seaCol = mix(seaShadow, seaLit, crest * (0.32 + 0.68 * uRiftOpen + uThunder * 0.35));',
-    '  col = mix(col, seaCol, cloudDensity * 0.92);',
-    '',
-    '  // 6. Extreme Foreground Framing Cliff Crags (continuous diagonal plunge into abyss — zero vertical cutoff!)',
-    '  vec2 fgP = p - uCam * 0.29 + vec2(0.0, riseDrop * 1.25);',
-    '  float botAbyss = portrait ? -1.28 : -0.68;',
-    '  float slopeL = clamp(((portrait ? -0.02 : -0.14) - fgP.x) / (portrait ? 0.50 : 0.80), 0.0, 1.0);',
-    '  float slopeR = clamp((fgP.x - (portrait ?  0.02 :  0.14)) / (portrait ? 0.50 : 0.80), 0.0, 1.0);',
-    '  float cragL = ridgeProfile(fgP.x * 3.8 - fgP.y * 0.55, 31.4);',
-    '  float cragR = ridgeProfile(fgP.x * 3.9 + fgP.y * 0.55, 44.2);',
-    '  float fgTopL = mix(botAbyss, portrait ? -0.24 : -0.05, pow(slopeL, 0.82)) + pow(slopeL, 0.55) * 0.16 * cragL;',
-    '  float fgTopR = mix(botAbyss, portrait ? -0.28 : -0.08, pow(slopeR, 0.82)) + pow(slopeR, 0.55) * 0.15 * cragR;',
-    '  float dFg = max(fgTopL - fgP.y, fgTopR - fgP.y);',
-    '  if (dFg > 0.0) {',
-    '    float fgRim = exp(-dFg * 68.0) * 0.18 * uRiftOpen;',
-    '    float fgGran = rockTexture(fgP * 1.4);',
-    '    vec3 fgCol = vec3(0.003, 0.005, 0.009) + coldMoon * fgRim * (0.5 + 0.8 * fgGran);',
-    '    col = mix(col, fgCol, smoothstep(0.0, 0.006, dFg) * uPeakRise);',
-    '  }',
-    '',
-    '  // Central Celestial Sword-Seal Atmospheric Halo & Shockwave Glint',
-    '  vec2 sealCenter = vec2(uCam.x * 0.11, (portrait ? 0.02 : 0.01) + uCam.y * 0.11);',
-    '  float dSeal = length(p - sealCenter);',
-    '  col += mix(jadeLight, cinnabar, 0.30) * exp(-dSeal * 5.4) * 0.15 * uSealAwake;',
-    '  col += jadeLight * shockGlow * 0.30;',
-    '  col += jadeLight * swordCleaving * 0.20;',
-    '',
-    '  // ACES Filmic Grade + Gamma + 35mm Cinema Grain',
-    '  col = aces(col * 1.34);',
+    '  // ACES Filmic Tone Mapping + Gamma + Fine 35mm Cinema Grain',
+    '  col = aces(col * 1.30);',
     '  col = pow(max(col, 0.0), vec3(1.0 / 2.2));',
-    '  float grain = (hash12(gl_FragCoord.xy + fract(uTime * 0.77) * 431.9) - 0.5) * 0.020;',
+    '  float grain = (hash12(gl_FragCoord.xy + fract(uTime * 0.73) * 419.3) - 0.5) * 0.019;',
     '  col = clamp(col + grain, 0.0, 1.0);',
     '',
     '  gl_FragColor = vec4(col, 1.0);',
@@ -511,110 +654,119 @@
     return s;
   }
 
-  function initWebGL() {
+  function initGL() {
     var opts = { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance' };
     gl = glCanvas.getContext('webgl', opts) || glCanvas.getContext('experimental-webgl', opts);
     if (!gl) return false;
-
-    var vs = compileShader(gl.VERTEX_SHADER, WORLD_VERT);
-    var fs = compileShader(gl.FRAGMENT_SHADER, WORLD_FRAG);
+    var vs = compileShader(gl.VERTEX_SHADER, RIFT_VERT);
+    var fs = compileShader(gl.FRAGMENT_SHADER, RIFT_FRAG);
     if (!vs || !fs) return false;
-
-    worldProg = gl.createProgram();
-    gl.attachShader(worldProg, vs);
-    gl.attachShader(worldProg, fs);
-    gl.linkProgram(worldProg);
-    if (!gl.getProgramParameter(worldProg, gl.LINK_STATUS)) return false;
+    riftProg = gl.createProgram();
+    gl.attachShader(riftProg, vs);
+    gl.attachShader(riftProg, fs);
+    gl.linkProgram(riftProg);
+    if (!gl.getProgramParameter(riftProg, gl.LINK_STATUS)) return false;
 
     quadBuf = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
 
-    uWorld = {
-      aPos: gl.getAttribLocation(worldProg, 'aPos'),
-      uRes: gl.getUniformLocation(worldProg, 'uRes'),
-      uTime: gl.getUniformLocation(worldProg, 'uTime'),
-      uRiftOpen: gl.getUniformLocation(worldProg, 'uRiftOpen'),
-      uPeakRise: gl.getUniformLocation(worldProg, 'uPeakRise'),
-      uSealAwake: gl.getUniformLocation(worldProg, 'uSealAwake'),
-      uCam: gl.getUniformLocation(worldProg, 'uCam'),
-      uSwordPos: gl.getUniformLocation(worldProg, 'uSwordPos'),
-      uSwordEnergy: gl.getUniformLocation(worldProg, 'uSwordEnergy'),
-      uThunder: gl.getUniformLocation(worldProg, 'uThunder'),
-      uThunderOrigin: gl.getUniformLocation(worldProg, 'uThunderOrigin'),
-      uStrikes: gl.getUniformLocation(worldProg, 'uStrikes[0]')
+    uRift = {
+      aPos: gl.getAttribLocation(riftProg, 'aPos'),
+      uRes: gl.getUniformLocation(riftProg, 'uRes'),
+      uTime: gl.getUniformLocation(riftProg, 'uTime'),
+      uRiftOpen: gl.getUniformLocation(riftProg, 'uRiftOpen'),
+      uArrayOpen: gl.getUniformLocation(riftProg, 'uArrayOpen'),
+      uResonance: gl.getUniformLocation(riftProg, 'uResonance'),
+      uCam: gl.getUniformLocation(riftProg, 'uCam'),
+      uSwordLead: gl.getUniformLocation(riftProg, 'uSwordLead'),
+      uSwordEnergy: gl.getUniformLocation(riftProg, 'uSwordEnergy'),
+      uStrikes: gl.getUniformLocation(riftProg, 'uStrikes[0]')
     };
     return true;
   }
 
-  glReady = initWebGL();
+  glReady = initGL();
 
   // ---------------------------------------------------------------------------
-  // Stage 2: High-DPR Precision Vector & Sword-Qi Choreography (#fx-canvas)
-  //   - Act I Opening Heaven-Splitting Sword Slash
-  //   - Act III 9 Incoming Valley Sword-Qi Convergence Arcs
-  //   - Central 3D Perspective Celestial Armillary Seal & Sword-Light Monolith
-  //   - 5 Interactive Flying Sword-Qi Pursuit Blades (御剑流光)
-  //   - Click/Tap Heaven-Cleaving Lightning Bolts & 3D Array Shockwaves
+  // Stage 2: High-DPR Monumental Architecture (#seal-canvas)
+  //   - Razor-Faceted 3D Planar Obsidian Monolith Pillars (crisp rock planes & rim light, zero blur!)
+  //   - Colossal 76vh Faceted Great-Sword Monolith (擎天巨剑 — 3D bevel shading, fuller spine, ancient guard)
+  //   - Colossal Screen-Spanning Triple 3D Bagua Armillary Seal Rings (1020px desktop / 346px mobile!)
+  //   - Lower Abyssal Ground-Projection Seal Array (anchors lower half on mobile & desktop!)
+  //   - 12 Opening Convergence Sword-Qi Arcs + 5 Interactive Flying Sword-Qi Pursuit Blades
   // ---------------------------------------------------------------------------
 
-  // 9 Ceremonial Opening Convergence Sword-Qi Blades (Act III: 1.05s -> 2.45s)
-  var introSwords = [];
-  for (var k = 0; k < 9; k++) {
-    var ang = (k / 9) * Math.PI * 2 + 0.35;
-    introSwords.push({
-      startAng: ang,
-      dist: 0.56 + (k % 3) * 0.16,
-      ctrlSign: (k % 2 === 0 ? 1 : -1) * (0.24 + (k % 3) * 0.08),
-      delay: 1.02 + k * 0.085,
-      dur: 0.78 + (k % 2) * 0.14
+  // 4 Non-Overlapping Chiseled Planar Obsidian Monoliths (2 grounded foreground pillars + 2 suspended crystal shards)
+  var MONOLITH_DEFS = [
+    // [normX_desktop, normX_mobile, baseNormY, widthFactor, heightFactor, parallaxDepth, tiltDeg, spireBias]
+    [-0.41, -0.43, 1.08, 0.088, 0.46, 0.24,  4.8, 0.32],
+    [ 0.41,  0.43, 1.08, 0.088, 0.44, 0.24, -4.8, 0.68],
+    [-0.36, -0.41, 0.34, 0.032, 0.18, 0.11,  8.5, 0.38],
+    [ 0.36,  0.41, 0.37, 0.030, 0.17, 0.11, -8.0, 0.62]
+  ];
+
+  // 8 Authentic Bagua Trigrams [topLine, midLine, botLine] (1 = solid Yang, 0 = broken Yin)
+  var BAGUA = [
+    [1, 1, 1], [0, 1, 1], [1, 0, 1], [0, 0, 1],
+    [1, 1, 0], [0, 1, 0], [1, 0, 0], [0, 0, 0]
+  ];
+
+  // 12 Ceremonial Opening Sword-Qi Convergence Arcs (0.55s -> 1.85s)
+  var introArcs = [];
+  for (var ia = 0; ia < 12; ia++) {
+    var iAng = (ia / 12) * Math.PI * 2 + 0.26;
+    introArcs.push({
+      ang: iAng,
+      dist: 0.58 + (ia % 3) * 0.15,
+      curve: (ia % 2 === 0 ? 1 : -1) * (0.26 + (ia % 3) * 0.07),
+      delay: 0.52 + ia * 0.068,
+      dur: 0.72 + (ia % 2) * 0.12
     });
   }
 
-  // 5 Agile Interactive Flying Sword-Qi Blades (御剑游龙剑阵)
+  // 5 Agile Interactive Flying Sword-Qi Pursuit Blades
   var SWORD_COUNT = 5;
   var TRAIL_LEN = 26;
   var flyingSwords = [];
-  for (var f = 0; f < SWORD_COUNT; f++) {
-    var pts = [];
-    for (var t = 0; t < TRAIL_LEN; t++) {
-      pts.push({ x: vw * 0.5, y: vh * 0.48 });
+  for (var fs = 0; fs < SWORD_COUNT; fs++) {
+    var tPts = [];
+    for (var tp = 0; tp < TRAIL_LEN; tp++) {
+      tPts.push({ x: vw * 0.5, y: vh * 0.5 });
     }
     flyingSwords.push({
       x: vw * 0.5,
-      y: vh * 0.48,
+      y: vh * 0.5,
       vx: 0,
       vy: 0,
-      orbitPhase: (f / SWORD_COUNT) * Math.PI * 2,
-      stiffness: 19.5 - f * 2.1,
-      damping: 0.85 - f * 0.012,
-      orbitRadius: 22 + f * 12,
-      width: (f === 0 ? 4.2 : (3.1 - f * 0.28)),
-      isCrimson: f === 1,
-      trail: pts
+      phase: (fs / SWORD_COUNT) * Math.PI * 2,
+      stiff: 19.5 - fs * 2.0,
+      damp: 0.85 - fs * 0.012,
+      orbitR: 26 + fs * 14,
+      width: fs === 0 ? 4.4 : (3.2 - fs * 0.28),
+      crimson: fs === 1,
+      trail: tPts
     });
   }
 
-  // 22 Sparse Ascending Spirit-Qi Wisps rising gently from cloud valleys toward the Rift
-  var wisps = [];
-  for (var wi = 0; wi < 22; wi++) {
-    wisps.push({
-      nx: (rand() - 0.5) * 1.4,
-      ny: (rand() - 0.5) * 1.2,
-      speed: 0.035 + rand() * 0.055,
-      len: 14 + rand() * 26,
-      alpha: 0.14 + rand() * 0.26,
+  // 26 Sparse Ascending Spirit-Embers rising from the Lower Abyssal Seal Pool
+  var embers = [];
+  for (var ei = 0; ei < 26; ei++) {
+    embers.push({
+      nx: (rand() - 0.5) * 1.1,
+      ny: (rand() - 0.5) * 1.4,
+      spd: 0.04 + rand() * 0.065,
+      len: 12 + rand() * 24,
+      alpha: 0.16 + rand() * 0.32,
+      crimson: ei % 6 === 0,
       phase: rand() * Math.PI * 2
     });
   }
 
-  function spawnLightningStrike(clientX, clientY, strength) {
-    var ndcX = (clientX / vw) * 2.0 - 1.0;
-    var ndcY = 1.0 - (clientY / vh) * 2.0;
-    var aspX = ((clientX - vw * 0.5) / minDim);
-    var aspY = ((vh * 0.5 - clientY) / minDim);
+  function triggerStrike(clientX, clientY, strength) {
+    var aspX = (clientX - vw * 0.5) / minDim;
+    var aspY = (vh * 0.5 - clientY) / minDim;
 
-    // Register cloud-cleaving shockwave for WebGL shader
     var idx = strikeCursor * 4;
     strikeCursor = (strikeCursor + 1) % MAX_STRIKES;
     strikeUniforms[idx] = aspX;
@@ -622,86 +774,56 @@
     strikeUniforms[idx + 2] = 0.001;
     strikeUniforms[idx + 3] = strength;
 
-    thunderFlash = Math.min(1.35, thunderFlash + 0.95 * strength);
-    thunderPos.x = aspX;
-    thunderPos.y = Math.max(aspY, 0.22);
-    sealSpinBoost = Math.min(2.6, sealSpinBoost + 1.45);
+    swordResonance = Math.min(1.4, swordResonance + 0.95 * strength);
+    spinBoost = Math.min(2.8, spinBoost + 1.5);
 
-    // Build jagged midpoint-displaced spirit-lightning bolt from upper clouds to click point
-    var topX = clientX + (rand() - 0.5) * minDim * 0.16;
-    var topY = -20;
-    var mainPts = [{ x: topX, y: topY }, { x: clientX, y: clientY }];
-    var sway = minDim * 0.09;
-    for (var gen = 0; gen < 5; gen++) {
-      var next = [mainPts[0]];
-      for (var s = 0; s < mainPts.length - 1; s++) {
-        var a = mainPts[s], b = mainPts[s + 1];
-        var mx = (a.x + b.x) * 0.5 + (rand() - 0.5) * sway;
-        var my = (a.y + b.y) * 0.5 + (rand() - 0.5) * sway * 0.25;
-        next.push({ x: mx, y: my }, b);
+    // Midpoint-displaced forked jade spirit-lightning bolt
+    var topX = clientX + (rand() - 0.5) * minDim * 0.14;
+    var pts = [{ x: topX, y: -20 }, { x: clientX, y: clientY }];
+    var sway = minDim * 0.085;
+    for (var g = 0; g < 5; g++) {
+      var nxt = [pts[0]];
+      for (var s = 0; s < pts.length - 1; s++) {
+        var a = pts[s], b = pts[s + 1];
+        nxt.push({
+          x: (a.x + b.x) * 0.5 + (rand() - 0.5) * sway,
+          y: (a.y + b.y) * 0.5 + (rand() - 0.5) * sway * 0.22
+        }, b);
       }
-      mainPts = next;
+      pts = nxt;
       sway *= 0.52;
     }
 
-    // Add 2 forked secondary branches
-    var branches = [];
-    for (var br = 0; br < 2; br++) {
-      var pick = 6 + Math.floor(rand() * (mainPts.length - 14));
-      var root = mainPts[Math.max(1, Math.min(mainPts.length - 2, pick))];
-      var bEnd = {
-        x: root.x + (rand() < 0.5 ? -1 : 1) * (40 + rand() * 95),
-        y: root.y + 55 + rand() * 110
+    var forks = [];
+    for (var fk = 0; fk < 2; fk++) {
+      var pick = 5 + Math.floor(rand() * (pts.length - 12));
+      var root = pts[Math.max(1, Math.min(pts.length - 2, pick))];
+      var end = {
+        x: root.x + (rand() < 0.5 ? -1 : 1) * (45 + rand() * 90),
+        y: root.y + 55 + rand() * 105
       };
-      var bMid = {
-        x: (root.x + bEnd.x) * 0.5 + (rand() - 0.5) * 24,
-        y: (root.y + bEnd.y) * 0.5
-      };
-      branches.push([root, bMid, bEnd]);
+      forks.push([root, { x: (root.x + end.x) * 0.5 + (rand() - 0.5) * 22, y: (root.y + end.y) * 0.5 }, end]);
     }
 
-    bolts.push({
-      pts: mainPts,
-      branches: branches,
-      targetX: clientX,
-      targetY: clientY,
-      age: 0,
-      life: 0.48
-    });
+    bolts.push({ pts: pts, forks: forks, tx: clientX, ty: clientY, age: 0, life: 0.48 });
+    shockRings.push({ x: clientX, y: clientY, age: 0, life: 1.3, maxR: minDim * (0.30 + 0.10 * strength) });
 
-    // Spawn foreshortened 3D perspective Array Shock-Ring on cloud plane
-    shockRings.push({
-      x: clientX,
-      y: clientY,
-      age: 0,
-      life: 1.35,
-      maxR: minDim * (0.28 + 0.10 * strength)
-    });
-
-    // Propel flying swords outward/through the strike with dramatic momentum
     for (var f = 0; f < SWORD_COUNT; f++) {
       var sw = flyingSwords[f];
-      var ang = (f / SWORD_COUNT) * Math.PI * 2 + rand() * 0.5;
-      sw.vx += Math.cos(ang) * minDim * 0.75;
-      sw.vy += Math.sin(ang) * minDim * 0.45;
+      var a2 = (f / SWORD_COUNT) * Math.PI * 2 + rand() * 0.4;
+      sw.vx += Math.cos(a2) * minDim * 0.72;
+      sw.vy += Math.sin(a2) * minDim * 0.44;
     }
-
-    // Keep unused warning quiet
-    void ndcX;
-    void ndcY;
   }
 
-  // ---------------------------------------------------------------------------
-  // Resize & DPR Handling
-  // ---------------------------------------------------------------------------
-  function resizeAll() {
+  function resizeStage() {
     vw = Math.max(window.innerWidth || 1, 1);
     vh = Math.max(window.innerHeight || 1, 1);
     minDim = Math.min(vw, vh);
 
     var rawDpr = window.devicePixelRatio || 1;
     var budget = Math.sqrt(1950000 / (vw * vh));
-    maxGlScale = Math.min(rawDpr, 1.45, Math.max(0.72, budget));
+    maxGlScale = Math.min(rawDpr, 1.4, Math.max(0.72, budget));
     if (glScale > maxGlScale || reducedMotion) {
       glScale = maxGlScale;
     }
@@ -713,20 +835,19 @@
       glCanvas.style.display = 'none';
     }
 
-    fxDpr = Math.min(rawDpr, 2.0);
-    fxCanvas.width = Math.max(1, Math.round(vw * fxDpr));
-    fxCanvas.height = Math.max(1, Math.round(vh * fxDpr));
+    dpr = Math.min(rawDpr, 2.0);
+    sealCanvas.width = Math.max(1, Math.round(vw * dpr));
+    sealCanvas.height = Math.max(1, Math.round(vh * dpr));
   }
 
-  resizeAll();
+  resizeStage();
 
   // ---------------------------------------------------------------------------
-  // Pointer & Touch Events
+  // Pointer & Touch Listeners
   // ---------------------------------------------------------------------------
-  function onPointer(clientX, clientY, isDown) {
+  function handlePointer(clientX, clientY, isDown) {
     if (reducedMotion) return;
-    var prevX = input.x;
-    var prevY = input.y;
+    var px = input.x, py = input.y;
     input.x = clientX;
     input.y = clientY;
     input.ndcX = (clientX / vw) * 2.0 - 1.0;
@@ -743,416 +864,828 @@
           flyingSwords[f].trail[t].y = clientY;
         }
       }
-      prevX = clientX;
-      prevY = clientY;
+      px = clientX;
+      py = clientY;
     }
 
-    var moveDist = Math.hypot(clientX - prevX, clientY - prevY);
-    input.speed = Math.min(2.0, input.speed + (moveDist / Math.max(minDim, 1)) * 7.5);
-    input.energy = Math.min(1.0, input.energy + 0.18 + (moveDist / Math.max(minDim, 1)) * 3.5);
+    var dist = Math.hypot(clientX - px, clientY - py);
+    input.speed = Math.min(2.2, input.speed + (dist / Math.max(minDim, 1)) * 7.5);
+    input.energy = Math.min(1.0, input.energy + 0.20 + (dist / Math.max(minDim, 1)) * 3.8);
     input.active = true;
     input.lastMoveSec = performance.now() * 0.001;
 
     if (isDown) {
       input.down = true;
       input.energy = 1.0;
-      spawnLightningStrike(clientX, clientY, 1.0);
+      triggerStrike(clientX, clientY, 1.0);
     }
   }
 
-  window.addEventListener('pointerdown', function (e) {
-    onPointer(e.clientX, e.clientY, true);
-  }, { passive: true });
-
-  window.addEventListener('pointermove', function (e) {
-    onPointer(e.clientX, e.clientY, false);
-  }, { passive: true });
-
-  window.addEventListener('pointerup', function () {
-    input.down = false;
-  }, { passive: true });
-
-  window.addEventListener('pointercancel', function () {
-    input.down = false;
-  }, { passive: true });
-
+  window.addEventListener('pointerdown', function (e) { handlePointer(e.clientX, e.clientY, true); }, { passive: true });
+  window.addEventListener('pointermove', function (e) { handlePointer(e.clientX, e.clientY, false); }, { passive: true });
+  window.addEventListener('pointerup', function () { input.down = false; }, { passive: true });
+  window.addEventListener('pointercancel', function () { input.down = false; }, { passive: true });
   window.addEventListener('touchstart', function (e) {
-    if (e.touches && e.touches.length > 0) {
-      onPointer(e.touches[0].clientX, e.touches[0].clientY, true);
-    }
+    if (e.touches && e.touches.length > 0) handlePointer(e.touches[0].clientX, e.touches[0].clientY, true);
   }, { passive: true });
-
   window.addEventListener('touchmove', function (e) {
-    if (e.touches && e.touches.length > 0) {
-      onPointer(e.touches[0].clientX, e.touches[0].clientY, false);
-    }
+    if (e.touches && e.touches.length > 0) handlePointer(e.touches[0].clientX, e.touches[0].clientY, false);
   }, { passive: true });
-
-  window.addEventListener('touchend', function () {
-    input.down = false;
-  }, { passive: true });
+  window.addEventListener('touchend', function () { input.down = false; }, { passive: true });
 
   // ---------------------------------------------------------------------------
-  // Tapered Calligraphic Sword-Qi Ribbon Renderer
+  // 1. Draw Chiseled 3D Planar Obsidian Monolith Pillars (Crisp Rock Planes & Rim Light!)
   // ---------------------------------------------------------------------------
-  function drawTaperedRibbon(ctx, pts, maxW, alpha, isCrimson) {
-    if (pts.length < 3 || alpha <= 0.01) return;
-    ctx.save();
-    ctx.globalCompositeOperation = 'lighter';
+  function drawFacetedMonoliths(c, elapsed, riftOpen) {
+    if (riftOpen <= 0.02) return;
+    var portrait = vh > vw;
+    var riseOffset = (1.0 - riftOpen) * vh * 0.16;
 
-    var count = pts.length;
-    for (var i = 0; i < count - 1; i++) {
-      var u = 1.0 - (i / (count - 1));
-      var profile = u > 0.86 ? ((1.0 - u) / 0.14 * 0.82 + 0.18) : Math.pow(u / 0.86, 1.15);
-      var w = maxW * profile;
-      if (w < 0.18) continue;
+    for (var i = 0; i < MONOLITH_DEFS.length; i++) {
+      var m = MONOLITH_DEFS[i];
+      var normX = portrait ? m[1] : m[0];
+      var depth = m[5];
+      var isFloating = i >= 2;
+      var bob = isFloating ? Math.sin(elapsed * 0.7 + i * 1.9) * 9 : 0;
 
-      var segAlpha = alpha * Math.pow(u, 1.05);
-      ctx.beginPath();
-      ctx.moveTo(pts[i].x, pts[i].y);
-      ctx.lineTo(pts[i + 1].x, pts[i + 1].y);
-      ctx.lineCap = 'round';
+      var bx = vw * (0.5 + normX) - input.camX * minDim * depth;
+      var by = vh * m[2] + bob + riseOffset - input.camY * minDim * depth * 0.5;
+      var w = (portrait ? vw * 1.30 : vw * 0.84) * m[3];
+      var h = vh * m[4];
+      var tilt = (m[6] * Math.PI) / 180;
+      var ridgeRatio = m[7];
+      var isLeft = normX < 0;
 
-      // Wide spirit-qi glow wake
-      ctx.lineWidth = w * 3.4;
-      ctx.strokeStyle = isCrimson
-        ? 'rgba(226, 78, 56, ' + (segAlpha * 0.34).toFixed(3) + ')'
-        : 'rgba(126, 224, 218, ' + (segAlpha * 0.38).toFixed(3) + ')';
-      ctx.stroke();
+      c.save();
+      c.translate(bx, by);
+      c.rotate(tilt);
 
-      // Razor incandescent sword-qi core
-      ctx.lineWidth = w;
-      ctx.strokeStyle = u > 0.65
-        ? 'rgba(248, 255, 254, ' + Math.min(1, segAlpha * 0.98).toFixed(3) + ')'
-        : (isCrimson
-            ? 'rgba(250, 162, 138, ' + (segAlpha * 0.88).toFixed(3) + ')'
-            : 'rgba(212, 248, 245, ' + (segAlpha * 0.90).toFixed(3) + ')');
-      ctx.stroke();
+      // Sharp planar rock facets: grounded pillars flare down off-screen; suspended shards taper to a razor crystal point!
+      var apexX = (ridgeRatio - 0.5) * w * 0.52;
+      var apexY = -h;
+      var shL_X = -w * 0.52, shL_Y = -h * (isLeft ? 0.66 : 0.80);
+      var shR_X =  w * 0.52, shR_Y = -h * (isLeft ? 0.80 : 0.66);
+      var baseL_X = isFloating ? 0 : -w * 0.72;
+      var baseR_X = isFloating ? 0 :  w * 0.72;
+      var botY = isFloating ? h * 0.22 : h * 0.14;
+      var ridgeBotX = isFloating ? 0 : (ridgeRatio - 0.5) * w * 0.25;
+
+      var leftFacesSword = !isLeft;
+      var gLeft = c.createLinearGradient(shL_X, apexY, ridgeBotX, botY);
+      if (leftFacesSword) {
+        gLeft.addColorStop(0, 'rgba(64, 128, 136, ' + (0.44 * riftOpen).toFixed(3) + ')');
+        gLeft.addColorStop(0.55, 'rgba(16, 36, 44, ' + (0.86 * riftOpen).toFixed(3) + ')');
+        gLeft.addColorStop(1, 'rgba(2, 4, 8, 0.96)');
+      } else {
+        gLeft.addColorStop(0, 'rgba(7, 13, 20, 0.95)');
+        gLeft.addColorStop(1, 'rgba(2, 3, 7, 0.98)');
+      }
+      c.fillStyle = gLeft;
+      c.beginPath();
+      c.moveTo(apexX, apexY);
+      c.lineTo(ridgeBotX, botY);
+      if (!isFloating) c.lineTo(baseL_X, botY);
+      c.lineTo(shL_X, shL_Y);
+      c.closePath();
+      c.fill();
+
+      var rightFacesSword = isLeft;
+      var gRight = c.createLinearGradient(shR_X, apexY, ridgeBotX, botY);
+      if (rightFacesSword) {
+        gRight.addColorStop(0, 'rgba(68, 134, 142, ' + (0.46 * riftOpen).toFixed(3) + ')');
+        gRight.addColorStop(0.55, 'rgba(18, 38, 46, ' + (0.86 * riftOpen).toFixed(3) + ')');
+        gRight.addColorStop(1, 'rgba(2, 4, 8, 0.96)');
+      } else {
+        gRight.addColorStop(0, 'rgba(7, 13, 20, 0.95)');
+        gRight.addColorStop(1, 'rgba(2, 3, 7, 0.98)');
+      }
+      c.fillStyle = gRight;
+      c.beginPath();
+      c.moveTo(apexX, apexY);
+      c.lineTo(shR_X, shR_Y);
+      if (!isFloating) c.lineTo(baseR_X, botY);
+      c.lineTo(ridgeBotX, botY);
+      c.closePath();
+      c.fill();
+
+      // Selective rim catchlight ONLY on the inner edge facing the central Great Sword
+      c.beginPath();
+      if (isLeft) {
+        c.moveTo(apexX, apexY);
+        c.lineTo(shR_X, shR_Y);
+        c.lineTo(isFloating ? 0 : baseR_X, botY);
+      } else {
+        c.moveTo(apexX, apexY);
+        c.lineTo(shL_X, shL_Y);
+        c.lineTo(isFloating ? 0 : baseL_X, botY);
+      }
+      var rimG = c.createLinearGradient(0, apexY, 0, botY);
+      rimG.addColorStop(0, 'rgba(186, 242, 238, ' + (0.62 * riftOpen).toFixed(3) + ')');
+      rimG.addColorStop(0.55, 'rgba(92, 168, 174, ' + (0.26 * riftOpen).toFixed(3) + ')');
+      rimG.addColorStop(1, 'rgba(20, 50, 58, 0)');
+      c.strokeStyle = rimG;
+      c.lineWidth = 1.15;
+      c.stroke();
+
+      c.beginPath();
+      c.moveTo(apexX, apexY);
+      c.lineTo(ridgeBotX, botY * 0.85);
+      c.strokeStyle = 'rgba(148, 218, 216, ' + (0.20 * riftOpen).toFixed(3) + ')';
+      c.lineWidth = 0.85;
+      c.stroke();
+
+      c.restore();
     }
-
-    // Sculpted Flying-Sword Blade Head Silhouette
-    var head = pts[0];
-    var tail1 = pts[Math.min(3, count - 1)];
-    var ang = Math.atan2(head.y - tail1.y, head.x - tail1.x);
-    var tipLen = maxW * 5.8;
-    ctx.translate(head.x, head.y);
-    ctx.rotate(ang);
-    var tipGrad = ctx.createLinearGradient(-tipLen * 1.4, 0, tipLen * 1.1, 0);
-    tipGrad.addColorStop(0, 'rgba(184, 236, 232, 0)');
-    tipGrad.addColorStop(0.62, isCrimson ? 'rgba(255, 224, 214, ' + (alpha * 0.95).toFixed(3) + ')' : 'rgba(246, 255, 254, ' + (alpha * 0.98).toFixed(3) + ')');
-    tipGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
-    ctx.fillStyle = tipGrad;
-    ctx.beginPath();
-    ctx.moveTo(tipLen * 1.1, 0);
-    ctx.lineTo(-tipLen * 0.15, maxW * 0.85);
-    ctx.lineTo(-tipLen * 1.35, 0);
-    ctx.lineTo(-tipLen * 0.15, -maxW * 0.85);
-    ctx.closePath();
-    ctx.fill();
-
-    ctx.restore();
   }
 
   // ---------------------------------------------------------------------------
-  // Central 3D Perspective Celestial Armillary Sword-Seal (太虚天门剑印)
+  // 2. Draw Colossal 76vh Eight-Faceted Ancient Jian & Screen-Spanning Triple 3D Armillary Seal
   // ---------------------------------------------------------------------------
-  function drawCelestialSeal(ctx, cx, cy, radius, elapsed, sealAwake, spinPhase) {
-    if (sealAwake <= 0.005) return;
+  function drawMonumentalSwordAndSeal(c, elapsed, riftOpen, arrayOpen, spinPhase) {
+    if (riftOpen <= 0.01) return;
 
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.globalCompositeOperation = 'lighter';
+    var portrait = vh > vw;
+    var cx = vw * 0.5 + input.camX * minDim * 0.07;
+    var cy = vh * 0.50 - input.camY * minDim * 0.06;
 
-    var tiltX = 0.30 + input.camY * 0.06; // Foreshortened 3D perspective ellipse ratio!
-    var roll = -input.camX * 0.10;
-    ctx.rotate(roll);
+    var swordHalfH = vh * (portrait ? 0.37 : 0.39) * Math.min(1, riftOpen * 1.08);
+    var bladeW = portrait ? Math.max(16, vw * 0.048) : Math.max(22, minDim * 0.030);
+    var mainRingR = portrait ? (vw * 0.445) : Math.min(vw * 0.32, 520);
+    var tiltRatio = 0.28 + input.camY * 0.045;
+    var camRoll = -input.camX * 0.065;
 
-    // 1. Foreshortened Horizontal Cloud-Plane Astral Seal Ring (draws progressively 0 -> 2*PI)
-    var sweepAng = Math.min(Math.PI * 2, sealAwake * Math.PI * 2.15);
-    ctx.save();
-    ctx.scale(1.0, tiltX);
+    c.save();
+    c.translate(cx, cy);
+    c.rotate(camRoll);
 
-    // Outer subtle astral hairline
-    ctx.beginPath();
-    ctx.arc(0, 0, radius * 1.18, spinPhase * 0.35, spinPhase * 0.35 + sweepAng);
-    ctx.strokeStyle = 'rgba(182, 228, 226, ' + (0.28 * sealAwake).toFixed(3) + ')';
-    ctx.lineWidth = 1.05 / Math.sqrt(tiltX);
-    ctx.stroke();
+    // --- A. Lower Abyssal Ground-Projection Seal Array ---
+    if (arrayOpen > 0.05) {
+      var lowY = swordHalfH * 0.84;
+      var lowR = mainRingR * 0.56;
+      var lowAlpha = arrayOpen * (0.72 + 0.28 * Math.min(1, swordResonance));
 
-    // Inner double compass ring
-    ctx.beginPath();
-    ctx.arc(0, 0, radius * 0.86, -spinPhase * 0.6, -spinPhase * 0.6 + sweepAng);
-    ctx.strokeStyle = 'rgba(216, 246, 244, ' + (0.46 * sealAwake).toFixed(3) + ')';
-    ctx.lineWidth = 1.25 / Math.sqrt(tiltX);
-    ctx.stroke();
+      c.save();
+      c.translate(0, lowY);
+      c.scale(1.0, 0.24);
+      c.globalCompositeOperation = 'lighter';
 
-    // 8 Minimal Bagua / Cardinal Solar-Term Meridian Ticks revolving on the 3D plane
-    var tickShow = Math.max(0, (sealAwake - 0.35) / 0.65);
-    if (tickShow > 0.01) {
-      for (var oct = 0; oct < 8; oct++) {
-        var oa = spinPhase * 0.45 + (oct / 8) * Math.PI * 2;
-        var cosO = Math.cos(oa), sinO = Math.sin(oa);
-        var rIn = radius * 0.91;
-        var rOut = radius * (oct % 2 === 0 ? 1.13 : 1.05);
-        ctx.beginPath();
-        ctx.moveTo(cosO * rIn, sinO * rIn);
-        ctx.lineTo(cosO * rOut, sinO * rOut);
-        ctx.strokeStyle = oct === 0 || oct === 4
-          ? 'rgba(222, 92, 72, ' + (0.62 * tickShow).toFixed(3) + ')'
-          : 'rgba(198, 238, 235, ' + (0.40 * tickShow).toFixed(3) + ')';
-        ctx.lineWidth = 1.3 / Math.sqrt(tiltX);
-        ctx.stroke();
+      var lowSweep = Math.min(Math.PI * 2, arrayOpen * Math.PI * 2.1);
+      c.beginPath();
+      c.arc(0, 0, lowR, -spinPhase * 0.5, -spinPhase * 0.5 + lowSweep);
+      c.strokeStyle = 'rgba(156, 228, 224, ' + (0.42 * lowAlpha).toFixed(3) + ')';
+      c.lineWidth = 2.0;
+      c.stroke();
 
-        // Luminous node dot on cardinal points
-        if (oct % 2 === 0) {
-          ctx.fillStyle = 'rgba(236, 252, 250, ' + (0.72 * tickShow).toFixed(3) + ')';
-          ctx.beginPath();
-          ctx.arc(cosO * radius * 1.18, sinO * radius * 1.18, 2.1 / Math.sqrt(tiltX), 0, Math.PI * 2);
-          ctx.fill();
+      c.beginPath();
+      c.arc(0, 0, lowR * 0.72, spinPhase * 0.7, spinPhase * 0.7 + lowSweep);
+      c.strokeStyle = 'rgba(222, 88, 66, ' + (0.34 * lowAlpha).toFixed(3) + ')';
+      c.lineWidth = 1.4;
+      c.stroke();
+
+      for (var lt = 0; lt < 12; lt++) {
+        var la = spinPhase * 0.5 + (lt / 12) * Math.PI * 2;
+        c.beginPath();
+        c.moveTo(Math.cos(la) * lowR * 0.78, Math.sin(la) * lowR * 0.78);
+        c.lineTo(Math.cos(la) * lowR * 0.96, Math.sin(la) * lowR * 0.96);
+        c.strokeStyle = 'rgba(196, 244, 240, ' + (0.32 * lowAlpha).toFixed(3) + ')';
+        c.lineWidth = 1.4;
+        c.stroke();
+      }
+      c.restore();
+    }
+
+    // --- B. Colossal Center 3D Bagua Armillary Great Seal Helper ---
+    function drawGreatSealHalf(isFront) {
+      if (arrayOpen <= 0.01) return;
+      var startLim = isFront ? 0 : Math.PI;
+
+      c.save();
+      c.scale(1.0, tiltRatio);
+      c.globalCompositeOperation = 'lighter';
+
+      var invScale = 1.0 / Math.sqrt(tiltRatio);
+      var reveal = Math.min(1, arrayOpen * 1.12);
+
+      c.beginPath();
+      c.arc(0, 0, mainRingR, startLim, startLim + Math.PI * reveal);
+      c.strokeStyle = 'rgba(168, 228, 224, ' + ((isFront ? 0.52 : 0.28) * arrayOpen).toFixed(3) + ')';
+      c.lineWidth = (isFront ? 1.5 : 1.0) * invScale;
+      c.stroke();
+
+      c.beginPath();
+      c.arc(0, 0, mainRingR * 0.84, startLim, startLim + Math.PI * reveal);
+      c.strokeStyle = 'rgba(218, 248, 246, ' + ((isFront ? 0.72 : 0.36) * arrayOpen).toFixed(3) + ')';
+      c.lineWidth = (isFront ? 1.85 : 1.2) * invScale;
+      c.stroke();
+
+      c.beginPath();
+      c.arc(0, 0, mainRingR * 0.62, startLim, startLim + Math.PI * reveal);
+      c.strokeStyle = 'rgba(224, 92, 70, ' + ((isFront ? 0.44 : 0.22) * arrayOpen).toFixed(3) + ')';
+      c.lineWidth = 1.15 * invScale;
+      c.stroke();
+
+      if (arrayOpen > 0.25) {
+        var glyphAlpha = Math.min(1, (arrayOpen - 0.25) / 0.75) * (isFront ? 0.82 : 0.38);
+
+        for (var st = 0; st < 24; st++) {
+          var sa = spinPhase * 0.28 + (st / 24) * Math.PI * 2;
+          var normSa = ((sa % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+          var inHalf = isFront ? (normSa >= 0 && normSa <= Math.PI) : (normSa > Math.PI);
+          if (!inHalf) continue;
+
+          var ca = Math.cos(sa), sna = Math.sin(sa);
+          var isMajor = (st % 3 === 0);
+          var r0 = mainRingR * (isMajor ? 0.855 : 0.875);
+          var r1 = mainRingR * (isMajor ? 0.915 : 0.905);
+          c.beginPath();
+          c.moveTo(ca * r0, sna * r0);
+          c.lineTo(ca * r1, sna * r1);
+          c.strokeStyle = isMajor
+            ? 'rgba(235, 252, 250, ' + glyphAlpha.toFixed(3) + ')'
+            : 'rgba(168, 224, 220, ' + (glyphAlpha * 0.55).toFixed(3) + ')';
+          c.lineWidth = (isMajor ? 1.5 : 0.95) * invScale;
+          c.stroke();
+        }
+
+        for (var bg = 0; bg < 8; bg++) {
+          var ba = spinPhase * 0.28 + (bg / 8) * Math.PI * 2;
+          var normBa = ((ba % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+          var bgInHalf = isFront ? (normBa >= 0 && normBa <= Math.PI) : (normBa > Math.PI);
+          if (!bgInHalf) continue;
+
+          var tri = BAGUA[bg];
+          var barHalfAng = 0.052;
+          for (var row = 0; row < 3; row++) {
+            var rr = mainRingR * (0.932 + row * 0.022);
+            var isCrimsonTri = (bg === 0 || bg === 4) && row === 1;
+            c.strokeStyle = isCrimsonTri
+              ? 'rgba(234, 96, 74, ' + (glyphAlpha * 0.95).toFixed(3) + ')'
+              : 'rgba(214, 248, 245, ' + (glyphAlpha * 0.85).toFixed(3) + ')';
+            c.lineWidth = 1.35 * invScale;
+
+            if (tri[row] === 1) {
+              c.beginPath();
+              c.arc(0, 0, rr, ba - barHalfAng, ba + barHalfAng);
+              c.stroke();
+            } else {
+              c.beginPath();
+              c.arc(0, 0, rr, ba - barHalfAng, ba - 0.012);
+              c.stroke();
+              c.beginPath();
+              c.arc(0, 0, rr, ba + 0.012, ba + barHalfAng);
+              c.stroke();
+            }
+          }
+        }
+
+        for (var oc = 0; oc < 8; oc++) {
+          var aA = -spinPhase * 0.36 + (oc / 8) * Math.PI * 2;
+          var aB = aA + (Math.PI * 2 * 3) / 8;
+          var midY = (Math.sin(aA) + Math.sin(aB)) * 0.5;
+          if ((isFront && midY >= 0) || (!isFront && midY < 0)) {
+            c.beginPath();
+            c.moveTo(Math.cos(aA) * mainRingR * 0.84, Math.sin(aA) * mainRingR * 0.84);
+            c.lineTo(Math.cos(aB) * mainRingR * 0.84, Math.sin(aB) * mainRingR * 0.84);
+            c.strokeStyle = 'rgba(164, 224, 220, ' + (glyphAlpha * 0.24).toFixed(3) + ')';
+            c.lineWidth = 0.95 * invScale;
+            c.stroke();
+          }
         }
       }
 
-      // Inscribed 3D Octagram / Astral Diamond chords (ultra-fine architectural hairlines)
-      ctx.beginPath();
-      for (var d = 0; d <= 4; d++) {
-        var da = -spinPhase * 0.6 + (d / 4) * Math.PI * 2;
-        var px = Math.cos(da) * radius * 0.86;
-        var py = Math.sin(da) * radius * 0.86;
-        if (d === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
+      c.restore();
+    }
+
+    drawGreatSealHalf(false);
+
+    // --- C. Inclined 38-deg 3D Celestial Gimbal Orbit Ring ---
+    if (arrayOpen > 0.15) {
+      var gimA = Math.min(1, (arrayOpen - 0.15) / 0.85);
+      var gimR = mainRingR * (portrait ? 0.82 : 0.68);
+      c.save();
+      c.rotate(-0.62 + Math.sin(elapsed * 0.25) * 0.05);
+      c.scale(1.0, 0.23);
+      c.globalCompositeOperation = 'lighter';
+      c.beginPath();
+      c.arc(0, 0, gimR, spinPhase * 0.55, spinPhase * 0.55 + Math.PI * 1.82 * gimA);
+      c.strokeStyle = 'rgba(192, 240, 236, ' + (0.36 * gimA).toFixed(3) + ')';
+      c.lineWidth = 2.0;
+      c.stroke();
+
+      c.beginPath();
+      c.arc(0, 0, gimR * 0.91, -spinPhase * 0.4, -spinPhase * 0.4 + Math.PI * 1.35 * gimA);
+      c.strokeStyle = 'rgba(226, 90, 68, ' + (0.28 * gimA).toFixed(3) + ')';
+      c.lineWidth = 1.3;
+      c.stroke();
+      c.restore();
+    }
+
+    // --- D. COLOSSAL EIGHT-FACETED ANCIENT HAN JIAN (八面镇天古剑 — 3D Chiseled Obsidian-Jade Sculpture) ---
+    var floatY = Math.sin(elapsed * 1.15) * 5.5;
+    c.save();
+    c.translate(0, floatY);
+
+    var guardY = -swordHalfH * 0.34;
+    var hiltTopY = -swordHalfH * 0.85;
+    var pommelY = -swordHalfH * 0.93;
+    var tipY = swordHalfH * 0.92;
+    var bevelShift = 0.5 + input.camX * 0.30;
+
+    // 1) Outer Dark-Obsidian Cutting Bevels + Inner Celadon-Jade Fuller Bevels (true 8-faceted Han Jian!)
+    var outerLeftG = c.createLinearGradient(0, guardY, 0, tipY);
+    outerLeftG.addColorStop(0, 'rgba(24, 54, 64, ' + (0.94 * riftOpen).toFixed(3) + ')');
+    outerLeftG.addColorStop(0.65, 'rgba(14, 34, 44, ' + (0.92 * riftOpen).toFixed(3) + ')');
+    outerLeftG.addColorStop(1, 'rgba(176, 240, 236, ' + (0.86 * riftOpen).toFixed(3) + ')');
+    c.fillStyle = outerLeftG;
+    c.beginPath();
+    c.moveTo(0, guardY);
+    c.lineTo(-bladeW, guardY + bladeW * 0.55);
+    c.lineTo(-bladeW * 0.68, tipY - bladeW * 2.5);
+    c.lineTo(0, tipY);
+    c.closePath();
+    c.fill();
+
+    var outerRightG = c.createLinearGradient(0, guardY, 0, tipY);
+    outerRightG.addColorStop(0, 'rgba(14, 34, 44, ' + (0.95 * riftOpen).toFixed(3) + ')');
+    outerRightG.addColorStop(0.65, 'rgba(8, 20, 28, ' + (0.94 * riftOpen).toFixed(3) + ')');
+    outerRightG.addColorStop(1, 'rgba(154, 228, 224, ' + (0.82 * riftOpen).toFixed(3) + ')');
+    c.fillStyle = outerRightG;
+    c.beginPath();
+    c.moveTo(0, guardY);
+    c.lineTo(bladeW, guardY + bladeW * 0.55);
+    c.lineTo(bladeW * 0.68, tipY - bladeW * 2.5);
+    c.lineTo(0, tipY);
+    c.closePath();
+    c.fill();
+
+    // Inner Luminous Fuller Facets (八面剑脊内斜面)
+    var innerW = bladeW * 0.46;
+    var innerLeftG = c.createLinearGradient(0, guardY, 0, tipY);
+    innerLeftG.addColorStop(0, 'rgba(152, 224, 220, ' + ((0.44 + bevelShift * 0.34) * riftOpen).toFixed(3) + ')');
+    innerLeftG.addColorStop(0.5, 'rgba(64, 132, 140, ' + ((0.48 + bevelShift * 0.28) * riftOpen).toFixed(3) + ')');
+    innerLeftG.addColorStop(1, 'rgba(210, 250, 248, ' + (0.85 * riftOpen).toFixed(3) + ')');
+    c.fillStyle = innerLeftG;
+    c.beginPath();
+    c.moveTo(0, guardY);
+    c.lineTo(-innerW, guardY + bladeW * 0.7);
+    c.lineTo(-innerW * 0.58, tipY - bladeW * 2.2);
+    c.lineTo(0, tipY);
+    c.closePath();
+    c.fill();
+
+    var innerRightG = c.createLinearGradient(0, guardY, 0, tipY);
+    innerRightG.addColorStop(0, 'rgba(130, 206, 204, ' + ((0.72 - bevelShift * 0.34) * riftOpen).toFixed(3) + ')');
+    innerRightG.addColorStop(0.5, 'rgba(34, 82, 92, ' + ((0.72 - bevelShift * 0.24) * riftOpen).toFixed(3) + ')');
+    innerRightG.addColorStop(1, 'rgba(186, 244, 240, ' + (0.78 * riftOpen).toFixed(3) + ')');
+    c.fillStyle = innerRightG;
+    c.beginPath();
+    c.moveTo(0, guardY);
+    c.lineTo(innerW, guardY + bladeW * 0.7);
+    c.lineTo(innerW * 0.58, tipY - bladeW * 2.2);
+    c.lineTo(0, tipY);
+    c.closePath();
+    c.fill();
+
+    // Selective directional blade-edge specular catchlight (fades naturally, zero flat sticker outline!)
+    var edgeSpec = c.createLinearGradient(0, guardY, 0, tipY);
+    edgeSpec.addColorStop(0, 'rgba(176, 236, 232, ' + (0.42 * riftOpen).toFixed(3) + ')');
+    edgeSpec.addColorStop(0.55, 'rgba(140, 214, 210, ' + (0.28 * riftOpen).toFixed(3) + ')');
+    edgeSpec.addColorStop(1, 'rgba(232, 255, 253, ' + (0.92 * riftOpen).toFixed(3) + ')');
+    c.strokeStyle = edgeSpec;
+    c.lineWidth = 1.15;
+    c.beginPath();
+    c.moveTo(-bladeW, guardY + bladeW * 0.55);
+    c.lineTo(-bladeW * 0.68, tipY - bladeW * 2.5);
+    c.lineTo(0, tipY);
+    c.lineTo(bladeW * 0.68, tipY - bladeW * 2.5);
+    c.lineTo(bladeW, guardY + bladeW * 0.55);
+    c.stroke();
+
+    // Stepped Ancient Ricasso Blade Collar (吞口护刃) right beneath Cross-Guard
+    var ricH = bladeW * 1.65;
+    c.fillStyle = 'rgba(12, 28, 36, ' + (0.95 * riftOpen).toFixed(3) + ')';
+    c.beginPath();
+    c.moveTo(-bladeW * 1.08, guardY + bladeW * 0.25);
+    c.lineTo(bladeW * 1.08, guardY + bladeW * 0.25);
+    c.lineTo(bladeW * 0.82, guardY + ricH);
+    c.lineTo(0, guardY + ricH * 1.28);
+    c.lineTo(-bladeW * 0.82, guardY + ricH);
+    c.closePath();
+    c.fill();
+
+    // Glowing Central Sword-Spine Energy Ridge & Engraved Runes
+    c.save();
+    c.globalCompositeOperation = 'lighter';
+    var spineGrad = c.createLinearGradient(0, pommelY, 0, tipY + 22);
+    spineGrad.addColorStop(0, 'rgba(190, 246, 242, 0.15)');
+    spineGrad.addColorStop(0.25, 'rgba(255, 255, 255, ' + (0.94 * riftOpen).toFixed(3) + ')');
+    spineGrad.addColorStop(0.88, 'rgba(220, 252, 250, ' + (0.92 * riftOpen).toFixed(3) + ')');
+    spineGrad.addColorStop(1, 'rgba(180, 244, 240, 0)');
+    c.strokeStyle = spineGrad;
+    c.lineWidth = 2.2 + swordResonance * 1.8;
+    c.beginPath();
+    c.moveTo(0, hiltTopY);
+    c.lineTo(0, tipY + 16);
+    c.stroke();
+
+    for (var fn = 0; fn < 6; fn++) {
+      var fy = guardY + bladeW * 2.8 + fn * ((tipY - guardY - bladeW * 5.2) / 6);
+      var fw = bladeW * 0.30;
+      c.strokeStyle = 'rgba(190, 244, 240, ' + (0.32 * arrayOpen).toFixed(3) + ')';
+      c.lineWidth = 0.95;
+      c.beginPath();
+      c.moveTo(-fw, fy);
+      c.lineTo(fw, fy);
+      c.stroke();
+    }
+    c.restore();
+
+    // 2) Sculpted 3D Waisted Hilt with Bronze Grip-Rings & Winged Jade-Crown Pommel (收腰剑茎与翼冠玉首)
+    var gripTopW = bladeW * 0.42;
+    var gripWaistW = bladeW * 0.28;
+    var gripBaseW = bladeW * 0.50;
+    var gripBotY = guardY - bladeW * 0.55;
+    var gripMidY = (hiltTopY + gripBotY) * 0.5;
+
+    var hiltG = c.createLinearGradient(-gripBaseW, 0, gripBaseW, 0);
+    hiltG.addColorStop(0, 'rgba(84, 152, 158, ' + (0.88 * riftOpen).toFixed(3) + ')');
+    hiltG.addColorStop(0.45, 'rgba(16, 36, 46, ' + (0.98 * riftOpen).toFixed(3) + ')');
+    hiltG.addColorStop(1, 'rgba(6, 14, 20, ' + (0.98 * riftOpen).toFixed(3) + ')');
+    c.fillStyle = hiltG;
+    c.beginPath();
+    c.moveTo(-gripTopW, hiltTopY);
+    c.quadraticCurveTo(-gripWaistW, gripMidY, -gripBaseW, gripBotY);
+    c.lineTo(gripBaseW, gripBotY);
+    c.quadraticCurveTo(gripWaistW, gripMidY, gripTopW, hiltTopY);
+    c.closePath();
+    c.fill();
+
+    // 3 Subtle engraved hilt ribs
+    for (var hrIdx = 1; hrIdx <= 3; hrIdx++) {
+      var ry = hiltTopY + (gripBotY - hiltTopY) * (hrIdx / 4);
+      var rw = gripWaistW * 1.18;
+      c.strokeStyle = 'rgba(174, 232, 228, ' + (0.45 * riftOpen).toFixed(3) + ')';
+      c.lineWidth = 1.1;
+      c.beginPath();
+      c.moveTo(-rw, ry);
+      c.lineTo(rw, ry);
+      c.stroke();
+    }
+
+    // Flared Winged Pommel Crown cradling a thick 3D Beveled Jade Pommel Ring (玉环剑首)
+    var pw = bladeW * 0.88;
+    c.fillStyle = 'rgba(18, 42, 52, ' + (0.96 * riftOpen).toFixed(3) + ')';
+    c.beginPath();
+    c.moveTo(-pw, hiltTopY - bladeW * 0.24);
+    c.lineTo(0, hiltTopY - bladeW * 0.06);
+    c.lineTo(pw, hiltTopY - bladeW * 0.24);
+    c.lineTo(gripTopW * 1.1, hiltTopY + bladeW * 0.12);
+    c.lineTo(-gripTopW * 1.1, hiltTopY + bladeW * 0.12);
+    c.closePath();
+    c.fill();
+    c.strokeStyle = 'rgba(196, 244, 240, ' + (0.65 * riftOpen).toFixed(3) + ')';
+    c.lineWidth = 1.05;
+    c.beginPath();
+    c.moveTo(-pw, hiltTopY - bladeW * 0.24);
+    c.lineTo(0, hiltTopY - bladeW * 0.06);
+    c.lineTo(pw, hiltTopY - bladeW * 0.24);
+    c.stroke();
+
+    // Sculpted double-ring Jade Pommel Disc (outer dark bevel + top-lit inner jade ring)
+    var pomR = bladeW * 0.56;
+    c.fillStyle = 'rgba(14, 34, 44, ' + (0.75 * riftOpen).toFixed(3) + ')';
+    c.beginPath();
+    c.arc(0, pommelY, pomR, 0, Math.PI * 2);
+    c.arc(0, pommelY, pomR * 0.52, 0, Math.PI * 2, true);
+    c.fill();
+
+    var pomRim = c.createLinearGradient(0, pommelY - pomR, 0, pommelY + pomR);
+    pomRim.addColorStop(0, 'rgba(232, 255, 253, ' + (0.92 * riftOpen).toFixed(3) + ')');
+    pomRim.addColorStop(1, 'rgba(72, 144, 152, ' + (0.35 * riftOpen).toFixed(3) + ')');
+    c.strokeStyle = pomRim;
+    c.lineWidth = 1.35;
+    c.beginPath();
+    c.arc(0, pommelY, pomR, 0, Math.PI * 2);
+    c.stroke();
+
+    // 3) Sculpted Multi-Bevel Ancient Sword Cross-Guard (3D Upper/Lower Facets — NO flat wireframe border!)
+    var gw = bladeW * 3.45;
+    var gh = bladeW * 1.08;
+
+    // Upper Sky-Lit Cross-Guard Planes
+    var gUpper = c.createLinearGradient(-gw, guardY - gh, gw, guardY);
+    gUpper.addColorStop(0, 'rgba(164, 228, 224, ' + (0.86 * riftOpen).toFixed(3) + ')');
+    gUpper.addColorStop(0.35, 'rgba(42, 88, 98, ' + (0.95 * riftOpen).toFixed(3) + ')');
+    gUpper.addColorStop(0.65, 'rgba(32, 72, 82, ' + (0.95 * riftOpen).toFixed(3) + ')');
+    gUpper.addColorStop(1, 'rgba(154, 220, 216, ' + (0.82 * riftOpen).toFixed(3) + ')');
+    c.fillStyle = gUpper;
+    c.beginPath();
+    c.moveTo(0, guardY - gh * 0.82);
+    c.lineTo(bladeW * 1.2, guardY - gh * 0.36);
+    c.lineTo(gw, guardY - gh * 1.08);
+    c.lineTo(gw * 0.82, guardY - gh * 0.04);
+    c.lineTo(0, guardY + gh * 0.16);
+    c.lineTo(-gw * 0.82, guardY - gh * 0.04);
+    c.lineTo(-gw, guardY - gh * 1.08);
+    c.lineTo(-bladeW * 1.2, guardY - gh * 0.36);
+    c.closePath();
+    c.fill();
+
+    // Lower Shadowed Cross-Guard Planes
+    c.fillStyle = 'rgba(10, 24, 32, ' + (0.97 * riftOpen).toFixed(3) + ')';
+    c.beginPath();
+    c.moveTo(-gw * 0.82, guardY - gh * 0.04);
+    c.lineTo(0, guardY + gh * 0.16);
+    c.lineTo(gw * 0.82, guardY - gh * 0.04);
+    c.lineTo(gw * 0.68, guardY + gh * 0.44);
+    c.lineTo(bladeW * 1.05, guardY + gh * 0.64);
+    c.lineTo(0, guardY + gh * 1.18);
+    c.lineTo(-bladeW * 1.05, guardY + gh * 0.64);
+    c.lineTo(-gw * 0.68, guardY + gh * 0.44);
+    c.closePath();
+    c.fill();
+
+    // Selective Upper-Edge Specular Catchlight ONLY along top wing ridges!
+    c.strokeStyle = 'rgba(228, 254, 252, ' + (0.86 * riftOpen).toFixed(3) + ')';
+    c.lineWidth = 1.25;
+    c.beginPath();
+    c.moveTo(-gw, guardY - gh * 1.08);
+    c.lineTo(-bladeW * 1.2, guardY - gh * 0.36);
+    c.lineTo(0, guardY - gh * 0.82);
+    c.lineTo(bladeW * 1.2, guardY - gh * 0.36);
+    c.lineTo(gw, guardY - gh * 1.08);
+    c.stroke();
+
+    // 4) Molten Cinnabar-Vermilion Sword-Heart Seal Core (朱砂剑心)
+    c.save();
+    c.globalCompositeOperation = 'lighter';
+    var heartPulse = 0.80 + 0.20 * Math.sin(elapsed * 2.8) + swordResonance * 0.35;
+    var hr = bladeW * 2.4;
+    var hg = c.createRadialGradient(0, guardY + gh * 0.12, 0, 0, guardY + gh * 0.12, hr);
+    hg.addColorStop(0, 'rgba(255, 242, 232, ' + Math.min(1, 0.96 * riftOpen * heartPulse).toFixed(3) + ')');
+    hg.addColorStop(0.25, 'rgba(232, 78, 54, ' + Math.min(1, 0.86 * riftOpen * heartPulse).toFixed(3) + ')');
+    hg.addColorStop(1, 'rgba(204, 48, 32, 0)');
+    c.fillStyle = hg;
+    c.beginPath();
+    c.arc(0, guardY + gh * 0.12, hr, 0, Math.PI * 2);
+    c.fill();
+    c.restore();
+
+    c.restore(); // end sword float
+
+    // --- E. Front Half of the Colossal Center 3D Bagua Armillary Great Seal (passes IN FRONT of Sword!) ---
+    drawGreatSealHalf(true);
+
+    c.restore();
+  }
+
+  // ---------------------------------------------------------------------------
+  // 3. Tapered Calligraphic Flying Sword-Qi Ribbon Renderer
+  // ---------------------------------------------------------------------------
+  function drawSwordRibbon(c, pts, maxW, alpha, crimson) {
+    if (pts.length < 3 || alpha <= 0.01) return;
+    c.save();
+    c.globalCompositeOperation = 'lighter';
+
+    var n = pts.length;
+    for (var i = 0; i < n - 1; i++) {
+      var u = 1.0 - (i / (n - 1));
+      var prof = u > 0.86 ? ((1.0 - u) / 0.14 * 0.82 + 0.18) : Math.pow(u / 0.86, 1.12);
+      var w = maxW * prof;
+      if (w < 0.18) continue;
+
+      var sa = alpha * Math.pow(u, 1.05);
+      c.beginPath();
+      c.moveTo(pts[i].x, pts[i].y);
+      c.lineTo(pts[i + 1].x, pts[i + 1].y);
+      c.lineCap = 'round';
+
+      c.lineWidth = w * 3.4;
+      c.strokeStyle = crimson
+        ? 'rgba(228, 78, 56, ' + (sa * 0.34).toFixed(3) + ')'
+        : 'rgba(118, 224, 218, ' + (sa * 0.38).toFixed(3) + ')';
+      c.stroke();
+
+      c.lineWidth = w;
+      c.strokeStyle = u > 0.64
+        ? 'rgba(248, 255, 254, ' + Math.min(1, sa * 0.98).toFixed(3) + ')'
+        : (crimson
+            ? 'rgba(252, 164, 138, ' + (sa * 0.88).toFixed(3) + ')'
+            : 'rgba(210, 248, 244, ' + (sa * 0.90).toFixed(3) + ')');
+      c.stroke();
+    }
+
+    var hd = pts[0];
+    var tl = pts[Math.min(3, n - 1)];
+    var ang = Math.atan2(hd.y - tl.y, hd.x - tl.x);
+    var tipL = maxW * 5.8;
+    c.translate(hd.x, hd.y);
+    c.rotate(ang);
+    var tg = c.createLinearGradient(-tipL * 1.4, 0, tipL * 1.1, 0);
+    tg.addColorStop(0, 'rgba(180, 238, 234, 0)');
+    tg.addColorStop(0.62, crimson ? 'rgba(255, 224, 214, ' + (alpha * 0.95).toFixed(3) + ')' : 'rgba(246, 255, 254, ' + (alpha * 0.98).toFixed(3) + ')');
+    tg.addColorStop(1, 'rgba(255, 255, 255, 0)');
+    c.fillStyle = tg;
+    c.beginPath();
+    c.moveTo(tipL * 1.1, 0);
+    c.lineTo(-tipL * 0.15, maxW * 0.85);
+    c.lineTo(-tipL * 1.35, 0);
+    c.lineTo(-tipL * 0.15, -maxW * 0.85);
+    c.closePath();
+    c.fill();
+
+    c.restore();
+  }
+
+  // ---------------------------------------------------------------------------
+  // 4. Update XIAOJJ Ceremonial Sword-Sweep & Interactive Specular Reflection
+  // ---------------------------------------------------------------------------
+  function updateBrandLighting(elapsed) {
+    // Base slow liquid-jade drift + pointer tilt
+    var drift = Math.sin(elapsed * 0.5) * 125 + input.camX * 130;
+    metalBase.setAttribute('x1', (-60 + drift).toFixed(1));
+    metalBase.setAttribute('x2', (620 + drift).toFixed(1));
+
+    // Ceremonial Sword-Light Sweep across XIAOJJ faces during reveal (1.42s -> 2.95s),
+    // then transitions smoothly into live pointer-tracking & resonant sword-flash gleam!
+    var sweepCenter;
+    if (!reducedMotion && elapsed < 3.05) {
+      var st = Math.max(0, Math.min(1, (elapsed - 1.42) / 1.52));
+      var easeS = 1.0 - Math.pow(1.0 - st, 3.0);
+      sweepCenter = -140 + easeS * 840;
+    } else {
+      sweepCenter = 277 + input.camX * 265 + Math.sin(elapsed * 0.68) * 110;
+    }
+    var bandHalf = 95 + swordResonance * 85;
+    swordSweep.setAttribute('x1', (sweepCenter - bandHalf).toFixed(1));
+    swordSweep.setAttribute('x2', (sweepCenter + bandHalf).toFixed(1));
+
+    var rimShift = input.camX * 170 + Math.cos(elapsed * 0.55) * 80;
+    jadeRim.setAttribute('x1', (60 + rimShift).toFixed(1));
+    jadeRim.setAttribute('x2', (494 + rimShift).toFixed(1));
+
+    if (!reducedMotion) {
+      var px = (-input.camX * 6.5).toFixed(2);
+      var py = (input.camY * 4.5).toFixed(2);
+      sanctum.style.transform = 'translate3d(' + px + 'px,' + py + 'px,0)';
+    } else {
+      sanctum.style.transform = 'none';
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Composite Stage 2 Canvas Pass
+  // ---------------------------------------------------------------------------
+  var spinPhase = 0.0;
+
+  function renderSealStage(elapsed, dt, riftOpen, arrayOpen, isStatic) {
+    if (!ctx) return;
+    var w = sealCanvas.width;
+    var h = sealCanvas.height;
+
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+
+    if (!glReady) {
+      ctx.fillStyle = '#020408';
+      ctx.fillRect(0, 0, w, h);
+    }
+
+    ctx.scale(dpr, dpr);
+
+    // 1. Flanking Chiseled Planar Obsidian Monoliths
+    drawFacetedMonoliths(ctx, elapsed, riftOpen);
+
+    // 2. Sparse Ascending Spirit-Embers rising from Lower Abyssal Seal
+    for (var ei = 0; ei < embers.length; ei++) {
+      var em = embers[ei];
+      if (!isStatic && dt > 0) {
+        em.ny -= em.spd * dt;
+        if (em.ny < -0.72) em.ny = 0.72;
       }
-      ctx.strokeStyle = 'rgba(176, 224, 222, ' + (0.19 * tickShow).toFixed(3) + ')';
-      ctx.lineWidth = 0.9 / Math.sqrt(tiltX);
+      var ex = vw * 0.5 + (em.nx + input.camX * 0.12 + Math.sin(elapsed * 0.8 + em.phase) * 0.03) * minDim * 0.68;
+      var ey = vh * 0.5 + em.ny * vh * 0.68;
+      var ea = em.alpha * arrayOpen * (0.5 + 0.5 * Math.sin(elapsed * 1.5 + em.phase));
+      if (ea < 0.02) continue;
+
+      var eg = ctx.createLinearGradient(ex, ey - em.len, ex, ey + em.len * 0.3);
+      eg.addColorStop(0, em.crimson ? 'rgba(232, 96, 74, ' + ea.toFixed(3) + ')' : 'rgba(206, 248, 244, ' + ea.toFixed(3) + ')');
+      eg.addColorStop(1, 'rgba(130, 200, 198, 0)');
+      ctx.strokeStyle = eg;
+      ctx.lineWidth = 1.15;
+      ctx.beginPath();
+      ctx.moveTo(ex, ey - em.len);
+      ctx.lineTo(ex - Math.sin(elapsed + em.phase) * 2.5, ey + em.len * 0.3);
       ctx.stroke();
     }
-    ctx.restore();
 
-    // 2. Inclined Secondary Celestial Gimbal Ring (adds true 3D spherical volume)
-    if (sealAwake > 0.25) {
-      var gimAlpha = Math.min(1, (sealAwake - 0.25) / 0.75);
+    // 3. Colossal 76vh Faceted Great-Sword & Screen-Spanning Triple 3D Armillary Seal
+    if (!isStatic) {
+      spinPhase += dt * (0.24 + spinBoost);
+      spinBoost *= Math.exp(-dt * 2.3);
+    }
+    drawMonumentalSwordAndSeal(ctx, elapsed, riftOpen, arrayOpen, spinPhase);
+
+    var cx = vw * 0.5 + input.camX * minDim * 0.07;
+    var cy = vh * 0.50 - input.camY * minDim * 0.06;
+
+    // 4. Act I Vertical Heaven-Splitting Sword Flash & Act III Horizontal Brand-Forging Slash!
+    if (!isStatic && elapsed > 0.06 && elapsed < 1.15) {
+      var vt = (elapsed - 0.06) / 1.09;
+      var vAlpha = Math.min(1, vt * 4.2) * Math.pow(1.0 - vt, 1.65);
       ctx.save();
-      ctx.rotate(0.52 + Math.sin(elapsed * 0.28) * 0.08);
-      ctx.scale(1.0, 0.22);
+      ctx.globalCompositeOperation = 'lighter';
+      var vg = ctx.createLinearGradient(cx, vh * 0.05, cx, vh * 0.95);
+      vg.addColorStop(0, 'rgba(190, 246, 242, 0)');
+      vg.addColorStop(0.5, 'rgba(255, 255, 255, ' + vAlpha.toFixed(3) + ')');
+      vg.addColorStop(1, 'rgba(190, 246, 242, 0)');
+      ctx.strokeStyle = vg;
+      ctx.lineWidth = 3.6 * vAlpha + 1.0;
       ctx.beginPath();
-      ctx.arc(0, 0, radius * 0.72, spinPhase * 0.8, spinPhase * 0.8 + Math.PI * 1.65 * gimAlpha);
-      ctx.strokeStyle = 'rgba(202, 240, 238, ' + (0.30 * gimAlpha).toFixed(3) + ')';
-      ctx.lineWidth = 1.6;
+      ctx.moveTo(cx, vh * 0.05);
+      ctx.lineTo(cx, vh * 0.95);
       ctx.stroke();
       ctx.restore();
     }
 
-    // 3. Suspended Central Vertical Ancient Sword-Light Monolith (一剑镇天门)
-    var bladeFloat = Math.sin(elapsed * 1.35) * (radius * 0.035);
-    var bladeH = radius * 0.92 * Math.min(1, sealAwake * 1.15);
-    var bladeW = Math.max(2.6, radius * 0.052);
-
-    ctx.save();
-    ctx.translate(0, bladeFloat);
-
-    // Vertical anamorphic spirit-pillar whisper reaching toward the Sky Rift
-    var pillarG = ctx.createLinearGradient(0, -bladeH * 1.8, 0, bladeH * 1.5);
-    pillarG.addColorStop(0, 'rgba(190, 238, 235, 0)');
-    pillarG.addColorStop(0.5, 'rgba(210, 246, 244, ' + (0.22 * sealAwake).toFixed(3) + ')');
-    pillarG.addColorStop(1, 'rgba(190, 238, 235, 0)');
-    ctx.fillStyle = pillarG;
-    ctx.fillRect(-bladeW * 0.45, -bladeH * 1.8, bladeW * 0.9, bladeH * 3.3);
-
-    // Sculpted Ancient Sword-Light Silhouette (razor diamond tip, fuller ridge, poised guard)
-    var swordGrad = ctx.createLinearGradient(0, -bladeH, 0, bladeH);
-    swordGrad.addColorStop(0, 'rgba(248, 255, 254, ' + (0.96 * sealAwake).toFixed(3) + ')');
-    swordGrad.addColorStop(0.45, 'rgba(204, 240, 238, ' + (0.88 * sealAwake).toFixed(3) + ')');
-    swordGrad.addColorStop(0.82, 'rgba(154, 208, 210, ' + (0.76 * sealAwake).toFixed(3) + ')');
-    swordGrad.addColorStop(1, 'rgba(154, 208, 210, 0.12)');
-
-    ctx.fillStyle = swordGrad;
-    ctx.beginPath();
-    ctx.moveTo(0, -bladeH);                      // Upper sword apex
-    ctx.lineTo(bladeW * 0.62, -bladeH * 0.72);
-    ctx.lineTo(bladeW, -bladeH * 0.24);          // Upper guard wing
-    ctx.lineTo(bladeW * 1.85, -bladeH * 0.30);   // Upturned Eastern sword guard tip
-    ctx.lineTo(bladeW * 0.72, -bladeH * 0.14);
-    ctx.lineTo(bladeW * 0.42, bladeH * 0.76);
-    ctx.lineTo(0, bladeH);                       // Lower sword tip
-    ctx.lineTo(-bladeW * 0.42, bladeH * 0.76);
-    ctx.lineTo(-bladeW * 0.72, -bladeH * 0.14);
-    ctx.lineTo(-bladeW * 1.85, -bladeH * 0.30);
-    ctx.lineTo(-bladeW, -bladeH * 0.24);
-    ctx.lineTo(-bladeW * 0.62, -bladeH * 0.72);
-    ctx.closePath();
-    ctx.fill();
-
-    // Central fuller spine highlight
-    ctx.beginPath();
-    ctx.moveTo(0, -bladeH * 0.94);
-    ctx.lineTo(0, bladeH * 0.94);
-    ctx.strokeStyle = 'rgba(255, 255, 255, ' + (0.85 * sealAwake).toFixed(3) + ')';
-    ctx.lineWidth = 1.1;
-    ctx.stroke();
-
-    // Restrained Cinnabar-Vermilion Sword-Heart Seal Core (一点朱砂剑心)
-    var pulse = 0.78 + 0.22 * Math.sin(elapsed * 2.6);
-    var heartY = -bladeH * 0.22;
-    var heartR = bladeW * 2.6;
-    var heartGlow = ctx.createRadialGradient(0, heartY, 0, 0, heartY, heartR);
-    heartGlow.addColorStop(0, 'rgba(255, 232, 218, ' + (0.95 * sealAwake * pulse).toFixed(3) + ')');
-    heartGlow.addColorStop(0.28, 'rgba(224, 78, 56, ' + (0.82 * sealAwake * pulse).toFixed(3) + ')');
-    heartGlow.addColorStop(1, 'rgba(204, 56, 38, 0)');
-    ctx.fillStyle = heartGlow;
-    ctx.beginPath();
-    ctx.arc(0, heartY, heartR, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.restore();
-    ctx.restore();
-  }
-
-  // ---------------------------------------------------------------------------
-  // Render Full Precision FX Overlay & 2D Fallback if WebGL Unavailable
-  // ---------------------------------------------------------------------------
-  var spinAccum = 0.0;
-
-  function renderFxOverlay(elapsed, dt, riftOpen, peakRise, sealAwake, isStatic) {
-    if (!fx) return;
-    var w = fxCanvas.width;
-    var h = fxCanvas.height;
-    var portrait = vh > vw;
-
-    fx.setTransform(1, 0, 0, 1, 0, 0);
-    fx.clearRect(0, 0, w, h);
-
-    // Fallback dark ink-jade sky & peaks if WebGL ever disabled
-    if (!glReady) {
-      var bg = fx.createLinearGradient(0, 0, 0, h);
-      bg.addColorStop(0, '#04090e');
-      bg.addColorStop(0.5, '#0b1922');
-      bg.addColorStop(1, '#030508');
-      fx.fillStyle = bg;
-      fx.fillRect(0, 0, w, h);
+    // Horizontal Sword-Light Flare right at t = 1.40s..2.35s as XIAOJJ expands outward!
+    if (!isStatic && elapsed > 1.36 && elapsed < 2.45) {
+      var ht = (elapsed - 1.36) / 1.09;
+      var hSpan = (vw * 0.44) * (1.0 - Math.pow(1.0 - Math.min(1, ht * 1.8), 3.0));
+      var hAlpha = Math.sin(Math.min(1, ht) * Math.PI) * 0.88;
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      var hg = ctx.createLinearGradient(cx - hSpan, cy, cx + hSpan, cy);
+      hg.addColorStop(0, 'rgba(180, 242, 238, 0)');
+      hg.addColorStop(0.5, 'rgba(255, 255, 255, ' + hAlpha.toFixed(3) + ')');
+      hg.addColorStop(1, 'rgba(180, 242, 238, 0)');
+      ctx.strokeStyle = hg;
+      ctx.lineWidth = 2.6 * hAlpha + 0.6;
+      ctx.beginPath();
+      ctx.moveTo(cx - hSpan, cy - 6);
+      ctx.lineTo(cx + hSpan, cy - 6);
+      ctx.stroke();
+      ctx.restore();
     }
 
-    fx.scale(fxDpr, fxDpr);
-
-    var centerX = vw * 0.5 + input.camX * minDim * 0.11;
-    var centerY = vh * (portrait ? 0.48 : 0.49) - input.camY * minDim * 0.11;
-    var sealRadius = portrait ? Math.min(vw * 0.25, 106) : Math.min(minDim * 0.165, 134);
-
-    // 1. Act I Opening Heaven-Splitting Vertical Sword-Slash (0.12s -> 1.15s)
-    if (!isStatic && elapsed > 0.08 && elapsed < 1.25) {
-      var slashT = (elapsed - 0.08) / 1.17;
-      var slashIn = Math.min(1, slashT * 3.8);
-      var slashFade = Math.pow(1.0 - slashT, 1.7);
-      var syTop = vh * 0.04;
-      var syBot = syTop + (vh * 0.72) * Math.min(1, slashT * 2.6);
-      var sx = vw * 0.5;
-
-      fx.save();
-      fx.globalCompositeOperation = 'lighter';
-      var sg = fx.createLinearGradient(sx, syTop, sx, syBot);
-      sg.addColorStop(0, 'rgba(210, 248, 246, 0)');
-      sg.addColorStop(0.45, 'rgba(245, 255, 254, ' + (0.95 * slashIn * slashFade).toFixed(3) + ')');
-      sg.addColorStop(0.92, 'rgba(182, 236, 234, ' + (0.85 * slashIn * slashFade).toFixed(3) + ')');
-      sg.addColorStop(1, 'rgba(182, 236, 234, 0)');
-      fx.strokeStyle = sg;
-      fx.lineWidth = 2.6 * slashFade + 0.8;
-      fx.beginPath();
-      fx.moveTo(sx + minDim * 0.03, syTop);
-      fx.lineTo(sx - minDim * 0.02, syBot);
-      fx.stroke();
-      fx.restore();
-    }
-
-    // 2. Sparse Ascending Spirit-Qi Threads drifting from cloud valleys toward the Rift
-    for (var wi = 0; wi < wisps.length; wi++) {
-      var wp = wisps[wi];
-      if (!isStatic && dt > 0) {
-        wp.ny -= wp.speed * dt;
-        if (wp.ny < -0.68) {
-          wp.ny = 0.62;
-        }
-      }
-      var wx = vw * 0.5 + (wp.nx + input.camX * 0.14 + Math.sin(elapsed * 0.7 + wp.phase) * 0.03) * minDim * 0.7;
-      var wy = vh * 0.5 + wp.ny * vh * 0.75;
-      var wAlpha = wp.alpha * peakRise * (0.5 + 0.5 * Math.sin(elapsed * 1.3 + wp.phase));
-      if (wAlpha < 0.02) continue;
-
-      var wg = fx.createLinearGradient(wx, wy - wp.len, wx, wy + wp.len * 0.4);
-      wg.addColorStop(0, 'rgba(216, 248, 245, ' + wAlpha.toFixed(3) + ')');
-      wg.addColorStop(1, 'rgba(142, 206, 206, 0)');
-      fx.strokeStyle = wg;
-      fx.lineWidth = 1.1;
-      fx.beginPath();
-      fx.moveTo(wx, wy - wp.len);
-      fx.lineTo(wx - Math.sin(elapsed + wp.phase) * 3.0, wy + wp.len * 0.4);
-      fx.stroke();
-    }
-
-    // 3. Act III Incoming Valley Sword-Qi Convergence Arcs (1.02s -> 2.55s)
-    if (!isStatic && elapsed > 0.98 && elapsed < 2.75) {
-      for (var k = 0; k < introSwords.length; k++) {
-        var isw = introSwords[k];
-        var lt = (elapsed - isw.delay) / isw.dur;
+    // 5. Act II 12 Incoming Sword-Qi Convergence Arcs igniting the Great Sword-Seal
+    if (!isStatic && elapsed > 0.50 && elapsed < 2.15) {
+      for (var k = 0; k < introArcs.length; k++) {
+        var ia = introArcs[k];
+        var lt = (elapsed - ia.delay) / ia.dur;
         if (lt <= 0.0 || lt >= 1.18) continue;
 
-        var headU = Math.min(1.0, 1.0 - Math.pow(1.0 - Math.min(1, lt), 2.4));
-        var tailU = Math.max(0.0, headU - 0.34);
-        var sx0 = centerX + Math.cos(isw.startAng) * minDim * isw.dist;
-        var sy0 = centerY + Math.sin(isw.startAng) * minDim * isw.dist * 0.78 + minDim * 0.12;
-        var cxCtrl = (sx0 + centerX) * 0.5 - Math.sin(isw.startAng) * minDim * isw.ctrlSign;
-        var cyCtrl = (sy0 + centerY) * 0.5 + Math.cos(isw.startAng) * minDim * isw.ctrlSign;
+        var headU = Math.min(1.0, 1.0 - Math.pow(1.0 - Math.min(1, lt), 2.3));
+        var tailU = Math.max(0.0, headU - 0.36);
+        var sx0 = cx + Math.cos(ia.ang) * minDim * ia.dist;
+        var sy0 = cy + Math.sin(ia.ang) * minDim * ia.dist * 0.78;
+        var ctrlX = (sx0 + cx) * 0.5 - Math.sin(ia.ang) * minDim * ia.curve;
+        var ctrlY = (sy0 + cy) * 0.5 + Math.cos(ia.ang) * minDim * ia.curve;
 
         var arcPts = [];
-        for (var st = 0; st <= 10; st++) {
-          var u = headU - (st / 10) * (headU - tailU);
-          var invU = 1.0 - u;
+        for (var s = 0; s <= 10; s++) {
+          var u = headU - (s / 10) * (headU - tailU);
+          var iu = 1.0 - u;
           arcPts.push({
-            x: invU * invU * sx0 + 2 * invU * u * cxCtrl + u * u * centerX,
-            y: invU * invU * sy0 + 2 * invU * u * cyCtrl + u * u * centerY
+            x: iu * iu * sx0 + 2 * iu * u * ctrlX + u * u * cx,
+            y: iu * iu * sy0 + 2 * iu * u * ctrlY + u * u * cy
           });
         }
-        var fadeOut = lt > 0.92 ? Math.max(0, 1.0 - (lt - 0.92) / 0.26) : 1.0;
-        drawTaperedRibbon(fx, arcPts, 2.7, 0.92 * fadeOut, k === 3);
+        var fade = lt > 0.90 ? Math.max(0, 1.0 - (lt - 0.90) / 0.28) : 1.0;
+        drawSwordRibbon(ctx, arcPts, 3.0, 0.92 * fade, k % 4 === 1);
       }
     }
 
-    // 4. Central 3D Celestial Armillary Sword-Seal
-    if (!isStatic) {
-      spinAccum += dt * (0.28 + sealSpinBoost);
-      sealSpinBoost *= Math.exp(-dt * 2.4);
-    }
-    drawCelestialSeal(fx, centerX, centerY, sealRadius, elapsed, sealAwake, spinAccum);
-
-    // 5. Expanding 3D Perspective Shockwave Seal-Rings from Click/Tap Strikes
+    // 6. Click/Tap 3D Shock-Rings & Forked Lightning Bolts
     for (var sr = shockRings.length - 1; sr >= 0; sr--) {
-      var ring = shockRings[sr];
-      ring.age += dt;
-      if (ring.age >= ring.life) {
+      var rg = shockRings[sr];
+      rg.age += dt;
+      if (rg.age >= rg.life) {
         shockRings.splice(sr, 1);
         continue;
       }
-      var prog = ring.age / ring.life;
-      var ease = 1.0 - Math.pow(1.0 - prog, 3.0);
-      var rad = 14 + ring.maxR * ease;
-      var rAlpha = Math.pow(1.0 - prog, 1.65) * 0.78;
+      var rp = rg.age / rg.life;
+      var rr = 16 + rg.maxR * (1.0 - Math.pow(1.0 - rp, 3.0));
+      var ra = Math.pow(1.0 - rp, 1.65) * 0.82;
 
-      fx.save();
-      fx.globalCompositeOperation = 'lighter';
-      fx.translate(ring.x, ring.y);
-      fx.scale(1.0, 0.34);
-      fx.beginPath();
-      fx.arc(0, 0, rad, 0, Math.PI * 2);
-      fx.strokeStyle = 'rgba(206, 246, 244, ' + rAlpha.toFixed(3) + ')';
-      fx.lineWidth = 2.2;
-      fx.stroke();
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.translate(rg.x, rg.y);
+      ctx.scale(1.0, 0.32);
+      ctx.beginPath();
+      ctx.arc(0, 0, rr, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(206, 248, 245, ' + ra.toFixed(3) + ')';
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
 
-      fx.beginPath();
-      fx.arc(0, 0, rad * 0.74, prog * 2.5, prog * 2.5 + Math.PI * 1.4);
-      fx.strokeStyle = 'rgba(222, 92, 70, ' + (rAlpha * 0.55).toFixed(3) + ')';
-      fx.lineWidth = 1.4;
-      fx.stroke();
-      fx.restore();
+      ctx.beginPath();
+      ctx.arc(0, 0, rr * 0.72, rp * 2.6, rp * 2.6 + Math.PI * 1.4);
+      ctx.strokeStyle = 'rgba(228, 88, 66, ' + (ra * 0.62).toFixed(3) + ')';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.restore();
     }
 
-    // 6. Heaven-Cleaving Sword-Lightning Bolts from Click/Tap Strikes
     for (var bi = bolts.length - 1; bi >= 0; bi--) {
       var b = bolts[bi];
       b.age += dt;
@@ -1160,94 +1693,66 @@
         bolts.splice(bi, 1);
         continue;
       }
-      var bProg = b.age / b.life;
-      var bAlpha = Math.pow(1.0 - bProg, 1.85);
+      var bp = b.age / b.life;
+      var ba = Math.pow(1.0 - bp, 1.85);
 
-      fx.save();
-      fx.globalCompositeOperation = 'lighter';
-
-      // Razor straight sword-light guide pillar
-      var pillar = fx.createLinearGradient(b.targetX, 0, b.targetX, b.targetY);
-      pillar.addColorStop(0, 'rgba(195, 242, 240, 0)');
-      pillar.addColorStop(0.5, 'rgba(218, 250, 248, ' + (bAlpha * 0.42).toFixed(3) + ')');
-      pillar.addColorStop(1, 'rgba(250, 255, 254, ' + (bAlpha * 0.85).toFixed(3) + ')');
-      fx.strokeStyle = pillar;
-      fx.lineWidth = 2.4 * bAlpha;
-      fx.beginPath();
-      fx.moveTo(b.targetX, 0);
-      fx.lineTo(b.targetX, b.targetY);
-      fx.stroke();
-
-      // Jagged spirit-lightning glow & core
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
       for (var pass = 0; pass < 2; pass++) {
-        fx.beginPath();
+        ctx.beginPath();
         for (var p = 0; p < b.pts.length; p++) {
-          if (p === 0) fx.moveTo(b.pts[p].x, b.pts[p].y);
-          else fx.lineTo(b.pts[p].x, b.pts[p].y);
+          if (p === 0) ctx.moveTo(b.pts[p].x, b.pts[p].y);
+          else ctx.lineTo(b.pts[p].x, b.pts[p].y);
         }
-        fx.strokeStyle = pass === 0
-          ? 'rgba(140, 224, 222, ' + (bAlpha * 0.45).toFixed(3) + ')'
-          : 'rgba(248, 255, 254, ' + (bAlpha * 0.96).toFixed(3) + ')';
-        fx.lineWidth = pass === 0 ? 7.5 : 1.9;
-        fx.stroke();
+        ctx.strokeStyle = pass === 0
+          ? 'rgba(128, 224, 220, ' + (ba * 0.46).toFixed(3) + ')'
+          : 'rgba(248, 255, 254, ' + (ba * 0.96).toFixed(3) + ')';
+        ctx.lineWidth = pass === 0 ? 7.5 : 1.9;
+        ctx.stroke();
       }
-
-      for (var br = 0; br < b.branches.length; br++) {
-        var segs = b.branches[br];
-        fx.beginPath();
-        fx.moveTo(segs[0].x, segs[0].y);
-        fx.lineTo(segs[1].x, segs[1].y);
-        fx.lineTo(segs[2].x, segs[2].y);
-        fx.strokeStyle = 'rgba(205, 245, 243, ' + (bAlpha * 0.65).toFixed(3) + ')';
-        fx.lineWidth = 1.1;
-        fx.stroke();
+      for (var fk = 0; fk < b.forks.length; fk++) {
+        var fseg = b.forks[fk];
+        ctx.beginPath();
+        ctx.moveTo(fseg[0].x, fseg[0].y);
+        ctx.lineTo(fseg[1].x, fseg[1].y);
+        ctx.lineTo(fseg[2].x, fseg[2].y);
+        ctx.strokeStyle = 'rgba(202, 246, 244, ' + (ba * 0.65).toFixed(3) + ')';
+        ctx.lineWidth = 1.15;
+        ctx.stroke();
       }
-
-      // Impact flash star
-      var impG = fx.createRadialGradient(b.targetX, b.targetY, 0, b.targetX, b.targetY, 44);
-      impG.addColorStop(0, 'rgba(255, 255, 255, ' + bAlpha.toFixed(3) + ')');
-      impG.addColorStop(0.35, 'rgba(176, 236, 234, ' + (bAlpha * 0.55).toFixed(3) + ')');
-      impG.addColorStop(1, 'rgba(176, 236, 234, 0)');
-      fx.fillStyle = impG;
-      fx.beginPath();
-      fx.arc(b.targetX, b.targetY, 44, 0, Math.PI * 2);
-      fx.fill();
-
-      fx.restore();
+      var ig = ctx.createRadialGradient(b.tx, b.ty, 0, b.tx, b.ty, 46);
+      ig.addColorStop(0, 'rgba(255, 255, 255, ' + ba.toFixed(3) + ')');
+      ig.addColorStop(0.36, 'rgba(170, 238, 234, ' + (ba * 0.56).toFixed(3) + ')');
+      ig.addColorStop(1, 'rgba(170, 238, 234, 0)');
+      ctx.fillStyle = ig;
+      ctx.beginPath();
+      ctx.arc(b.tx, b.ty, 46, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
     }
 
-    // 7. Interactive Flying Sword-Qi Pursuit Formation (御剑游龙 — visible on move/drag & subtle patrol)
-    if (!isStatic && elapsed > 2.1) {
-      var idleSec = (performance.now() * 0.001) - input.lastMoveSec;
-      var patrolling = idleSec > 1.8 && !input.down;
-      var targetX = patrolling
-        ? centerX + Math.cos(elapsed * 0.72) * sealRadius * 1.45
-        : input.x;
-      var targetY = patrolling
-        ? centerY + Math.sin(elapsed * 1.08) * sealRadius * 0.42
-        : input.y;
-
-      var visAlpha = patrolling
-        ? 0.34 * sealAwake
-        : Math.min(1.0, 0.48 + input.energy * 0.52);
-
-      var activeCount = patrolling ? 2 : SWORD_COUNT;
+    // 7. Interactive Flying Sword-Qi Formation (御剑流光 — orbits colossal seal on idle, pursues pointer on move/drag)
+    if (!isStatic && elapsed > 1.85) {
+      var idle = (performance.now() * 0.001) - input.lastMoveSec;
+      var patrol = idle > 1.8 && !input.down;
+      var orbitRx = vw > vh ? Math.min(vw * 0.30, 480) : vw * 0.40;
+      var goalBaseX = patrol ? (cx + Math.cos(elapsed * 0.78) * orbitRx) : input.x;
+      var goalBaseY = patrol ? (cy + Math.sin(elapsed * 0.78) * orbitRx * 0.28) : input.y;
+      var visA = patrol ? (0.42 * arrayOpen) : Math.min(1.0, 0.54 + input.energy * 0.46);
+      var drawN = patrol ? 2 : SWORD_COUNT;
 
       for (var f = 0; f < SWORD_COUNT; f++) {
         var sw = flyingSwords[f];
-        var orbitAng = elapsed * (2.6 + f * 0.35) + sw.orbitPhase;
-        var spread = patrolling ? 0.35 : (0.35 + Math.min(1.1, input.speed * 0.55));
-        var goalX = targetX + Math.cos(orbitAng) * sw.orbitRadius * spread;
-        var goalY = targetY + Math.sin(orbitAng * 1.3) * sw.orbitRadius * 0.65 * spread;
+        var oa = elapsed * (2.6 + f * 0.34) + sw.phase;
+        var sp = patrol ? 0.32 : (0.34 + Math.min(1.1, input.speed * 0.52));
+        var gx = goalBaseX + Math.cos(oa) * sw.orbitR * sp;
+        var gy = goalBaseY + Math.sin(oa * 1.3) * sw.orbitR * 0.65 * sp;
 
-        var ax = (goalX - sw.x) * sw.stiffness;
-        var ay = (goalY - sw.y) * sw.stiffness;
-        sw.vx = (sw.vx + ax * dt) * Math.pow(sw.damping, dt * 60.0);
-        sw.vy = (sw.vy + ay * dt) * Math.pow(sw.damping, dt * 60.0);
+        sw.vx = (sw.vx + (gx - sw.x) * sw.stiff * dt) * Math.pow(sw.damp, dt * 60.0);
+        sw.vy = (sw.vy + (gy - sw.y) * sw.stiff * dt) * Math.pow(sw.damp, dt * 60.0);
         sw.x += sw.vx * dt;
         sw.y += sw.vy * dt;
 
-        // Shift ribbon trail history
         for (var t = TRAIL_LEN - 1; t > 0; t--) {
           sw.trail[t].x = sw.trail[t - 1].x;
           sw.trail[t].y = sw.trail[t - 1].y;
@@ -1255,100 +1760,85 @@
         sw.trail[0].x = sw.x;
         sw.trail[0].y = sw.y;
 
-        if (f < activeCount) {
-          drawTaperedRibbon(fx, sw.trail, sw.width, visAlpha * (f === 0 ? 1.0 : 0.78), sw.isCrimson);
+        if (f < drawN) {
+          drawSwordRibbon(ctx, sw.trail, sw.width, visA * (f === 0 ? 1.0 : 0.80), sw.crimson);
         }
       }
     }
-
-    void riftOpen;
   }
 
-  // ---------------------------------------------------------------------------
-  // WebGL Draw Execution
-  // ---------------------------------------------------------------------------
-  function renderWorldGL(elapsed, riftOpen, peakRise, sealAwake) {
+  function renderRiftGL(elapsed, riftOpen, arrayOpen) {
     if (!glReady) return;
     var w = glCanvas.width;
     var h = glCanvas.height;
 
     gl.viewport(0, 0, w, h);
-    gl.useProgram(worldProg);
+    gl.useProgram(riftProg);
     gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
-    gl.enableVertexAttribArray(uWorld.aPos);
-    gl.vertexAttribPointer(uWorld.aPos, 2, gl.FLOAT, false, 0, 0);
+    gl.enableVertexAttribArray(uRift.aPos);
+    gl.vertexAttribPointer(uRift.aPos, 2, gl.FLOAT, false, 0, 0);
 
-    var leadSword = flyingSwords[0];
-    var swAspectX = ((leadSword.x - vw * 0.5) / minDim);
-    var swAspectY = ((vh * 0.5 - leadSword.y) / minDim);
+    var lead = flyingSwords[0];
+    var lx = (lead.x - vw * 0.5) / minDim;
+    var ly = (vh * 0.5 - lead.y) / minDim;
 
-    gl.uniform2f(uWorld.uRes, w, h);
-    gl.uniform1f(uWorld.uTime, elapsed);
-    gl.uniform1f(uWorld.uRiftOpen, riftOpen);
-    gl.uniform1f(uWorld.uPeakRise, peakRise);
-    gl.uniform1f(uWorld.uSealAwake, sealAwake);
-    gl.uniform2f(uWorld.uCam, input.camX, input.camY);
-    gl.uniform2f(uWorld.uSwordPos, swAspectX, swAspectY);
-    gl.uniform1f(uWorld.uSwordEnergy, input.energy);
-    gl.uniform1f(uWorld.uThunder, thunderFlash);
-    gl.uniform2f(uWorld.uThunderOrigin, thunderPos.x, thunderPos.y);
-    gl.uniform4fv(uWorld.uStrikes, strikeUniforms);
+    gl.uniform2f(uRift.uRes, w, h);
+    gl.uniform1f(uRift.uTime, elapsed);
+    gl.uniform1f(uRift.uRiftOpen, riftOpen);
+    gl.uniform1f(uRift.uArrayOpen, arrayOpen);
+    gl.uniform1f(uRift.uResonance, swordResonance);
+    gl.uniform2f(uRift.uCam, input.camX, input.camY);
+    gl.uniform2f(uRift.uSwordLead, lx, ly);
+    gl.uniform1f(uRift.uSwordEnergy, input.energy);
+    gl.uniform4fv(uRift.uStrikes, strikeUniforms);
 
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
 
   // ---------------------------------------------------------------------------
-  // Main Loop, Ceremonial Timeline, Sub-Cloud Thunder & Adaptive FPS Governor
+  // Main Loop, Adaptive FPS Governor & Reduced-Motion Static Fallback
   // ---------------------------------------------------------------------------
   var rafId = 0;
-  var tStart = performance.now() * 0.001;
-  var prevTime = tStart;
-  var nextAmbientThunder = 0.45; // First dramatic rumble right as the Sky Rift tears open!
+  var t0 = performance.now() * 0.001;
+  var prevT = t0;
   var fpsCount = 0;
-  var fpsDtAccum = 0;
+  var fpsSum = 0;
 
-  function smoothOutCubic(x) {
+  function easeOutCubic(x) {
     var t = 1.0 - Math.max(0.0, Math.min(1.0, x));
     return 1.0 - t * t * t;
   }
 
-  function smoothInOutCubic(x) {
-    var t = Math.max(0.0, Math.min(1.0, x));
-    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  }
-
-  function renderReducedStatic() {
-    var curatedT = 5.2;
+  function renderStaticMode() {
+    var st = 5.0;
     input.camX = 0;
     input.camY = 0;
     input.energy = 0;
-    thunderFlash = 0.18;
-    thunderPos.x = 0.05;
-    thunderPos.y = 0.42;
-    renderWorldGL(curatedT, 1.0, 1.0, 1.0);
-    renderFxOverlay(curatedT, 0, 1.0, 1.0, 1.0, true);
+    swordResonance = 0.12;
+    updateBrandLighting(st);
+    renderRiftGL(st, 1.0, 1.0);
+    renderSealStage(st, 0, 1.0, 1.0, true);
   }
 
-  function frame(nowMs) {
+  function tick(nowMs) {
     if (reducedMotion || document.hidden) {
       rafId = 0;
       return;
     }
 
     var now = nowMs * 0.001;
-    var rawDt = now - prevTime;
-    prevTime = now;
+    var rawDt = now - prevT;
+    prevT = now;
     var dt = rawDt > 0.1 ? 0.016 : Math.max(0.001, rawDt);
-    var elapsed = now - tStart;
+    var elapsed = now - t0;
 
-    // Adaptive WebGL resolution governor for locked 60fps across all devices
     if (glReady && rawDt < 0.12 && elapsed > 0.8) {
       fpsCount++;
-      fpsDtAccum += rawDt;
+      fpsSum += rawDt;
       if (fpsCount >= 24) {
-        var avg = fpsDtAccum / fpsCount;
+        var avg = fpsSum / fpsCount;
         fpsCount = 0;
-        fpsDtAccum = 0;
+        fpsSum = 0;
         if (avg > 0.021 && glScale > 0.52) {
           glScale = Math.max(0.50, glScale * 0.84);
           glCanvas.width = Math.max(1, Math.round(vw * glScale));
@@ -1361,77 +1851,61 @@
       }
     }
 
-    // 4-Act Ceremonial Opening Envelopes:
-    // Act I   (0.10s - 1.30s): Celestial Sky-Rift tears open from pitch darkness
-    // Act II  (0.75s - 2.65s): Sheer Floating Immortal Pillars & Cloud Sea rise from abyss
-    // Act III (2.05s - 3.65s): Valley Sword-Qi converges & 3D Celestial Armillary Seal ignites
-    var riftOpen = smoothOutCubic((elapsed - 0.10) / 1.20);
-    var peakRise = smoothOutCubic((elapsed - 0.75) / 1.90);
-    var sealAwake = smoothInOutCubic((elapsed - 2.05) / 1.60);
+    // Ceremonial Envelopes:
+    // 0.08s -> 1.25s: Sky-Rift & 76vh Colossal Great-Sword ignite out of pitch darkness
+    // 0.72s -> 2.25s: Colossal 3D Bagua Armillary Seal & Lower Abyssal Array unfurl
+    // 1.42s -> 2.95s: XIAOJJ expands tracking & Sword-Light sweeps across glyph bevels
+    var riftOpen = easeOutCubic((elapsed - 0.08) / 1.18);
+    var arrayOpen = easeOutCubic((elapsed - 0.72) / 1.52);
 
-    // Periodic restrained sub-cloud thunder illuminating the veiled Dragon silhouette
-    if (elapsed >= nextAmbientThunder) {
-      thunderFlash = Math.max(thunderFlash, elapsed < 1.0 ? 0.92 : (0.55 + rand() * 0.35));
-      thunderPos.x = (rand() - 0.5) * 0.55;
-      thunderPos.y = 0.34 + rand() * 0.18;
-      nextAmbientThunder = elapsed + 5.2 + rand() * 3.6;
-    }
-    thunderFlash *= Math.exp(-dt * 3.4);
+    swordResonance *= Math.exp(-dt * 2.6);
 
-    // Autonomous slow cinema camera drift when idle
-    var idleSec = now - input.lastMoveSec;
-    if (idleSec > 2.0) {
-      var blend = Math.min(1.0, (idleSec - 2.0) * 0.4) * 0.04;
-      var autoCx = Math.sin(elapsed * 0.28) * 0.30;
-      var autoCy = Math.cos(elapsed * 0.21) * 0.18;
-      input.targetCamX += (autoCx - input.targetCamX) * blend;
-      input.targetCamY += (autoCy - input.targetCamY) * blend;
+    var idle = now - input.lastMoveSec;
+    if (idle > 2.0) {
+      var bl = Math.min(1.0, (idle - 2.0) * 0.4) * 0.04;
+      input.targetCamX += (Math.sin(elapsed * 0.30) * 0.28 - input.targetCamX) * bl;
+      input.targetCamY += (Math.cos(elapsed * 0.22) * 0.18 - input.targetCamY) * bl;
     }
 
-    var camRate = 1.0 - Math.exp(-dt * 4.8);
-    input.camX += (input.targetCamX - input.camX) * camRate;
-    input.camY += (input.targetCamY - input.camY) * camRate;
+    var cr = 1.0 - Math.exp(-dt * 5.2);
+    input.camX += (input.targetCamX - input.camX) * cr;
+    input.camY += (input.targetCamY - input.camY) * cr;
     input.speed *= Math.exp(-dt * 4.5);
-    if (!input.down) {
-      input.energy *= Math.exp(-dt * 2.1);
-    }
+    if (!input.down) input.energy *= Math.exp(-dt * 2.1);
 
-    // Step WebGL strike shockwaves
     for (var i = 0; i < MAX_STRIKES; i++) {
       var i4 = i * 4;
       if (strikeUniforms[i4 + 3] > 0.001) {
         strikeUniforms[i4 + 2] += dt;
-        if (strikeUniforms[i4 + 2] > 2.8) {
-          strikeUniforms[i4 + 3] = 0.0;
-        }
+        if (strikeUniforms[i4 + 2] > 2.6) strikeUniforms[i4 + 3] = 0.0;
       }
     }
 
-    renderWorldGL(elapsed, riftOpen, peakRise, sealAwake);
-    renderFxOverlay(elapsed, dt, riftOpen, peakRise, sealAwake, false);
+    updateBrandLighting(elapsed);
+    renderRiftGL(elapsed, riftOpen, arrayOpen);
+    renderSealStage(elapsed, dt, riftOpen, arrayOpen, false);
 
-    rafId = requestAnimationFrame(frame);
+    rafId = requestAnimationFrame(tick);
   }
 
-  function syncPlayback() {
+  function syncMode() {
+    document.documentElement.className = reducedMotion ? 'reduced-motion' : 'motion-ready';
     if (reducedMotion) {
       if (rafId) {
         cancelAnimationFrame(rafId);
         rafId = 0;
       }
-      resizeAll();
-      renderReducedStatic();
+      resizeStage();
+      renderStaticMode();
     } else if (!document.hidden && !rafId) {
-      prevTime = performance.now() * 0.001;
-      rafId = requestAnimationFrame(frame);
+      prevT = performance.now() * 0.001;
+      rafId = requestAnimationFrame(tick);
     }
   }
 
   window.addEventListener('resize', function () {
-    resizeAll();
-    if (reducedMotion) {
-      renderReducedStatic();
-    }
+    resizeStage();
+    if (reducedMotion) renderStaticMode();
   }, { passive: true });
 
   document.addEventListener('visibilitychange', function () {
@@ -1441,23 +1915,23 @@
         rafId = 0;
       }
     } else {
-      syncPlayback();
+      syncMode();
     }
   });
 
   if (mqlReduced && mqlReduced.addEventListener) {
     mqlReduced.addEventListener('change', function (e) {
       reducedMotion = !!e.matches;
-      syncPlayback();
+      syncMode();
     });
   } else if (mqlReduced && mqlReduced.addListener) {
     mqlReduced.addListener(function (e) {
       reducedMotion = !!e.matches;
-      syncPlayback();
+      syncMode();
     });
   }
 
-  syncPlayback();
+  syncMode();
 })();
 </script>
 </body>
