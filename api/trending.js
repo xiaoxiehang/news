@@ -119,6 +119,8 @@ const CATEGORY_OVERRIDES = {
   // 2026-12-14 夜间质检新增（实时 tab 只过滤不搬运）
   'morluto/rea': 'devtools', // AI 逆向工程工具，被 frontend-mobile、ai-apps 查询误吸入（devtools 已有）
   'netdata/netdata': 'backend-infra', // 服务器监控工具，被 ai-apps 查询误吸入（backend-infra 已有）
+  // 2026-12-27 夜间质检新增（实时 tab 只过滤不搬运）
+  'Forgta/guidance-ai': 'ai-apps', // 运营操作指南生成工具，仅自标 topic:fintech 混入 fintech，与金融无关
 };
 
 // 内容黑名单：不宜在公开站点展示的项目（2026-10-13 夜间质检）
