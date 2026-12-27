@@ -1,19 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#020306">
+<meta name="theme-color" content="#020407">
 <title>·</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23030408'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23e5d3b3'/%3E%3C/svg%3E">
-<script>
-(function () {
-  var d = document.documentElement;
-  var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  d.className = rm ? 'reduced-motion' : 'motion-ready';
-})();
-</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2303060a'/%3E%3Cpath d='M16 5 L18.2 16 L16 27 L13.8 16 Z' fill='%23cbe8e4'/%3E%3Ccircle cx='16' cy='16' r='1.8' fill='%23d14e3d'/%3E%3C/svg%3E">
 <style>
   *, *::before, *::after {
     box-sizing: border-box;
@@ -21,21 +14,13 @@
     padding: 0;
   }
 
-  :root {
-    --bg-void: #020306;
-    --ink-soft: rgba(236, 241, 248, 0.72);
-    --hairline: rgba(234, 212, 176, 0.32);
-  }
-
   html, body {
     width: 100%;
     height: 100%;
-    background-color: var(--bg-void);
-    color: #eef2f7;
+    background: #020407;
     overflow: hidden;
     overscroll-behavior: none;
     -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
   }
 
   body {
@@ -44,23 +29,21 @@
     width: 100%;
     height: 100vh;
     height: 100dvh;
-    display: grid;
-    place-items: center;
     touch-action: none;
     user-select: none;
     -webkit-user-select: none;
+    cursor: crosshair;
   }
 
-  .cinema-stage {
+  .stage {
     position: fixed;
     inset: 0;
     width: 100%;
     height: 100%;
-    pointer-events: none;
     overflow: hidden;
   }
 
-  .cinema-stage canvas {
+  .stage canvas {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -68,515 +51,129 @@
     display: block;
   }
 
-  #gl-canvas {
+  #world-gl {
     z-index: 1;
   }
 
-  #bokeh-canvas {
-    z-index: 3;
-    mix-blend-mode: screen;
-  }
-
-  /* Subtle optical vignette framing the center focal plane */
-  .vignette {
-    position: fixed;
-    inset: 0;
+  #fx-canvas {
     z-index: 2;
     pointer-events: none;
+  }
+
+  /* Subtle cinema anamorphic frame vignette */
+  .frame-vignette {
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
     background:
-      radial-gradient(120% 95% at 50% 50%, rgba(2, 3, 6, 0) 38%, rgba(2, 3, 6, 0.54) 78%, rgba(1, 2, 4, 0.92) 100%);
-  }
-
-  main.monolith {
-    position: relative;
-    z-index: 4;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: env(safe-area-inset-top, 24px) 24px env(safe-area-inset-bottom, 24px);
-    will-change: transform;
-    transform: translate3d(0, 0, 0);
-  }
-
-  .brand {
-    position: relative;
-    margin: 0;
-    line-height: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-  }
-
-  .wordmark {
-    display: block;
-    width: clamp(236px, 37vw, 536px);
-    height: auto;
-    overflow: visible;
-    filter:
-      drop-shadow(0 10px 34px rgba(0, 0, 0, 0.92))
-      drop-shadow(0 2px 10px rgba(0, 0, 0, 0.85))
-      drop-shadow(0 0 28px rgba(224, 194, 146, 0.10));
-  }
-
-  .wordmark .glyph {
-    transform-box: fill-box;
-    transform-origin: center bottom;
-  }
-
-  .subtitle-row {
-    margin-top: clamp(20px, 3.4vh, 34px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: clamp(12px, 2vw, 22px);
-  }
-
-  .subtitle-rule {
-    display: block;
-    width: clamp(18px, 3.2vw, 40px);
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--hairline));
-    transform-origin: right center;
-  }
-
-  .subtitle-rule.right {
-    background: linear-gradient(90deg, var(--hairline), transparent);
-    transform-origin: left center;
-  }
-
-  .subtitle {
-    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
-    font-size: clamp(9.5px, 0.92vw, 11.5px);
-    font-weight: 400;
-    letter-spacing: 0.56em;
-    text-indent: 0.56em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.96), 0 0 24px rgba(0, 0, 0, 0.88);
-    white-space: nowrap;
-  }
-
-  /* Ceremonial entrance choreography when motion is permitted */
-  html.motion-ready .wordmark .glyph {
-    opacity: 0;
-    transform: translate3d(0, 16px, 0) scale(0.982);
-    filter: blur(10px);
-    animation: glyph-rise 1.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    animation-delay: calc(0.28s + var(--i, 0) * 0.065s);
-  }
-
-  html.motion-ready .subtitle {
-    opacity: 0;
-    transform: translate3d(0, 8px, 0);
-    filter: blur(5px);
-    animation: subtitle-in 1.5s cubic-bezier(0.16, 1, 0.3, 1) 1.05s forwards;
-  }
-
-  html.motion-ready .subtitle-rule {
-    opacity: 0;
-    transform: scaleX(0);
-    animation: rule-unfurl 1.4s cubic-bezier(0.16, 1, 0.3, 1) 1.18s forwards;
-  }
-
-  @keyframes glyph-rise {
-    0% {
-      opacity: 0;
-      transform: translate3d(0, 16px, 0) scale(0.982);
-      filter: blur(10px);
-    }
-    55% {
-      opacity: 1;
-      filter: blur(0px);
-    }
-    100% {
-      opacity: 1;
-      transform: translate3d(0, 0, 0) scale(1);
-      filter: blur(0px);
-    }
-  }
-
-  @keyframes subtitle-in {
-    0% {
-      opacity: 0;
-      transform: translate3d(0, 8px, 0);
-      filter: blur(5px);
-    }
-    100% {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
-      filter: blur(0px);
-    }
-  }
-
-  @keyframes rule-unfurl {
-    0% {
-      opacity: 0;
-      transform: scaleX(0);
-    }
-    100% {
-      opacity: 1;
-      transform: scaleX(1);
-    }
-  }
-
-  @media (max-width: 640px) {
-    .wordmark {
-      width: min(76vw, 332px);
-    }
-    .subtitle-row {
-      margin-top: 22px;
-      gap: 11px;
-    }
-    .subtitle {
-      font-size: 9.5px;
-      letter-spacing: 0.46em;
-      text-indent: 0.46em;
-    }
-    .subtitle-rule {
-      width: 18px;
-    }
-  }
-
-  @media (max-height: 440px) and (orientation: landscape) {
-    .wordmark {
-      width: min(46vw, 320px);
-    }
-    .subtitle-row {
-      margin-top: 14px;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .wordmark .glyph,
-    .subtitle,
-    .subtitle-rule {
-      animation: none !important;
-      opacity: 1 !important;
-      transform: none !important;
-      filter: none !important;
-    }
+      radial-gradient(125% 100% at 50% 48%, rgba(2, 4, 7, 0) 46%, rgba(2, 4, 7, 0.44) 80%, rgba(1, 2, 4, 0.88) 100%);
   }
 </style>
 </head>
 <body>
-  <div class="cinema-stage" aria-hidden="true">
-    <canvas id="gl-canvas"></canvas>
-    <div class="vignette"></div>
-    <canvas id="bokeh-canvas"></canvas>
+  <div class="stage" aria-hidden="true">
+    <canvas id="world-gl"></canvas>
+    <canvas id="fx-canvas"></canvas>
+    <div class="frame-vignette"></div>
   </div>
-
-  <main class="monolith" id="monolith">
-    <h1 class="brand" aria-label="XIAOJJ">
-      <span class="sr-only">XIAOJJ</span>
-      <svg class="wordmark" viewBox="0 0 554 120" aria-hidden="true" focusable="false">
-        <defs>
-          <!-- Continuous world-space liquid metal gradient flowing across all glyphs -->
-          <linearGradient id="metal-flow" gradientUnits="userSpaceOnUse" x1="-80" y1="8" x2="640" y2="112">
-            <stop offset="0%" stop-color="#9cb0c4"/>
-            <stop offset="18%" stop-color="#e3eef8"/>
-            <stop offset="34%" stop-color="#ffffff"/>
-            <stop offset="49%" stop-color="#f2d4a4"/>
-            <stop offset="65%" stop-color="#a6b9cc"/>
-            <stop offset="83%" stop-color="#eaf2fa"/>
-            <stop offset="100%" stop-color="#f7e3c2"/>
-          </linearGradient>
-
-          <!-- Pointer-reactive specular gleam across brushed metal face -->
-          <radialGradient id="pointer-gleam" gradientUnits="userSpaceOnUse" cx="277" cy="52" r="220">
-            <stop offset="0%" stop-color="#fffaf0" stop-opacity="0.78"/>
-            <stop offset="40%" stop-color="#d8ebfa" stop-opacity="0.28"/>
-            <stop offset="100%" stop-color="#96acc2" stop-opacity="0"/>
-          </radialGradient>
-
-          <!-- Razor-thin bevel rim catchlight -->
-          <linearGradient id="bevel-rim" gradientUnits="userSpaceOnUse" x1="80" y1="4" x2="480" y2="116">
-            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.18"/>
-            <stop offset="42%" stop-color="#fff5e0" stop-opacity="0.76"/>
-            <stop offset="58%" stop-color="#d4eafc" stop-opacity="0.58"/>
-            <stop offset="100%" stop-color="#ffffff" stop-opacity="0.12"/>
-          </linearGradient>
-        </defs>
-
-        <g fill-rule="evenodd">
-          <g class="glyph" style="--i:0">
-            <path fill="url(#metal-flow)" d="M 17.93 10.00 L 32.07 10.00 L 58.48 50.02 L 84.89 10.00 L 97.11 10.00 L 64.59 59.27 L 98.07 110.00 L 83.93 110.00 L 57.52 69.98 L 31.11 110.00 L 18.89 110.00 L 51.41 60.73 Z"/>
-            <path fill="url(#pointer-gleam)" d="M 17.93 10.00 L 32.07 10.00 L 58.48 50.02 L 84.89 10.00 L 97.11 10.00 L 64.59 59.27 L 98.07 110.00 L 83.93 110.00 L 57.52 69.98 L 31.11 110.00 L 18.89 110.00 L 51.41 60.73 Z"/>
-            <path fill="none" stroke="url(#bevel-rim)" stroke-width="0.85" d="M 17.93 10.00 L 32.07 10.00 L 58.48 50.02 L 84.89 10.00 L 97.11 10.00 L 64.59 59.27 L 98.07 110.00 L 83.93 110.00 L 57.52 69.98 L 31.11 110.00 L 18.89 110.00 L 51.41 60.73 Z"/>
-          </g>
-          <g class="glyph" style="--i:1">
-            <path fill="url(#metal-flow)" d="M 136.00 10.00 H 148.00 V 110.00 H 136.00 Z"/>
-            <path fill="url(#pointer-gleam)" d="M 136.00 10.00 H 148.00 V 110.00 H 136.00 Z"/>
-            <path fill="none" stroke="url(#bevel-rim)" stroke-width="0.85" d="M 136.00 10.00 H 148.00 V 110.00 H 136.00 Z"/>
-          </g>
-          <g class="glyph" style="--i:2">
-            <path fill="url(#metal-flow)" d="M 216.98 10.00 L 229.87 10.00 L 265.77 110.00 L 253.23 110.00 L 243.11 81.80 L 202.04 81.80 L 191.92 110.00 L 181.08 110.00 Z M 222.58 24.61 L 205.38 72.50 L 239.77 72.50 Z"/>
-            <path fill="url(#pointer-gleam)" d="M 216.98 10.00 L 229.87 10.00 L 265.77 110.00 L 253.23 110.00 L 243.11 81.80 L 202.04 81.80 L 191.92 110.00 L 181.08 110.00 Z M 222.58 24.61 L 205.38 72.50 L 239.77 72.50 Z"/>
-            <path fill="none" stroke="url(#bevel-rim)" stroke-width="0.85" d="M 216.98 10.00 L 229.87 10.00 L 265.77 110.00 L 253.23 110.00 L 243.11 81.80 L 202.04 81.80 L 191.92 110.00 L 181.08 110.00 Z M 222.58 24.61 L 205.38 72.50 L 239.77 72.50 Z"/>
-          </g>
-          <g class="glyph" style="--i:3">
-            <path fill="url(#metal-flow)" d="M 340.00 8.20 C 364.73 8.20 384.00 31.20 384.00 60.00 C 384.00 88.80 364.73 111.80 340.00 111.80 C 315.27 111.80 296.00 88.80 296.00 60.00 C 296.00 31.20 315.27 8.20 340.00 8.20 Z M 340.00 17.60 C 322.24 17.60 308.40 36.43 308.40 60.00 C 308.40 83.57 322.24 102.40 340.00 102.40 C 357.76 102.40 371.60 83.57 371.60 60.00 C 371.60 36.43 357.76 17.60 340.00 17.60 Z"/>
-            <path fill="url(#pointer-gleam)" d="M 340.00 8.20 C 364.73 8.20 384.00 31.20 384.00 60.00 C 384.00 88.80 364.73 111.80 340.00 111.80 C 315.27 111.80 296.00 88.80 296.00 60.00 C 296.00 31.20 315.27 8.20 340.00 8.20 Z M 340.00 17.60 C 322.24 17.60 308.40 36.43 308.40 60.00 C 308.40 83.57 322.24 102.40 340.00 102.40 C 357.76 102.40 371.60 83.57 371.60 60.00 C 371.60 36.43 357.76 17.60 340.00 17.60 Z"/>
-            <path fill="none" stroke="url(#bevel-rim)" stroke-width="0.85" d="M 340.00 8.20 C 364.73 8.20 384.00 31.20 384.00 60.00 C 384.00 88.80 364.73 111.80 340.00 111.80 C 315.27 111.80 296.00 88.80 296.00 60.00 C 296.00 31.20 315.27 8.20 340.00 8.20 Z M 340.00 17.60 C 322.24 17.60 308.40 36.43 308.40 60.00 C 308.40 83.57 322.24 102.40 340.00 102.40 C 357.76 102.40 371.60 83.57 371.60 60.00 C 371.60 36.43 357.76 17.60 340.00 17.60 Z"/>
-          </g>
-          <g class="glyph" style="--i:4">
-            <path fill="url(#metal-flow)" d="M 448.00 10.00 H 460.00 V 78.50 C 460.00 96.95 448.40 111.80 434.00 111.80 C 419.60 111.80 408.00 97.84 408.00 80.50 H 419.20 C 419.20 92.52 425.80 102.20 434.00 102.20 C 441.76 102.20 448.00 91.63 448.00 78.50 Z"/>
-            <path fill="url(#pointer-gleam)" d="M 448.00 10.00 H 460.00 V 78.50 C 460.00 96.95 448.40 111.80 434.00 111.80 C 419.60 111.80 408.00 97.84 408.00 80.50 H 419.20 C 419.20 92.52 425.80 102.20 434.00 102.20 C 441.76 102.20 448.00 91.63 448.00 78.50 Z"/>
-            <path fill="none" stroke="url(#bevel-rim)" stroke-width="0.85" d="M 448.00 10.00 H 460.00 V 78.50 C 460.00 96.95 448.40 111.80 434.00 111.80 C 419.60 111.80 408.00 97.84 408.00 80.50 H 419.20 C 419.20 92.52 425.80 102.20 434.00 102.20 C 441.76 102.20 448.00 91.63 448.00 78.50 Z"/>
-          </g>
-          <g class="glyph" style="--i:5">
-            <path fill="url(#metal-flow)" d="M 524.00 10.00 H 536.00 V 78.50 C 536.00 96.95 524.40 111.80 510.00 111.80 C 495.60 111.80 484.00 97.84 484.00 80.50 H 495.20 C 495.20 92.52 501.80 102.20 510.00 102.20 C 517.76 102.20 524.00 91.63 524.00 78.50 Z"/>
-            <path fill="url(#pointer-gleam)" d="M 524.00 10.00 H 536.00 V 78.50 C 536.00 96.95 524.40 111.80 510.00 111.80 C 495.60 111.80 484.00 97.84 484.00 80.50 H 495.20 C 495.20 92.52 501.80 102.20 510.00 102.20 C 517.76 102.20 524.00 91.63 524.00 78.50 Z"/>
-            <path fill="none" stroke="url(#bevel-rim)" stroke-width="0.85" d="M 524.00 10.00 H 536.00 V 78.50 C 536.00 96.95 524.40 111.80 510.00 111.80 C 495.60 111.80 484.00 97.84 484.00 80.50 H 495.20 C 495.20 92.52 501.80 102.20 510.00 102.20 C 517.76 102.20 524.00 91.63 524.00 78.50 Z"/>
-          </g>
-        </g>
-      </svg>
-    </h1>
-    <div class="subtitle-row">
-      <span class="subtitle-rule left" aria-hidden="true"></span>
-      <p class="subtitle">COMING SOON</p>
-      <span class="subtitle-rule right" aria-hidden="true"></span>
-    </div>
-  </main>
 
 <script>
 (function () {
   'use strict';
 
-  var glCanvas = document.getElementById('gl-canvas');
-  var bokehCanvas = document.getElementById('bokeh-canvas');
-  var monolith = document.getElementById('monolith');
-  var metalFlow = document.getElementById('metal-flow');
-  var pointerGleam = document.getElementById('pointer-gleam');
-  var bevelRim = document.getElementById('bevel-rim');
+  var glCanvas = document.getElementById('world-gl');
+  var fxCanvas = document.getElementById('fx-canvas');
+  var fx = fxCanvas.getContext('2d');
 
   var mqlReduced = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   var reducedMotion = !!mqlReduced.matches;
 
-  var vw = window.innerWidth || 1280;
-  var vh = window.innerHeight || 800;
+  var vw = Math.max(window.innerWidth || 1280, 1);
+  var vh = Math.max(window.innerHeight || 800, 1);
   var minDim = Math.min(vw, vh);
+  var fxDpr = Math.min(window.devicePixelRatio || 1, 2.0);
+  var glScale = Math.min(window.devicePixelRatio || 1, 1.4);
+  var maxGlScale = 1.45;
 
-  // Pointer & spring physics state (pre-allocated, zero GC in frame loop)
-  var pointer = {
+  // ---------------------------------------------------------------------------
+  // Camera, Pointer & Celestial Strike State
+  // ---------------------------------------------------------------------------
+  var input = {
     active: false,
     down: false,
-    uvX: 0.5,
-    uvY: 0.52,
-    prevUvX: 0.5,
-    prevUvY: 0.52,
-    smoothX: 0.5,
-    smoothY: 0.52,
-    velX: 0,
-    velY: 0,
-    speed: 0,
-    parallaxX: 0,
-    parallaxY: 0,
-    targetParallaxX: 0,
-    targetParallaxY: 0,
-    energy: 0,
-    lastInputTime: -10
+    x: vw * 0.5,
+    y: vh * 0.46,
+    ndcX: 0.0,
+    ndcY: 0.08,
+    camX: 0.0,
+    camY: 0.0,
+    targetCamX: 0.0,
+    targetCamY: 0.0,
+    speed: 0.0,
+    energy: 0.0,
+    lastMoveSec: -10.0
   };
 
-  // Up to 4 concurrent click/touch radial shockwave ripples: [aspectX, aspectY, ageSec, amp]
-  var MAX_RIPPLES = 4;
-  var rippleData = new Float32Array(MAX_RIPPLES * 4);
-  var rippleCursor = 0;
-  for (var ri = 0; ri < MAX_RIPPLES; ri++) {
-    rippleData[ri * 4 + 2] = 99.0;
-    rippleData[ri * 4 + 3] = 0.0;
+  // Up to 4 cloud-cleaving thunder/sword strikes passed to WebGL: [aspectX, aspectY, age, amp]
+  var MAX_STRIKES = 4;
+  var strikeUniforms = new Float32Array(MAX_STRIKES * 4);
+  var strikeCursor = 0;
+  for (var si = 0; si < MAX_STRIKES; si++) {
+    strikeUniforms[si * 4 + 2] = 99.0;
+    strikeUniforms[si * 4 + 3] = 0.0;
   }
 
-  function spawnRipple(uvX, uvY, strength) {
-    var idx = rippleCursor * 4;
-    rippleCursor = (rippleCursor + 1) % MAX_RIPPLES;
-    rippleData[idx] = ((uvX - 0.5) * vw) / minDim;
-    rippleData[idx + 1] = ((uvY - 0.5) * vh) / minDim;
-    rippleData[idx + 2] = 0.001;
-    rippleData[idx + 3] = strength;
+  var thunderFlash = 0.0;
+  var thunderPos = { x: 0.0, y: 0.45 };
+  var sealSpinBoost = 0.0;
+
+  // Visual lightning bolts & 3D perspective shock-rings rendered on Retina fxCanvas
+  var bolts = [];
+  var shockRings = [];
+
+  // Deterministic PRNG for procedural rock/bolt repeatability
+  var seedState = 918273645;
+  function rand() {
+    seedState ^= seedState << 13;
+    seedState ^= seedState >>> 17;
+    seedState ^= seedState << 5;
+    return ((seedState >>> 0) / 4294967296);
   }
 
   // ---------------------------------------------------------------------------
-  // Foreground / Midground Multi-Depth Optical Bokeh & Dust Layer (2D Canvas)
-  // Also doubles as full luxury 2D silk-aurora renderer if WebGL is unavailable
-  // ---------------------------------------------------------------------------
-  var ctx2d = bokehCanvas.getContext('2d');
-  var bokehDpr = 1;
-  var MOTE_COUNT = 34;
-  // Packed typed array per mote: [x(0..1), y(0..1), z(0.25..2.35), vx, vy, size, alpha, tint(0..1), phase]
-  var MOTE_STRIDE = 9;
-  var motes = new Float32Array(MOTE_COUNT * MOTE_STRIDE);
-  var spriteWarm = null;
-  var spriteCool = null;
-
-  function buildBokehSprites() {
-    function makeSprite(r1, g1, b1, r2, g2, b2, softEdge) {
-      var c = document.createElement('canvas');
-      c.width = 64;
-      c.height = 64;
-      var g = c.getContext('2d');
-      var grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-      if (softEdge) {
-        grad.addColorStop(0.0, 'rgba(' + r1 + ',' + g1 + ',' + b1 + ',0.55)');
-        grad.addColorStop(0.52, 'rgba(' + r2 + ',' + g2 + ',' + b2 + ',0.38)');
-        grad.addColorStop(0.82, 'rgba(' + r2 + ',' + g2 + ',' + b2 + ',0.14)');
-        grad.addColorStop(1.0, 'rgba(' + r2 + ',' + g2 + ',' + b2 + ',0)');
-      } else {
-        grad.addColorStop(0.0, 'rgba(255,252,245,0.95)');
-        grad.addColorStop(0.28, 'rgba(' + r1 + ',' + g1 + ',' + b1 + ',0.55)');
-        grad.addColorStop(0.7, 'rgba(' + r2 + ',' + g2 + ',' + b2 + ',0.12)');
-        grad.addColorStop(1.0, 'rgba(' + r2 + ',' + g2 + ',' + b2 + ',0)');
-      }
-      g.fillStyle = grad;
-      g.fillRect(0, 0, 64, 64);
-      return c;
-    }
-    spriteWarm = {
-      sharp: makeSprite(244, 214, 168, 208, 158, 96, false),
-      bokeh: makeSprite(238, 202, 148, 196, 146, 88, true)
-    };
-    spriteCool = {
-      sharp: makeSprite(210, 236, 252, 108, 178, 212, false),
-      bokeh: makeSprite(182, 224, 246, 82, 152, 188, true)
-    };
-  }
-
-  function initMotes() {
-    // Deterministic seeded PRNG for balanced initial composition
-    var seed = 13379;
-    function rand() {
-      seed = (seed * 16807) % 2147483647;
-      return (seed - 1) / 2147483646;
-    }
-    for (var i = 0; i < MOTE_COUNT; i++) {
-      var o = i * MOTE_STRIDE;
-      // 7 foreground out-of-focus cinema bokeh orbs, 27 focal/midground fine optical dust motes
-      var isForegroundBokeh = i < 7;
-      var z = isForegroundBokeh ? (1.65 + rand() * 0.85) : (0.32 + rand() * 1.05);
-      motes[o] = rand();
-      motes[o + 1] = 0.08 + rand() * 0.84;
-      motes[o + 2] = z;
-      motes[o + 3] = (rand() - 0.5) * 0.008;
-      motes[o + 4] = -(0.003 + rand() * 0.007);
-      motes[o + 5] = isForegroundBokeh ? (22 + rand() * 38) : (1.6 + rand() * 3.6);
-      motes[o + 6] = isForegroundBokeh ? (0.045 + rand() * 0.055) : (0.16 + rand() * 0.34);
-      motes[o + 7] = rand(); // warm vs glacial tint
-      motes[o + 8] = rand() * Math.PI * 2;
-    }
-  }
-
-  buildBokehSprites();
-  initMotes();
-
-  // ---------------------------------------------------------------------------
-  // Dual-Pass WebGL Volumetric Silk Aurora & Interactive Fluid Engine
+  // Stage 1: Fullscreen WebGL Volumetric World
+  //   - Heaven-Splitting Celestial Rift & Volumetric Crepuscular God-Rays
+  //   - Colossal Cloud-Veiled Eastern Dragon Silhouette in Upper Storm Strata
+  //   - 4 Depth Planes of Craggy Ridged-Multifractal Floating Immortal Peaks
+  //   - Churning Multi-Layer Volumetric Sea of Clouds & Sword-Cleaving Wakes
   // ---------------------------------------------------------------------------
   var gl = null;
   var glReady = false;
-  var renderScale = 1.0;
-  var maxScaleCap = 1.5;
+  var worldProg = null;
+  var quadBuf = null;
+  var uWorld = {};
 
-  var VERT_SRC = [
+  var WORLD_VERT = [
     'attribute vec2 aPos;',
-    'varying vec2 vUv;',
     'void main() {',
-    '  vUv = aPos * 0.5 + 0.5;',
     '  gl_Position = vec4(aPos, 0.0, 1.0);',
     '}'
   ].join('\n');
 
-  // Pass 1: 256x256 Viscous Fluid Wake & Curl Eddy Advection (RGBA8 safe on every mobile/desktop GPU)
-  var FLUID_FRAG_SRC = [
+  var WORLD_FRAG = [
     'precision highp float;',
-    'varying vec2 vUv;',
-    'uniform sampler2D uPrev;',
-    'uniform vec2 uAspect;',
-    'uniform vec2 uPtrA;',
-    'uniform vec2 uPtrB;',
-    'uniform vec2 uPtrVel;',
-    'uniform float uBrush;',
-    'uniform float uDt;',
-    'uniform float uTime;',
-    '',
-    'float segDist(vec2 p, vec2 a, vec2 b) {',
-    '  vec2 pa = p - a, ba = b - a;',
-    '  float h = clamp(dot(pa, ba) / max(dot(ba, ba), 0.000001), 0.0, 1.0);',
-    '  return length(pa - ba * h);',
-    '}',
-    '',
-    'void main() {',
-    '  const float Z = 128.0 / 255.0;',
-    '  vec2 texel = vec2(1.0 / 256.0);',
-    '  vec4 c = texture2D(uPrev, vUv);',
-    '  vec2 vel = (c.rg - Z) * 2.0;',
-    '',
-    '  // Analytic divergence-free curl flow so painted light wakes unfurl into organic silk tendrils',
-    '  float cx = sin(vUv.y * 8.2 + uTime * 0.42) + 0.5 * cos(vUv.y * 15.5 - uTime * 0.65 + vUv.x * 5.8);',
-    '  float cy = cos(vUv.x * 8.2 - uTime * 0.36) + 0.5 * sin(vUv.x * 15.0 + uTime * 0.58 - vUv.y * 5.8);',
-    '  vec2 curlFlow = vec2(cx, -cy) * 0.075 * (0.20 + 0.80 * c.a);',
-    '',
-    '  vec2 advUv = clamp(vUv - (vel + curlFlow) * 0.015 * (uDt * 60.0), 0.002, 0.998);',
-    '  vec4 adv = texture2D(uPrev, advUv);',
-    '  vec4 n = texture2D(uPrev, clamp(advUv + vec2(0.0, texel.y), 0.002, 0.998));',
-    '  vec4 s = texture2D(uPrev, clamp(advUv - vec2(0.0, texel.y), 0.002, 0.998));',
-    '  vec4 e = texture2D(uPrev, clamp(advUv + vec2(texel.x, 0.0), 0.002, 0.998));',
-    '  vec4 w = texture2D(uPrev, clamp(advUv - vec2(texel.x, 0.0), 0.002, 0.998));',
-    '  vec4 blur = (adv * 2.0 + n + s + e + w) / 6.0;',
-    '',
-    '  vec2 nVel = (blur.rg - Z) * 2.0;',
-    '  float curlAngle = (n.b - s.b - e.a + w.a) * 0.16;',
-    '  float cs = cos(curlAngle), sn = sin(curlAngle);',
-    '  nVel = vec2(nVel.x * cs - nVel.y * sn, nVel.x * sn + nVel.y * cs) * 0.942;',
-    '',
-    '  float wake = blur.b * 0.944 - 0.003;',
-    '  float swirl = mix(blur.a, blur.b, 0.11) * 0.968 - 0.0024;',
-    '',
-    '  // Smooth Gaussian line-segment brush without hard capsule edges',
-    '  vec2 p = vUv * uAspect;',
-    '  float d = segDist(p, uPtrA * uAspect, uPtrB * uAspect);',
-    '  float coreFall = exp(-(d * d) / (0.056 * 0.056)) * uBrush;',
-    '  float softFall = exp(-(d * d) / (0.105 * 0.105)) * uBrush;',
-    '  nVel = clamp(nVel + uPtrVel * softFall * 0.85, -0.98, 0.98);',
-    '  wake = clamp(wake + coreFall * 0.46, 0.0, 1.0);',
-    '  swirl = clamp(swirl + softFall * 0.34, 0.0, 1.0);',
-    '',
-    '  // Subtle autonomous atmospheric eddy',
-    '  vec2 ghostPos = vec2(0.5 + 0.25 * sin(uTime * 0.35), 0.52 + 0.13 * cos(uTime * 0.27)) * uAspect;',
-    '  float gd = length(p - ghostPos);',
-    '  swirl = clamp(swirl + exp(-(gd * gd) / 0.024) * 0.014, 0.0, 1.0);',
-    '',
-    '  if (abs(nVel.x) < 0.006) nVel.x = 0.0;',
-    '  if (abs(nVel.y) < 0.006) nVel.y = 0.0;',
-    '',
-    '  gl_FragColor = vec4(nVel * 0.5 + Z, max(wake, 0.0), max(swirl, 0.0));',
-    '}'
-  ].join('\n');
-
-  // Pass 2: 3D Gossamer Silk Aurora Curtains, Planetary Eclipse Limb, Fluid Refraction & ACES Grade
-  var MAIN_FRAG_SRC = [
-    'precision highp float;',
-    'varying vec2 vUv;',
-    'uniform sampler2D uFluid;',
     'uniform vec2 uRes;',
     'uniform float uTime;',
-    'uniform float uIntro;',
-    'uniform vec2 uParallax;',
-    'uniform vec2 uPointer;',
-    'uniform float uPointerEnergy;',
-    'uniform float uPointerSpeed;',
-    'uniform vec4 uRipples[4];',
+    'uniform float uRiftOpen;',
+    'uniform float uPeakRise;',
+    'uniform float uSealAwake;',
+    'uniform vec2 uCam;',
+    'uniform vec2 uSwordPos;',
+    'uniform float uSwordEnergy;',
+    'uniform float uThunder;',
+    'uniform vec2 uThunderOrigin;',
+    'uniform vec4 uStrikes[4];',
     '',
     'float hash12(vec2 p) {',
     '  vec3 p3 = fract(vec3(p.xyx) * 0.1031);',
@@ -584,170 +181,324 @@
     '  return fract((p3.x + p3.y) * p3.z);',
     '}',
     '',
+    'float vnoise(vec2 p) {',
+    '  vec2 i = floor(p);',
+    '  vec2 f = fract(p);',
+    '  vec2 u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);',
+    '  float a = hash12(i);',
+    '  float b = hash12(i + vec2(1.0, 0.0));',
+    '  float c = hash12(i + vec2(0.0, 1.0));',
+    '  float d = hash12(i + vec2(1.0, 1.0));',
+    '  return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);',
+    '}',
+    '',
+    'const mat2 ROT = mat2(0.80, -0.60, 0.60, 0.80);',
+    '',
+    'float fbm4(vec2 p) {',
+    '  float s = 0.0, a = 0.5;',
+    '  for (int i = 0; i < 4; i++) {',
+    '    s += a * vnoise(p);',
+    '    p = ROT * p * 2.03 + vec2(17.1, 31.7);',
+    '    a *= 0.5;',
+    '  }',
+    '  return s;',
+    '}',
+    '',
+    '// 1D/2D Ridged Multifractal for razor-sharp Chinese granite cliff crags',
+    'float ridgeProfile(float x, float seed) {',
+    '  float s = 0.0, a = 0.52, freq = 1.0;',
+    '  for (int i = 0; i < 5; i++) {',
+    '    float n = vnoise(vec2(x * freq + seed, seed * 0.37 + float(i) * 7.3));',
+    '    float r = 1.0 - abs(n * 2.0 - 1.0);',
+    '    s += a * r * r;',
+    '    freq *= 2.18;',
+    '    a *= 0.48;',
+    '  }',
+    '  return s;',
+    '}',
+    '',
+    'float rockTexture(vec2 p) {',
+    '  // Fine vertical axe-cut granite fracture grain (斧劈皴)',
+    '  float f1 = fbm4(vec2(p.x * 16.0, p.y * 4.2));',
+    '  float f2 = vnoise(vec2(p.x * 38.0 + f1 * 2.5, p.y * 9.5));',
+    '  return f1 * 0.72 + f2 * 0.28;',
+    '}',
+    '',
+    '// Colossal sinuous Eastern Dragon silhouette gliding deep inside upper storm clouds',
+    'float dragonMask(vec2 p, float t, bool portrait, out float depthVeil) {',
+    '  float cycle = mod(t * 0.055 + 0.36, 2.2) - 1.1;',
+    '  float yBase = portrait ? 0.44 : 0.31;',
+    '  float scale = portrait ? 0.78 : 0.95;',
+    '  vec2 lp = (p - vec2(cycle, yBase)) / scale;',
+    '',
+    '  if (lp.x < -0.78 || lp.x > 0.32 || abs(lp.y) > 0.28) {',
+    '    depthVeil = 0.0;',
+    '    return 0.0;',
+    '  }',
+    '',
+    '  float s = clamp((0.20 - lp.x) / 0.88, 0.0, 1.0);',
+    '  float wavePhase = lp.x * 8.4 - t * 1.45;',
+    '  float spineY = 0.068 * sin(wavePhase) + 0.026 * cos(lp.x * 15.0 - t * 2.1) - s * 0.04;',
+    '  float spineZ = sin(wavePhase - 0.85);',
+    '  depthVeil = smoothstep(-0.55, 0.45, spineZ);',
+    '',
+    '  float bodyRadius = (0.024 * pow(1.0 - s, 0.62) + 0.004) * (1.0 + 0.25 * exp(-pow((s - 0.04) * 24.0, 2.0)));',
+    '  float snoutTaper = smoothstep(-0.04, 0.03, s);',
+    '  bodyRadius *= (0.45 + 0.55 * snoutTaper);',
+    '  if (lp.x > 0.225) bodyRadius *= exp(-(lp.x - 0.225) * 95.0);',
+    '',
+    '  float dy = lp.y - spineY;',
+    '  float finWave = pow(max(0.0, sin(lp.x * 58.0 - 0.6)), 2.5) * 0.013 * (1.0 - s * 0.8) * smoothstep(0.04, 0.12, s);',
+    '  float dUpper = (dy - (bodyRadius + finWave));',
+    '  float bodyMask = smoothstep(0.005, -0.003, max(dy > 0.0 ? dUpper : -dy - bodyRadius, abs(lp.x + 0.26) - 0.49));',
+    '',
+    '  vec2 hp = lp - vec2(0.18, spineY + 0.012);',
+    '  float horn1 = abs(hp.y - (0.012 - hp.x * 0.68 + hp.x * hp.x * 2.4)) - 0.0032;',
+    '  float horn2 = abs(hp.y - (0.005 - hp.x * 0.42 + hp.x * hp.x * 1.8)) - 0.0024;',
+    '  float hornBox = max(-hp.x - 0.095, hp.x - 0.01);',
+    '  float horns = smoothstep(0.003, -0.001, max(min(horn1, horn2), hornBox));',
+    '',
+    '  return clamp(bodyMask + horns, 0.0, 1.0);',
+    '}',
+    '',
+    '// Sheer Vertical Zhangjiajie-style Floating Immortal Pillar (steep craggy cliff walls + hanging stalactite roots)',
+    'float floatingPillar(vec2 p, vec2 base, float halfW, float hTop, float hRoot, float seed, out float innerLit, out float mistFade) {',
+    '  vec2 rel = p - base;',
+    '  if (abs(rel.x) > halfW * 1.45 || rel.y > hTop * 1.35 || rel.y < -hRoot * 1.25) {',
+    '    innerLit = 0.0; mistFade = 0.0; return 0.0;',
+    '  }',
+    '',
+    '  // Sheer stepped vertical cliff walls (narrows slightly upward, tapers into stalactite cone below)',
+    '  float ledgeL = (vnoise(vec2(rel.y * 18.0 + seed, seed * 1.3)) - 0.5) * 0.22;',
+    '  float ledgeR = (vnoise(vec2(rel.y * 18.0 + seed + 7.4, seed * 2.1)) - 0.5) * 0.22;',
+    '  float taperProfile = rel.y >= 0.0',
+    '    ? (1.0 - 0.20 * clamp(rel.y / max(hTop, 0.001), 0.0, 1.0))',
+    '    : pow(max(0.0, 1.0 - (-rel.y) / max(hRoot, 0.001)), 0.68);',
+    '',
+    '  float wallL = -halfW * (taperProfile + ledgeL * taperProfile);',
+    '  float wallR =  halfW * (taperProfile + ledgeR * taperProfile);',
+    '  if (rel.x < wallL || rel.x > wallR) {',
+    '    innerLit = 0.0; mistFade = 0.0; return 0.0;',
+    '  }',
+    '',
+    '  float nx = rel.x / max(halfW, 0.001);',
+    '  // Asymmetric twin-pinnacle craggy summit',
+    '  float towerMain = exp(-pow((nx + 0.14) * 1.85, 2.0));',
+    '  float towerSub  = exp(-pow((nx - 0.42) * 3.10, 2.0)) * 0.68;',
+    '  float summitCrag = ridgeProfile(nx * 2.4, seed);',
+    '  float topY = hTop * (0.34 + 0.66 * max(towerMain, towerSub)) * (0.68 + 0.46 * summitCrag);',
+    '',
+    '  // Jagged hanging stalactite rock roots underneath',
+    '  float stalactite = 0.42 + 0.72 * pow(ridgeProfile(nx * 4.2 + 2.7, seed + 11.3), 1.3);',
+    '  float botY = -hRoot * pow(max(0.0, 1.0 - abs(nx) * 0.88), 0.85) * stalactite;',
+    '',
+    '  float dVert = min(topY - rel.y, rel.y - botY);',
+    '  float dWall = min(rel.x - wallL, wallR - rel.x);',
+    '  float dEdge = min(dVert, dWall);',
+    '  if (dEdge <= 0.0) {',
+    '    innerLit = 0.0; mistFade = 0.0; return 0.0;',
+    '  }',
+    '',
+    '  // Rim & planar lighting on the cliff wall facing the central Sky Rift (x = 0)',
+    '  float towardCenter = base.x < 0.0 ? (wallR - rel.x) : (rel.x - wallL);',
+    '  float sideRim = exp(-max(towardCenter, 0.0) / max(halfW * 0.34, 0.002));',
+    '  float topRim  = exp(-max(topY - rel.y, 0.0) * 58.0);',
+    '  innerLit = clamp(sideRim * 0.85 + topRim * 0.65, 0.0, 1.2);',
+    '  // Atmospheric mist wrapping around hanging roots',
+    '  mistFade = smoothstep(-hRoot * 0.92, -hRoot * 0.05, rel.y);',
+    '  return smoothstep(0.0, 0.005, dEdge);',
+    '}',
+    '',
     'vec3 aces(vec3 x) {',
     '  return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);',
     '}',
     '',
     'void main() {',
-    '  const float Z = 128.0 / 255.0;',
     '  float minRes = min(uRes.x, uRes.y);',
     '  vec2 p = (gl_FragCoord.xy - 0.5 * uRes) / minRes;',
+    '  bool portrait = uRes.y > uRes.x;',
     '',
-    '  // Sample viscous fluid wake & smooth spatial refraction gradient',
-    '  vec4 fl = texture2D(uFluid, vUv);',
-    '  vec2 fVel = (fl.rg - Z) * 2.0;',
-    '  float fWake = fl.b;',
-    '  float fSwirl = fl.a;',
-    '  float fR = texture2D(uFluid, vUv + vec2(0.008, 0.0)).a;',
-    '  float fL = texture2D(uFluid, vUv - vec2(0.008, 0.0)).a;',
-    '  float fU = texture2D(uFluid, vUv + vec2(0.0, 0.008)).a;',
-    '  float fD = texture2D(uFluid, vUv - vec2(0.0, 0.008)).a;',
-    '  vec2 fGrad = vec2(fR - fL, fU - fD) * 0.5;',
-    '',
-    '  // Analytic click/touch radial gravity ripples (primarily refractive, whisper-thin caustic crest)',
-    '  vec2 rippleDisp = vec2(0.0);',
-    '  float rippleGlint = 0.0;',
-    '  for (int r = 0; r < 4; r++) {',
-    '    vec4 rp = uRipples[r];',
-    '    if (rp.w > 0.001 && rp.z < 3.2) {',
-    '      vec2 delta = p - rp.xy;',
-    '      float dist = length(delta) + 0.0001;',
-    '      float front = rp.z * 0.92;',
-    '      float packet = exp(-abs(dist - front) * 11.0) * exp(-rp.z * 1.25) * rp.w;',
-    '      float wave = sin((dist - front) * 30.0);',
-    '      rippleDisp += (delta / dist) * wave * packet * 0.075;',
-    '      float razorRing = exp(-abs(dist - front) * 28.0) * exp(-rp.z * 1.35) * rp.w;',
-    '      rippleGlint += razorRing;',
+    '  // Cloud-cleaving shockwaves from clicks/taps & flying sword wake',
+    '  vec2 shockPush = vec2(0.0);',
+    '  float shockGlow = 0.0;',
+    '  for (int i = 0; i < 4; i++) {',
+    '    vec4 st = uStrikes[i];',
+    '    if (st.w > 0.001 && st.z < 2.8) {',
+    '      vec2 d = p - st.xy;',
+    '      float r = length(d) + 0.0001;',
+    '      float front = st.z * 0.82;',
+    '      float env = exp(-abs(r - front) * 9.5) * exp(-st.z * 1.28) * st.w;',
+    '      shockPush += (d / r) * env * 0.085;',
+    '      shockGlow += exp(-abs(r - front) * 28.0) * exp(-st.z * 1.45) * st.w;',
     '    }',
     '  }',
+    '  vec2 swordDelta = p - uSwordPos;',
+    '  float swordCleaving = exp(-dot(swordDelta, swordDelta) * 20.0) * uSwordEnergy;',
+    '  vec2 cleaveOffset = normalize(swordDelta + vec2(0.0001)) * swordCleaving * 0.048 + shockPush;',
     '',
-    '  // Subtle 3D camera roll & parallax perspective ray',
-    '  float roll = -uParallax.x * 0.032;',
-    '  float cr = cos(roll), sr = sin(roll);',
-    '  vec2 pr = vec2(p.x * cr - p.y * sr, p.x * sr + p.y * cr);',
-    '  vec2 cam = uParallax * 0.135;',
-    '  vec3 rd = normalize(vec3(pr - cam * 0.24 + rippleDisp * 0.45 + fGrad * 0.22, 1.30));',
+    '  // 1. Deep Dark Brooding Storm Firmament & Heaven-Splitting Celestial Rift (暗夜天裂)',
+    '  vec2 skyP = p - uCam * 0.035;',
+    '  vec3 skyDark = mix(vec3(0.007, 0.013, 0.021), vec3(0.002, 0.004, 0.008), smoothstep(-0.35, 0.88, skyP.y));',
     '',
-    '  // Deep pitch-obsidian cinema void base',
-    '  vec3 col = mix(vec3(0.003, 0.004, 0.009), vec3(0.006, 0.012, 0.022), smoothstep(-0.7, 0.6, pr.y));',
+    '  float riftCenterY = portrait ? 0.45 : 0.34;',
+    '  vec2 riftOrigin = vec2(uCam.x * 0.03, riftCenterY);',
+    '  float riftJagged = (vnoise(vec2(skyP.y * 9.5, 3.7)) - 0.5) * 0.052',
+    '                   + (vnoise(vec2(skyP.y * 23.0, 9.1)) - 0.5) * 0.020;',
+    '  float riftX = skyP.x - riftOrigin.x + riftJagged + (skyP.y - riftCenterY) * 0.075;',
+    '  float riftHalfH = (portrait ? 0.35 : 0.28) * uRiftOpen;',
+    '  float dyRift = abs(skyP.y - riftCenterY);',
+    '  float vEnv = smoothstep(riftHalfH + 0.07, 0.0, dyRift) * uRiftOpen;',
+    '  float riftWidth = (0.0035 + 0.016 * pow(max(0.0, 1.0 - dyRift / max(riftHalfH, 0.001)), 1.7)) * uRiftOpen;',
     '',
-    '  // Center readability sanctuary envelope',
-    '  vec2 centerZone = p * vec2(0.84, 2.35);',
-    '  float centerKeepOut = exp(-dot(centerZone, centerZone) * 2.8);',
+    '  float riftCore = exp(-abs(riftX) / max(riftWidth, 0.0008)) * vEnv;',
+    '  float riftAura = exp(-abs(riftX) * 7.8) * vEnv;',
     '',
-    '  // Act 1 ceremonial entrance expansion',
-    '  float openEnv = smoothstep(0.0, 1.0, uIntro);',
-    '  float horizonReveal = mix(0.08, 1.0, openEnv);',
+    '  // Focused Volumetric Crepuscular God-Rays (leaves outer storm sky brooding & dark!)',
+    '  vec2 rayVec = skyP - vec2(riftOrigin.x, riftCenterY + 0.09);',
+    '  float rayDist = length(rayVec) + 0.001;',
+    '  float rayAng = atan(rayVec.x, -rayVec.y);',
+    '  float rayStreaks = 0.42 + 0.58 * pow(0.5 + 0.5 * sin(rayAng * 14.0 + uTime * 0.16 + vnoise(vec2(rayAng * 5.0, uTime * 0.12)) * 3.2), 1.6);',
+    '  rayStreaks *= 0.55 + 0.45 * cos(rayAng * 26.0 - uTime * 0.22);',
+    '  float coneTightness = portrait ? 3.8 : 2.6;',
+    '  float downwardCone = smoothstep(0.32, -0.14, rayVec.y) * exp(-rayAng * rayAng * coneTightness);',
+    '  float godRays = downwardCone * rayStreaks * exp(-rayDist * 1.05) * uRiftOpen;',
     '',
-    '  // Far Plane: Planetary Eclipse Horizon Arc (poised cleanly below COMING SOON)',
-    '  vec2 eclipseCenter = vec2(cam.x * 0.20, -1.79 - (1.0 - openEnv) * 0.14);',
-    '  float eclipseR = 1.50;',
-    '  vec2 ep = (pr + rippleDisp * 0.28 - fVel * 0.03) - eclipseCenter;',
-    '  float dLimb = length(ep) - eclipseR;',
-    '  float arcFocus = exp(-pr.x * pr.x * 1.40);',
-    '  float innerRim = exp(-abs(dLimb) * 52.0) * (0.25 + 0.75 * arcFocus) * (0.34 + 0.14 * fSwirl);',
-    '  float warmCorona = exp(-abs(dLimb) * 16.0) * arcFocus * 0.11;',
-    '  float atmoHalo = exp(-max(dLimb, -0.03) * 5.8) * smoothstep(-0.10, 0.025, dLimb) * (0.35 + 0.65 * arcFocus);',
-    '  col += vec3(0.95, 0.76, 0.48) * innerRim * (0.35 + 0.65 * openEnv);',
-    '  col += vec3(0.78, 0.56, 0.32) * warmCorona * openEnv;',
-    '  col += vec3(0.06, 0.21, 0.34) * atmoHalo * 0.44 * openEnv;',
+    '  // High-contrast dark thundercloud billows & sub-cloud lightning',
+    '  vec2 stormUv = (skyP + cleaveOffset * 0.5) * vec2(1.45, 2.25) + vec2(uTime * 0.024, -uTime * 0.01);',
+    '  float stormFbm = fbm4(stormUv);',
+    '  float thunderGlow = uThunder * exp(-length(skyP - uThunderOrigin) * 2.3) * (0.35 + 0.95 * stormFbm);',
     '',
-    '  // Mid-to-Far Planes: 11 Stratified 3D Asymmetric Gossamer Silk Aurora Curtains',
-    '  vec3 auroraAcc = vec3(0.0);',
-    '  for (int i = 0; i < 11; i++) {',
-    '    float fi = float(i);',
-    '    float z = 1.10 + fi * 0.34;',
-    '    float invZ = 1.0 / z;',
+    '  vec3 jadeLight = vec3(0.70, 0.92, 0.90);',
+    '  vec3 coldMoon  = vec3(0.24, 0.46, 0.55);',
+    '  vec3 cinnabar  = vec3(0.86, 0.30, 0.22);',
     '',
-    '    // Differential 1/z 3D parallax + silky fluid curtain parting',
-    '    vec2 q = rd.xy * z + cam * (1.50 * invZ);',
-    '    q += (-fVel * 0.46 + rippleDisp * 1.45 + fGrad * 0.52) * pow(invZ, 0.74);',
-    '    q.y /= horizonReveal;',
+    '  vec3 col = skyDark;',
+    '  // Dark storm-cloud depth pockets in upper sky',
+    '  col += coldMoon * (pow(stormFbm, 1.7) * 0.075 * smoothstep(-0.2, 0.65, skyP.y)) * uRiftOpen;',
+    '  col += mix(coldMoon, jadeLight, 0.52) * godRays * 0.36;',
+    '  col += mix(coldMoon, jadeLight, 0.72) * riftAura * 0.34;',
+    '  col += cinnabar * riftAura * 0.05 * (0.6 + 0.4 * sin(uTime * 1.4));',
+    '  col += vec3(0.95, 1.00, 0.99) * riftCore * 1.22;',
+    '  col += vec3(0.76, 0.93, 0.96) * thunderGlow * 0.88;',
     '',
-    '    float tSlow = uTime * (0.145 - fi * 0.005);',
-    '    float phase = fi * 0.97;',
-    '',
-    '    // Sweeping calligraphic 3D ribbon path across space',
-    '    float w1 = sin(q.x * 1.18 + tSlow + phase) * 0.38;',
-    '    float w2 = cos(q.x * 2.35 - tSlow * 1.32 + fi * 1.53) * 0.17;',
-    '    float w3 = sin(q.x * 4.10 + uTime * 0.24 + fSwirl * 2.4 + fi) * 0.07;',
-    '    float warp = w1 + w2 + w3;',
-    '',
-    '    float baseElev = -0.06 + (fi - 5.0) * 0.065 + sin(uTime * 0.09 + fi * 0.7) * 0.05;',
-    '    float pleat = sin(q.x * (2.65 + fi * 0.21) + warp * 2.6 - uTime * 0.19 + fWake * 1.8);',
-    '    float dy = (q.y - baseElev) + warp + pleat * 0.13;',
-    '',
-    '    // Asymmetric aurora curtain: razor-crisp lower silk hem + upward-fading gossamer light pillars',
-    '    float hemSharpness = 34.0 - fi * 1.3;',
-    '    float lowerHem = exp(-abs(dy) * hemSharpness);',
-    '    float upwardVeil = smoothstep(-0.028, 0.014, dy) * exp(-max(dy, 0.0) * (4.1 + fi * 0.24));',
-    '',
-    '    // Shimmering vertical aurora striations (gossamer light rays rising from the silk hem)',
-    '    float ray1 = 0.5 + 0.5 * sin(q.x * (9.5 + fi * 1.1) + warp * 5.2 - uTime * (0.36 + fi * 0.02) + fi * 1.7);',
-    '    float ray2 = 0.5 + 0.5 * sin(q.x * (18.5 + fi * 1.6) - warp * 3.8 + uTime * 0.52);',
-    '    float striation = 0.28 + 0.72 * pow(ray1, 2.2) * (0.55 + 0.45 * ray2);',
-    '',
-    '    float curtainProfile = (lowerHem * 1.25 + upwardVeil * striation * 0.68);',
-    '    float stageMask = smoothstep(2.75, 0.35, abs(q.x) * 0.60);',
-    '    float depthFade = exp(-fi * 0.145);',
-    '    float intensity = curtainProfile * stageMask * depthFade;',
-    '',
-    '    // Rich dark-cinema palette: deep fjord cyan -> moonlit silver-ice -> warm champagne gold hem',
-    '    float depthMix = fi / 10.0;',
-    '    vec3 fjordTeal = vec3(0.04, 0.23, 0.35);',
-    '    vec3 moonlitIce = vec3(0.46, 0.76, 0.90);',
-    '    vec3 warmChampagne = vec3(0.96, 0.75, 0.46);',
-    '',
-    '    vec3 veilCol = mix(moonlitIce, fjordTeal, smoothstep(0.10, 0.88, depthMix));',
-    '    float hemWarmth = lowerHem * (0.45 + 0.55 * smoothstep(0.15, 0.95, pleat)) + fWake * 0.55;',
-    '    vec3 layerCol = mix(veilCol, warmChampagne, clamp(hemWarmth * 0.78, 0.0, 0.90));',
-    '    layerCol = mix(layerCol, vec3(1.0, 0.97, 0.91), pow(lowerHem, 2.4) * 0.48);',
-    '',
-    '    auroraAcc += layerCol * intensity * 0.24;',
+    '  // 2. Colossal Cloud-Veiled Dragon Silhouette inside Upper Thunderclouds (云中苍龙剪影)',
+    '  float dVeil = 0.0;',
+    '  float dSil = dragonMask(skyP - uCam * 0.02, uTime, portrait, dVeil);',
+    '  if (dSil > 0.001) {',
+    '    float cloudCover = smoothstep(0.30, 0.74, fbm4(stormUv * 1.6 + vec2(3.1, 1.7)));',
+    '    float visibleDragon = dSil * mix(0.22, 0.92, dVeil) * (1.0 - cloudCover * 0.65) * uRiftOpen;',
+    '    col = mix(col, vec3(0.003, 0.006, 0.011), visibleDragon * 0.90);',
+    '    col += jadeLight * visibleDragon * (0.045 + uThunder * 0.28) * dVeil;',
     '  }',
     '',
-    '  // Planetary disc foreground occlusion grounding the lower third in deep obsidian',
-    '  float planetMask = smoothstep(-0.16, 0.025, dLimb);',
-    '  col += auroraAcc * mix(0.20, 1.0, planetMask) * (0.15 + 0.85 * openEnv);',
+    '  // Dramatic Act II ascent from deep storm mist (0.55s -> 2.45s)',
+    '  float riseDrop = (1.0 - uPeakRise) * 0.36;',
     '',
-    '  // Curling Liquid-Silk Pointer Wake & Whisper-Thin Refractive Ripple Crest',
-    '  float wakeAtten = 1.0 - centerKeepOut * 0.42;',
-    '  vec3 wakeGlow = (vec3(0.96, 0.80, 0.54) * pow(fWake, 1.45) * 0.42',
-    '                 + vec3(0.26, 0.62, 0.78) * pow(fSwirl, 1.25) * 0.22) * wakeAtten;',
-    '  col += wakeGlow;',
-    '  col += vec3(0.94, 0.84, 0.68) * rippleGlint * 0.14 * (1.0 - centerKeepOut * 0.68);',
+    '  // 3. Far-Plane Mist & Distant Jagged Mountain Range (远景群峰)',
+    '  vec2 farP = p - uCam * 0.075;',
+    '  float farBase = (portrait ? -0.19 : -0.16) - riseDrop * 0.55;',
+    '  float farArch = exp(-pow((farP.x + 0.22) * 1.6, 2.0)) * 0.20 + exp(-pow((farP.x - 0.36) * 2.0, 2.0)) * 0.23;',
+    '  float farH = farBase + (0.05 + farArch) * (0.48 + 0.85 * ridgeProfile(farP.x * 2.5, 1.7));',
+    '  if (farP.y < farH) {',
+    '    float farDepth = clamp((farH - farP.y) * 5.2, 0.0, 1.0);',
+    '    vec3 farRock = mix(vec3(0.022, 0.042, 0.058), vec3(0.007, 0.014, 0.022), farDepth);',
+    '    farRock += jadeLight * exp(-(farH - farP.y) * 50.0) * 0.08 * uRiftOpen;',
+    '    col = mix(col, farRock, 0.90 * uPeakRise);',
+    '  }',
     '',
-    '  // Subtle Panavision anamorphic horizontal lens streak scaled by gesture speed',
-    '  vec2 ptrPos = vec2((uPointer.x - 0.5) * uRes.x, (uPointer.y - 0.5) * uRes.y) / minRes;',
-    '  float anamorphicY = exp(-abs(p.y - ptrPos.y) * 68.0);',
-    '  float anamorphicX = exp(-abs(p.x - ptrPos.x) * 2.4);',
-    '  float flareBoost = uPointerEnergy * min(uPointerSpeed * 0.36, 0.34) * (1.0 - centerKeepOut * 0.45);',
-    '  col += vec3(0.92, 0.83, 0.68) * anamorphicY * anamorphicX * flareBoost;',
+    '  // Mid-Far Churning Sea of Clouds Stratum A',
+    '  vec2 cloudUvA = (p - uCam * 0.10 + cleaveOffset * 0.7) * vec2(1.8, 3.4) + vec2(-uTime * 0.045, 0.0);',
+    '  float cNoiseA = fbm4(cloudUvA);',
+    '  float cBandA = exp(-pow((p.y - (portrait ? -0.17 : -0.16) + cNoiseA * 0.18) * 3.8, 2.0));',
+    '  float cloudA = smoothstep(0.32, 0.78, cNoiseA) * cBandA * uPeakRise;',
+    '  vec3 cloudColA = mix(vec3(0.016, 0.030, 0.045), vec3(0.28, 0.48, 0.55), pow(cNoiseA, 1.9) * (0.40 + 0.60 * uRiftOpen));',
+    '  col = mix(col, cloudColA, cloudA * 0.76);',
     '',
-    '  // Ceremonial opening horizon filament (0.0s -> 1.1s)',
-    '  float introFlash = (1.0 - openEnv) * openEnv * 4.0;',
-    '  col += vec3(0.90, 0.78, 0.58) * exp(-abs(p.y) * 42.0) * exp(-abs(p.x) * 1.9) * introFlash * 0.30;',
+    '  // 4. Mid-Plane Sheer Vertical Floating Immortal Pillars (悬空千仞奇峰 — spacious asymmetric arena)',
+    '  vec2 midP = p - uCam * 0.145 + vec2(0.0, riseDrop);',
+    '  float levA = sin(uTime * 0.55) * 0.009;',
+    '  float levB = cos(uTime * 0.48 + 1.4) * 0.010;',
     '',
-    '  // Deep focal contrast sanctuary behind XIAOJJ & COMING SOON',
-    '  col *= (1.0 - 0.32 * centerKeepOut);',
+    '  vec2 posL  = portrait ? vec2(-0.39,  0.11 + levA) : vec2(-0.63,  0.05 + levA);',
+    '  vec2 posR  = portrait ? vec2( 0.39, -0.07 + levB) : vec2( 0.61, -0.04 + levB);',
+    '  vec2 posML = portrait ? vec2(-0.22,  0.25 - levB * 0.7) : vec2(-0.36,  0.18 - levB * 0.7);',
+    '  vec2 posMR = portrait ? vec2( 0.24,  0.21 + levA * 0.7) : vec2( 0.37,  0.15 + levA * 0.7);',
     '',
-    '  // ACES Filmic Tone Mapping + sRGB Gamma + Fine 35mm Cinema Grain',
-    '  col = aces(col * 1.32);',
+    '  float litL = 0.0, mfL = 0.0, litR = 0.0, mfR = 0.0, litML = 0.0, mfML = 0.0, litMR = 0.0, mfMR = 0.0;',
+    '  float mL  = floatingPillar(midP, posL,  portrait ? 0.082 : 0.125, portrait ? 0.23 : 0.28, portrait ? 0.21 : 0.25, 3.1,  litL,  mfL);',
+    '  float mR  = floatingPillar(midP, posR,  portrait ? 0.076 : 0.115, portrait ? 0.19 : 0.24, portrait ? 0.18 : 0.22, 8.7,  litR,  mfR);',
+    '  float mML = floatingPillar(midP, posML, portrait ? 0.030 : 0.042, 0.085, 0.095, 15.4, litML, mfML);',
+    '  float mMR = floatingPillar(midP, posMR, portrait ? 0.025 : 0.036, 0.072, 0.082, 23.9, litMR, mfMR);',
+    '',
+    '  // Render distant smaller floating monoliths first (half-shrouded in upper mist)',
+    '  float subMask = clamp(mML + mMR, 0.0, 1.0) * uPeakRise;',
+    '  if (subMask > 0.001) {',
+    '    float subLit = litML * mML + litMR * mMR;',
+    '    float subMist = (mfML * mML + mfMR * mMR) / max(mML + mMR, 0.001);',
+    '    vec3 subCol = vec3(0.012, 0.024, 0.035) + mix(coldMoon, jadeLight, 0.5) * subLit * 0.22 * uRiftOpen;',
+    '    col = mix(col, subCol, subMask * (0.45 + 0.40 * subMist));',
+    '  }',
+    '',
+    '  // Render main flanking sheer granite pillars',
+    '  float mainPillarMask = clamp(mL + mR, 0.0, 1.0) * uPeakRise;',
+    '  if (mainPillarMask > 0.001) {',
+    '    float gran = rockTexture(midP);',
+    '    float pLit = litL * mL + litR * mR;',
+    '    float pMist = (mfL * mL + mfR * mR) / max(mL + mR, 0.001);',
+    '    vec3 rockDark = mix(vec3(0.004, 0.008, 0.014), vec3(0.018, 0.034, 0.048), gran * 0.75);',
+    '    rockDark += mix(coldMoon, jadeLight, 0.68) * pLit * (0.16 + 0.26 * gran) * (0.35 + 0.65 * uRiftOpen + uThunder * 0.45);',
+    '    col = mix(col, rockDark, mainPillarMask * (0.52 + 0.48 * pMist));',
+    '  }',
+    '',
+    '  // 5. Main Billowing Foreground Sea of Clouds (主云海翻涌 + 剑气破云)',
+    '  vec2 seaP = p - uCam * 0.21 + cleaveOffset * 1.25;',
+    '  vec2 seaUv1 = seaP * vec2(2.0, 4.0) + vec2(uTime * 0.072, -uTime * 0.018);',
+    '  vec2 seaUv2 = seaP * vec2(3.7, 6.2) - vec2(uTime * 0.050, uTime * 0.024);',
+    '  float seaFbm = fbm4(seaUv1) * 0.68 + fbm4(seaUv2) * 0.32;',
+    '  float seaHorizon = portrait ? -0.24 : -0.22;',
+    '  float seaHeightMask = smoothstep(seaHorizon + 0.22, seaHorizon - 0.36, seaP.y + (seaFbm - 0.5) * 0.24);',
+    '  float cloudDensity = clamp(seaFbm * 1.24 - 0.22 - swordCleaving * 0.58, 0.0, 1.0) * seaHeightMask * uPeakRise;',
+    '',
+    '  float centerLit = exp(-seaP.x * seaP.x * (portrait ? 2.4 : 1.45));',
+    '  float crest = smoothstep(0.38, 0.85, seaFbm);',
+    '  vec3 seaShadow = vec3(0.007, 0.013, 0.021);',
+    '  vec3 seaLit = mix(vec3(0.11, 0.22, 0.30), vec3(0.56, 0.78, 0.82), crest * centerLit);',
+    '  vec3 seaCol = mix(seaShadow, seaLit, crest * (0.32 + 0.68 * uRiftOpen + uThunder * 0.35));',
+    '  col = mix(col, seaCol, cloudDensity * 0.92);',
+    '',
+    '  // 6. Extreme Foreground Framing Cliff Crags (continuous diagonal plunge into abyss — zero vertical cutoff!)',
+    '  vec2 fgP = p - uCam * 0.29 + vec2(0.0, riseDrop * 1.25);',
+    '  float botAbyss = portrait ? -1.28 : -0.68;',
+    '  float slopeL = clamp(((portrait ? -0.02 : -0.14) - fgP.x) / (portrait ? 0.50 : 0.80), 0.0, 1.0);',
+    '  float slopeR = clamp((fgP.x - (portrait ?  0.02 :  0.14)) / (portrait ? 0.50 : 0.80), 0.0, 1.0);',
+    '  float cragL = ridgeProfile(fgP.x * 3.8 - fgP.y * 0.55, 31.4);',
+    '  float cragR = ridgeProfile(fgP.x * 3.9 + fgP.y * 0.55, 44.2);',
+    '  float fgTopL = mix(botAbyss, portrait ? -0.24 : -0.05, pow(slopeL, 0.82)) + pow(slopeL, 0.55) * 0.16 * cragL;',
+    '  float fgTopR = mix(botAbyss, portrait ? -0.28 : -0.08, pow(slopeR, 0.82)) + pow(slopeR, 0.55) * 0.15 * cragR;',
+    '  float dFg = max(fgTopL - fgP.y, fgTopR - fgP.y);',
+    '  if (dFg > 0.0) {',
+    '    float fgRim = exp(-dFg * 68.0) * 0.18 * uRiftOpen;',
+    '    float fgGran = rockTexture(fgP * 1.4);',
+    '    vec3 fgCol = vec3(0.003, 0.005, 0.009) + coldMoon * fgRim * (0.5 + 0.8 * fgGran);',
+    '    col = mix(col, fgCol, smoothstep(0.0, 0.006, dFg) * uPeakRise);',
+    '  }',
+    '',
+    '  // Central Celestial Sword-Seal Atmospheric Halo & Shockwave Glint',
+    '  vec2 sealCenter = vec2(uCam.x * 0.11, (portrait ? 0.02 : 0.01) + uCam.y * 0.11);',
+    '  float dSeal = length(p - sealCenter);',
+    '  col += mix(jadeLight, cinnabar, 0.30) * exp(-dSeal * 5.4) * 0.15 * uSealAwake;',
+    '  col += jadeLight * shockGlow * 0.30;',
+    '  col += jadeLight * swordCleaving * 0.20;',
+    '',
+    '  // ACES Filmic Grade + Gamma + 35mm Cinema Grain',
+    '  col = aces(col * 1.34);',
     '  col = pow(max(col, 0.0), vec3(1.0 / 2.2));',
-    '  float grain = (hash12(gl_FragCoord.xy + fract(uTime * 0.73) * 419.7) - 0.5) * 0.020;',
+    '  float grain = (hash12(gl_FragCoord.xy + fract(uTime * 0.77) * 431.9) - 0.5) * 0.020;',
     '  col = clamp(col + grain, 0.0, 1.0);',
     '',
     '  gl_FragColor = vec4(col, 1.0);',
     '}'
   ].join('\n');
-
-  var fluidProg = null;
-  var mainProg = null;
-  var quadBuf = null;
-  var fluidFbos = [];
-  var fluidIdx = 0;
-  var uFluidLocs = {};
-  var uMainLocs = {};
 
   function compileShader(type, src) {
     var s = gl.createShader(type);
@@ -760,560 +511,926 @@
     return s;
   }
 
-  function linkProgram(vsSrc, fsSrc) {
-    var vs = compileShader(gl.VERTEX_SHADER, vsSrc);
-    var fs = compileShader(gl.FRAGMENT_SHADER, fsSrc);
-    if (!vs || !fs) return null;
-    var prog = gl.createProgram();
-    gl.attachShader(prog, vs);
-    gl.attachShader(prog, fs);
-    gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-      gl.deleteProgram(prog);
-      return null;
-    }
-    return prog;
-  }
-
-  function createFluidFbo(size) {
-    var tex = gl.createTexture();
-    gl.bindTexture(gl.TEXTURE_2D, tex);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-
-    // Initialize velocity channels (R,G) to exact neutral zero = 128, wake/swirl (B,A) = 0
-    var initPixels = new Uint8Array(size * size * 4);
-    for (var i = 0; i < initPixels.length; i += 4) {
-      initPixels[i] = 128;
-      initPixels[i + 1] = 128;
-      initPixels[i + 2] = 0;
-      initPixels[i + 3] = 0;
-    }
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, size, size, 0, gl.RGBA, gl.UNSIGNED_BYTE, initPixels);
-
-    var fbo = gl.createFramebuffer();
-    gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
-    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
-    var ok = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-    return ok ? { tex: tex, fbo: fbo, size: size } : null;
-  }
-
   function initWebGL() {
-    var opts = { alpha: false, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: false, powerPreference: 'high-performance' };
+    var opts = { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance' };
     gl = glCanvas.getContext('webgl', opts) || glCanvas.getContext('experimental-webgl', opts);
     if (!gl) return false;
 
-    fluidProg = linkProgram(VERT_SRC, FLUID_FRAG_SRC);
-    mainProg = linkProgram(VERT_SRC, MAIN_FRAG_SRC);
-    if (!fluidProg || !mainProg) return false;
+    var vs = compileShader(gl.VERTEX_SHADER, WORLD_VERT);
+    var fs = compileShader(gl.FRAGMENT_SHADER, WORLD_FRAG);
+    if (!vs || !fs) return false;
+
+    worldProg = gl.createProgram();
+    gl.attachShader(worldProg, vs);
+    gl.attachShader(worldProg, fs);
+    gl.linkProgram(worldProg);
+    if (!gl.getProgramParameter(worldProg, gl.LINK_STATUS)) return false;
 
     quadBuf = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
 
-    var fboA = createFluidFbo(256);
-    var fboB = createFluidFbo(256);
-    if (!fboA || !fboB) return false;
-    fluidFbos = [fboA, fboB];
-
-    uFluidLocs = {
-      aPos: gl.getAttribLocation(fluidProg, 'aPos'),
-      uPrev: gl.getUniformLocation(fluidProg, 'uPrev'),
-      uAspect: gl.getUniformLocation(fluidProg, 'uAspect'),
-      uPtrA: gl.getUniformLocation(fluidProg, 'uPtrA'),
-      uPtrB: gl.getUniformLocation(fluidProg, 'uPtrB'),
-      uPtrVel: gl.getUniformLocation(fluidProg, 'uPtrVel'),
-      uBrush: gl.getUniformLocation(fluidProg, 'uBrush'),
-      uDt: gl.getUniformLocation(fluidProg, 'uDt'),
-      uTime: gl.getUniformLocation(fluidProg, 'uTime')
+    uWorld = {
+      aPos: gl.getAttribLocation(worldProg, 'aPos'),
+      uRes: gl.getUniformLocation(worldProg, 'uRes'),
+      uTime: gl.getUniformLocation(worldProg, 'uTime'),
+      uRiftOpen: gl.getUniformLocation(worldProg, 'uRiftOpen'),
+      uPeakRise: gl.getUniformLocation(worldProg, 'uPeakRise'),
+      uSealAwake: gl.getUniformLocation(worldProg, 'uSealAwake'),
+      uCam: gl.getUniformLocation(worldProg, 'uCam'),
+      uSwordPos: gl.getUniformLocation(worldProg, 'uSwordPos'),
+      uSwordEnergy: gl.getUniformLocation(worldProg, 'uSwordEnergy'),
+      uThunder: gl.getUniformLocation(worldProg, 'uThunder'),
+      uThunderOrigin: gl.getUniformLocation(worldProg, 'uThunderOrigin'),
+      uStrikes: gl.getUniformLocation(worldProg, 'uStrikes[0]')
     };
-
-    uMainLocs = {
-      aPos: gl.getAttribLocation(mainProg, 'aPos'),
-      uFluid: gl.getUniformLocation(mainProg, 'uFluid'),
-      uRes: gl.getUniformLocation(mainProg, 'uRes'),
-      uTime: gl.getUniformLocation(mainProg, 'uTime'),
-      uIntro: gl.getUniformLocation(mainProg, 'uIntro'),
-      uParallax: gl.getUniformLocation(mainProg, 'uParallax'),
-      uPointer: gl.getUniformLocation(mainProg, 'uPointer'),
-      uPointerEnergy: gl.getUniformLocation(mainProg, 'uPointerEnergy'),
-      uPointerSpeed: gl.getUniformLocation(mainProg, 'uPointerSpeed'),
-      uRipples: gl.getUniformLocation(mainProg, 'uRipples[0]')
-    };
-
     return true;
   }
 
   glReady = initWebGL();
 
   // ---------------------------------------------------------------------------
-  // Viewport Sizing & Adaptive Frame-Rate Resolution Governor
+  // Stage 2: High-DPR Precision Vector & Sword-Qi Choreography (#fx-canvas)
+  //   - Act I Opening Heaven-Splitting Sword Slash
+  //   - Act III 9 Incoming Valley Sword-Qi Convergence Arcs
+  //   - Central 3D Perspective Celestial Armillary Seal & Sword-Light Monolith
+  //   - 5 Interactive Flying Sword-Qi Pursuit Blades (御剑流光)
+  //   - Click/Tap Heaven-Cleaving Lightning Bolts & 3D Array Shockwaves
   // ---------------------------------------------------------------------------
-  function updateCanvasSizes() {
+
+  // 9 Ceremonial Opening Convergence Sword-Qi Blades (Act III: 1.05s -> 2.45s)
+  var introSwords = [];
+  for (var k = 0; k < 9; k++) {
+    var ang = (k / 9) * Math.PI * 2 + 0.35;
+    introSwords.push({
+      startAng: ang,
+      dist: 0.56 + (k % 3) * 0.16,
+      ctrlSign: (k % 2 === 0 ? 1 : -1) * (0.24 + (k % 3) * 0.08),
+      delay: 1.02 + k * 0.085,
+      dur: 0.78 + (k % 2) * 0.14
+    });
+  }
+
+  // 5 Agile Interactive Flying Sword-Qi Blades (御剑游龙剑阵)
+  var SWORD_COUNT = 5;
+  var TRAIL_LEN = 26;
+  var flyingSwords = [];
+  for (var f = 0; f < SWORD_COUNT; f++) {
+    var pts = [];
+    for (var t = 0; t < TRAIL_LEN; t++) {
+      pts.push({ x: vw * 0.5, y: vh * 0.48 });
+    }
+    flyingSwords.push({
+      x: vw * 0.5,
+      y: vh * 0.48,
+      vx: 0,
+      vy: 0,
+      orbitPhase: (f / SWORD_COUNT) * Math.PI * 2,
+      stiffness: 19.5 - f * 2.1,
+      damping: 0.85 - f * 0.012,
+      orbitRadius: 22 + f * 12,
+      width: (f === 0 ? 4.2 : (3.1 - f * 0.28)),
+      isCrimson: f === 1,
+      trail: pts
+    });
+  }
+
+  // 22 Sparse Ascending Spirit-Qi Wisps rising gently from cloud valleys toward the Rift
+  var wisps = [];
+  for (var wi = 0; wi < 22; wi++) {
+    wisps.push({
+      nx: (rand() - 0.5) * 1.4,
+      ny: (rand() - 0.5) * 1.2,
+      speed: 0.035 + rand() * 0.055,
+      len: 14 + rand() * 26,
+      alpha: 0.14 + rand() * 0.26,
+      phase: rand() * Math.PI * 2
+    });
+  }
+
+  function spawnLightningStrike(clientX, clientY, strength) {
+    var ndcX = (clientX / vw) * 2.0 - 1.0;
+    var ndcY = 1.0 - (clientY / vh) * 2.0;
+    var aspX = ((clientX - vw * 0.5) / minDim);
+    var aspY = ((vh * 0.5 - clientY) / minDim);
+
+    // Register cloud-cleaving shockwave for WebGL shader
+    var idx = strikeCursor * 4;
+    strikeCursor = (strikeCursor + 1) % MAX_STRIKES;
+    strikeUniforms[idx] = aspX;
+    strikeUniforms[idx + 1] = aspY;
+    strikeUniforms[idx + 2] = 0.001;
+    strikeUniforms[idx + 3] = strength;
+
+    thunderFlash = Math.min(1.35, thunderFlash + 0.95 * strength);
+    thunderPos.x = aspX;
+    thunderPos.y = Math.max(aspY, 0.22);
+    sealSpinBoost = Math.min(2.6, sealSpinBoost + 1.45);
+
+    // Build jagged midpoint-displaced spirit-lightning bolt from upper clouds to click point
+    var topX = clientX + (rand() - 0.5) * minDim * 0.16;
+    var topY = -20;
+    var mainPts = [{ x: topX, y: topY }, { x: clientX, y: clientY }];
+    var sway = minDim * 0.09;
+    for (var gen = 0; gen < 5; gen++) {
+      var next = [mainPts[0]];
+      for (var s = 0; s < mainPts.length - 1; s++) {
+        var a = mainPts[s], b = mainPts[s + 1];
+        var mx = (a.x + b.x) * 0.5 + (rand() - 0.5) * sway;
+        var my = (a.y + b.y) * 0.5 + (rand() - 0.5) * sway * 0.25;
+        next.push({ x: mx, y: my }, b);
+      }
+      mainPts = next;
+      sway *= 0.52;
+    }
+
+    // Add 2 forked secondary branches
+    var branches = [];
+    for (var br = 0; br < 2; br++) {
+      var pick = 6 + Math.floor(rand() * (mainPts.length - 14));
+      var root = mainPts[Math.max(1, Math.min(mainPts.length - 2, pick))];
+      var bEnd = {
+        x: root.x + (rand() < 0.5 ? -1 : 1) * (40 + rand() * 95),
+        y: root.y + 55 + rand() * 110
+      };
+      var bMid = {
+        x: (root.x + bEnd.x) * 0.5 + (rand() - 0.5) * 24,
+        y: (root.y + bEnd.y) * 0.5
+      };
+      branches.push([root, bMid, bEnd]);
+    }
+
+    bolts.push({
+      pts: mainPts,
+      branches: branches,
+      targetX: clientX,
+      targetY: clientY,
+      age: 0,
+      life: 0.48
+    });
+
+    // Spawn foreshortened 3D perspective Array Shock-Ring on cloud plane
+    shockRings.push({
+      x: clientX,
+      y: clientY,
+      age: 0,
+      life: 1.35,
+      maxR: minDim * (0.28 + 0.10 * strength)
+    });
+
+    // Propel flying swords outward/through the strike with dramatic momentum
+    for (var f = 0; f < SWORD_COUNT; f++) {
+      var sw = flyingSwords[f];
+      var ang = (f / SWORD_COUNT) * Math.PI * 2 + rand() * 0.5;
+      sw.vx += Math.cos(ang) * minDim * 0.75;
+      sw.vy += Math.sin(ang) * minDim * 0.45;
+    }
+
+    // Keep unused warning quiet
+    void ndcX;
+    void ndcY;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Resize & DPR Handling
+  // ---------------------------------------------------------------------------
+  function resizeAll() {
     vw = Math.max(window.innerWidth || 1, 1);
     vh = Math.max(window.innerHeight || 1, 1);
     minDim = Math.min(vw, vh);
 
     var rawDpr = window.devicePixelRatio || 1;
-    // Cap pixel count to keep 60-120fps rock solid on 4K & Retina mobile
-    var pixelBudgetScale = Math.sqrt(2100000 / (vw * vh));
-    maxScaleCap = Math.min(rawDpr, 1.6, Math.max(0.75, pixelBudgetScale));
-    if (renderScale > maxScaleCap || reducedMotion) {
-      renderScale = maxScaleCap;
+    var budget = Math.sqrt(1950000 / (vw * vh));
+    maxGlScale = Math.min(rawDpr, 1.45, Math.max(0.72, budget));
+    if (glScale > maxGlScale || reducedMotion) {
+      glScale = maxGlScale;
     }
 
     if (glReady) {
-      glCanvas.width = Math.max(1, Math.round(vw * renderScale));
-      glCanvas.height = Math.max(1, Math.round(vh * renderScale));
+      glCanvas.width = Math.max(1, Math.round(vw * glScale));
+      glCanvas.height = Math.max(1, Math.round(vh * glScale));
     } else {
       glCanvas.style.display = 'none';
-      bokehCanvas.style.mixBlendMode = 'normal';
     }
 
-    bokehDpr = Math.min(rawDpr, 2.0);
-    bokehCanvas.width = Math.max(1, Math.round(vw * bokehDpr));
-    bokehCanvas.height = Math.max(1, Math.round(vh * bokehDpr));
+    fxDpr = Math.min(rawDpr, 2.0);
+    fxCanvas.width = Math.max(1, Math.round(vw * fxDpr));
+    fxCanvas.height = Math.max(1, Math.round(vh * fxDpr));
   }
 
-  // Initial reasonable scale before adaptive governor samples frame times
-  renderScale = Math.min(window.devicePixelRatio || 1, 1.45);
-  updateCanvasSizes();
+  resizeAll();
 
   // ---------------------------------------------------------------------------
-  // Pointer & Touch Event Handling (SilkyDesktop Hover + Mobile Drag & Tap)
+  // Pointer & Touch Events
   // ---------------------------------------------------------------------------
-  function onPointerUpdate(clientX, clientY, isDownEvent) {
+  function onPointer(clientX, clientY, isDown) {
     if (reducedMotion) return;
-    var nx = Math.max(0, Math.min(1, clientX / vw));
-    var ny = Math.max(0, Math.min(1, 1.0 - clientY / vh)); // WebGL bottom-up UV
+    var prevX = input.x;
+    var prevY = input.y;
+    input.x = clientX;
+    input.y = clientY;
+    input.ndcX = (clientX / vw) * 2.0 - 1.0;
+    input.ndcY = 1.0 - (clientY / vh) * 2.0;
+    input.targetCamX = Math.max(-1, Math.min(1, input.ndcX));
+    input.targetCamY = Math.max(-1, Math.min(1, input.ndcY));
 
-    if (!pointer.active || isDownEvent) {
-      pointer.prevUvX = nx;
-      pointer.prevUvY = ny;
-      pointer.smoothX = nx;
-      pointer.smoothY = ny;
+    if (!input.active) {
+      for (var f = 0; f < SWORD_COUNT; f++) {
+        flyingSwords[f].x = clientX;
+        flyingSwords[f].y = clientY;
+        for (var t = 0; t < TRAIL_LEN; t++) {
+          flyingSwords[f].trail[t].x = clientX;
+          flyingSwords[f].trail[t].y = clientY;
+        }
+      }
+      prevX = clientX;
+      prevY = clientY;
     }
 
-    pointer.uvX = nx;
-    pointer.uvY = ny;
-    pointer.active = true;
-    pointer.targetParallaxX = (nx - 0.5) * 2.0;
-    pointer.targetParallaxY = (ny - 0.5) * 2.0;
-    pointer.lastInputTime = performance.now() * 0.001;
+    var moveDist = Math.hypot(clientX - prevX, clientY - prevY);
+    input.speed = Math.min(2.0, input.speed + (moveDist / Math.max(minDim, 1)) * 7.5);
+    input.energy = Math.min(1.0, input.energy + 0.18 + (moveDist / Math.max(minDim, 1)) * 3.5);
+    input.active = true;
+    input.lastMoveSec = performance.now() * 0.001;
 
-    if (isDownEvent) {
-      pointer.down = true;
-      pointer.energy = 1.0;
-      spawnRipple(nx, ny, 1.0);
+    if (isDown) {
+      input.down = true;
+      input.energy = 1.0;
+      spawnLightningStrike(clientX, clientY, 1.0);
     }
   }
 
   window.addEventListener('pointerdown', function (e) {
-    onPointerUpdate(e.clientX, e.clientY, true);
+    onPointer(e.clientX, e.clientY, true);
   }, { passive: true });
 
   window.addEventListener('pointermove', function (e) {
-    onPointerUpdate(e.clientX, e.clientY, false);
+    onPointer(e.clientX, e.clientY, false);
   }, { passive: true });
 
   window.addEventListener('pointerup', function () {
-    pointer.down = false;
+    input.down = false;
   }, { passive: true });
 
   window.addEventListener('pointercancel', function () {
-    pointer.down = false;
+    input.down = false;
   }, { passive: true });
 
-  // Dedicated touch listeners for older mobile WebViews alongside PointerEvents
   window.addEventListener('touchstart', function (e) {
     if (e.touches && e.touches.length > 0) {
-      onPointerUpdate(e.touches[0].clientX, e.touches[0].clientY, true);
+      onPointer(e.touches[0].clientX, e.touches[0].clientY, true);
     }
   }, { passive: true });
 
   window.addEventListener('touchmove', function (e) {
     if (e.touches && e.touches.length > 0) {
-      onPointerUpdate(e.touches[0].clientX, e.touches[0].clientY, false);
+      onPointer(e.touches[0].clientX, e.touches[0].clientY, false);
     }
   }, { passive: true });
 
   window.addEventListener('touchend', function () {
-    pointer.down = false;
+    input.down = false;
   }, { passive: true });
 
   // ---------------------------------------------------------------------------
-  // Wordmark Flowing Liquid-Metal & Specular Rim Update
+  // Tapered Calligraphic Sword-Qi Ribbon Renderer
   // ---------------------------------------------------------------------------
-  function updateWordmarkLighting(timeSec) {
-    // Autonomous slow wave + direct cursor specular tracking
-    var drift = Math.sin(timeSec * 0.52) * 145 + Math.cos(timeSec * 0.31) * 55;
-    var pxShift = pointer.parallaxX * 115;
-    var pyShift = -pointer.parallaxY * 24;
+  function drawTaperedRibbon(ctx, pts, maxW, alpha, isCrimson) {
+    if (pts.length < 3 || alpha <= 0.01) return;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
 
-    var x1 = -60 + drift + pxShift;
-    var x2 = 620 + drift + pxShift;
-    metalFlow.setAttribute('x1', x1.toFixed(1));
-    metalFlow.setAttribute('x2', x2.toFixed(1));
+    var count = pts.length;
+    for (var i = 0; i < count - 1; i++) {
+      var u = 1.0 - (i / (count - 1));
+      var profile = u > 0.86 ? ((1.0 - u) / 0.14 * 0.82 + 0.18) : Math.pow(u / 0.86, 1.15);
+      var w = maxW * profile;
+      if (w < 0.18) continue;
 
-    var spotX = 277 + pointer.parallaxX * 265 + Math.sin(timeSec * 0.68) * 65;
-    var spotY = 58 - pointer.parallaxY * 54 + Math.cos(timeSec * 0.47) * 14;
-    pointerGleam.setAttribute('cx', spotX.toFixed(1));
-    pointerGleam.setAttribute('cy', spotY.toFixed(1));
+      var segAlpha = alpha * Math.pow(u, 1.05);
+      ctx.beginPath();
+      ctx.moveTo(pts[i].x, pts[i].y);
+      ctx.lineTo(pts[i + 1].x, pts[i + 1].y);
+      ctx.lineCap = 'round';
 
-    var rimX1 = 120 + pointer.parallaxX * 180 + Math.cos(timeSec * 0.58) * 90;
-    var rimX2 = 440 + pointer.parallaxX * 180 - Math.cos(timeSec * 0.58) * 90;
-    bevelRim.setAttribute('x1', rimX1.toFixed(1));
-    bevelRim.setAttribute('x2', rimX2.toFixed(1));
-    bevelRim.setAttribute('y1', (6 + pyShift * 0.3).toFixed(1));
-    bevelRim.setAttribute('y2', (114 - pyShift * 0.3).toFixed(1));
+      // Wide spirit-qi glow wake
+      ctx.lineWidth = w * 3.4;
+      ctx.strokeStyle = isCrimson
+        ? 'rgba(226, 78, 56, ' + (segAlpha * 0.34).toFixed(3) + ')'
+        : 'rgba(126, 224, 218, ' + (segAlpha * 0.38).toFixed(3) + ')';
+      ctx.stroke();
 
-    // Subtle inverse focal-plane parallax float on monolith
-    if (!reducedMotion) {
-      var tx = (-pointer.parallaxX * 6.5).toFixed(2);
-      var ty = (pointer.parallaxY * 5.0).toFixed(2);
-      monolith.style.transform = 'translate3d(' + tx + 'px,' + ty + 'px,0)';
-    } else {
-      monolith.style.transform = 'none';
+      // Razor incandescent sword-qi core
+      ctx.lineWidth = w;
+      ctx.strokeStyle = u > 0.65
+        ? 'rgba(248, 255, 254, ' + Math.min(1, segAlpha * 0.98).toFixed(3) + ')'
+        : (isCrimson
+            ? 'rgba(250, 162, 138, ' + (segAlpha * 0.88).toFixed(3) + ')'
+            : 'rgba(212, 248, 245, ' + (segAlpha * 0.90).toFixed(3) + ')');
+      ctx.stroke();
     }
+
+    // Sculpted Flying-Sword Blade Head Silhouette
+    var head = pts[0];
+    var tail1 = pts[Math.min(3, count - 1)];
+    var ang = Math.atan2(head.y - tail1.y, head.x - tail1.x);
+    var tipLen = maxW * 5.8;
+    ctx.translate(head.x, head.y);
+    ctx.rotate(ang);
+    var tipGrad = ctx.createLinearGradient(-tipLen * 1.4, 0, tipLen * 1.1, 0);
+    tipGrad.addColorStop(0, 'rgba(184, 236, 232, 0)');
+    tipGrad.addColorStop(0.62, isCrimson ? 'rgba(255, 224, 214, ' + (alpha * 0.95).toFixed(3) + ')' : 'rgba(246, 255, 254, ' + (alpha * 0.98).toFixed(3) + ')');
+    tipGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+    ctx.fillStyle = tipGrad;
+    ctx.beginPath();
+    ctx.moveTo(tipLen * 1.1, 0);
+    ctx.lineTo(-tipLen * 0.15, maxW * 0.85);
+    ctx.lineTo(-tipLen * 1.35, 0);
+    ctx.lineTo(-tipLen * 0.15, -maxW * 0.85);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.restore();
   }
 
   // ---------------------------------------------------------------------------
-  // 2D Foreground Bokeh Pass (& Complete 2D Luxury Fallback if WebGL unavailable)
+  // Central 3D Perspective Celestial Armillary Sword-Seal (太虚天门剑印)
   // ---------------------------------------------------------------------------
-  function render2DLayer(timeSec, dt, introEnv) {
-    if (!ctx2d) return;
-    var w = bokehCanvas.width;
-    var h = bokehCanvas.height;
-    ctx2d.clearRect(0, 0, w, h);
+  function drawCelestialSeal(ctx, cx, cy, radius, elapsed, sealAwake, spinPhase) {
+    if (sealAwake <= 0.005) return;
 
-    // Luxury 2D Canvas Silk Aurora Fallback if WebGL context is unavailable
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.globalCompositeOperation = 'lighter';
+
+    var tiltX = 0.30 + input.camY * 0.06; // Foreshortened 3D perspective ellipse ratio!
+    var roll = -input.camX * 0.10;
+    ctx.rotate(roll);
+
+    // 1. Foreshortened Horizontal Cloud-Plane Astral Seal Ring (draws progressively 0 -> 2*PI)
+    var sweepAng = Math.min(Math.PI * 2, sealAwake * Math.PI * 2.15);
+    ctx.save();
+    ctx.scale(1.0, tiltX);
+
+    // Outer subtle astral hairline
+    ctx.beginPath();
+    ctx.arc(0, 0, radius * 1.18, spinPhase * 0.35, spinPhase * 0.35 + sweepAng);
+    ctx.strokeStyle = 'rgba(182, 228, 226, ' + (0.28 * sealAwake).toFixed(3) + ')';
+    ctx.lineWidth = 1.05 / Math.sqrt(tiltX);
+    ctx.stroke();
+
+    // Inner double compass ring
+    ctx.beginPath();
+    ctx.arc(0, 0, radius * 0.86, -spinPhase * 0.6, -spinPhase * 0.6 + sweepAng);
+    ctx.strokeStyle = 'rgba(216, 246, 244, ' + (0.46 * sealAwake).toFixed(3) + ')';
+    ctx.lineWidth = 1.25 / Math.sqrt(tiltX);
+    ctx.stroke();
+
+    // 8 Minimal Bagua / Cardinal Solar-Term Meridian Ticks revolving on the 3D plane
+    var tickShow = Math.max(0, (sealAwake - 0.35) / 0.65);
+    if (tickShow > 0.01) {
+      for (var oct = 0; oct < 8; oct++) {
+        var oa = spinPhase * 0.45 + (oct / 8) * Math.PI * 2;
+        var cosO = Math.cos(oa), sinO = Math.sin(oa);
+        var rIn = radius * 0.91;
+        var rOut = radius * (oct % 2 === 0 ? 1.13 : 1.05);
+        ctx.beginPath();
+        ctx.moveTo(cosO * rIn, sinO * rIn);
+        ctx.lineTo(cosO * rOut, sinO * rOut);
+        ctx.strokeStyle = oct === 0 || oct === 4
+          ? 'rgba(222, 92, 72, ' + (0.62 * tickShow).toFixed(3) + ')'
+          : 'rgba(198, 238, 235, ' + (0.40 * tickShow).toFixed(3) + ')';
+        ctx.lineWidth = 1.3 / Math.sqrt(tiltX);
+        ctx.stroke();
+
+        // Luminous node dot on cardinal points
+        if (oct % 2 === 0) {
+          ctx.fillStyle = 'rgba(236, 252, 250, ' + (0.72 * tickShow).toFixed(3) + ')';
+          ctx.beginPath();
+          ctx.arc(cosO * radius * 1.18, sinO * radius * 1.18, 2.1 / Math.sqrt(tiltX), 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Inscribed 3D Octagram / Astral Diamond chords (ultra-fine architectural hairlines)
+      ctx.beginPath();
+      for (var d = 0; d <= 4; d++) {
+        var da = -spinPhase * 0.6 + (d / 4) * Math.PI * 2;
+        var px = Math.cos(da) * radius * 0.86;
+        var py = Math.sin(da) * radius * 0.86;
+        if (d === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.strokeStyle = 'rgba(176, 224, 222, ' + (0.19 * tickShow).toFixed(3) + ')';
+      ctx.lineWidth = 0.9 / Math.sqrt(tiltX);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // 2. Inclined Secondary Celestial Gimbal Ring (adds true 3D spherical volume)
+    if (sealAwake > 0.25) {
+      var gimAlpha = Math.min(1, (sealAwake - 0.25) / 0.75);
+      ctx.save();
+      ctx.rotate(0.52 + Math.sin(elapsed * 0.28) * 0.08);
+      ctx.scale(1.0, 0.22);
+      ctx.beginPath();
+      ctx.arc(0, 0, radius * 0.72, spinPhase * 0.8, spinPhase * 0.8 + Math.PI * 1.65 * gimAlpha);
+      ctx.strokeStyle = 'rgba(202, 240, 238, ' + (0.30 * gimAlpha).toFixed(3) + ')';
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 3. Suspended Central Vertical Ancient Sword-Light Monolith (一剑镇天门)
+    var bladeFloat = Math.sin(elapsed * 1.35) * (radius * 0.035);
+    var bladeH = radius * 0.92 * Math.min(1, sealAwake * 1.15);
+    var bladeW = Math.max(2.6, radius * 0.052);
+
+    ctx.save();
+    ctx.translate(0, bladeFloat);
+
+    // Vertical anamorphic spirit-pillar whisper reaching toward the Sky Rift
+    var pillarG = ctx.createLinearGradient(0, -bladeH * 1.8, 0, bladeH * 1.5);
+    pillarG.addColorStop(0, 'rgba(190, 238, 235, 0)');
+    pillarG.addColorStop(0.5, 'rgba(210, 246, 244, ' + (0.22 * sealAwake).toFixed(3) + ')');
+    pillarG.addColorStop(1, 'rgba(190, 238, 235, 0)');
+    ctx.fillStyle = pillarG;
+    ctx.fillRect(-bladeW * 0.45, -bladeH * 1.8, bladeW * 0.9, bladeH * 3.3);
+
+    // Sculpted Ancient Sword-Light Silhouette (razor diamond tip, fuller ridge, poised guard)
+    var swordGrad = ctx.createLinearGradient(0, -bladeH, 0, bladeH);
+    swordGrad.addColorStop(0, 'rgba(248, 255, 254, ' + (0.96 * sealAwake).toFixed(3) + ')');
+    swordGrad.addColorStop(0.45, 'rgba(204, 240, 238, ' + (0.88 * sealAwake).toFixed(3) + ')');
+    swordGrad.addColorStop(0.82, 'rgba(154, 208, 210, ' + (0.76 * sealAwake).toFixed(3) + ')');
+    swordGrad.addColorStop(1, 'rgba(154, 208, 210, 0.12)');
+
+    ctx.fillStyle = swordGrad;
+    ctx.beginPath();
+    ctx.moveTo(0, -bladeH);                      // Upper sword apex
+    ctx.lineTo(bladeW * 0.62, -bladeH * 0.72);
+    ctx.lineTo(bladeW, -bladeH * 0.24);          // Upper guard wing
+    ctx.lineTo(bladeW * 1.85, -bladeH * 0.30);   // Upturned Eastern sword guard tip
+    ctx.lineTo(bladeW * 0.72, -bladeH * 0.14);
+    ctx.lineTo(bladeW * 0.42, bladeH * 0.76);
+    ctx.lineTo(0, bladeH);                       // Lower sword tip
+    ctx.lineTo(-bladeW * 0.42, bladeH * 0.76);
+    ctx.lineTo(-bladeW * 0.72, -bladeH * 0.14);
+    ctx.lineTo(-bladeW * 1.85, -bladeH * 0.30);
+    ctx.lineTo(-bladeW, -bladeH * 0.24);
+    ctx.lineTo(-bladeW * 0.62, -bladeH * 0.72);
+    ctx.closePath();
+    ctx.fill();
+
+    // Central fuller spine highlight
+    ctx.beginPath();
+    ctx.moveTo(0, -bladeH * 0.94);
+    ctx.lineTo(0, bladeH * 0.94);
+    ctx.strokeStyle = 'rgba(255, 255, 255, ' + (0.85 * sealAwake).toFixed(3) + ')';
+    ctx.lineWidth = 1.1;
+    ctx.stroke();
+
+    // Restrained Cinnabar-Vermilion Sword-Heart Seal Core (一点朱砂剑心)
+    var pulse = 0.78 + 0.22 * Math.sin(elapsed * 2.6);
+    var heartY = -bladeH * 0.22;
+    var heartR = bladeW * 2.6;
+    var heartGlow = ctx.createRadialGradient(0, heartY, 0, 0, heartY, heartR);
+    heartGlow.addColorStop(0, 'rgba(255, 232, 218, ' + (0.95 * sealAwake * pulse).toFixed(3) + ')');
+    heartGlow.addColorStop(0.28, 'rgba(224, 78, 56, ' + (0.82 * sealAwake * pulse).toFixed(3) + ')');
+    heartGlow.addColorStop(1, 'rgba(204, 56, 38, 0)');
+    ctx.fillStyle = heartGlow;
+    ctx.beginPath();
+    ctx.arc(0, heartY, heartR, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+    ctx.restore();
+  }
+
+  // ---------------------------------------------------------------------------
+  // Render Full Precision FX Overlay & 2D Fallback if WebGL Unavailable
+  // ---------------------------------------------------------------------------
+  var spinAccum = 0.0;
+
+  function renderFxOverlay(elapsed, dt, riftOpen, peakRise, sealAwake, isStatic) {
+    if (!fx) return;
+    var w = fxCanvas.width;
+    var h = fxCanvas.height;
+    var portrait = vh > vw;
+
+    fx.setTransform(1, 0, 0, 1, 0, 0);
+    fx.clearRect(0, 0, w, h);
+
+    // Fallback dark ink-jade sky & peaks if WebGL ever disabled
     if (!glReady) {
-      ctx2d.fillStyle = '#020306';
-      ctx2d.fillRect(0, 0, w, h);
-
-      // Horizon eclipse glow
-      var hx = w * (0.5 + pointer.parallaxX * 0.04);
-      var hy = h * 0.88;
-      var hGrad = ctx2d.createRadialGradient(hx, hy, w * 0.05, hx, hy, Math.max(w, h) * 0.65);
-      hGrad.addColorStop(0, 'rgba(218, 172, 108, 0.16)');
-      hGrad.addColorStop(0.32, 'rgba(38, 102, 136, 0.12)');
-      hGrad.addColorStop(1, 'rgba(2, 3, 6, 0)');
-      ctx2d.fillStyle = hGrad;
-      ctx2d.fillRect(0, 0, w, h);
-
-      // Layered harmonic silk ribbons
-      ctx2d.save();
-      ctx2d.globalCompositeOperation = 'lighter';
-      for (var band = 0; band < 6; band++) {
-        var bf = band / 5;
-        var baseY = h * (0.38 + bf * 0.24) + pointer.parallaxY * (18 + band * 9);
-        var ribbonGrad = ctx2d.createLinearGradient(0, baseY - h * 0.18, w, baseY + h * 0.18);
-        ribbonGrad.addColorStop(0, 'rgba(18, 62, 86, 0)');
-        ribbonGrad.addColorStop(0.28, band % 2 === 0 ? 'rgba(72, 152, 184, 0.11)' : 'rgba(54, 118, 154, 0.09)');
-        ribbonGrad.addColorStop(0.52, band < 2 ? 'rgba(228, 184, 122, 0.13)' : 'rgba(176, 218, 240, 0.11)');
-        ribbonGrad.addColorStop(0.76, 'rgba(64, 138, 172, 0.08)');
-        ribbonGrad.addColorStop(1, 'rgba(18, 62, 86, 0)');
-
-        ctx2d.fillStyle = ribbonGrad;
-        ctx2d.beginPath();
-        var steps = 28;
-        for (var s = 0; s <= steps; s++) {
-          var sx = (s / steps) * w;
-          var nx = s / steps;
-          var disp = Math.sin(nx * 4.2 + timeSec * (0.32 + band * 0.04) + band) * h * 0.075
-                   + Math.cos(nx * 7.5 - timeSec * 0.24 + band * 1.7) * h * 0.032;
-          var dxPtr = nx - pointer.smoothX;
-          var dyPtr = (1.0 - baseY / h) - pointer.smoothY;
-          var ptrPush = Math.exp(-(dxPtr * dxPtr + dyPtr * dyPtr) * 14.0) * pointer.energy * h * 0.09;
-          var sy = baseY + disp - ptrPush;
-          if (s === 0) ctx2d.moveTo(sx, sy);
-          else ctx2d.lineTo(sx, sy);
-        }
-        for (var s2 = steps; s2 >= 0; s2--) {
-          var sx2 = (s2 / steps) * w;
-          var nx2 = s2 / steps;
-          var thickness = h * (0.045 + 0.035 * Math.sin(nx2 * 5.0 + band + timeSec * 0.4));
-          var disp2 = Math.sin(nx2 * 4.2 + timeSec * (0.32 + band * 0.04) + band) * h * 0.075
-                    + Math.cos(nx2 * 7.5 - timeSec * 0.24 + band * 1.7) * h * 0.032;
-          ctx2d.lineTo(sx2, baseY + disp2 + thickness);
-        }
-        ctx2d.closePath();
-        ctx2d.fill();
-      }
-      ctx2d.restore();
+      var bg = fx.createLinearGradient(0, 0, 0, h);
+      bg.addColorStop(0, '#04090e');
+      bg.addColorStop(0.5, '#0b1922');
+      bg.addColorStop(1, '#030508');
+      fx.fillStyle = bg;
+      fx.fillRect(0, 0, w, h);
     }
 
-    // Multi-depth 3D parallax optical dust & out-of-focus foreground cinema bokeh
-    var ptrScreenX = pointer.smoothX;
-    var ptrScreenY = 1.0 - pointer.smoothY;
+    fx.scale(fxDpr, fxDpr);
 
-    for (var i = 0; i < MOTE_COUNT; i++) {
-      var o = i * MOTE_STRIDE;
-      var mx = motes[o];
-      var my = motes[o + 1];
-      var mz = motes[o + 2];
-      var mvx = motes[o + 3];
-      var mvy = motes[o + 4];
-      var mSize = motes[o + 5];
-      var mAlpha = motes[o + 6];
-      var mTint = motes[o + 7];
-      var mPhase = motes[o + 8];
+    var centerX = vw * 0.5 + input.camX * minDim * 0.11;
+    var centerY = vh * (portrait ? 0.48 : 0.49) - input.camY * minDim * 0.11;
+    var sealRadius = portrait ? Math.min(vw * 0.25, 106) : Math.min(minDim * 0.165, 134);
 
-      if (!reducedMotion && dt > 0) {
-        // Gentle atmospheric curl drift
-        var breezeX = Math.sin(timeSec * 0.28 + my * 5.2 + mPhase) * 0.009;
-        var breezeY = Math.cos(timeSec * 0.22 + mx * 4.4 + mPhase) * 0.004;
-        mx += (mvx + breezeX) * dt * (0.55 + mz * 0.45);
-        my += (mvy + breezeY) * dt * (0.55 + mz * 0.45);
+    // 1. Act I Opening Heaven-Splitting Vertical Sword-Slash (0.12s -> 1.15s)
+    if (!isStatic && elapsed > 0.08 && elapsed < 1.25) {
+      var slashT = (elapsed - 0.08) / 1.17;
+      var slashIn = Math.min(1, slashT * 3.8);
+      var slashFade = Math.pow(1.0 - slashT, 1.7);
+      var syTop = vh * 0.04;
+      var syBot = syTop + (vh * 0.72) * Math.min(1, slashT * 2.6);
+      var sx = vw * 0.5;
 
-        // Tactile fluid wake swirl & repulsion when pointer brushes nearby
-        if (pointer.energy > 0.02) {
-          var dx = mx - ptrScreenX;
-          var dy = my - ptrScreenY;
-          var d2 = dx * dx + dy * dy;
-          if (d2 < 0.045 && d2 > 0.00001) {
-            var push = Math.exp(-d2 * 65.0) * pointer.energy * dt * 0.42 * mz;
-            var invD = 1.0 / Math.sqrt(d2);
-            // Radial push + subtle tangential swirl
-            mx += (dx * invD * 0.65 - dy * invD * 0.35 + pointer.velX * 0.45) * push;
-            my += (dy * invD * 0.65 + dx * invD * 0.35 - pointer.velY * 0.45) * push;
-          }
+      fx.save();
+      fx.globalCompositeOperation = 'lighter';
+      var sg = fx.createLinearGradient(sx, syTop, sx, syBot);
+      sg.addColorStop(0, 'rgba(210, 248, 246, 0)');
+      sg.addColorStop(0.45, 'rgba(245, 255, 254, ' + (0.95 * slashIn * slashFade).toFixed(3) + ')');
+      sg.addColorStop(0.92, 'rgba(182, 236, 234, ' + (0.85 * slashIn * slashFade).toFixed(3) + ')');
+      sg.addColorStop(1, 'rgba(182, 236, 234, 0)');
+      fx.strokeStyle = sg;
+      fx.lineWidth = 2.6 * slashFade + 0.8;
+      fx.beginPath();
+      fx.moveTo(sx + minDim * 0.03, syTop);
+      fx.lineTo(sx - minDim * 0.02, syBot);
+      fx.stroke();
+      fx.restore();
+    }
+
+    // 2. Sparse Ascending Spirit-Qi Threads drifting from cloud valleys toward the Rift
+    for (var wi = 0; wi < wisps.length; wi++) {
+      var wp = wisps[wi];
+      if (!isStatic && dt > 0) {
+        wp.ny -= wp.speed * dt;
+        if (wp.ny < -0.68) {
+          wp.ny = 0.62;
         }
+      }
+      var wx = vw * 0.5 + (wp.nx + input.camX * 0.14 + Math.sin(elapsed * 0.7 + wp.phase) * 0.03) * minDim * 0.7;
+      var wy = vh * 0.5 + wp.ny * vh * 0.75;
+      var wAlpha = wp.alpha * peakRise * (0.5 + 0.5 * Math.sin(elapsed * 1.3 + wp.phase));
+      if (wAlpha < 0.02) continue;
 
-        if (mx < -0.08) mx += 1.16;
-        else if (mx > 1.08) mx -= 1.16;
-        if (my < -0.08) my += 1.16;
-        else if (my > 1.08) my -= 1.16;
+      var wg = fx.createLinearGradient(wx, wy - wp.len, wx, wy + wp.len * 0.4);
+      wg.addColorStop(0, 'rgba(216, 248, 245, ' + wAlpha.toFixed(3) + ')');
+      wg.addColorStop(1, 'rgba(142, 206, 206, 0)');
+      fx.strokeStyle = wg;
+      fx.lineWidth = 1.1;
+      fx.beginPath();
+      fx.moveTo(wx, wy - wp.len);
+      fx.lineTo(wx - Math.sin(elapsed + wp.phase) * 3.0, wy + wp.len * 0.4);
+      fx.stroke();
+    }
 
-        motes[o] = mx;
-        motes[o + 1] = my;
+    // 3. Act III Incoming Valley Sword-Qi Convergence Arcs (1.02s -> 2.55s)
+    if (!isStatic && elapsed > 0.98 && elapsed < 2.75) {
+      for (var k = 0; k < introSwords.length; k++) {
+        var isw = introSwords[k];
+        var lt = (elapsed - isw.delay) / isw.dur;
+        if (lt <= 0.0 || lt >= 1.18) continue;
+
+        var headU = Math.min(1.0, 1.0 - Math.pow(1.0 - Math.min(1, lt), 2.4));
+        var tailU = Math.max(0.0, headU - 0.34);
+        var sx0 = centerX + Math.cos(isw.startAng) * minDim * isw.dist;
+        var sy0 = centerY + Math.sin(isw.startAng) * minDim * isw.dist * 0.78 + minDim * 0.12;
+        var cxCtrl = (sx0 + centerX) * 0.5 - Math.sin(isw.startAng) * minDim * isw.ctrlSign;
+        var cyCtrl = (sy0 + centerY) * 0.5 + Math.cos(isw.startAng) * minDim * isw.ctrlSign;
+
+        var arcPts = [];
+        for (var st = 0; st <= 10; st++) {
+          var u = headU - (st / 10) * (headU - tailU);
+          var invU = 1.0 - u;
+          arcPts.push({
+            x: invU * invU * sx0 + 2 * invU * u * cxCtrl + u * u * centerX,
+            y: invU * invU * sy0 + 2 * invU * u * cyCtrl + u * u * centerY
+          });
+        }
+        var fadeOut = lt > 0.92 ? Math.max(0, 1.0 - (lt - 0.92) / 0.26) : 1.0;
+        drawTaperedRibbon(fx, arcPts, 2.7, 0.92 * fadeOut, k === 3);
+      }
+    }
+
+    // 4. Central 3D Celestial Armillary Sword-Seal
+    if (!isStatic) {
+      spinAccum += dt * (0.28 + sealSpinBoost);
+      sealSpinBoost *= Math.exp(-dt * 2.4);
+    }
+    drawCelestialSeal(fx, centerX, centerY, sealRadius, elapsed, sealAwake, spinAccum);
+
+    // 5. Expanding 3D Perspective Shockwave Seal-Rings from Click/Tap Strikes
+    for (var sr = shockRings.length - 1; sr >= 0; sr--) {
+      var ring = shockRings[sr];
+      ring.age += dt;
+      if (ring.age >= ring.life) {
+        shockRings.splice(sr, 1);
+        continue;
+      }
+      var prog = ring.age / ring.life;
+      var ease = 1.0 - Math.pow(1.0 - prog, 3.0);
+      var rad = 14 + ring.maxR * ease;
+      var rAlpha = Math.pow(1.0 - prog, 1.65) * 0.78;
+
+      fx.save();
+      fx.globalCompositeOperation = 'lighter';
+      fx.translate(ring.x, ring.y);
+      fx.scale(1.0, 0.34);
+      fx.beginPath();
+      fx.arc(0, 0, rad, 0, Math.PI * 2);
+      fx.strokeStyle = 'rgba(206, 246, 244, ' + rAlpha.toFixed(3) + ')';
+      fx.lineWidth = 2.2;
+      fx.stroke();
+
+      fx.beginPath();
+      fx.arc(0, 0, rad * 0.74, prog * 2.5, prog * 2.5 + Math.PI * 1.4);
+      fx.strokeStyle = 'rgba(222, 92, 70, ' + (rAlpha * 0.55).toFixed(3) + ')';
+      fx.lineWidth = 1.4;
+      fx.stroke();
+      fx.restore();
+    }
+
+    // 6. Heaven-Cleaving Sword-Lightning Bolts from Click/Tap Strikes
+    for (var bi = bolts.length - 1; bi >= 0; bi--) {
+      var b = bolts[bi];
+      b.age += dt;
+      if (b.age >= b.life) {
+        bolts.splice(bi, 1);
+        continue;
+      }
+      var bProg = b.age / b.life;
+      var bAlpha = Math.pow(1.0 - bProg, 1.85);
+
+      fx.save();
+      fx.globalCompositeOperation = 'lighter';
+
+      // Razor straight sword-light guide pillar
+      var pillar = fx.createLinearGradient(b.targetX, 0, b.targetX, b.targetY);
+      pillar.addColorStop(0, 'rgba(195, 242, 240, 0)');
+      pillar.addColorStop(0.5, 'rgba(218, 250, 248, ' + (bAlpha * 0.42).toFixed(3) + ')');
+      pillar.addColorStop(1, 'rgba(250, 255, 254, ' + (bAlpha * 0.85).toFixed(3) + ')');
+      fx.strokeStyle = pillar;
+      fx.lineWidth = 2.4 * bAlpha;
+      fx.beginPath();
+      fx.moveTo(b.targetX, 0);
+      fx.lineTo(b.targetX, b.targetY);
+      fx.stroke();
+
+      // Jagged spirit-lightning glow & core
+      for (var pass = 0; pass < 2; pass++) {
+        fx.beginPath();
+        for (var p = 0; p < b.pts.length; p++) {
+          if (p === 0) fx.moveTo(b.pts[p].x, b.pts[p].y);
+          else fx.lineTo(b.pts[p].x, b.pts[p].y);
+        }
+        fx.strokeStyle = pass === 0
+          ? 'rgba(140, 224, 222, ' + (bAlpha * 0.45).toFixed(3) + ')'
+          : 'rgba(248, 255, 254, ' + (bAlpha * 0.96).toFixed(3) + ')';
+        fx.lineWidth = pass === 0 ? 7.5 : 1.9;
+        fx.stroke();
       }
 
-      // True depth-proportional parallax shift (foreground bokeh shifts up to 2.4x faster!)
-      var parallaxScale = (mz - 0.85) * 0.036;
-      var px = (mx + pointer.parallaxX * parallaxScale) * w;
-      var py = (my - pointer.parallaxY * parallaxScale) * h;
+      for (var br = 0; br < b.branches.length; br++) {
+        var segs = b.branches[br];
+        fx.beginPath();
+        fx.moveTo(segs[0].x, segs[0].y);
+        fx.lineTo(segs[1].x, segs[1].y);
+        fx.lineTo(segs[2].x, segs[2].y);
+        fx.strokeStyle = 'rgba(205, 245, 243, ' + (bAlpha * 0.65).toFixed(3) + ')';
+        fx.lineWidth = 1.1;
+        fx.stroke();
+      }
 
-      var twinkle = 0.72 + 0.28 * Math.sin(timeSec * (0.85 + mTint * 0.7) + mPhase);
-      var alpha = mAlpha * twinkle * introEnv;
-      if (alpha <= 0.003) continue;
+      // Impact flash star
+      var impG = fx.createRadialGradient(b.targetX, b.targetY, 0, b.targetX, b.targetY, 44);
+      impG.addColorStop(0, 'rgba(255, 255, 255, ' + bAlpha.toFixed(3) + ')');
+      impG.addColorStop(0.35, 'rgba(176, 236, 234, ' + (bAlpha * 0.55).toFixed(3) + ')');
+      impG.addColorStop(1, 'rgba(176, 236, 234, 0)');
+      fx.fillStyle = impG;
+      fx.beginPath();
+      fx.arc(b.targetX, b.targetY, 44, 0, Math.PI * 2);
+      fx.fill();
 
-      var radius = mSize * bokehDpr;
-      var pack = mTint > 0.46 ? spriteWarm : spriteCool;
-      var img = mz > 1.5 ? pack.bokeh : pack.sharp;
-
-      ctx2d.globalAlpha = Math.min(1, alpha);
-      ctx2d.drawImage(img, px - radius, py - radius, radius * 2, radius * 2);
+      fx.restore();
     }
-    ctx2d.globalAlpha = 1;
+
+    // 7. Interactive Flying Sword-Qi Pursuit Formation (御剑游龙 — visible on move/drag & subtle patrol)
+    if (!isStatic && elapsed > 2.1) {
+      var idleSec = (performance.now() * 0.001) - input.lastMoveSec;
+      var patrolling = idleSec > 1.8 && !input.down;
+      var targetX = patrolling
+        ? centerX + Math.cos(elapsed * 0.72) * sealRadius * 1.45
+        : input.x;
+      var targetY = patrolling
+        ? centerY + Math.sin(elapsed * 1.08) * sealRadius * 0.42
+        : input.y;
+
+      var visAlpha = patrolling
+        ? 0.34 * sealAwake
+        : Math.min(1.0, 0.48 + input.energy * 0.52);
+
+      var activeCount = patrolling ? 2 : SWORD_COUNT;
+
+      for (var f = 0; f < SWORD_COUNT; f++) {
+        var sw = flyingSwords[f];
+        var orbitAng = elapsed * (2.6 + f * 0.35) + sw.orbitPhase;
+        var spread = patrolling ? 0.35 : (0.35 + Math.min(1.1, input.speed * 0.55));
+        var goalX = targetX + Math.cos(orbitAng) * sw.orbitRadius * spread;
+        var goalY = targetY + Math.sin(orbitAng * 1.3) * sw.orbitRadius * 0.65 * spread;
+
+        var ax = (goalX - sw.x) * sw.stiffness;
+        var ay = (goalY - sw.y) * sw.stiffness;
+        sw.vx = (sw.vx + ax * dt) * Math.pow(sw.damping, dt * 60.0);
+        sw.vy = (sw.vy + ay * dt) * Math.pow(sw.damping, dt * 60.0);
+        sw.x += sw.vx * dt;
+        sw.y += sw.vy * dt;
+
+        // Shift ribbon trail history
+        for (var t = TRAIL_LEN - 1; t > 0; t--) {
+          sw.trail[t].x = sw.trail[t - 1].x;
+          sw.trail[t].y = sw.trail[t - 1].y;
+        }
+        sw.trail[0].x = sw.x;
+        sw.trail[0].y = sw.y;
+
+        if (f < activeCount) {
+          drawTaperedRibbon(fx, sw.trail, sw.width, visAlpha * (f === 0 ? 1.0 : 0.78), sw.isCrimson);
+        }
+      }
+    }
+
+    void riftOpen;
   }
 
   // ---------------------------------------------------------------------------
-  // WebGL Dual-Pass Frame Execution
+  // WebGL Draw Execution
   // ---------------------------------------------------------------------------
-  function renderWebGL(timeSec, dt, introEnv, brushStrength, segAx, segAy, segBx, segBy, velX, velY) {
+  function renderWorldGL(elapsed, riftOpen, peakRise, sealAwake) {
     if (!glReady) return;
+    var w = glCanvas.width;
+    var h = glCanvas.height;
 
-    var aspectX = vw / minDim;
-    var aspectY = vh / minDim;
-
-    // Pass 1: Step 256x256 Viscous Fluid Wake FBO
-    var readFbo = fluidFbos[fluidIdx];
-    var writeFbo = fluidFbos[1 - fluidIdx];
-    fluidIdx = 1 - fluidIdx;
-
-    gl.bindFramebuffer(gl.FRAMEBUFFER, writeFbo.fbo);
-    gl.viewport(0, 0, writeFbo.size, writeFbo.size);
-    gl.useProgram(fluidProg);
-
+    gl.viewport(0, 0, w, h);
+    gl.useProgram(worldProg);
     gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
-    gl.enableVertexAttribArray(uFluidLocs.aPos);
-    gl.vertexAttribPointer(uFluidLocs.aPos, 2, gl.FLOAT, false, 0, 0);
+    gl.enableVertexAttribArray(uWorld.aPos);
+    gl.vertexAttribPointer(uWorld.aPos, 2, gl.FLOAT, false, 0, 0);
 
-    gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, readFbo.tex);
-    gl.uniform1i(uFluidLocs.uPrev, 0);
-    gl.uniform2f(uFluidLocs.uAspect, aspectX, aspectY);
-    gl.uniform2f(uFluidLocs.uPtrA, segAx, segAy);
-    gl.uniform2f(uFluidLocs.uPtrB, segBx, segBy);
-    gl.uniform2f(uFluidLocs.uPtrVel, velX, velY);
-    gl.uniform1f(uFluidLocs.uBrush, brushStrength);
-    gl.uniform1f(uFluidLocs.uDt, Math.min(dt, 0.05));
-    gl.uniform1f(uFluidLocs.uTime, timeSec);
+    var leadSword = flyingSwords[0];
+    var swAspectX = ((leadSword.x - vw * 0.5) / minDim);
+    var swAspectY = ((vh * 0.5 - leadSword.y) / minDim);
 
-    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-
-    // Pass 2: Fullscreen 3D Volumetric Silk Aurora & Caustic Eclipse
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-    gl.viewport(0, 0, glCanvas.width, glCanvas.height);
-    gl.useProgram(mainProg);
-
-    gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
-    gl.enableVertexAttribArray(uMainLocs.aPos);
-    gl.vertexAttribPointer(uMainLocs.aPos, 2, gl.FLOAT, false, 0, 0);
-
-    gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, writeFbo.tex);
-    gl.uniform1i(uMainLocs.uFluid, 0);
-    gl.uniform2f(uMainLocs.uRes, glCanvas.width, glCanvas.height);
-    gl.uniform1f(uMainLocs.uTime, timeSec);
-    gl.uniform1f(uMainLocs.uIntro, introEnv);
-    gl.uniform2f(uMainLocs.uParallax, pointer.parallaxX, pointer.parallaxY);
-    gl.uniform2f(uMainLocs.uPointer, pointer.smoothX, pointer.smoothY);
-    gl.uniform1f(uMainLocs.uPointerEnergy, pointer.energy);
-    gl.uniform1f(uMainLocs.uPointerSpeed, pointer.speed);
-    gl.uniform4fv(uMainLocs.uRipples, rippleData);
+    gl.uniform2f(uWorld.uRes, w, h);
+    gl.uniform1f(uWorld.uTime, elapsed);
+    gl.uniform1f(uWorld.uRiftOpen, riftOpen);
+    gl.uniform1f(uWorld.uPeakRise, peakRise);
+    gl.uniform1f(uWorld.uSealAwake, sealAwake);
+    gl.uniform2f(uWorld.uCam, input.camX, input.camY);
+    gl.uniform2f(uWorld.uSwordPos, swAspectX, swAspectY);
+    gl.uniform1f(uWorld.uSwordEnergy, input.energy);
+    gl.uniform1f(uWorld.uThunder, thunderFlash);
+    gl.uniform2f(uWorld.uThunderOrigin, thunderPos.x, thunderPos.y);
+    gl.uniform4fv(uWorld.uStrikes, strikeUniforms);
 
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
 
   // ---------------------------------------------------------------------------
-  // Animation Loop, Reduced-Motion Static Mode & Adaptive FPS Governor
+  // Main Loop, Ceremonial Timeline, Sub-Cloud Thunder & Adaptive FPS Governor
   // ---------------------------------------------------------------------------
   var rafId = 0;
-  var startClock = performance.now() * 0.001;
-  var prevClock = startClock;
-  var frameSampleCount = 0;
-  var frameDtAccum = 0;
+  var tStart = performance.now() * 0.001;
+  var prevTime = tStart;
+  var nextAmbientThunder = 0.45; // First dramatic rumble right as the Sky Rift tears open!
+  var fpsCount = 0;
+  var fpsDtAccum = 0;
 
-  function quinticOut(t) {
-    var inv = 1 - Math.max(0, Math.min(1, t));
-    return 1 - inv * inv * inv * inv * inv;
+  function smoothOutCubic(x) {
+    var t = 1.0 - Math.max(0.0, Math.min(1.0, x));
+    return 1.0 - t * t * t;
   }
 
-  function renderStaticFrame() {
-    var curatedTime = 5.4;
-    pointer.parallaxX = 0.0;
-    pointer.parallaxY = 0.0;
-    pointer.smoothX = 0.5;
-    pointer.smoothY = 0.52;
-    pointer.energy = 0.0;
-    pointer.speed = 0.0;
-    updateWordmarkLighting(curatedTime);
-    renderWebGL(curatedTime, 0.016, 1.0, 0.0, 0.5, 0.5, 0.5, 0.5, 0.0, 0.0);
-    render2DLayer(curatedTime, 0.0, 1.0);
+  function smoothInOutCubic(x) {
+    var t = Math.max(0.0, Math.min(1.0, x));
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   }
 
-  function tick(nowMs) {
+  function renderReducedStatic() {
+    var curatedT = 5.2;
+    input.camX = 0;
+    input.camY = 0;
+    input.energy = 0;
+    thunderFlash = 0.18;
+    thunderPos.x = 0.05;
+    thunderPos.y = 0.42;
+    renderWorldGL(curatedT, 1.0, 1.0, 1.0);
+    renderFxOverlay(curatedT, 0, 1.0, 1.0, 1.0, true);
+  }
+
+  function frame(nowMs) {
     if (reducedMotion || document.hidden) {
       rafId = 0;
       return;
     }
 
     var now = nowMs * 0.001;
-    var rawDt = now - prevClock;
-    prevClock = now;
+    var rawDt = now - prevTime;
+    prevTime = now;
     var dt = rawDt > 0.1 ? 0.016 : Math.max(0.001, rawDt);
-    var elapsed = now - startClock;
+    var elapsed = now - tStart;
 
-    // Adaptive resolution governor: guarantees silky 60fps even on software/mobile GPUs
-    if (glReady && rawDt < 0.12 && elapsed > 0.6) {
-      frameSampleCount++;
-      frameDtAccum += rawDt;
-      if (frameSampleCount >= 24) {
-        var avgDt = frameDtAccum / frameSampleCount;
-        frameSampleCount = 0;
-        frameDtAccum = 0;
-        if (avgDt > 0.021 && renderScale > 0.52) {
-          renderScale = Math.max(0.50, renderScale * 0.84);
-          glCanvas.width = Math.max(1, Math.round(vw * renderScale));
-          glCanvas.height = Math.max(1, Math.round(vh * renderScale));
-        } else if (avgDt < 0.0125 && renderScale < maxScaleCap - 0.08) {
-          renderScale = Math.min(maxScaleCap, renderScale * 1.06);
-          glCanvas.width = Math.max(1, Math.round(vw * renderScale));
-          glCanvas.height = Math.max(1, Math.round(vh * renderScale));
+    // Adaptive WebGL resolution governor for locked 60fps across all devices
+    if (glReady && rawDt < 0.12 && elapsed > 0.8) {
+      fpsCount++;
+      fpsDtAccum += rawDt;
+      if (fpsCount >= 24) {
+        var avg = fpsDtAccum / fpsCount;
+        fpsCount = 0;
+        fpsDtAccum = 0;
+        if (avg > 0.021 && glScale > 0.52) {
+          glScale = Math.max(0.50, glScale * 0.84);
+          glCanvas.width = Math.max(1, Math.round(vw * glScale));
+          glCanvas.height = Math.max(1, Math.round(vh * glScale));
+        } else if (avg < 0.0125 && glScale < maxGlScale - 0.08) {
+          glScale = Math.min(maxGlScale, glScale * 1.06);
+          glCanvas.width = Math.max(1, Math.round(vw * glScale));
+          glCanvas.height = Math.max(1, Math.round(vh * glScale));
         }
       }
     }
 
-    // Ceremonial opening envelope (2.3s quintic ease-out)
-    var introEnv = quinticOut(elapsed / 2.3);
+    // 4-Act Ceremonial Opening Envelopes:
+    // Act I   (0.10s - 1.30s): Celestial Sky-Rift tears open from pitch darkness
+    // Act II  (0.75s - 2.65s): Sheer Floating Immortal Pillars & Cloud Sea rise from abyss
+    // Act III (2.05s - 3.65s): Valley Sword-Qi converges & 3D Celestial Armillary Seal ignites
+    var riftOpen = smoothOutCubic((elapsed - 0.10) / 1.20);
+    var peakRise = smoothOutCubic((elapsed - 0.75) / 1.90);
+    var sealAwake = smoothInOutCubic((elapsed - 2.05) / 1.60);
 
-    // Gentle autonomous Lissajous drift when user hasn't interacted recently (especially mobile)
-    var idleSec = now - pointer.lastInputTime;
-    if (idleSec > 2.4) {
-      var idleBlend = Math.min(1.0, (idleSec - 2.4) * 0.35);
-      var autoX = Math.sin(elapsed * 0.34) * 0.28;
-      var autoY = Math.cos(elapsed * 0.25) * 0.18;
-      pointer.targetParallaxX = pointer.targetParallaxX * (1 - idleBlend * 0.04) + autoX * (idleBlend * 0.04);
-      pointer.targetParallaxY = pointer.targetParallaxY * (1 - idleBlend * 0.04) + autoY * (idleBlend * 0.04);
+    // Periodic restrained sub-cloud thunder illuminating the veiled Dragon silhouette
+    if (elapsed >= nextAmbientThunder) {
+      thunderFlash = Math.max(thunderFlash, elapsed < 1.0 ? 0.92 : (0.55 + rand() * 0.35));
+      thunderPos.x = (rand() - 0.5) * 0.55;
+      thunderPos.y = 0.34 + rand() * 0.18;
+      nextAmbientThunder = elapsed + 5.2 + rand() * 3.6;
+    }
+    thunderFlash *= Math.exp(-dt * 3.4);
+
+    // Autonomous slow cinema camera drift when idle
+    var idleSec = now - input.lastMoveSec;
+    if (idleSec > 2.0) {
+      var blend = Math.min(1.0, (idleSec - 2.0) * 0.4) * 0.04;
+      var autoCx = Math.sin(elapsed * 0.28) * 0.30;
+      var autoCy = Math.cos(elapsed * 0.21) * 0.18;
+      input.targetCamX += (autoCx - input.targetCamX) * blend;
+      input.targetCamY += (autoCy - input.targetCamY) * blend;
     }
 
-    // Critically damped spring smoothing on pointer & 3D camera parallax
-    var followRate = 1.0 - Math.exp(-dt * 18.0);
-    var parallaxRate = 1.0 - Math.exp(-dt * 5.8);
-
-    var segAx = pointer.smoothX;
-    var segAy = pointer.smoothY;
-    pointer.smoothX += (pointer.uvX - pointer.smoothX) * followRate;
-    pointer.smoothY += (pointer.uvY - pointer.smoothY) * followRate;
-    var segBx = pointer.smoothX;
-    var segBy = pointer.smoothY;
-
-    var stepDx = (segBx - segAx) * (vw / minDim);
-    var stepDy = (segBy - segAy) * (vh / minDim);
-    var instVelX = Math.max(-1.4, Math.min(1.4, stepDx / Math.max(dt, 0.008) * 0.24));
-    var instVelY = Math.max(-1.4, Math.min(1.4, stepDy / Math.max(dt, 0.008) * 0.24));
-    var instSpeed = Math.sqrt(instVelX * instVelX + instVelY * instVelY);
-
-    pointer.velX = pointer.velX * 0.72 + instVelX * 0.28;
-    pointer.velY = pointer.velY * 0.72 + instVelY * 0.28;
-    pointer.speed = pointer.speed * 0.82 + instSpeed * 0.18;
-
-    if (instSpeed > 0.015 || pointer.down) {
-      pointer.energy = Math.min(1.0, pointer.energy + dt * 6.5 + instSpeed * 0.35);
-    } else {
-      pointer.energy *= Math.exp(-dt * 2.1);
+    var camRate = 1.0 - Math.exp(-dt * 4.8);
+    input.camX += (input.targetCamX - input.camX) * camRate;
+    input.camY += (input.targetCamY - input.camY) * camRate;
+    input.speed *= Math.exp(-dt * 4.5);
+    if (!input.down) {
+      input.energy *= Math.exp(-dt * 2.1);
     }
 
-    pointer.parallaxX += (pointer.targetParallaxX - pointer.parallaxX) * parallaxRate;
-    pointer.parallaxY += (pointer.targetParallaxY - pointer.parallaxY) * parallaxRate;
-
-    // Advance active radial shockwave ripples
-    for (var r = 0; r < MAX_RIPPLES; r++) {
-      var rIdx = r * 4;
-      if (rippleData[rIdx + 3] > 0.001) {
-        rippleData[rIdx + 2] += dt;
-        if (rippleData[rIdx + 2] > 3.2) {
-          rippleData[rIdx + 3] = 0.0;
+    // Step WebGL strike shockwaves
+    for (var i = 0; i < MAX_STRIKES; i++) {
+      var i4 = i * 4;
+      if (strikeUniforms[i4 + 3] > 0.001) {
+        strikeUniforms[i4 + 2] += dt;
+        if (strikeUniforms[i4 + 2] > 2.8) {
+          strikeUniforms[i4 + 3] = 0.0;
         }
       }
     }
 
-    var brush = pointer.down ? 0.95 : Math.min(1.0, instSpeed * 1.65 + pointer.energy * 0.22);
-    if (idleSec > 1.6 && !pointer.down) {
-      brush *= Math.max(0.0, 1.0 - (idleSec - 1.6) * 0.8);
-    }
+    renderWorldGL(elapsed, riftOpen, peakRise, sealAwake);
+    renderFxOverlay(elapsed, dt, riftOpen, peakRise, sealAwake, false);
 
-    updateWordmarkLighting(elapsed);
-    renderWebGL(elapsed, dt, introEnv, brush, segAx, segAy, segBx, segBy, pointer.velX, pointer.velY);
-    render2DLayer(elapsed, dt, introEnv);
-
-    rafId = requestAnimationFrame(tick);
+    rafId = requestAnimationFrame(frame);
   }
 
-  function startOrStop() {
-    document.documentElement.className = reducedMotion ? 'reduced-motion' : 'motion-ready';
+  function syncPlayback() {
     if (reducedMotion) {
       if (rafId) {
         cancelAnimationFrame(rafId);
         rafId = 0;
       }
-      updateCanvasSizes();
-      renderStaticFrame();
+      resizeAll();
+      renderReducedStatic();
     } else if (!document.hidden && !rafId) {
-      prevClock = performance.now() * 0.001;
-      rafId = requestAnimationFrame(tick);
+      prevTime = performance.now() * 0.001;
+      rafId = requestAnimationFrame(frame);
     }
   }
 
   window.addEventListener('resize', function () {
-    updateCanvasSizes();
+    resizeAll();
     if (reducedMotion) {
-      renderStaticFrame();
+      renderReducedStatic();
     }
   }, { passive: true });
 
@@ -1324,23 +1441,23 @@
         rafId = 0;
       }
     } else {
-      startOrStop();
+      syncPlayback();
     }
   });
 
   if (mqlReduced && mqlReduced.addEventListener) {
     mqlReduced.addEventListener('change', function (e) {
       reducedMotion = !!e.matches;
-      startOrStop();
+      syncPlayback();
     });
   } else if (mqlReduced && mqlReduced.addListener) {
     mqlReduced.addListener(function (e) {
       reducedMotion = !!e.matches;
-      startOrStop();
+      syncPlayback();
     });
   }
 
-  startOrStop();
+  syncPlayback();
 })();
 </script>
 </body>
