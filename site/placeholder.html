@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#03060c">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpolygon points='8,1 14,8 8,15 2,8' fill='none' stroke='%23f0be6e' stroke-width='1.3'/%3E%3Ccircle cx='8' cy='8' r='1.8' fill='%23ffe6b0'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#04060b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpolygon points='8,1 14,8 8,15 2,8' fill='none' stroke='%23f5c46c' stroke-width='1.5'/%3E%3Ccircle cx='8' cy='8' r='2' fill='%23fff3d1'/%3E%3C/svg%3E">
 <title>·</title>
 <script>
 document.documentElement.className =
@@ -16,8 +16,8 @@ document.documentElement.className =
 </script>
 <style>
   :root {
-    --void-ink: #03060c;
-    --sub-ink: rgba(245, 234, 212, 0.92);
+    --void-ink: #04060b;
+    --sub-ink: rgba(244, 226, 188, 0.54);
   }
 
   *, *::before, *::after {
@@ -31,7 +31,7 @@ document.documentElement.className =
     height: 100%;
     overflow: hidden;
     background: var(--void-ink);
-    color: #faf3e6;
+    color: #f8eed8;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -39,8 +39,6 @@ document.documentElement.className =
   body {
     position: fixed;
     inset: 0;
-    display: grid;
-    place-items: center;
     user-select: none;
     -webkit-user-select: none;
     touch-action: none;
@@ -54,10 +52,9 @@ document.documentElement.className =
     z-index: 0;
     pointer-events: none;
     background:
-      radial-gradient(ellipse 32% 17% at 50% 47%, rgba(3, 6, 13, 0.92) 0%, rgba(3, 6, 13, 0.54) 68%, rgba(3, 6, 13, 0) 100%),
-      radial-gradient(ellipse 18% 55% at 50% 24%, rgba(252, 206, 124, 0.22) 0%, rgba(92, 218, 210, 0.08) 56%, rgba(3, 6, 12, 0) 100%),
-      radial-gradient(circle at 50% 47%, rgba(244, 186, 96, 0.18) 0%, rgba(38, 118, 132, 0.08) 38%, rgba(3, 6, 12, 0) 68%),
-      linear-gradient(180deg, #02040a 0%, #07111e 56%, #04070f 100%);
+      radial-gradient(circle at 50% 44%, rgba(255, 220, 142, 0.28) 0%, rgba(242, 166, 58, 0.11) 24%, rgba(4, 6, 11, 0) 60%),
+      radial-gradient(ellipse 20% 58% at 50% 20%, rgba(252, 204, 114, 0.22) 0%, rgba(232, 158, 62, 0.08) 54%, rgba(4, 6, 11, 0) 100%),
+      linear-gradient(180deg, #03050a 0%, #0a101b 58%, #04060b 100%);
   }
 
   .op-stage {
@@ -84,201 +81,89 @@ document.documentElement.className =
     z-index: 2;
     pointer-events: none;
     background:
-      radial-gradient(124% 96% at 50% 48%, rgba(2, 4, 10, 0) 52%, rgba(2, 4, 10, 0.44) 83%, rgba(1, 3, 8, 0.90) 100%);
+      radial-gradient(126% 96% at 50% 45%, rgba(3, 5, 10, 0) 54%, rgba(3, 5, 10, 0.44) 84%, rgba(2, 3, 7, 0.90) 100%);
   }
 
-  /* Monumental Cinema Brand Centerpiece (Zero button boxes, zero heavy CSS blur filters) */
-  main.seal-core {
-    position: relative;
+  /* Restrained Cinema-Teaser Whisper at the Lower Abyss Edge */
+  main.teaser-foot {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: clamp(18px, 3.4vh, 32px);
     z-index: 3;
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 20px 28px;
-    transform: translate3d(0, -2.5vh, 0);
+    gap: 12px;
+    pointer-events: none;
   }
 
-  .brand {
-    position: relative;
-    margin: 0;
-    line-height: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-  }
-
-  .wordmark {
+  .foot-ornament {
     display: block;
-    width: clamp(176px, 24.5vw, 392px);
-    height: auto;
-    overflow: visible;
-  }
-
-  .wordmark .glyph {
-    transform-box: fill-box;
-    transform-origin: center center;
-  }
-
-  .subtitle-wrap {
-    margin-top: clamp(13px, 1.9vh, 20px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: clamp(10px, 1.3vw, 16px);
-  }
-
-  .talisman-wing {
-    position: relative;
-    display: block;
-    width: clamp(18px, 2.7vw, 36px);
+    width: clamp(18px, 2.4vw, 32px);
     height: 1px;
-    background: linear-gradient(90deg, transparent 0%, rgba(246, 196, 112, 0.90) 100%);
+    background: linear-gradient(90deg, transparent, rgba(244, 196, 112, 0.45));
     transform-origin: right center;
   }
 
-  .talisman-wing::after {
-    content: "";
-    position: absolute;
-    right: -2.5px;
-    top: -2px;
-    width: 4.5px;
-    height: 4.5px;
-    background: #ffe2a4;
-    transform: rotate(45deg);
-    box-shadow: 0 0 8px rgba(246, 190, 98, 0.9);
-  }
-
-  .talisman-wing.right {
-    background: linear-gradient(90deg, rgba(246, 196, 112, 0.90) 0%, transparent 100%);
+  .foot-ornament.right {
+    background: linear-gradient(90deg, rgba(244, 196, 112, 0.45), transparent);
     transform-origin: left center;
-  }
-
-  .talisman-wing.right::after {
-    right: auto;
-    left: -2.5px;
   }
 
   .subtitle {
     margin: 0;
     font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
-    font-size: clamp(11px, 0.88vw, 13px);
+    font-size: 10.5px;
     font-weight: 500;
-    letter-spacing: 0.42em;
-    text-indent: 0.42em;
+    letter-spacing: 0.54em;
+    text-indent: 0.54em;
     text-transform: uppercase;
     color: var(--sub-ink);
-    text-shadow:
-      0 2px 10px rgba(0, 0, 0, 1),
-      0 0 20px rgba(0, 0, 0, 0.96);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.98);
     white-space: nowrap;
-  }
-
-  /* Act 3 Climax ("转 · 万剑破封 · 真名临世") GPU-only Transform/Opacity Reveal (1.48s -> 2.55s) */
-  html.anim-op .wordmark .glyph {
-    opacity: 0;
-    transform: translate3d(calc(var(--dx, 0) * -28px), 0, 0) scale(1.15);
-    animation: xh-glyph-cleave 0.94s cubic-bezier(0.14, 1, 0.26, 1) 1.48s forwards;
   }
 
   html.anim-op .subtitle {
     opacity: 0;
     transform: translate3d(0, 6px, 0);
-    animation: xh-sub-seal 0.85s cubic-bezier(0.16, 1, 0.3, 1) 1.82s forwards;
+    animation: foot-fade 1.0s cubic-bezier(0.16, 1, 0.3, 1) 1.95s forwards;
   }
 
-  html.anim-op .talisman-wing {
+  html.anim-op .foot-ornament {
     opacity: 0;
     transform: scaleX(0);
-    animation: xh-wing-draw 0.82s cubic-bezier(0.16, 1, 0.3, 1) 1.88s forwards;
+    animation: foot-line 0.95s cubic-bezier(0.16, 1, 0.3, 1) 2.0s forwards;
   }
 
-  @keyframes xh-glyph-cleave {
-    0% {
-      opacity: 0;
-      transform: translate3d(calc(var(--dx, 0) * -28px), 0, 0) scale(1.15);
-    }
-    34% {
-      opacity: 1;
-    }
-    100% {
-      opacity: 1;
-      transform: translate3d(0, 0, 0) scale(1);
-    }
+  @keyframes foot-fade {
+    0% { opacity: 0; transform: translate3d(0, 6px, 0); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0); }
   }
 
-  @keyframes xh-sub-seal {
-    0% {
-      opacity: 0;
-      transform: translate3d(0, 6px, 0);
-    }
-    100% {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
-    }
-  }
-
-  @keyframes xh-wing-draw {
-    0% {
-      opacity: 0;
-      transform: scaleX(0);
-    }
-    100% {
-      opacity: 1;
-      transform: scaleX(1);
-    }
+  @keyframes foot-line {
+    0% { opacity: 0; transform: scaleX(0); }
+    100% { opacity: 1; transform: scaleX(1); }
   }
 
   @media (max-width: 640px) {
-    main.seal-core {
-      padding: 18px 20px;
-      transform: translate3d(0, -3vh, 0);
-    }
-    .wordmark {
-      width: min(46.5vw, 182px);
-    }
-    .subtitle-wrap {
-      margin-top: 12px;
-      gap: 8px;
+    main.teaser-foot {
+      bottom: 20px;
+      gap: 9px;
     }
     .subtitle {
-      font-size: 10.5px;
-      letter-spacing: 0.30em;
-      text-indent: 0.30em;
+      font-size: 9.5px;
+      letter-spacing: 0.44em;
+      text-indent: 0.44em;
     }
-    .talisman-wing {
-      width: 14px;
-    }
-  }
-
-  @media (max-height: 450px) and (orientation: landscape) {
-    main.seal-core {
-      transform: translate3d(0, -1vh, 0);
-    }
-    .wordmark {
-      width: min(34vw, 244px);
-    }
-    .subtitle-wrap {
-      margin-top: 10px;
+    .foot-ornament {
+      width: 16px;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .wordmark .glyph,
     .subtitle,
-    .talisman-wing {
+    .foot-ornament {
       animation: none !important;
       opacity: 1 !important;
       transform: none !important;
@@ -294,82 +179,10 @@ document.documentElement.className =
     <div class="cinema-vignette"></div>
   </div>
 
-  <main class="seal-core" id="seal-core">
-    <h1 class="brand" aria-label="XIAOJJ">
-      <span class="sr-only">XIAOJJ</span>
-      <svg class="wordmark" viewBox="0 0 554 120" aria-hidden="true" focusable="false">
-        <defs>
-          <!-- Sovereign-Gold, Diamond-Ivory & Frost-Platinum Luster -->
-          <linearGradient id="sovereign-metal" gradientUnits="userSpaceOnUse" x1="18" y1="12" x2="536" y2="108">
-            <stop offset="0%" stop-color="#e5efe9"/>
-            <stop offset="20%" stop-color="#ffffff"/>
-            <stop offset="44%" stop-color="#fff0cc"/>
-            <stop offset="64%" stop-color="#efc174"/>
-            <stop offset="84%" stop-color="#fffaf0"/>
-            <stop offset="100%" stop-color="#dfeee8"/>
-          </linearGradient>
-
-          <!-- Top-Lit Imperial Bevel -->
-          <linearGradient id="imperial-bevel" gradientUnits="userSpaceOnUse" x1="277" y1="8" x2="277" y2="112">
-            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
-            <stop offset="50%" stop-color="#ffe7b8" stop-opacity="0.25"/>
-            <stop offset="56%" stop-color="#8b5e20" stop-opacity="0.18"/>
-            <stop offset="100%" stop-color="#fff2d2" stop-opacity="0.52"/>
-          </linearGradient>
-
-          <!-- Delicate Razor Specular Rim -->
-          <linearGradient id="razor-rim" gradientUnits="userSpaceOnUse" x1="18" y1="8" x2="536" y2="112">
-            <stop offset="0%" stop-color="#b8f2ea" stop-opacity="0.65"/>
-            <stop offset="48%" stop-color="#ffffff" stop-opacity="0.95"/>
-            <stop offset="100%" stop-color="#f6c676" stop-opacity="0.80"/>
-          </linearGradient>
-        </defs>
-
-        <g fill-rule="evenodd">
-          <!-- X -->
-          <g class="glyph" style="--dx:-2.5">
-            <path fill="url(#sovereign-metal)" d="M 17.93 10.00 L 32.07 10.00 L 58.48 50.02 L 84.89 10.00 L 97.11 10.00 L 64.59 59.27 L 98.07 110.00 L 83.93 110.00 L 57.52 69.98 L 31.11 110.00 L 18.89 110.00 L 51.41 60.73 Z"/>
-            <path fill="url(#imperial-bevel)" d="M 17.93 10.00 L 32.07 10.00 L 58.48 50.02 L 84.89 10.00 L 97.11 10.00 L 64.59 59.27 L 98.07 110.00 L 83.93 110.00 L 57.52 69.98 L 31.11 110.00 L 18.89 110.00 L 51.41 60.73 Z"/>
-            <path fill="none" stroke="url(#razor-rim)" stroke-width="0.9" d="M 17.93 10.00 L 32.07 10.00 L 58.48 50.02 L 84.89 10.00 L 97.11 10.00 L 64.59 59.27 L 98.07 110.00 L 83.93 110.00 L 57.52 69.98 L 31.11 110.00 L 18.89 110.00 L 51.41 60.73 Z"/>
-          </g>
-          <!-- I -->
-          <g class="glyph" style="--dx:-1.5">
-            <path fill="url(#sovereign-metal)" d="M 136.00 10.00 H 148.00 V 110.00 H 136.00 Z"/>
-            <path fill="url(#imperial-bevel)" d="M 136.00 10.00 H 148.00 V 110.00 H 136.00 Z"/>
-            <path fill="none" stroke="url(#razor-rim)" stroke-width="0.9" d="M 136.00 10.00 H 148.00 V 110.00 H 136.00 Z"/>
-          </g>
-          <!-- A -->
-          <g class="glyph" style="--dx:-0.5">
-            <path fill="url(#sovereign-metal)" d="M 216.98 10.00 L 229.87 10.00 L 265.77 110.00 L 253.23 110.00 L 243.11 81.80 L 202.04 81.80 L 191.92 110.00 L 181.08 110.00 Z M 222.58 24.61 L 205.38 72.50 L 239.77 72.50 Z"/>
-            <path fill="url(#imperial-bevel)" d="M 216.98 10.00 L 229.87 10.00 L 265.77 110.00 L 253.23 110.00 L 243.11 81.80 L 202.04 81.80 L 191.92 110.00 L 181.08 110.00 Z M 222.58 24.61 L 205.38 72.50 L 239.77 72.50 Z"/>
-            <path fill="none" stroke="url(#razor-rim)" stroke-width="0.9" d="M 216.98 10.00 L 229.87 10.00 L 265.77 110.00 L 253.23 110.00 L 243.11 81.80 L 202.04 81.80 L 191.92 110.00 L 181.08 110.00 Z M 222.58 24.61 L 205.38 72.50 L 239.77 72.50 Z"/>
-          </g>
-          <!-- O -->
-          <g class="glyph" style="--dx:0.5">
-            <path fill="url(#sovereign-metal)" d="M 340.00 8.20 C 364.73 8.20 384.00 31.20 384.00 60.00 C 384.00 88.80 364.73 111.80 340.00 111.80 C 315.27 111.80 296.00 88.80 296.00 60.00 C 296.00 31.20 315.27 8.20 340.00 8.20 Z M 340.00 17.60 C 322.24 17.60 308.40 36.43 308.40 60.00 C 308.40 83.57 322.24 102.40 340.00 102.40 C 357.76 102.40 371.60 83.57 371.60 60.00 C 371.60 36.43 357.76 17.60 340.00 17.60 Z"/>
-            <path fill="url(#imperial-bevel)" d="M 340.00 8.20 C 364.73 8.20 384.00 31.20 384.00 60.00 C 384.00 88.80 364.73 111.80 340.00 111.80 C 315.27 111.80 296.00 88.80 296.00 60.00 C 296.00 31.20 315.27 8.20 340.00 8.20 Z M 340.00 17.60 C 322.24 17.60 308.40 36.43 308.40 60.00 C 308.40 83.57 322.24 102.40 340.00 102.40 C 357.76 102.40 371.60 83.57 371.60 60.00 C 371.60 36.43 357.76 17.60 340.00 17.60 Z"/>
-            <path fill="none" stroke="url(#razor-rim)" stroke-width="0.9" d="M 340.00 8.20 C 364.73 8.20 384.00 31.20 384.00 60.00 C 384.00 88.80 364.73 111.80 340.00 111.80 C 315.27 111.80 296.00 88.80 296.00 60.00 C 296.00 31.20 315.27 8.20 340.00 8.20 Z M 340.00 17.60 C 322.24 17.60 308.40 36.43 308.40 60.00 C 308.40 83.57 322.24 102.40 340.00 102.40 C 357.76 102.40 371.60 83.57 371.60 60.00 C 371.60 36.43 357.76 17.60 340.00 17.60 Z"/>
-          </g>
-          <!-- J -->
-          <g class="glyph" style="--dx:1.5">
-            <path fill="url(#sovereign-metal)" d="M 448.00 10.00 H 460.00 V 78.50 C 460.00 96.95 448.40 111.80 434.00 111.80 C 419.60 111.80 408.00 97.84 408.00 80.50 H 419.20 C 419.20 92.52 425.80 102.20 434.00 102.20 C 441.76 102.20 448.00 91.63 448.00 78.50 Z"/>
-            <path fill="url(#imperial-bevel)" d="M 448.00 10.00 H 460.00 V 78.50 C 460.00 96.95 448.40 111.80 434.00 111.80 C 419.60 111.80 408.00 97.84 408.00 80.50 H 419.20 C 419.20 92.52 425.80 102.20 434.00 102.20 C 441.76 102.20 448.00 91.63 448.00 78.50 Z"/>
-            <path fill="none" stroke="url(#razor-rim)" stroke-width="0.9" d="M 448.00 10.00 H 460.00 V 78.50 C 460.00 96.95 448.40 111.80 434.00 111.80 C 419.60 111.80 408.00 97.84 408.00 80.50 H 419.20 C 419.20 92.52 425.80 102.20 434.00 102.20 C 441.76 102.20 448.00 91.63 448.00 78.50 Z"/>
-          </g>
-          <!-- J -->
-          <g class="glyph" style="--dx:2.5">
-            <path fill="url(#sovereign-metal)" d="M 524.00 10.00 H 536.00 V 78.50 C 536.00 96.95 524.40 111.80 510.00 111.80 C 495.60 111.80 484.00 97.84 484.00 80.50 H 495.20 C 495.20 92.52 501.80 102.20 510.00 102.20 C 517.76 102.20 524.00 91.63 524.00 78.50 Z"/>
-            <path fill="url(#imperial-bevel)" d="M 524.00 10.00 H 536.00 V 78.50 C 536.00 96.95 524.40 111.80 510.00 111.80 C 495.60 111.80 484.00 97.84 484.00 80.50 H 495.20 C 495.20 92.52 501.80 102.20 510.00 102.20 C 517.76 102.20 524.00 91.63 524.00 78.50 Z"/>
-            <path fill="none" stroke="url(#razor-rim)" stroke-width="0.9" d="M 524.00 10.00 H 536.00 V 78.50 C 536.00 96.95 524.40 111.80 510.00 111.80 C 495.60 111.80 484.00 97.84 484.00 80.50 H 495.20 C 495.20 92.52 501.80 102.20 510.00 102.20 C 517.76 102.20 524.00 91.63 524.00 78.50 Z"/>
-          </g>
-        </g>
-      </svg>
-    </h1>
-    <div class="subtitle-wrap">
-      <span class="talisman-wing left" aria-hidden="true"></span>
-      <p class="subtitle">COMING SOON</p>
-      <span class="talisman-wing right" aria-hidden="true"></span>
-    </div>
+  <main class="teaser-foot">
+    <span class="foot-ornament left" aria-hidden="true"></span>
+    <p class="subtitle">COMING SOON</p>
+    <span class="foot-ornament right" aria-hidden="true"></span>
   </main>
 
 <script>
@@ -377,15 +190,17 @@ document.documentElement.className =
   'use strict';
 
   // ===========================================================================
-  // 《一剑开天门 · 八荒符阵 · 沧海云山》 — Flagship Xuanhuan Donghua OP Engine
-  //   【起】(0.00s - 0.68s): 惊雷裂苍穹 — Seamless cathedral god-rays, razor
-  //                          Heaven-Gate lightning & rim-lit Cangshan cloud-sea
-  //   【承】(0.68s - 1.48s): 周天凝神阵 — 3D Imperial Gold Bagua & Dao-Star Seal
-  //                          unfolds while 22 dragon-vortex Sword-Qi ribbons surge
-  //   【转】(1.48s - 2.55s): 万剑破天封 — Double Octagonal Dao-Wave detonation,
-  //                          8 Gate-Swords lock & calligraphic Sword-Qi crown XIAOJJ
-  //   【合】(2.55s +      ): 云海御剑游 — Breathing Heavenly Seal, billowing FBM
-  //                          cloud-sea, painted Cangshan crags & Sword-Qi command
+  // 《九霄雷剑开天门 · 太古八卦巨阵 · 崇山云海》 — Pure Xuanhuan Donghua OP
+  //   【起】(0.00s - 0.68s): 九霄天雷劈山海 — Forked Golden Heaven-Thunderbolt
+  //                          cleaves the firmament & ignites 4 tiers of solid
+  //                          opaque mountain peak silhouettes & FBM cloud-sea
+  //   【承】(0.68s - 1.48s): 太古八卦开巨阵 — Monumental Bold Multi-Glow 3D
+  //                          Bagua & Eight-Pointed Star Array + High-Contrast
+  //                          Yin-Yang Core unfold as 18 Sword-Qi arcs surge
+  //   【转】(1.48s - 2.55s): 帝剑贯阵万剑拜 — Sculpted Obsidian-Gold Dragon-Guard
+  //                          Sovereign Jian locks into the Taiji Heart with
+  //                          double octagonal shockwaves & horizon sword flare
+  //   【合】(2.55s +      ): 雷剑镇山海（定版呼吸循环） — Pure Xuanhuan OP Finale!
   // ===========================================================================
 
   var canvas = document.getElementById('xuanhuan-canvas');
@@ -404,7 +219,7 @@ document.documentElement.className =
   var dpr = 1;
   var portrait = vh > vw;
 
-  var rngState = 20260918;
+  var rngState = 20261231;
   function rand() {
     rngState ^= rngState << 13;
     rngState ^= rngState >>> 17;
@@ -439,16 +254,17 @@ document.documentElement.className =
     return sum / norm;
   }
 
-  function ridged1D(x, seedY, octaves) {
-    var sum = 0, amp = 0.55, freq = 1, weight = 1, norm = 0;
+  function cragNoise1D(x, seedY, octaves) {
+    var sum = 0, amp = 0.56, freq = 1, weight = 1, norm = 0;
     for (var i = 0; i < octaves; i++) {
-      var n = 1 - Math.abs(vnoise2(x * freq, seedY + i * 13.7) * 2 - 1);
-      n = n * n * weight;
-      weight = Math.max(0.25, Math.min(1, n * 1.8));
-      sum += n * amp;
+      var raw = vnoise2(x * freq, seedY + i * 17.3) * 2 - 1;
+      var ridge = 1 - Math.abs(raw);
+      ridge = Math.pow(ridge, 1.48) * weight;
+      weight = clamp01(ridge * 1.85 + 0.22);
+      sum += ridge * amp;
       norm += amp;
-      freq *= 2.12;
-      amp *= 0.5;
+      freq *= 2.18;
+      amp *= 0.50;
     }
     return sum / norm;
   }
@@ -465,7 +281,7 @@ document.documentElement.className =
   }
   function easeOutBack(x) {
     var t = clamp01(x);
-    var c1 = 1.42, c3 = c1 + 1;
+    var c1 = 1.38, c3 = c1 + 1;
     return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
   }
 
@@ -477,21 +293,26 @@ document.documentElement.className =
   }
 
   // ---------------------------------------------------------------------------
-  // 1. Pre-Bake High-DPI Xuanhuan Sprites & Continuous 2D FBM Mountain/Cloud Landscapes
+  // 1. Pre-Bake Bold Multi-Glow Heavenly Bagua Sprites, High-Contrast Taiji Core,
+  //    Sculptural Obsidian-Gold Sovereign Jian & Fibrous FBM Cloud-Stream Sheets
   // ---------------------------------------------------------------------------
   var sprites = {
     outerSeal: null,
     midStar: null,
     innerBagua: null,
+    taijiCore: null,
+    sovereignJian: null,
     swordGold: null,
     swordJade: null,
     glowGold: null,
+    glowAmber: null,
     glowJade: null,
-    cloudBillowGold: null,
-    cloudBillowJade: null,
-    skyGodRays: null,
-    mountainBack: null,
-    mountainFront: null
+    cloudStreamWarm: null,
+    cloudStreamCool: null,
+    skyFirmament: null,
+    peaksLayer1: null,
+    peaksLayer2: null,
+    peaksLayer3: null
   };
 
   var BAGUA_BARS = [
@@ -502,173 +323,175 @@ document.documentElement.className =
   function buildGlowSprite(r, g, b, coreWhite) {
     var sz = 128;
     var c = makeCanvas(sz, sz);
-    var gctx = c.getContext('2d');
-    var grad = gctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+    var gc = c.getContext('2d');
+    var grad = gc.createRadialGradient(64, 64, 0, 64, 64, 64);
     if (coreWhite) {
-      grad.addColorStop(0.0, 'rgba(255, 253, 245, 0.96)');
-      grad.addColorStop(0.16, 'rgba(' + r + ',' + g + ',' + b + ', 0.74)');
+      grad.addColorStop(0.0, 'rgba(255, 253, 244, 0.96)');
+      grad.addColorStop(0.16, 'rgba(' + r + ',' + g + ',' + b + ', 0.78)');
     } else {
-      grad.addColorStop(0.0, 'rgba(' + r + ',' + g + ',' + b + ', 0.82)');
+      grad.addColorStop(0.0, 'rgba(' + r + ',' + g + ',' + b + ', 0.86)');
     }
-    grad.addColorStop(0.46, 'rgba(' + r + ',' + g + ',' + b + ', 0.24)');
+    grad.addColorStop(0.46, 'rgba(' + r + ',' + g + ',' + b + ', 0.25)');
     grad.addColorStop(1.0, 'rgba(' + r + ',' + g + ',' + b + ', 0)');
-    gctx.fillStyle = grad;
-    gctx.fillRect(0, 0, sz, sz);
+    gc.fillStyle = grad;
+    gc.fillRect(0, 0, sz, sz);
     return c;
   }
 
-  // Lush Volumetric Backlit Cloud-Sea Billow Sprite (Dense rolling billows with golden/jade sunlit tops!)
-  function buildCloudBillowSprite(warm) {
-    var w = 260, h = 120;
+  // Fibrous Domain-Warped FBM Cloud-Stream Sheet (行云流岚长卷 — silky horizontal cloud ocean, ZERO egg-carton polka-dots!)
+  function buildFbmCloudStreamSprite(warm) {
+    var w = 360, h = 110;
     var c = makeCanvas(w, h);
     var cc = c.getContext('2d');
     var img = cc.createImageData(w, h);
     var d = img.data;
-    var seed = warm ? 14.7 : 52.3;
+    var seed = warm ? 19.4 : 63.8;
 
     for (var y = 0; y < h; y++) {
       var ny = y / h;
-      var envY = Math.sin(ny * Math.PI);
+      var envY = Math.pow(Math.sin(ny * Math.PI), 1.15);
       for (var x = 0; x < w; x++) {
         var nx = x / w;
-        var dx = (nx - 0.5) * 2;
-        var dy = (ny - 0.54) * 2;
-        var radial = Math.max(0, 1 - (dx * dx * 0.92 + dy * dy * 1.10));
-        if (radial <= 0.001) continue;
+        var envX = Math.pow(Math.sin(nx * Math.PI), 0.75);
+        var env = envX * envY;
+        if (env <= 0.004) continue;
 
-        var n = fbm2(nx * 5.0 + seed, ny * 3.6 + seed * 0.4, 4);
-        var density = Math.max(0, (n * 1.38 - 0.22)) * Math.pow(radial, 1.2) * envY;
-        if (density <= 0.004) continue;
+        // Domain-warped anisotropic FBM -> flowing windswept Chinese cloud wisps & billowing crests!
+        var warpX = fbm2(nx * 3.2 + seed, ny * 2.4 + 4.1, 3) * 0.55;
+        var warpY = fbm2(nx * 4.5 + 8.7, ny * 3.0 + seed, 3) * 0.35;
+        var n = fbm2(nx * 5.6 + warpX * 2.2 + seed, ny * 3.6 + warpY * 2.0, 4);
+        var fine = fbm2(nx * 13.0 + warpX * 3.0, ny * 8.5 + seed, 3);
 
-        var crest = clamp01((0.58 - ny) * 2.15 + (n - 0.48) * 0.95);
+        var billow = clamp01((n * 0.78 + fine * 0.22) * 1.42 - 0.32) * env;
+        if (billow <= 0.005) continue;
+
+        // Sunlit top ridge vs deep misty shadow base
+        var topLit = clamp01((0.62 - ny) * 1.85 + (n - 0.45) * 1.15);
         var r, g, b;
         if (warm) {
-          r = lerp(8,  252, crest * crest * 0.80 + crest * 0.20);
-          g = lerp(18, 198, crest * crest * 0.76 + crest * 0.18);
-          b = lerp(34, 122, crest * 0.68);
+          r = lerp(12, 252, topLit * topLit * 0.76 + topLit * 0.24);
+          g = lerp(16, 202, topLit * topLit * 0.72 + topLit * 0.22);
+          b = lerp(24, 134, topLit * 0.68);
         } else {
-          r = lerp(7,  142, crest * 0.78);
-          g = lerp(18, 228, crest * 0.84);
-          b = lerp(32, 224, crest * 0.88);
+          r = lerp(10, 198, topLit * 0.76);
+          g = lerp(15, 214, topLit * 0.80);
+          b = lerp(24, 226, topLit * 0.84);
         }
 
         var idx = (y * w + x) * 4;
         d[idx]     = r | 0;
         d[idx + 1] = g | 0;
         d[idx + 2] = b | 0;
-        d[idx + 3] = Math.min(255, (density * 242) | 0);
+        d[idx + 3] = Math.min(255, (billow * 228) | 0);
       }
     }
     cc.putImageData(img, 0, 0);
     return c;
   }
 
-  function strokePolygon(c, cx, cy, rad, sides, rotOffset) {
-    c.beginPath();
+  function strokeWithThreeTierBloom(sc, drawPathFn, coreWidth, outerColor, midColor, coreColor, blurWide, blurMid) {
+    sc.save();
+    sc.shadowColor = outerColor;
+    sc.shadowBlur = blurWide;
+    sc.strokeStyle = outerColor;
+    sc.lineWidth = coreWidth * 1.45;
+    drawPathFn();
+    sc.stroke();
+    sc.restore();
+
+    sc.save();
+    sc.shadowColor = midColor;
+    sc.shadowBlur = blurMid;
+    sc.strokeStyle = midColor;
+    sc.lineWidth = coreWidth * 1.10;
+    drawPathFn();
+    sc.stroke();
+    sc.restore();
+
+    sc.save();
+    sc.strokeStyle = coreColor;
+    sc.lineWidth = coreWidth * 0.56;
+    drawPathFn();
+    sc.stroke();
+    sc.restore();
+  }
+
+  function tracePolygon(sc, cx, cy, rad, sides, rotOffset) {
+    sc.beginPath();
     for (var i = 0; i <= sides; i++) {
       var a = rotOffset + (i / sides) * Math.PI * 2;
       var px = cx + Math.cos(a) * rad;
       var py = cy + Math.sin(a) * rad;
-      if (i === 0) c.moveTo(px, py);
-      else c.lineTo(px, py);
+      if (i === 0) sc.moveTo(px, py);
+      else sc.lineTo(px, py);
     }
-    c.closePath();
-    c.stroke();
+    sc.closePath();
   }
 
-  // Sprite 1: Imperial Sovereign-Gold Octagonal Dao Seal Ring
+  // Sprite 1: Monumental Bold Outer Sovereign Seal
   function buildOuterSealSprite() {
-    var sz = 960;
+    var sz = 1024;
     var cx = sz * 0.5, cy = sz * 0.5;
-    var R = 414;
+    var R = 428;
     var c = makeCanvas(sz, sz);
     var sc = c.getContext('2d');
     sc.lineCap = 'round';
     sc.lineJoin = 'round';
 
-    var aura = sc.createRadialGradient(cx, cy, R * 0.76, cx, cy, R * 1.12);
-    aura.addColorStop(0.0, 'rgba(246, 184, 88, 0)');
-    aura.addColorStop(0.48, 'rgba(246, 184, 88, 0.18)');
-    aura.addColorStop(0.80, 'rgba(104, 224, 214, 0.08)');
-    aura.addColorStop(1.0, 'rgba(3, 6, 12, 0)');
+    var aura = sc.createRadialGradient(cx, cy, R * 0.75, cx, cy, R * 1.15);
+    aura.addColorStop(0.0, 'rgba(248, 172, 58, 0)');
+    aura.addColorStop(0.50, 'rgba(248, 176, 62, 0.20)');
+    aura.addColorStop(0.80, 'rgba(255, 218, 134, 0.09)');
+    aura.addColorStop(1.0, 'rgba(4, 6, 11, 0)');
     sc.fillStyle = aura;
     sc.fillRect(0, 0, sz, sz);
 
-    sc.strokeStyle = 'rgba(246, 198, 114, 0.54)';
-    sc.lineWidth = 1.6;
-    sc.beginPath();
-    sc.arc(cx, cy, R * 1.025, 0, Math.PI * 2);
-    sc.stroke();
-
-    sc.strokeStyle = 'rgba(255, 220, 146, 0.94)';
-    sc.lineWidth = 2.8;
-    sc.beginPath();
-    sc.arc(cx, cy, R * 0.965, 0, Math.PI * 2);
-    sc.stroke();
-
-    sc.strokeStyle = 'rgba(244, 186, 96, 0.52)';
-    sc.lineWidth = 1.6;
-    sc.beginPath();
-    sc.arc(cx, cy, R * 0.885, 0, Math.PI * 2);
-    sc.stroke();
-
-    sc.strokeStyle = 'rgba(255, 232, 174, 0.96)';
-    sc.lineWidth = 3.2;
-    strokePolygon(sc, cx, cy, R * 0.965, 8, Math.PI / 8);
-
-    sc.strokeStyle = 'rgba(126, 236, 226, 0.56)';
-    sc.lineWidth = 1.6;
-    strokePolygon(sc, cx, cy, R * 0.918, 8, Math.PI / 8);
-
-    for (var i = 0; i < 64; i++) {
-      var a = (i / 64) * Math.PI * 2;
-      var isMajor = (i % 8 === 0);
-      var isMid = (i % 4 === 0);
-      var r0 = R * (isMajor ? 0.862 : (isMid ? 0.884 : 0.90));
-      var r1 = R * (isMajor ? 1.022 : 0.956);
+    strokeWithThreeTierBloom(sc, function () {
       sc.beginPath();
-      sc.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0);
-      sc.lineTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1);
-      sc.strokeStyle = isMajor ? 'rgba(255, 242, 204, 0.96)' : (isMid ? 'rgba(248, 202, 120, 0.76)' : 'rgba(242, 186, 98, 0.45)');
-      sc.lineWidth = isMajor ? 2.6 : (isMid ? 1.7 : 1.1);
-      sc.stroke();
-
-      if (i % 2 === 0) {
-        var aNext = ((i + 0.66) / 64) * Math.PI * 2;
-        var aMid = ((i + 0.33) / 64) * Math.PI * 2;
-        var rfIn = R * 0.904, rfOut = R * 0.944;
-        sc.beginPath();
-        sc.moveTo(cx + Math.cos(a) * rfIn, cy + Math.sin(a) * rfIn);
-        sc.lineTo(cx + Math.cos(aMid) * rfIn, cy + Math.sin(aMid) * rfIn);
-        sc.lineTo(cx + Math.cos(aMid) * rfOut, cy + Math.sin(aMid) * rfOut);
-        sc.lineTo(cx + Math.cos(aNext) * rfOut, cy + Math.sin(aNext) * rfOut);
-        sc.strokeStyle = 'rgba(248, 198, 114, 0.55)';
-        sc.lineWidth = 1.3;
-        sc.stroke();
+      for (var q = 0; q < 4; q++) {
+        var a0 = q * (Math.PI * 0.5) + 0.09;
+        var a1 = (q + 1) * (Math.PI * 0.5) - 0.09;
+        sc.moveTo(cx + Math.cos(a0) * R, cy + Math.sin(a0) * R);
+        sc.arc(cx, cy, R, a0, a1);
       }
-    }
+    }, 9.8, 'rgba(245, 148, 34, 0.90)', 'rgba(255, 214, 120, 0.96)', '#fffaf0', 34, 12);
 
-    for (var k = 0; k < 8; k++) {
-      var va = Math.PI / 8 + (k / 8) * Math.PI * 2;
+    strokeWithThreeTierBloom(sc, function () {
+      tracePolygon(sc, cx, cy, R * 0.932, 8, Math.PI / 8);
+    }, 2.8, 'rgba(242, 166, 56, 0.72)', 'rgba(255, 224, 148, 0.88)', '#fff6dc', 18, 6);
+
+    strokeWithThreeTierBloom(sc, function () {
+      sc.beginPath();
+      for (var m = 0; m < 8; m++) {
+        var ma = (m / 8) * Math.PI * 2 + Math.PI / 8;
+        sc.moveTo(cx + Math.cos(ma) * (R * 0.875), cy + Math.sin(ma) * (R * 0.875));
+        sc.lineTo(cx + Math.cos(ma) * (R * 1.035), cy + Math.sin(ma) * (R * 1.035));
+      }
+    }, 4.4, 'rgba(246, 168, 52, 0.84)', '#ffd988', '#fffbe8', 20, 8);
+
+    for (var k = 0; k < 4; k++) {
+      var va = (k / 4) * Math.PI * 2;
       sc.save();
       sc.translate(cx, cy);
       sc.rotate(va);
 
+      sc.shadowColor = 'rgba(250, 172, 54, 0.94)';
+      sc.shadowBlur = 22;
       sc.beginPath();
-      sc.moveTo(R * 1.08, 0);
-      sc.lineTo(R * 0.975, -12);
-      sc.lineTo(R * 0.915, 0);
-      sc.lineTo(R * 0.975, 12);
+      sc.moveTo(R * 1.125, 0);
+      sc.lineTo(R * 0.985, -19);
+      sc.lineTo(R * 0.900, 0);
+      sc.lineTo(R * 0.985, 19);
       sc.closePath();
-      sc.fillStyle = 'rgba(12, 18, 28, 0.92)';
+      sc.fillStyle = '#0d111a';
       sc.fill();
-      sc.strokeStyle = 'rgba(255, 230, 168, 0.96)';
-      sc.lineWidth = 2.2;
+      sc.strokeStyle = '#fff5d6';
+      sc.lineWidth = 3.5;
       sc.stroke();
 
       sc.beginPath();
-      sc.arc(R * 0.985, 0, 4.0, 0, Math.PI * 2);
-      sc.fillStyle = (k % 2 === 0) ? '#ffe8ad' : '#8cf5ea';
+      sc.arc(R * 0.995, 0, 6.0, 0, Math.PI * 2);
+      sc.fillStyle = '#fffbe8';
       sc.fill();
       sc.restore();
     }
@@ -676,103 +499,54 @@ document.documentElement.className =
     return c;
   }
 
-  // Sprite 2: Interlocking Eight-Pointed Tian-Gang Dao Star & Geometric Talisman Band
+  // Sprite 2: Bold Eight-Pointed Tian-Gang Dao Star
   function buildMidStarSprite() {
-    var sz = 960;
+    var sz = 1024;
     var cx = sz * 0.5, cy = sz * 0.5;
-    var R = 354;
+    var R = 366;
     var c = makeCanvas(sz, sz);
     var sc = c.getContext('2d');
     sc.lineCap = 'round';
     sc.lineJoin = 'round';
 
-    for (var sq = 0; sq < 2; sq++) {
-      var rot = sq * (Math.PI / 4);
-      sc.strokeStyle = sq === 0 ? 'rgba(255, 220, 146, 0.90)' : 'rgba(244, 184, 96, 0.76)';
-      sc.lineWidth = 2.4;
-      strokePolygon(sc, cx, cy, R, 4, rot);
+    strokeWithThreeTierBloom(sc, function () {
+      tracePolygon(sc, cx, cy, R, 4, 0);
+    }, 5.4, 'rgba(246, 152, 38, 0.86)', '#ffd682', '#fff9e6', 28, 10);
 
-      sc.strokeStyle = sq === 0 ? 'rgba(122, 236, 226, 0.45)' : 'rgba(244, 184, 96, 0.38)';
-      sc.lineWidth = 1.3;
-      strokePolygon(sc, cx, cy, R * 0.935, 4, rot);
-    }
+    strokeWithThreeTierBloom(sc, function () {
+      tracePolygon(sc, cx, cy, R, 4, Math.PI / 4);
+    }, 4.2, 'rgba(88, 224, 212, 0.72)', 'rgba(186, 250, 242, 0.88)', '#f4fffd', 22, 8);
 
-    sc.strokeStyle = 'rgba(250, 204, 122, 0.74)';
-    sc.lineWidth = 2.0;
-    sc.beginPath();
-    sc.arc(cx, cy, R * 0.79, 0, Math.PI * 2);
-    sc.stroke();
-
-    sc.strokeStyle = 'rgba(122, 236, 226, 0.48)';
-    sc.lineWidth = 1.5;
-    sc.beginPath();
-    sc.arc(cx, cy, R * 0.655, 0, Math.PI * 2);
-    sc.stroke();
-
-    for (var t = 0; t < 16; t++) {
-      var ta = (t / 16) * Math.PI * 2;
+    for (var p = 0; p < 8; p++) {
+      var pa = (p / 8) * Math.PI * 2;
+      var px = cx + Math.cos(pa) * R;
+      var py = cy + Math.sin(pa) * R;
       sc.save();
-      sc.translate(cx, cy);
-      sc.rotate(ta);
-
-      var rMid = R * 0.722;
-      var isCard = (t % 2 === 0);
-      sc.strokeStyle = isCard ? 'rgba(255, 226, 158, 0.88)' : 'rgba(136, 240, 232, 0.72)';
-      sc.lineWidth = 1.85;
-
+      sc.shadowColor = '#ffd072';
+      sc.shadowBlur = 16;
+      sc.fillStyle = '#fffbe8';
       sc.beginPath();
-      sc.moveTo(rMid - 14, 0);
-      sc.lineTo(rMid + 14, 0);
-      sc.moveTo(rMid - 8, -10);
-      sc.lineTo(rMid - 8, 10);
-      sc.moveTo(rMid + 8, -7);
-      sc.lineTo(rMid + 8, 7);
-      if (isCard) {
-        sc.moveTo(rMid, -13);
-        sc.lineTo(rMid + 6.5, 0);
-        sc.lineTo(rMid, 13);
-        sc.lineTo(rMid - 6.5, 0);
-        sc.closePath();
-      } else {
-        sc.moveTo(rMid - 5, -12);
-        sc.lineTo(rMid + 5, -12);
-        sc.moveTo(rMid - 5, 12);
-        sc.lineTo(rMid + 5, 12);
-      }
-      sc.stroke();
-
-      if (isCard) {
-        sc.beginPath();
-        sc.arc(R, 0, 4.4, 0, Math.PI * 2);
-        sc.fillStyle = '#fff5d8';
-        sc.fill();
-      }
+      sc.arc(px, py, 5.6, 0, Math.PI * 2);
+      sc.fill();
       sc.restore();
     }
 
     return c;
   }
 
-  // Sprite 3: Inner 8 Authentic Bagua Trigrams
+  // Sprite 3: Heavy Molten-Gold Bagua Trigrams
   function buildInnerBaguaSprite() {
-    var sz = 720;
+    var sz = 820;
     var cx = sz * 0.5, cy = sz * 0.5;
-    var R = 248;
+    var R = 286;
     var c = makeCanvas(sz, sz);
     var sc = c.getContext('2d');
-    sc.lineCap = 'butt';
+    sc.lineCap = 'round';
 
-    sc.strokeStyle = 'rgba(255, 214, 138, 0.86)';
-    sc.lineWidth = 2.2;
-    sc.beginPath();
-    sc.arc(cx, cy, R * 1.04, 0, Math.PI * 2);
-    sc.stroke();
-
-    sc.strokeStyle = 'rgba(244, 192, 106, 0.66)';
-    sc.lineWidth = 1.7;
-    sc.beginPath();
-    sc.arc(cx, cy, R * 0.73, 0, Math.PI * 2);
-    sc.stroke();
+    strokeWithThreeTierBloom(sc, function () {
+      sc.beginPath();
+      sc.arc(cx, cy, R * 1.05, 0, Math.PI * 2);
+    }, 3.6, 'rgba(244, 158, 46, 0.78)', '#ffd888', '#fff8e2', 20, 7);
 
     for (var b = 0; b < 8; b++) {
       var ba = (b / 8) * Math.PI * 2 - Math.PI * 0.5;
@@ -781,41 +555,264 @@ document.documentElement.className =
       sc.translate(cx, cy);
       sc.rotate(ba);
 
-      for (var row = 0; row < 3; row++) {
-        var rx = R * (0.80 + row * 0.082);
-        var halfH = 22 + row * 2.2;
-        sc.strokeStyle = (row === 1 && b % 2 === 1) ? 'rgba(138, 244, 236, 0.90)' : 'rgba(255, 228, 164, 0.95)';
-        sc.lineWidth = 5.0;
-
-        if (bars[row] === 1) {
-          sc.beginPath();
-          sc.moveTo(rx, -halfH);
-          sc.lineTo(rx, halfH);
-          sc.stroke();
-        } else {
-          sc.beginPath();
-          sc.moveTo(rx, -halfH);
-          sc.lineTo(rx, -4.5);
-          sc.moveTo(rx, 4.5);
-          sc.lineTo(rx, halfH);
-          sc.stroke();
+      strokeWithThreeTierBloom(sc, function () {
+        sc.beginPath();
+        for (var row = 0; row < 3; row++) {
+          var rx = R * (0.74 + row * 0.10);
+          var halfH = 27 + row * 3.2;
+          if (bars[row] === 1) {
+            sc.moveTo(rx, -halfH);
+            sc.lineTo(rx, halfH);
+          } else {
+            sc.moveTo(rx, -halfH);
+            sc.lineTo(rx, -7.0);
+            sc.moveTo(rx, 7.0);
+            sc.lineTo(rx, halfH);
+          }
         }
-      }
+      }, 8.8, 'rgba(246, 156, 40, 0.88)', '#ffd988', '#fffaf0', 24, 9);
 
-      sc.rotate(Math.PI / 8);
-      sc.beginPath();
-      sc.moveTo(R * 0.74, 0);
-      sc.lineTo(R * 1.03, 0);
-      sc.strokeStyle = 'rgba(244, 190, 102, 0.36)';
-      sc.lineWidth = 1.2;
-      sc.stroke();
       sc.restore();
     }
 
     return c;
   }
 
-  // Sprite 4: Slender Aristocratic Immortal Jian
+  // Sprite 4: High-Contrast Chiaroscuro Yin-Yang Taiji Core (Dark Obsidian Yin vs Luminous Golden Yang — ZERO White Blowout!)
+  function buildTaijiCoreSprite() {
+    var sz = 520;
+    var cx = sz * 0.5, cy = sz * 0.5;
+    var R = 168;
+    var c = makeCanvas(sz, sz);
+    var sc = c.getContext('2d');
+    sc.lineCap = 'round';
+    sc.lineJoin = 'round';
+
+    // 1. Dark Obsidian-Jade Backing Disc (Gives the Taiji S-curve & Sovereign Sword 20:1 contrast instead of blowing out white!)
+    sc.beginPath();
+    sc.arc(cx, cy, R, 0, Math.PI * 2);
+    sc.fillStyle = 'rgba(5, 8, 15, 0.88)';
+    sc.fill();
+
+    // 2. Luminous Golden-Amber Yang Fish Fill (一阴深墨、一阳鎏金!)
+    var yangGrad = sc.createLinearGradient(cx - R, cy - R, cx + R, cy + R);
+    yangGrad.addColorStop(0.0, 'rgba(255, 224, 148, 0.42)');
+    yangGrad.addColorStop(0.5, 'rgba(244, 166, 54, 0.28)');
+    yangGrad.addColorStop(1.0, 'rgba(218, 128, 32, 0.16)');
+    sc.fillStyle = yangGrad;
+    sc.beginPath();
+    sc.arc(cx, cy, R, -Math.PI * 0.5, Math.PI * 0.5, false);
+    sc.arc(cx, cy + R * 0.5, R * 0.5, Math.PI * 0.5, -Math.PI * 0.5, false);
+    sc.arc(cx, cy - R * 0.5, R * 0.5, Math.PI * 0.5, -Math.PI * 0.5, true);
+    sc.closePath();
+    sc.fill();
+
+    // 3. Crisp Glowing Taiji S-Curve & Outer Compass Ring
+    strokeWithThreeTierBloom(sc, function () {
+      sc.beginPath();
+      sc.arc(cx, cy, R, 0, Math.PI * 2);
+    }, 5.2, 'rgba(246, 156, 42, 0.88)', '#ffd886', '#fffaf0', 22, 8);
+
+    strokeWithThreeTierBloom(sc, function () {
+      sc.beginPath();
+      sc.arc(cx, cy + R * 0.5, R * 0.5, Math.PI * 0.5, -Math.PI * 0.5, false);
+      sc.arc(cx, cy - R * 0.5, R * 0.5, Math.PI * 0.5, -Math.PI * 0.5, true);
+    }, 5.6, 'rgba(248, 164, 46, 0.92)', '#ffe298', '#fffdf4', 24, 9);
+
+    // 4. Contrasting Yin-Yang Eyes (Obsidian Eye in Yang, Blazing Gold-Jade Eye in Yin)
+    sc.fillStyle = '#060912';
+    sc.strokeStyle = '#ffe6a8';
+    sc.lineWidth = 2.6;
+    sc.beginPath();
+    sc.arc(cx, cy - R * 0.5, 13, 0, Math.PI * 2);
+    sc.fill();
+    sc.stroke();
+
+    sc.save();
+    sc.shadowColor = '#7ef2e6';
+    sc.shadowBlur = 16;
+    sc.fillStyle = '#e6fffc';
+    sc.beginPath();
+    sc.arc(cx, cy + R * 0.5, 11.5, 0, Math.PI * 2);
+    sc.fill();
+    sc.restore();
+
+    // 5. Four Bold Diagonal Compass Halberd Pointers
+    strokeWithThreeTierBloom(sc, function () {
+      sc.beginPath();
+      for (var d = 0; d < 4; d++) {
+        var da = (d / 4) * Math.PI * 2 + Math.PI / 4;
+        sc.moveTo(cx + Math.cos(da) * (R * 0.96), cy + Math.sin(da) * (R * 0.96));
+        sc.lineTo(cx + Math.cos(da) * (R * 1.24), cy + Math.sin(da) * (R * 1.24));
+      }
+    }, 4.6, 'rgba(248, 166, 48, 0.86)', '#ffe094', '#fffbe8', 18, 7);
+
+    return c;
+  }
+
+  // Sprite 5: Sculptural Dark-Bronze & Molten-Gold Sovereign Heaven-Sword (玄铁鎏金镇天帝剑 — Rendered with source-over for 10/10 Key-Art Clarity!)
+  function buildSovereignJianSprite() {
+    var w = 260, h = 820;
+    var cx = w * 0.5;
+    var c = makeCanvas(w, h);
+    var sc = c.getContext('2d');
+
+    // 1. Warm Golden Back-Aura behind the Sovereign Blade
+    sc.save();
+    sc.translate(cx, 430);
+    sc.scale(48, 355);
+    var aura = sc.createRadialGradient(0, 0, 0, 0, 0, 1);
+    aura.addColorStop(0.0, 'rgba(250, 186, 68, 0.52)');
+    aura.addColorStop(0.48, 'rgba(242, 148, 38, 0.18)');
+    aura.addColorStop(1.0, 'rgba(4, 6, 11, 0)');
+    sc.fillStyle = aura;
+    sc.beginPath();
+    sc.arc(0, 0, 1, 0, Math.PI * 2);
+    sc.fill();
+    sc.restore();
+
+    // 2. Blade Outer Cutting Bevels (Left bright forged gold, Right burnished bronze-gold)
+    var leftGrad = sc.createLinearGradient(0, 185, 0, 775);
+    leftGrad.addColorStop(0.0, '#ffe29c');
+    leftGrad.addColorStop(0.45, '#fff6dc');
+    leftGrad.addColorStop(0.85, '#f6c46c');
+    leftGrad.addColorStop(1.0, '#ffffff');
+    sc.fillStyle = leftGrad;
+    sc.beginPath();
+    sc.moveTo(cx, 178);
+    sc.lineTo(cx - 21, 196);
+    sc.lineTo(cx - 14.5, 630);
+    sc.lineTo(cx, 778);
+    sc.closePath();
+    sc.fill();
+
+    var rightGrad = sc.createLinearGradient(0, 185, 0, 775);
+    rightGrad.addColorStop(0.0, '#8c5414');
+    rightGrad.addColorStop(0.45, '#d69438');
+    rightGrad.addColorStop(0.85, '#ffe8b0');
+    rightGrad.addColorStop(1.0, '#ffffff');
+    sc.fillStyle = rightGrad;
+    sc.beginPath();
+    sc.moveTo(cx, 178);
+    sc.lineTo(cx + 21, 196);
+    sc.lineTo(cx + 14.5, 630);
+    sc.lineTo(cx, 778);
+    sc.closePath();
+    sc.fill();
+
+    // 3. Dark Obsidian-Iron Central Fuller Channel (玄铁剑槽 — makes the blade stand out Razor-Sharp against bright lightning!)
+    sc.fillStyle = '#12151f';
+    sc.beginPath();
+    sc.moveTo(cx, 188);
+    sc.lineTo(cx - 8.5, 204);
+    sc.lineTo(cx - 4.8, 600);
+    sc.lineTo(cx, 710);
+    sc.lineTo(cx + 4.8, 600);
+    sc.lineTo(cx + 8.5, 204);
+    sc.closePath();
+    sc.fill();
+
+    // 4. Incandescent Golden Thunder-Rune Spine & Geometric Fuller Nodes inlaid inside the Dark Iron Channel!
+    strokeWithThreeTierBloom(sc, function () {
+      sc.beginPath();
+      sc.moveTo(cx, 188);
+      sc.lineTo(cx, 772);
+    }, 2.4, 'rgba(248, 168, 48, 0.85)', '#ffe49c', '#ffffff', 12, 5);
+
+    for (var rn = 0; rn < 6; rn++) {
+      var ry = 240 + rn * 66;
+      sc.fillStyle = (rn % 2 === 0) ? '#fff6dc' : '#8ef6ec';
+      sc.beginPath();
+      sc.moveTo(cx, ry - 8);
+      sc.lineTo(cx + 4.5, ry);
+      sc.lineTo(cx, ry + 8);
+      sc.lineTo(cx - 4.5, ry);
+      sc.closePath();
+      sc.fill();
+    }
+
+    // Razor Specular Blade Cutting-Edge Outlines
+    sc.strokeStyle = '#fffdf4';
+    sc.lineWidth = 1.6;
+    sc.beginPath();
+    sc.moveTo(cx - 21, 196);
+    sc.lineTo(cx - 14.5, 630);
+    sc.lineTo(cx, 778);
+    sc.lineTo(cx + 14.5, 630);
+    sc.lineTo(cx + 21, 196);
+    sc.stroke();
+
+    // 5. Ornate Sculpted Dragon-Horn Sovereign Crossguard (饕餮盘龙吞口剑格 at y = 148..208)
+    sc.save();
+    sc.shadowColor = 'rgba(0, 0, 0, 0.85)';
+    sc.shadowBlur = 14;
+    var gGrad = sc.createLinearGradient(cx - 74, 148, cx + 74, 200);
+    gGrad.addColorStop(0.0, '#fff2ca');
+    gGrad.addColorStop(0.28, '#d49030');
+    gGrad.addColorStop(0.50, '#231811');
+    gGrad.addColorStop(0.72, '#e4a03c');
+    gGrad.addColorStop(1.0, '#fff2ca');
+    sc.fillStyle = gGrad;
+    sc.beginPath();
+    sc.moveTo(cx, 214);          // Lower blade-bite point (吞口)
+    sc.lineTo(cx - 26, 188);
+    sc.lineTo(cx - 76, 146);     // Sweeping left dragon-wing horn!
+    sc.lineTo(cx - 56, 186);
+    sc.lineTo(cx - 24, 168);
+    sc.lineTo(cx, 152);
+    sc.lineTo(cx + 24, 168);
+    sc.lineTo(cx + 56, 186);
+    sc.lineTo(cx + 76, 146);     // Sweeping right dragon-wing horn!
+    sc.lineTo(cx + 26, 188);
+    sc.closePath();
+    sc.fill();
+    sc.strokeStyle = '#fff8e2';
+    sc.lineWidth = 2.4;
+    sc.stroke();
+    sc.restore();
+
+    // Glowing Sovereign Guard Jewel
+    sc.save();
+    sc.shadowColor = '#7ef4e8';
+    sc.shadowBlur = 14;
+    sc.fillStyle = '#eafffd';
+    sc.beginPath();
+    sc.arc(cx, 180, 7.2, 0, Math.PI * 2);
+    sc.fill();
+    sc.restore();
+
+    // 6. Wrapped Dark-Obsidian Hilt & Imperial Crown Pommel (y = 36..154)
+    sc.fillStyle = '#141010';
+    sc.fillRect(cx - 7, 74, 14, 78);
+    sc.strokeStyle = '#f0b85c';
+    sc.lineWidth = 1.6;
+    sc.strokeRect(cx - 7, 74, 14, 78);
+    for (var hw = 0; hw < 5; hw++) {
+      var hy = 80 + hw * 14;
+      sc.beginPath();
+      sc.moveTo(cx - 7, hy);
+      sc.lineTo(cx + 7, hy + 8);
+      sc.moveTo(cx + 7, hy);
+      sc.lineTo(cx - 7, hy + 8);
+      sc.stroke();
+    }
+
+    sc.fillStyle = '#1a1410';
+    sc.strokeStyle = '#fff4d2';
+    sc.lineWidth = 2.4;
+    sc.beginPath();
+    sc.moveTo(cx, 32);
+    sc.lineTo(cx + 19, 54);
+    sc.lineTo(cx, 76);
+    sc.lineTo(cx - 19, 54);
+    sc.closePath();
+    sc.fill();
+    sc.stroke();
+
+    return c;
+  }
+
+  // Slender Aristocratic Flying Jian Sprite
   function buildSwordSprite(theme) {
     var w = 88, h = 440;
     var cx = w * 0.5;
@@ -825,16 +822,16 @@ document.documentElement.className =
 
     sc.save();
     sc.translate(cx, 180);
-    sc.scale(17, 178);
+    sc.scale(18, 180);
     var aura = sc.createRadialGradient(0, 0, 0, 0, 0, 1);
     if (isGold) {
-      aura.addColorStop(0.0, 'rgba(255, 226, 156, 0.56)');
-      aura.addColorStop(0.5, 'rgba(242, 172, 74, 0.18)');
-      aura.addColorStop(1.0, 'rgba(242, 172, 74, 0)');
+      aura.addColorStop(0.0, 'rgba(255, 228, 158, 0.64)');
+      aura.addColorStop(0.5, 'rgba(244, 172, 68, 0.22)');
+      aura.addColorStop(1.0, 'rgba(244, 172, 68, 0)');
     } else {
-      aura.addColorStop(0.0, 'rgba(162, 252, 244, 0.56)');
-      aura.addColorStop(0.5, 'rgba(62, 196, 206, 0.18)');
-      aura.addColorStop(1.0, 'rgba(62, 196, 206, 0)');
+      aura.addColorStop(0.0, 'rgba(176, 252, 246, 0.60)');
+      aura.addColorStop(0.5, 'rgba(72, 204, 212, 0.20)');
+      aura.addColorStop(1.0, 'rgba(72, 204, 212, 0)');
     }
     sc.fillStyle = aura;
     sc.beginPath();
@@ -844,80 +841,77 @@ document.documentElement.className =
 
     var leftGrad = sc.createLinearGradient(0, 8, 0, 326);
     leftGrad.addColorStop(0.0, '#ffffff');
-    leftGrad.addColorStop(0.35, isGold ? '#fff5dc' : '#e0fffc');
-    leftGrad.addColorStop(0.80, isGold ? '#f3be68' : '#72e8df');
-    leftGrad.addColorStop(1.0,  isGold ? '#c88632' : '#2c8d9c');
+    leftGrad.addColorStop(0.35, isGold ? '#fff6de' : '#e4fffc');
+    leftGrad.addColorStop(0.80, isGold ? '#f4c068' : '#7aeae2');
+    leftGrad.addColorStop(1.0,  isGold ? '#ca8630' : '#2e909e');
     sc.fillStyle = leftGrad;
     sc.beginPath();
     sc.moveTo(cx, 6);
-    sc.lineTo(cx - 5.4, 54);
-    sc.lineTo(cx - 5.0, 280);
-    sc.lineTo(cx - 7.8, 324);
+    sc.lineTo(cx - 5.6, 54);
+    sc.lineTo(cx - 5.2, 280);
+    sc.lineTo(cx - 8.0, 324);
     sc.lineTo(cx, 330);
     sc.closePath();
     sc.fill();
 
     var rightGrad = sc.createLinearGradient(0, 8, 0, 326);
-    rightGrad.addColorStop(0.0, isGold ? '#ffedc6' : '#c6fbf6');
-    rightGrad.addColorStop(0.45, isGold ? '#c98a38' : '#3ba4af');
+    rightGrad.addColorStop(0.0, isGold ? '#ffefc8' : '#ccfcf7');
+    rightGrad.addColorStop(0.45, isGold ? '#ca8a36' : '#3ca6b0');
     rightGrad.addColorStop(1.0,  isGold ? '#52300c' : '#0d3544');
     sc.fillStyle = rightGrad;
     sc.beginPath();
     sc.moveTo(cx, 6);
-    sc.lineTo(cx + 5.4, 54);
-    sc.lineTo(cx + 5.0, 280);
-    sc.lineTo(cx + 7.8, 324);
+    sc.lineTo(cx + 5.6, 54);
+    sc.lineTo(cx + 5.2, 280);
+    sc.lineTo(cx + 8.0, 324);
     sc.lineTo(cx, 330);
     sc.closePath();
     sc.fill();
 
     sc.strokeStyle = '#ffffff';
-    sc.lineWidth = 1.45;
+    sc.lineWidth = 1.5;
     sc.beginPath();
     sc.moveTo(cx, 7);
     sc.lineTo(cx, 326);
     sc.stroke();
 
-    var guardGrad = sc.createLinearGradient(cx - 17, 322, cx + 17, 344);
-    guardGrad.addColorStop(0.0, '#fff0c4');
-    guardGrad.addColorStop(0.5, '#de9c42');
+    var guardGrad = sc.createLinearGradient(cx - 18, 322, cx + 18, 344);
+    guardGrad.addColorStop(0.0, '#fff2c8');
+    guardGrad.addColorStop(0.5, '#e29e42');
     guardGrad.addColorStop(1.0, '#6e4212');
     sc.fillStyle = guardGrad;
     sc.beginPath();
     sc.moveTo(cx, 316);
     sc.lineTo(cx - 9, 326);
-    sc.lineTo(cx - 18.5, 319);
+    sc.lineTo(cx - 19, 319);
     sc.lineTo(cx - 14, 334);
     sc.lineTo(cx, 343);
     sc.lineTo(cx + 14, 334);
-    sc.lineTo(cx + 18.5, 319);
+    sc.lineTo(cx + 19, 319);
     sc.lineTo(cx + 9, 326);
     sc.closePath();
     sc.fill();
-    sc.strokeStyle = 'rgba(255, 242, 202, 0.92)';
-    sc.lineWidth = 1.0;
-    sc.stroke();
 
     sc.fillStyle = '#241810';
-    sc.fillRect(cx - 2.6, 342, 5.2, 48);
-    sc.fillStyle = '#efc070';
+    sc.fillRect(cx - 2.7, 342, 5.4, 48);
+    sc.fillStyle = '#f2c270';
     sc.beginPath();
     sc.moveTo(cx, 388);
-    sc.lineTo(cx + 5.8, 397);
+    sc.lineTo(cx + 6.0, 397);
     sc.lineTo(cx, 408);
-    sc.lineTo(cx - 5.8, 397);
+    sc.lineTo(cx - 6.0, 397);
     sc.closePath();
     sc.fill();
 
-    sc.drawImage(buildGlowSprite(255, 224, 152, true), cx - 19, 307, 38, 38);
+    sc.drawImage(buildGlowSprite(255, 226, 154, true), cx - 20, 306, 40, 40);
     return c;
   }
 
   // ---------------------------------------------------------------------------
-  // 2. Pre-Bake Seamless Cathedral God-Rays (Apex at y = -0.24 -> ZERO horizontal kink!)
-  //    & Continuous 2D FBM Painted Mountain Crags + Volumetric Cloud-Sea (ZERO vertical stripes!)
+  // 2. Pre-Bake Seamless Sky Firmament (ZERO y=0.42 horizontal seam!) &
+  //    3 Separate SOLID OPAQUE Full-Retina Mountain Peak Layers (前山实打实遮挡后云!)
   // ---------------------------------------------------------------------------
-  function bakeSkyAndGodRays() {
+  function bakeSkyFirmament() {
     var bw = portrait ? 240 : 384;
     var bh = portrait ? 430 : 240;
     var c = makeCanvas(bw, bh);
@@ -928,45 +922,39 @@ document.documentElement.className =
 
     for (var y = 0; y < bh; y++) {
       var ny = y / bh;
-      // Apex placed ABOVE top screen edge at ny = -0.26 -> dy is strictly >= 0.26 everywhere! Zero ray kink!
-      var dy = ny + 0.26;
+      var dy = ny + 0.28;
+      // Smooth continuous horizon envelope (0.0 above ny=0.25, smoothly rising toward ny=0.66 -> ZERO hard horizontal step seam!)
+      var horizonSmooth = smoothStep(0.24, 0.56, ny);
+      var horizonBand   = Math.exp(-Math.pow((ny - 0.66) / 0.16, 2)) * horizonSmooth;
+
       for (var x = 0; x < bw; x++) {
         var nx = x / bw;
         var dx = (nx - 0.5) * aspect;
 
-        // Base Xuan-Ink Midnight Firmament (#02040a -> #071322)
-        var r = lerp(2, 7, ny);
-        var g = lerp(4, 18, ny);
-        var b = lerp(10, 32, ny);
+        var r = lerp(3, 11, ny);
+        var g = lerp(5, 14, ny);
+        var b = lerp(10, 21, ny);
 
-        // Seamless radial Crepuscular Heaven-Gate God-Rays fanning from (0.5, -0.26)
-        var dist = Math.sqrt(dx * dx + dy * dy);
+        // Seamless Cathedral Heaven-Gate God-Rays
         var angle = Math.atan2(dx, dy);
-        var rayHarmonic = 0.5 + 0.5 * Math.cos(angle * 15.0 + Math.sin(angle * 6.0) * 1.4);
-        var cloudMod = fbm2(nx * 4.4 + 2.7, ny * 3.4 + 1.3, 4);
+        var rayHarmonic = 0.5 + 0.5 * Math.cos(angle * 13.0 + Math.sin(angle * 5.0) * 1.3);
+        var cloudMod = fbm2(nx * 4.2 + 2.7, ny * 3.2 + 1.3, 4);
+        var coneEnv = Math.exp(-Math.abs(angle) * (portrait ? 2.3 : 1.95)) * smoothStep(0.96, 0.04, ny);
+        var rayGlow = Math.pow(rayHarmonic, 1.85) * coneEnv * (0.44 + 0.78 * cloudMod);
 
-        var coneEnvelope = Math.exp(-Math.abs(angle) * (portrait ? 2.5 : 2.1)) * smoothStep(0.98, 0.06, ny);
-        var rayGlow = Math.pow(rayHarmonic, 1.9) * coneEnvelope * (0.42 + 0.78 * cloudMod);
+        var portalCloud = fbm2(nx * 5.5 + 9.1, ny * 5.0 + 4.4, 4);
+        var upperPortal = Math.exp(-(dx * dx * 5.0 + ny * ny * 10.0)) * (0.48 + 0.84 * portalCloud);
+        var centralBeam = Math.exp(-Math.abs(dx) * (portrait ? 10.5 : 13.5)) * smoothStep(0.90, 0.0, ny);
 
-        // Soft Heaven-Gate Upper Cloud-Portal Glow & Central Celestial Pillar
-        var portalCloud = fbm2(nx * 5.8 + 9.1, ny * 5.2 + 4.4, 4);
-        var upperPortal = Math.exp(- (dx * dx * 5.5 + ny * ny * 11.0)) * (0.45 + 0.85 * portalCloud);
-        var centralBeam = Math.exp(-Math.abs(dx) * (portrait ? 10.5 : 13.5)) * smoothStep(0.92, 0.0, ny);
+        r += rayGlow * 98  + upperPortal * 124 + centralBeam * 76;
+        g += rayGlow * 70  + upperPortal * 88  + centralBeam * 54;
+        b += rayGlow * 36  + upperPortal * 44  + centralBeam * 28;
 
-        r += rayGlow * 94  + upperPortal * 118 + centralBeam * 92;
-        g += rayGlow * 72  + upperPortal * 88  + centralBeam * 70;
-        b += rayGlow * 46  + upperPortal * 52  + centralBeam * 44;
-
-        // Lush Horizon Cloud-Sea Backlight in lower half
-        if (ny > 0.48) {
-          var seaU = (ny - 0.48) / 0.52;
-          var billow = fbm2(nx * 6.2 + 7.4, seaU * 4.5 + 2.1, 4);
-          var centerLit = Math.exp(-Math.abs(dx) * 1.9);
-          var seaGlow = Math.pow(billow, 1.4) * Math.sin(seaU * Math.PI);
-          r += seaGlow * (24 + centerLit * 104);
-          g += seaGlow * (40 + centerLit * 82);
-          b += seaGlow * (56 + centerLit * 54);
-        }
+        // Smooth Feathering Warm Cloud-Sea Horizon Glow
+        var centerLit = Math.exp(-Math.abs(dx) * 1.6);
+        r += horizonBand * (32 + centerLit * 96);
+        g += horizonBand * (30 + centerLit * 72);
+        b += horizonBand * (32 + centerLit * 42);
 
         var idx = (y * bw + x) * 4;
         d[idx]     = Math.min(255, r | 0);
@@ -982,177 +970,244 @@ document.documentElement.className =
     fc.imageSmoothingEnabled = true;
     fc.drawImage(c, 0, 0, fullC.width, fullC.height);
 
-    // Crisp pinpoint Xuanhuan stars in upper dark flanks
     fc.save();
     fc.scale(dpr, dpr);
     var saved = rngState;
     rngState = 615243;
     for (var s = 0; s < 82; s++) {
       var sx = rand() * vw;
-      var sy = rand() * vh * 0.58;
+      var sy = rand() * vh * 0.52;
       var edgeFade = Math.min(1, Math.abs(sx - vw * 0.5) / (vw * 0.18));
       var sa = (0.16 + rand() * 0.48) * edgeFade;
       if (sa < 0.06) continue;
-      fc.fillStyle = (s % 3 === 0) ? 'rgba(255, 226, 166,' + sa.toFixed(2) + ')' : 'rgba(196, 238, 246,' + sa.toFixed(2) + ')';
+      fc.fillStyle = (s % 2 === 0) ? 'rgba(255, 228, 168,' + sa.toFixed(2) + ')' : 'rgba(218, 236, 248,' + sa.toFixed(2) + ')';
       fc.beginPath();
       fc.arc(sx, sy, 0.5 + rand() * 1.0, 0, Math.PI * 2);
       fc.fill();
     }
+
+    // Distant Horizon Range Silhouette + Fibrous Horizon Cloud-Sea Sheet
+    drawFullRetinaMountainRange(fc, {
+      baseY: vh * (portrait ? 0.67 : 0.63),
+      ampY:  vh * (portrait ? 0.16 : 0.19),
+      freq:  3.4,
+      seed:  14.2,
+      gorgeDepth: 0.72,
+      spireBoost: 0.35,
+      shadowTop: '#1c212c',
+      shadowBot: '#0c0f17',
+      litColor:  'rgba(246, 198, 122, 0.11)',
+      rimColor:  'rgba(255, 220, 148, ALPHA)',
+      rimScale:  0.42,
+      rimWidth:  1.0
+    });
+
+    stampCloudSeaBand(fc, vh * (portrait ? 0.68 : 0.65), portrait ? 0.14 : 0.16, 7, 1.1, 0.88);
+
     rngState = saved;
     fc.restore();
-
     return fullC;
   }
 
-  // Continuous Per-Pixel 2D FBM Painted Mountain Crags + Dense Rolling Cloud-Sea + Retina Rim Gold!
-  // Eliminates 100% of vertical comb/curtain banding and buries ridge bases in rich volumetric clouds!
-  function bakePaintedMountainLayer(isForeground) {
-    var tiers = isForeground
-      ? [
-          { baseH: portrait ? 0.76 : 0.73, amp: portrait ? 0.25 : 0.29, valleyDip: 0.98, freq: 3.0, seed: 31.4, rTop: 20, gTop: 42, bTop: 60, rimA: 0.88, seaA: 0.86 },
-          { baseH: portrait ? 0.86 : 0.84, amp: portrait ? 0.19 : 0.22, valleyDip: 0.82, freq: 3.7, seed: 57.2, rTop: 11, gTop: 24, bTop: 38, rimA: 0.66, seaA: 0.92 }
-        ]
-      : [
-          { baseH: portrait ? 0.65 : 0.60, amp: portrait ? 0.17 : 0.21, valleyDip: 0.74, freq: 2.4, seed: 12.8, rTop: 26, gTop: 52, bTop: 72, rimA: 0.52, seaA: 0.78 },
-          { baseH: portrait ? 0.71 : 0.67, amp: portrait ? 0.20 : 0.24, valleyDip: 0.90, freq: 2.8, seed: 23.6, rTop: 18, gTop: 38, bTop: 55, rimA: 0.68, seaA: 0.84 }
-        ];
+  // Stamp Wide Overlapping Fibrous FBM Cloud-Stream Sheets across a Valley Elevation (Silky horizontal cloud ocean!)
+  function stampCloudSeaBand(mc, centerY, heightFrac, count, seedOff, alphaScale) {
+    var bandH = vh * heightFrac;
+    for (var i = 0; i < count; i++) {
+      var u = count > 1 ? (i / (count - 1)) : 0.5;
+      var cx = lerp(-vw * 0.05, vw * 1.05, u);
+      var cy = centerY + Math.sin(i * 2.3 + seedOff) * (bandH * 0.16);
+      var cw = Math.max(vw * 0.48, 360) * (0.9 + (i % 3) * 0.18);
+      var ch = Math.max(bandH, cw * 0.26);
+      var nearCenter = Math.abs(cx - vw * 0.5) < vw * 0.34;
+      mc.globalAlpha = alphaScale * (nearCenter ? 0.92 : 0.72);
+      mc.drawImage(nearCenter ? sprites.cloudStreamWarm : sprites.cloudStreamCool, cx - cw * 0.5, cy - ch * 0.5, cw, ch);
+    }
+    mc.globalAlpha = 1;
+  }
 
-    // 1. Paint Smooth 2D FBM Rock Crags & Inter-Valley Cloud-Sea on fast medium-res buffer
-    var bw = portrait ? 250 : 420;
-    var bh = portrait ? 540 : 262;
-    var lowC = makeCanvas(bw, bh);
-    var lc = lowC.getContext('2d');
-    var img = lc.createImageData(bw, bh);
-    var data = img.data;
+  function drawFullRetinaMountainRange(mc, cfg) {
+    var steps = Math.max(260, Math.round(vw / 2.5));
+    var pts = [];
 
-    // Precompute 1D ridge heights & slopes for each column x
-    var ridgeY = [[], []];
-    var slopeX = [[], []];
+    for (var i = 0; i <= steps; i++) {
+      var u = i / steps;
+      var distC = Math.abs(u - 0.5) * 2;
 
-    for (var t = 0; t < 2; t++) {
-      var tr = tiers[t];
-      for (var x = 0; x <= bw; x++) {
-        var u = x / bw;
-        var distC = Math.abs(u - 0.5) * 2;
-        var gorge = Math.pow(smoothStep(0.03, 0.88, distC), 1.15);
-        var shoulder = 0.28 * Math.exp(-Math.pow((distC - 0.56) / 0.20, 2));
-        var env = clamp01(gorge * tr.valleyDip + (1 - tr.valleyDip) * 0.34 + shoulder);
-        var rn = ridged1D(u * tr.freq, tr.seed, 5);
-        ridgeY[t][x] = tr.baseH - rn * tr.amp * env;
-      }
-      for (var xs = 0; xs < bw; xs++) {
-        slopeX[t][xs] = (ridgeY[t][Math.min(bw, xs + 2)] - ridgeY[t][Math.max(0, xs - 2)]) * bw * 0.25;
-      }
+      var gorgeEnv = Math.pow(smoothStep(0.04, 0.86, distC), 1.08);
+      var twinPinnacle = cfg.spireBoost * Math.exp(-Math.pow((distC - 0.52) / 0.15, 2));
+      var outerBastion = (cfg.spireBoost * 0.85) * Math.exp(-Math.pow((distC - 0.86) / 0.16, 2));
+      var env = clamp01(gorgeEnv * cfg.gorgeDepth + (1 - cfg.gorgeDepth) * 0.26 + twinPinnacle + outerBastion);
+
+      var crag = cragNoise1D(u * cfg.freq, cfg.seed, 5);
+      var micro = (vnoise2(u * cfg.freq * 16.0, cfg.seed + 5.1) - 0.5) * 0.042;
+      var hVal = Math.max(0, crag + micro) * env;
+
+      pts.push({
+        x: u * vw,
+        y: cfg.baseY - hVal * cfg.ampY,
+        u: u,
+        h: hVal
+      });
     }
 
-    // Composite back-to-front tiers into RGBA buffer with continuous 2D FBM rock facets & cloud billows!
-    for (var ti = 0; ti < 2; ti++) {
-      var tier = tiers[ti];
-      for (var x2 = 0; x2 < bw; x2++) {
-        var nx = x2 / bw;
-        var ryNorm = ridgeY[ti][x2];
-        var sl = slopeX[ti][x2];
-        // Facing central Heaven-Gate light if on left side & sloping down-right (sl > 0) or on right & sloping down-left (sl < 0)
-        var lightFacing = clamp01(((nx < 0.5 ? sl : -sl) * 0.42) + 0.32);
-        var centerProx = Math.exp(-Math.abs(nx - 0.5) * 3.1);
+    // 1. 100% SOLID OPAQUE Dark Basalt-Ink Mountain Body (Never transparent!)
+    mc.beginPath();
+    mc.moveTo(0, vh + 6);
+    for (var k = 0; k <= steps; k++) mc.lineTo(pts[k].x, pts[k].y);
+    mc.lineTo(vw, vh + 6);
+    mc.closePath();
 
-        var yStartPx = Math.max(0, Math.floor((ryNorm - 0.01) * bh));
-        for (var y2 = yStartPx; y2 < bh; y2++) {
-          var ny = y2 / bh;
-          var depthBelow = ny - ryNorm;
-          if (depthBelow < 0) continue;
+    var bodyGrad = mc.createLinearGradient(0, cfg.baseY - cfg.ampY, 0, vh);
+    bodyGrad.addColorStop(0.0, cfg.shadowTop);
+    bodyGrad.addColorStop(0.58, cfg.shadowBot);
+    bodyGrad.addColorStop(1.0, '#030408');
+    mc.fillStyle = bodyGrad;
+    mc.fill();
 
-          // Continuous 2D diagonal rock-stratum FBM (皴法斜向岩脉 — completely smooth, zero vertical stripes!)
-          var rockShearX = nx * 13.5 + depthBelow * (nx < 0.5 ? 5.5 : -5.5);
-          var rockTex = fbm2(rockShearX + tier.seed, depthBelow * 16.0 + tier.seed * 0.5, 3);
-          var facetLight = clamp01((rockTex - 0.36) * 2.1) * lightFacing;
-
-          var vertFade = Math.exp(-depthBelow * 6.2);
-          var r = lerp(3, tier.rTop, vertFade) + facetLight * (34 + centerProx * 125) * vertFade;
-          var g = lerp(6, tier.gTop, vertFade) + facetLight * (48 + centerProx * 94)  * vertFade;
-          var b = lerp(12, tier.bTop, vertFade) + facetLight * (54 + centerProx * 52) * vertFade;
-          var a = smoothStep(0.0, 0.008, depthBelow);
-
-          // Lush Volumetric Cloud-Sea rising around the base of this mountain tier!
-          var seaZone = smoothStep(tier.baseH - 0.08, tier.baseH + 0.10, ny);
-          if (seaZone > 0.01) {
-            var cNoise = fbm2(nx * 6.8 + tier.seed * 1.3, ny * 8.5 + 3.2, 3);
-            var billow = clamp01((cNoise * 1.35 - 0.22) * seaZone * tier.seaA);
-            var cCrest = clamp01(cNoise * 1.25 - 0.25) * (0.32 + 0.68 * centerProx);
-            var cr = lerp(7,  248, cCrest * 0.78);
-            var cg = lerp(16, 198, cCrest * 0.76);
-            var cb = lerp(28, 146, cCrest * 0.72);
-            r = lerp(r, cr, billow * 0.88);
-            g = lerp(g, cg, billow * 0.88);
-            b = lerp(b, cb, billow * 0.88);
-          }
-
-          var pIdx = (y2 * bw + x2) * 4;
-          var prevA = data[pIdx + 3] / 255;
-          var outA = a + prevA * (1 - a);
-          if (outA > 0.001) {
-            data[pIdx]     = Math.min(255, ((r * a + data[pIdx]     * prevA * (1 - a)) / outA) | 0);
-            data[pIdx + 1] = Math.min(255, ((g * a + data[pIdx + 1] * prevA * (1 - a)) / outA) | 0);
-            data[pIdx + 2] = Math.min(255, ((b * a + data[pIdx + 2] * prevA * (1 - a)) / outA) | 0);
-            data[pIdx + 3] = Math.min(255, (outA * 255) | 0);
-          }
-        }
-      }
-    }
-    lc.putImageData(img, 0, 0);
-
-    // 2. Upscale smoothly onto full Retina canvas & stroke Razor-Sharp 金碧山水 Rim-Lit Ridgelines!
-    var fullC = makeCanvas(vw * dpr, vh * dpr);
-    var mc = fullC.getContext('2d');
-    mc.imageSmoothingEnabled = true;
-    mc.drawImage(lowC, 0, 0, fullC.width, fullC.height);
-
+    // 2. Sharp Angular Sunlit Cliff Facets from Local Summits sloping toward Center
     mc.save();
-    mc.scale(dpr, dpr);
-    mc.lineCap = 'round';
-    mc.lineJoin = 'round';
+    mc.clip();
 
-    for (var rt = 0; rt < 2; rt++) {
-      var rTier = tiers[rt];
-      for (var rx = 1; rx <= bw; rx++) {
-        var u0 = (rx - 1) / bw, u1 = rx / bw;
-        var y0 = ridgeY[rt][rx - 1] * vh, y1 = ridgeY[rt][rx] * vh;
-        var slp = y1 - y0;
-        var toward = (u1 < 0.5) ? clamp01(slp * 0.28 + 0.36) : clamp01(-slp * 0.28 + 0.36);
-        var cProx = Math.exp(-Math.abs(u1 - 0.5) * 2.5);
-        // Fade rim line completely as ridge dips into the central cloud-sea gorge!
-        var aboveClouds = smoothStep(rTier.baseH - 0.005, rTier.baseH - 0.065, ridgeY[rt][rx]);
-        var gorgeFade = smoothStep(0.06, 0.28, Math.abs(u1 - 0.5));
-        var rimAlpha = rTier.rimA * toward * (0.24 + 0.76 * cProx) * aboveClouds * gorgeFade;
-        if (rimAlpha < 0.04) continue;
+    for (var p = 4; p < steps - 4; p++) {
+      var prevY = pts[p - 3].y;
+      var curr  = pts[p];
+      var nextY = pts[p + 3].y;
+      var isLocalSummit = (curr.y <= pts[p - 1].y && curr.y <= pts[p + 1].y && (prevY - curr.y + nextY - curr.y) > 4.5);
+      if (!isLocalSummit) continue;
 
-        mc.beginPath();
-        mc.moveTo(u0 * vw, y0);
-        mc.lineTo(u1 * vw, y1);
-        mc.strokeStyle = cProx > 0.40
-          ? 'rgba(255, 224, 154,' + rimAlpha.toFixed(3) + ')'
-          : 'rgba(118, 226, 220,' + (rimAlpha * 0.85).toFixed(3) + ')';
-        mc.lineWidth = isForeground ? 1.45 : 1.1;
-        mc.stroke();
+      var onLeft = curr.u < 0.5;
+      var span = Math.min(26, Math.max(8, Math.round(steps * 0.045)));
+      var endIdx = onLeft ? Math.min(steps, p + span) : Math.max(0, p - span);
+      var cliffDrop = cfg.ampY * (0.28 + 0.36 * curr.h);
+
+      mc.beginPath();
+      mc.moveTo(curr.x, curr.y);
+      if (onLeft) {
+        for (var s1 = p + 1; s1 <= endIdx; s1++) mc.lineTo(pts[s1].x, pts[s1].y);
+      } else {
+        for (var s2 = p - 1; s2 >= endIdx; s2--) mc.lineTo(pts[s2].x, pts[s2].y);
       }
+      var spineX = curr.x + (onLeft ? 1 : -1) * (vw * 0.012);
+      mc.lineTo(lerp(pts[endIdx].x, spineX, 0.55), pts[endIdx].y + cliffDrop * 0.48);
+      mc.lineTo(spineX, curr.y + cliffDrop);
+      mc.lineTo(curr.x - (onLeft ? 2 : -2), curr.y + cliffDrop * 0.38);
+      mc.closePath();
+
+      var facetGrad = mc.createLinearGradient(curr.x, curr.y, curr.x, curr.y + cliffDrop);
+      facetGrad.addColorStop(0.0, cfg.litColor);
+      facetGrad.addColorStop(1.0, 'rgba(10, 12, 18, 0)');
+      mc.fillStyle = facetGrad;
+      mc.fill();
     }
     mc.restore();
 
+    // 3. Razor Golden Rim-Light along Rift-Facing Ridgelines
+    var rScale = cfg.rimScale || 1.0;
+    mc.lineCap = 'round';
+    mc.lineJoin = 'round';
+    for (var e = 1; e <= steps; e++) {
+      var c0 = pts[e - 1], c1 = pts[e];
+      var sl = c1.y - c0.y;
+      var facingThunder = (c1.u < 0.5) ? clamp01(sl * 0.35 + 0.25) : clamp01(-sl * 0.35 + 0.25);
+      var centerProx = Math.exp(-Math.abs(c1.u - 0.5) * 2.4);
+      var aboveMist = smoothStep(cfg.baseY - 4, cfg.baseY - cfg.ampY * 0.25, c1.y);
+      var gorgeFade = smoothStep(0.06, 0.25, Math.abs(c1.u - 0.5));
+      var rimA = rScale * facingThunder * (0.22 + 0.78 * centerProx) * aboveMist * gorgeFade;
+      if (rimA < 0.05) continue;
+
+      mc.beginPath();
+      mc.moveTo(c0.x, c0.y);
+      mc.lineTo(c1.x, c1.y);
+      mc.strokeStyle = cfg.rimColor.replace('ALPHA', rimA.toFixed(3));
+      mc.lineWidth = cfg.rimWidth;
+      mc.stroke();
+    }
+  }
+
+  // Three Strictly Interleaved Opaque Mountain Layers (Clouds sit BEHIND nearer mountains, NEVER painting ghosts over solid rock!)
+  function bakePeakLayer1() {
+    var fullC = makeCanvas(vw * dpr, vh * dpr);
+    var mc = fullC.getContext('2d');
+    mc.scale(dpr, dpr);
+    drawFullRetinaMountainRange(mc, {
+      baseY: vh * (portrait ? 0.75 : 0.72),
+      ampY:  vh * (portrait ? 0.24 : 0.28),
+      freq:  2.9,
+      seed:  27.6,
+      gorgeDepth: 0.88,
+      spireBoost: 0.42,
+      shadowTop: '#131722',
+      shadowBot: '#07090f',
+      litColor:  'rgba(250, 200, 120, 0.17)',
+      rimColor:  'rgba(255, 224, 152, ALPHA)',
+      rimScale:  0.88,
+      rimWidth:  1.35
+    });
+    // Mid-valley cloud-sea river sits ON Layer 1's base, and WILL BE OCCLUDED by solid Layer 2 peaks in front!
+    stampCloudSeaBand(mc, vh * (portrait ? 0.76 : 0.74), portrait ? 0.16 : 0.18, 8, 2.7, 0.94);
+    return fullC;
+  }
+
+  function bakePeakLayer2() {
+    var fullC = makeCanvas(vw * dpr, vh * dpr);
+    var mc = fullC.getContext('2d');
+    mc.scale(dpr, dpr);
+    drawFullRetinaMountainRange(mc, {
+      baseY: vh * (portrait ? 0.87 : 0.85),
+      ampY:  vh * (portrait ? 0.31 : 0.36),
+      freq:  2.5,
+      seed:  43.9,
+      gorgeDepth: 0.96,
+      spireBoost: 0.46,
+      shadowTop: '#090c13',
+      shadowBot: '#04060a',
+      litColor:  'rgba(252, 204, 122, 0.20)',
+      rimColor:  'rgba(255, 232, 166, ALPHA)',
+      rimScale:  0.96,
+      rimWidth:  1.65
+    });
+    // Lower gorge cloud-sea sits on Layer 2's base, and WILL BE OCCLUDED by solid Layer 3 foreground cliffs!
+    stampCloudSeaBand(mc, vh * (portrait ? 0.88 : 0.87), portrait ? 0.16 : 0.18, 7, 5.4, 0.88);
+    return fullC;
+  }
+
+  function bakePeakLayer3() {
+    var fullC = makeCanvas(vw * dpr, vh * dpr);
+    var mc = fullC.getContext('2d');
+    mc.scale(dpr, dpr);
+    // Pure 100% solid opaque foreground corner cliff silhouettes — ZERO clouds painted on top of their rock bodies!
+    drawFullRetinaMountainRange(mc, {
+      baseY: vh * 1.01,
+      ampY:  vh * (portrait ? 0.24 : 0.29),
+      freq:  2.2,
+      seed:  68.4,
+      gorgeDepth: 1.0,
+      spireBoost: 0.24,
+      shadowTop: '#05070c',
+      shadowBot: '#020307',
+      litColor:  'rgba(248, 192, 104, 0.14)',
+      rimColor:  'rgba(250, 214, 138, ALPHA)',
+      rimScale:  0.85,
+      rimWidth:  1.45
+    });
     return fullC;
   }
 
   sprites.outerSeal       = buildOuterSealSprite();
   sprites.midStar         = buildMidStarSprite();
   sprites.innerBagua      = buildInnerBaguaSprite();
+  sprites.taijiCore       = buildTaijiCoreSprite();
+  sprites.sovereignJian   = buildSovereignJianSprite();
   sprites.swordGold       = buildSwordSprite('gold');
   sprites.swordJade       = buildSwordSprite('jade');
-  sprites.glowGold        = buildGlowSprite(248, 192, 98, true);
-  sprites.glowJade        = buildGlowSprite(110, 236, 226, true);
-  sprites.cloudBillowGold = buildCloudBillowSprite(true);
-  sprites.cloudBillowJade = buildCloudBillowSprite(false);
+  sprites.glowGold        = buildGlowSprite(255, 206, 106, true);
+  sprites.glowAmber       = buildGlowSprite(244, 150, 40, false);
+  sprites.glowJade        = buildGlowSprite(118, 238, 228, true);
+  sprites.cloudStreamWarm = buildFbmCloudStreamSprite(true);
+  sprites.cloudStreamCool = buildFbmCloudStreamSprite(false);
 
   // ---------------------------------------------------------------------------
-  // 3. Scene Entities: Razor Lightning Rift, 8 Gate Swords, 22 Dragon-Vortex Sword-Qi Streams & Cloud Sea
+  // 3. Dynamic Scene Entities: Heaven-Thunder, 18 Bold Sword-Qi Arcs & Interleaved Cloud Streams
   // ---------------------------------------------------------------------------
   var riftBolts = [];
   function buildHeavenGateBolts() {
@@ -1160,73 +1215,75 @@ document.documentElement.className =
     var saved = rngState;
     rngState = 884219;
 
-    for (var b = 0; b < 4; b++) {
+    for (var b = 0; b < 5; b++) {
       var pts = [];
       var isPrimary = (b === 0);
-      var segs = 24;
-      var curX = vw * 0.5 + (isPrimary ? 0 : (b - 1.5) * (portrait ? 16 : 28));
-      var yStart = -12;
-      var yEnd = vh * (isPrimary ? 0.78 : (0.60 + (b % 2) * 0.14));
+      var segs = 26;
+      // Offset companion bolts slightly around the Sovereign Jian so they wrap & frame the blade instead of blowing it out!
+      var laneX = isPrimary ? 0 : ((b % 2 === 0 ? 1 : -1) * (portrait ? (14 + b * 5) : (22 + b * 8)));
+      var curX = vw * 0.5 + laneX;
+      var yStart = -14;
+      var yEnd = vh * (isPrimary ? 0.78 : (0.56 + (b % 2) * 0.16));
 
       for (var s = 0; s <= segs; s++) {
         var u = s / segs;
         var yy = lerp(yStart, yEnd, u);
-        var jitter = (rand() - 0.5) * (isPrimary ? (portrait ? 14 : 22) : (portrait ? 28 : 44));
-        curX = lerp(curX + jitter, vw * 0.5, isPrimary ? 0.30 : 0.18);
+        var jitter = (rand() - 0.5) * (isPrimary ? (portrait ? 14 : 20) : (portrait ? 26 : 44));
+        curX = lerp(curX + jitter, vw * 0.5 + laneX * 0.45, 0.24);
         pts.push({ x: curX, y: yy, u: u });
       }
 
       var branches = [];
       var bCount = isPrimary ? 4 : 2;
       for (var br = 0; br < bCount; br++) {
-        var idx = Math.min(segs - 2, 3 + br * 4 + (b % 2));
+        var idx = Math.min(segs - 2, 3 + br * 5 + (b % 2));
         var bPts = [{ x: pts[idx].x, y: pts[idx].y }];
         var bx = pts[idx].x, by = pts[idx].y;
         var dir = ((br + b) % 2 === 0 ? 1 : -1);
         for (var k = 1; k <= 5; k++) {
-          bx += dir * (10 + rand() * (portrait ? 18 : 28));
-          by += 16 + rand() * 22;
+          bx += dir * (12 + rand() * (portrait ? 20 : 34));
+          by += 16 + rand() * 24;
           bPts.push({ x: bx, y: by });
         }
         branches.push(bPts);
       }
 
-      riftBolts.push({ pts: pts, branches: branches, primary: isPrimary, gold: b !== 2 });
+      riftBolts.push({ pts: pts, branches: branches, primary: isPrimary, gold: b !== 3 });
     }
     rngState = saved;
   }
 
-  // 22 Sweeping Dragon-Vortex Calligraphic Sword-Qi Streams (百剑盘龙朝天门!)
-  var STREAM_COUNT = 22;
+  var STREAM_COUNT = 18;
   var swordStreams = [];
   for (var si = 0; si < STREAM_COUNT; si++) {
     var side = (si % 2 === 0) ? -1 : 1;
-    var depthTier = (si < 6) ? 2 : ((si < 14) ? 1 : 0);
+    var depthTier = (si < 6) ? 2 : ((si < 12) ? 1 : 0);
     swordStreams.push({
       side: side,
       tier: depthTier,
-      phase: (si / STREAM_COUNT) + rand() * 0.025,
-      speed: (depthTier === 2 ? 0.102 : (depthTier === 1 ? 0.084 : 0.066)) * (0.92 + rand() * 0.18),
-      startSpan: 0.14 + (si % 5) * 0.075,
-      midBow: 0.34 + (si % 4) * 0.065, // Sweeps wide OUTWARD around the Grand Array for dramatic curved arc!
-      isGold: (si % 3 !== 1),
-      scale: depthTier === 2 ? 0.43 : (depthTier === 1 ? 0.28 : 0.18),
-      ribbonSpan: depthTier === 2 ? 0.26 : (depthTier === 1 ? 0.22 : 0.17),
+      phase: (si / STREAM_COUNT) + rand() * 0.02,
+      speed: (depthTier === 2 ? 0.095 : (depthTier === 1 ? 0.078 : 0.062)) * (0.94 + rand() * 0.15),
+      startSpan: 0.10 + (si % 4) * 0.085,
+      midBow: 0.35 + (si % 4) * 0.065,
+      isGold: (si % 4 !== 1),
+      scale: depthTier === 2 ? 0.48 : (depthTier === 1 ? 0.31 : 0.20),
+      ribbonSpan: depthTier === 2 ? 0.29 : (depthTier === 1 ? 0.23 : 0.18),
       wobble: rand() * Math.PI * 2
     });
   }
 
-  // Dense Multi-Tier Drifting Cloud-Sea Billows (翻涌流云灵海)
+  // Live Flowing Cloud-Sea Streams strictly interleaved BETWEEN mountain layers (never ghosting over foreground peaks!)
   var liveClouds = [];
-  for (var ci = 0; ci < 18; ci++) {
+  for (var ci = 0; ci < 14; ci++) {
+    var isMidValley = (ci < 8);
     liveClouds.push({
-      nx: (ci / 18) * 1.5 - 0.25,
-      ny: 0.65 + (ci % 5) * 0.072,
-      wNorm: 0.40 + (ci % 3) * 0.16,
-      spd: (0.011 + (ci % 3) * 0.005) * (ci % 2 === 0 ? 1 : -1),
+      nx: (ci / 14) * 1.5 - 0.25,
+      ny: isMidValley ? (0.68 + (ci % 3) * 0.045) : (0.81 + (ci % 3) * 0.04),
+      wNorm: 0.55 + (ci % 3) * 0.18,
+      spd: (0.011 + (ci % 3) * 0.004) * (ci % 2 === 0 ? 1 : -1),
       warm: (ci % 3 !== 2),
-      front: (ci % 2 === 1),
-      alpha: 0.52 + (ci % 3) * 0.15
+      tier: isMidValley ? 1 : 2, // tier 1: behind Layer 2 peaks; tier 2: behind Layer 3 foreground peaks!
+      alpha: 0.56 + (ci % 3) * 0.14
     });
   }
 
@@ -1238,8 +1295,8 @@ document.documentElement.className =
       ny: rand(),
       spdY: 0.04 + rand() * 0.075,
       drift: (rand() - 0.5) * 0.045,
-      size: 1.2 + rand() * 2.2,
-      gold: rand() < 0.74,
+      size: 1.3 + rand() * 2.5,
+      gold: rand() < 0.82,
       phase: rand() * Math.PI * 2
     });
   }
@@ -1271,7 +1328,7 @@ document.documentElement.className =
       x: x,
       y: y,
       age: 0,
-      maxAge: isClimax ? 1.4 : 1.1,
+      maxAge: isClimax ? 1.45 : 1.12,
       isClimax: !!isClimax
     });
   }
@@ -1288,9 +1345,10 @@ document.documentElement.className =
     canvas.width = Math.max(1, Math.round(vw * dpr));
     canvas.height = Math.max(1, Math.round(vh * dpr));
 
-    sprites.skyGodRays    = bakeSkyAndGodRays();
-    sprites.mountainBack  = bakePaintedMountainLayer(false);
-    sprites.mountainFront = bakePaintedMountainLayer(true);
+    sprites.skyFirmament = bakeSkyFirmament();
+    sprites.peaksLayer1  = bakePeakLayer1();
+    sprites.peaksLayer2  = bakePeakLayer2();
+    sprites.peaksLayer3  = bakePeakLayer3();
     buildHeavenGateBolts();
   }
 
@@ -1312,13 +1370,13 @@ document.documentElement.className =
     pointer.nx = (cx / vw) * 2 - 1;
     pointer.ny = (cy / vh) * 2 - 1;
     pointer.lastSec = performance.now() * 0.001;
-    pointer.energy = Math.min(1, pointer.energy + 0.26);
+    pointer.energy = Math.min(1, pointer.energy + 0.28);
 
     if (isClick) {
       pointer.down = true;
       pointer.energy = 1;
       spawnShockwave(cx, cy, false);
-      camShake = Math.max(camShake, 5.5);
+      camShake = Math.max(camShake, 6.0);
     }
   }
 
@@ -1335,9 +1393,9 @@ document.documentElement.className =
   window.addEventListener('touchend', function () { pointer.down = false; }, { passive: true });
 
   // ---------------------------------------------------------------------------
-  // 4. Live Frame Renderers
+  // 4. Live Renderers
   // ---------------------------------------------------------------------------
-  function drawHeavenGateFissure(cxShift, cyShift, openAmt, thunderAmp, elapsed) {
+  function drawHeavenGateFissure(cxShift, cyShift, openAmt, thunderAmp, jianReady, elapsed) {
     if (openAmt <= 0.01 || !riftBolts.length) return;
 
     ctx.save();
@@ -1346,16 +1404,18 @@ document.documentElement.className =
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
 
-    var glowW = (portrait ? 95 : 155) * openAmt;
-    ctx.globalAlpha = 0.40 * openAmt;
-    ctx.drawImage(sprites.glowGold, vw * 0.5 - glowW, -vh * 0.05, glowW * 2, vh * 0.85);
+    // Dial back central additive thunder bloom once Sovereign Jian locks in so the blade & Yin-Yang core stay razor-sharp!
+    var settleDamp = 1 - jianReady * 0.46;
+    var glowW = (portrait ? 95 : 165) * openAmt;
+    ctx.globalAlpha = 0.38 * openAmt * settleDamp;
+    ctx.drawImage(sprites.glowAmber, vw * 0.5 - glowW, -vh * 0.05, glowW * 2, vh * 0.84);
     ctx.globalAlpha = 1;
 
     for (var b = 0; b < riftBolts.length; b++) {
       var bolt = riftBolts[b];
       var pulse = bolt.primary
-        ? (0.68 + 0.32 * Math.sin(elapsed * 2.6)) * openAmt
-        : Math.min(1, thunderAmp + Math.pow(0.5 + 0.5 * Math.sin(elapsed * (2.1 + b * 0.65) + b * 1.9), 11.0) * 0.52);
+        ? (0.74 + 0.26 * Math.sin(elapsed * 2.6)) * openAmt * settleDamp
+        : Math.min(1, thunderAmp + Math.pow(0.5 + 0.5 * Math.sin(elapsed * (2.1 + b * 0.65) + b * 1.9), 8.0) * 0.62);
 
       if (pulse < 0.05) continue;
 
@@ -1366,13 +1426,19 @@ document.documentElement.className =
       ctx.moveTo(pts[0].x, pts[0].y);
       for (var i = 1; i <= maxIdx; i++) ctx.lineTo(pts[i].x, pts[i].y);
       ctx.strokeStyle = bolt.gold
-        ? 'rgba(248, 188, 88,' + (pulse * (bolt.primary ? 0.62 : 0.48)).toFixed(3) + ')'
+        ? 'rgba(248, 168, 52,' + (pulse * (bolt.primary ? 0.64 : 0.48)).toFixed(3) + ')'
         : 'rgba(104, 238, 228,' + (pulse * 0.46).toFixed(3) + ')';
-      ctx.lineWidth = bolt.primary ? 7.2 : 4.4;
+      ctx.lineWidth = bolt.primary ? 9.0 : 4.8;
       ctx.stroke();
 
-      ctx.strokeStyle = 'rgba(255, 252, 238,' + Math.min(1, pulse * 0.96).toFixed(3) + ')';
-      ctx.lineWidth = bolt.primary ? 2.5 : 1.5;
+      ctx.strokeStyle = bolt.gold
+        ? 'rgba(255, 222, 138,' + (pulse * (bolt.primary ? 0.78 : 0.62)).toFixed(3) + ')'
+        : 'rgba(182, 250, 244,' + (pulse * 0.64).toFixed(3) + ')';
+      ctx.lineWidth = bolt.primary ? 4.2 : 2.3;
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(255, 253, 242,' + Math.min(1, pulse * 0.94).toFixed(3) + ')';
+      ctx.lineWidth = bolt.primary ? 2.1 : 1.35;
       ctx.stroke();
 
       for (var br = 0; br < bolt.branches.length; br++) {
@@ -1380,10 +1446,8 @@ document.documentElement.className =
         ctx.beginPath();
         ctx.moveTo(bp[0].x, bp[0].y);
         for (var j = 1; j < bp.length; j++) ctx.lineTo(bp[j].x, bp[j].y);
-        ctx.strokeStyle = bolt.gold
-          ? 'rgba(255, 234, 182,' + (pulse * 0.58).toFixed(3) + ')'
-          : 'rgba(164, 248, 242,' + (pulse * 0.52).toFixed(3) + ')';
-        ctx.lineWidth = 1.05;
+        ctx.strokeStyle = 'rgba(255, 236, 182,' + (pulse * 0.65).toFixed(3) + ')';
+        ctx.lineWidth = 1.25;
         ctx.stroke();
       }
     }
@@ -1403,92 +1467,126 @@ document.documentElement.className =
     ctx.restore();
   }
 
-  function drawGrandHeavenlyArray(cx, cy, arrayR, tiltY, rollRad, spin, unfoldAmt, pulseBoost) {
+  function drawMonumentalBaguaArray(cx, cy, arrayR, tiltY, rollRad, spin, unfoldAmt, pulseBoost) {
     if (unfoldAmt <= 0.01) return;
 
+    var aBase = Math.min(1, unfoldAmt * (0.94 + pulseBoost * 0.24));
+    var outerScale = easeOutBack(clamp01(unfoldAmt * 1.14));
+    var midScale   = easeOutBack(clamp01((unfoldAmt - 0.08) * 1.20));
+    var innerScale = easeOutBack(clamp01((unfoldAmt - 0.14) * 1.26));
+    var coreScale  = easeOutBack(clamp01((unfoldAmt - 0.18) * 1.32));
+
+    // Additive Multi-Glow Outer Rings & Bagua Trigrams
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
 
-    var aBase = Math.min(1, unfoldAmt * (0.88 + pulseBoost * 0.24));
-    var outerScale = easeOutBack(clamp01(unfoldAmt * 1.15));
-    var midScale   = easeOutBack(clamp01((unfoldAmt - 0.08) * 1.22));
-    var innerScale = easeOutBack(clamp01((unfoldAmt - 0.14) * 1.28));
+    var nx = -Math.sin(rollRad) * 13;
+    var ny =  Math.cos(rollRad) * 13;
+    drawTiltedSealLayer(sprites.outerSeal, cx + nx, cy + ny, arrayR * outerScale, tiltY, rollRad, spin * 0.34, aBase * 0.22);
 
-    var nx = -Math.sin(rollRad) * 9;
-    var ny =  Math.cos(rollRad) * 9;
-    drawTiltedSealLayer(sprites.outerSeal, cx + nx, cy + ny, arrayR * outerScale, tiltY, rollRad, spin * 0.42, aBase * 0.24);
-
-    drawTiltedSealLayer(sprites.outerSeal, cx, cy, arrayR * outerScale, tiltY, rollRad, spin * 0.42, aBase * 0.94);
+    drawTiltedSealLayer(sprites.outerSeal, cx, cy, arrayR * outerScale, tiltY, rollRad, spin * 0.34, aBase * 0.96);
     if (midScale > 0.02) {
-      drawTiltedSealLayer(sprites.midStar, cx, cy, arrayR * 0.87 * midScale, tiltY, rollRad, -spin * 0.68, aBase * 0.90);
+      drawTiltedSealLayer(sprites.midStar, cx, cy, arrayR * 0.84 * midScale, tiltY, rollRad, -spin * 0.56, aBase * 0.92);
     }
     if (innerScale > 0.02) {
-      drawTiltedSealLayer(sprites.innerBagua, cx, cy, arrayR * 0.64 * innerScale, tiltY, rollRad, spin * 0.92, aBase * 0.92);
+      drawTiltedSealLayer(sprites.innerBagua, cx, cy, arrayR * 0.62 * innerScale, tiltY, rollRad, spin * 0.80, aBase * 0.95);
     }
+    ctx.restore();
 
-    var cr = Math.cos(rollRad), sr = Math.sin(rollRad);
-    for (var k = 0; k < 8; k++) {
-      var ga = spin * 0.42 + Math.PI / 8 + (k / 8) * Math.PI * 2;
-      var lx = Math.cos(ga) * arrayR * 0.965 * outerScale;
-      var ly = Math.sin(ga) * arrayR * 0.965 * outerScale * tiltY;
-      var gx = cx + lx * cr - ly * sr;
-      var gy = cy + lx * sr + ly * cr;
-      var pillarH = (portrait ? 55 : 85) * unfoldAmt;
+    // High-Contrast Yin-Yang Taiji Core drawn with source-over so its dark obsidian Yin chamber stays deep & crisp!
+    if (coreScale > 0.02) {
+      drawTiltedSealLayer(sprites.taijiCore, cx, cy, arrayR * 0.37 * coreScale, tiltY, rollRad, -spin * 1.25, aBase);
+    }
+  }
 
-      var pg = ctx.createLinearGradient(gx, gy - pillarH, gx, gy + pillarH * 0.4);
-      pg.addColorStop(0.0, 'rgba(255, 224, 152, 0)');
-      pg.addColorStop(0.65, 'rgba(255, 224, 152,' + (aBase * 0.32).toFixed(3) + ')');
-      pg.addColorStop(1.0, 'rgba(116, 238, 228, 0)');
-      ctx.strokeStyle = pg;
-      ctx.lineWidth = 1.25;
+  // Sculptural Obsidian-Gold Sovereign Jian piercing the Taiji Heart (source-over blade + crisp thunder arcs!)
+  function drawSovereignThunderJian(cx, cy, descendProg, climaxBoost, elapsed) {
+    if (descendProg <= 0.01) return;
+
+    var ease = easeOutBack(descendProg);
+    var hoverBob = descendProg >= 0.99 ? Math.sin(elapsed * 2.0) * 5.0 : 0;
+    var jianScale = portrait ? 0.46 : 0.62;
+    var jw = sprites.sovereignJian.width * jianScale;
+    var jh = sprites.sovereignJian.height * jianScale;
+    var dropOffset = (1 - ease) * (-vh * 0.45);
+    var tipTargetY = cy + (portrait ? 38 : 56) + hoverBob + dropOffset;
+    var jianTopY = tipTargetY - jh * 0.95;
+
+    // 1. Controlled Horizon Sword-Slash Glint at the Array Plane (behind the opaque Sovereign Blade!)
+    var impactA = clamp01((descendProg - 0.55) / 0.45);
+    if (impactA > 0.01) {
+      var breath = 0.78 + 0.22 * Math.sin(elapsed * 2.6) + climaxBoost * 0.75;
+      var flareW = (portrait ? vw * 0.90 : Math.min(vw * 0.72, 1100)) * impactA;
+      var flareH = (portrait ? 16 : 24) * breath;
+
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.globalAlpha = Math.min(1, impactA * 0.42 * breath);
+      ctx.drawImage(sprites.glowAmber, cx - flareW * 0.5, cy - flareH * 1.4, flareW, flareH * 2.8);
+
+      var lineGrad = ctx.createLinearGradient(cx - flareW * 0.48, cy, cx + flareW * 0.48, cy);
+      lineGrad.addColorStop(0.0, 'rgba(255, 214, 128, 0)');
+      lineGrad.addColorStop(0.25, 'rgba(255, 226, 154,' + (0.58 * impactA).toFixed(3) + ')');
+      lineGrad.addColorStop(0.50, 'rgba(255, 250, 232,' + (0.88 * impactA).toFixed(3) + ')');
+      lineGrad.addColorStop(0.75, 'rgba(255, 226, 154,' + (0.58 * impactA).toFixed(3) + ')');
+      lineGrad.addColorStop(1.0, 'rgba(255, 214, 128, 0)');
+      ctx.strokeStyle = lineGrad;
+      ctx.lineWidth = portrait ? 1.8 : 2.4;
       ctx.beginPath();
-      ctx.moveTo(gx, gy - pillarH);
-      ctx.lineTo(gx, gy + pillarH * 0.4);
+      ctx.moveTo(cx - flareW * 0.48, cy);
+      ctx.lineTo(cx + flareW * 0.48, cy);
       ctx.stroke();
+
+      var ringSz = (portrait ? 76 : 112) * breath;
+      ctx.globalAlpha = Math.min(1, impactA * 0.54);
+      ctx.drawImage(sprites.glowGold, cx - ringSz * 0.5, cy - ringSz * 0.5, ringSz, ringSz);
+      ctx.restore();
     }
 
-    ctx.restore();
-  }
-
-  function drawLowerAltarArray(cx, altarY, radiusPx, spinRad, alpha) {
-    if (alpha <= 0.01) return;
+    // 2. Render Sculptural Sovereign Jian with SOURCE-OVER so its dark-iron fuller, golden runes & dragon guard are 100% sharp!
     ctx.save();
-    ctx.globalCompositeOperation = 'lighter';
-    drawTiltedSealLayer(sprites.outerSeal, cx, altarY, radiusPx, 0.24, 0, -spinRad * 0.65, alpha * 0.46);
-    drawTiltedSealLayer(sprites.midStar, cx, altarY - 4, radiusPx * 0.76, 0.24, 0, spinRad * 0.85, alpha * 0.36);
+    ctx.globalAlpha = Math.min(1, descendProg);
+    ctx.drawImage(sprites.sovereignJian, cx - jw * 0.5, jianTopY, jw, jh);
     ctx.restore();
+
+    // 3. Delicate Crackling Golden Thunder Filaments coiling around the Sovereign Blade (天雷缠帝剑!)
+    if (impactA > 0.1) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      var guardY = jianTopY + 180 * jianScale;
+      var bladeBotY = jianTopY + 760 * jianScale;
+      for (var c = 0; c < 2; c++) {
+        var coilSign = c === 0 ? 1 : -1;
+        ctx.beginPath();
+        var steps = 12;
+        for (var s = 0; s <= steps; s++) {
+          var u = s / steps;
+          var py = lerp(guardY, bladeBotY, u);
+          var amp = (1 - u * 0.65) * (portrait ? 14 : 20);
+          var px = cx + Math.sin(u * 9.5 - elapsed * 6.5 + c * Math.PI) * amp * coilSign;
+          if (s === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.strokeStyle = c === 0
+          ? 'rgba(255, 232, 162,' + (0.72 * impactA).toFixed(3) + ')'
+          : 'rgba(130, 248, 238,' + (0.62 * impactA).toFixed(3) + ')';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
   }
 
-  function drawBrandInkCushion(cx, cy, revealAmt) {
-    if (revealAmt <= 0.01) return;
-    var rx = portrait ? Math.min(vw * 0.35, 134) : Math.min(vw * 0.20, 275);
-    var ry = portrait ? 62 : 94;
-
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.scale(rx, ry);
-    var grad = ctx.createRadialGradient(0, 0, 0.15, 0, 0, 1.24);
-    grad.addColorStop(0.0, 'rgba(3, 6, 13,' + (0.88 * revealAmt).toFixed(3) + ')');
-    grad.addColorStop(0.56, 'rgba(3, 7, 15,' + (0.68 * revealAmt).toFixed(3) + ')');
-    grad.addColorStop(1.0, 'rgba(3, 7, 15, 0)');
-    ctx.fillStyle = grad;
-    ctx.beginPath();
-    ctx.arc(0, 0, 1.24, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-  }
-
-  // Expressive Sweeping S-Spiral Trajectory: rises from inner gorge, bows WIDE around Grand Seal, curves into Heaven Gate!
   function evalSwordStreamPoint(sw, u, cx, cy) {
-    var startX = vw * 0.5 + sw.side * vw * (portrait ? (0.06 + sw.startSpan * 0.48) : (0.06 + sw.startSpan * 0.55));
-    var ctrl1X = vw * 0.5 + sw.side * vw * (portrait ? Math.min(0.46, sw.midBow * 0.92) : (0.26 + sw.midBow * 0.42));
-    var ctrl2X = vw * 0.5 + sw.side * vw * (portrait ? Math.min(0.42, sw.midBow * 0.76) : (0.18 + sw.midBow * 0.28)) + Math.sin(u * 5.0 + sw.wobble) * 14;
-    var endX   = vw * 0.5 + sw.side * (portrait ? 12 : 22);
+    var startX = vw * 0.5 + sw.side * vw * (portrait ? (0.08 + sw.startSpan * 0.50) : (0.08 + sw.startSpan * 0.58));
+    var ctrl1X = vw * 0.5 + sw.side * vw * (portrait ? Math.min(0.48, sw.midBow * 0.95) : (0.28 + sw.midBow * 0.45));
+    var ctrl2X = vw * 0.5 + sw.side * vw * (portrait ? Math.min(0.43, sw.midBow * 0.78) : (0.19 + sw.midBow * 0.30)) + Math.sin(u * 5.0 + sw.wobble) * 14;
+    var endX   = vw * 0.5 + sw.side * (portrait ? 14 : 24);
 
-    var startY = vh * 1.02;
-    var ctrl1Y = vh * 0.62;
-    var ctrl2Y = cy - vh * 0.14;
-    var endY   = -vh * 0.04;
+    var startY = vh * 1.03;
+    var ctrl1Y = vh * 0.60;
+    var ctrl2Y = cy - vh * 0.16;
+    var endY   = -vh * 0.05;
 
     var inv = 1 - u;
     var b0 = inv * inv * inv;
@@ -1516,39 +1614,28 @@ document.documentElement.className =
     ctx.restore();
   }
 
-  // Draw 8 Gate-Swords + 22 Dual-Pass Luminous Calligraphic Sword-Qi Ribbons (弧形剑气长虹!)
   function drawWanJianFormation(cx, cy, arrayR, tiltY, rollRad, elapsed, swordProg, burstState) {
     if (swordProg <= 0.01) return;
 
-    var safeRx = portrait ? 122 : 258;
-    var safeRy = portrait ? 66 : 100;
-
-    // A. 8 Sovereign Gate-Guardian Swords hovering on the 8 Octagon Vertices
-    var orbitR = arrayR * lerp(1.16, 0.96, easeOutBack(swordProg));
+    var orbitR = arrayR * lerp(1.12, 0.98, easeOutBack(swordProg));
     var cr = Math.cos(rollRad), sr = Math.sin(rollRad);
-    var spinA = arraySpin * 0.42;
+    var spinA = arraySpin * 0.34;
 
-    for (var g = 0; g < 8; g++) {
-      var ga = spinA + Math.PI / 8 + (g / 8) * Math.PI * 2;
+    for (var g = 0; g < 4; g++) {
+      var ga = spinA + (g / 4) * Math.PI * 2;
       var lx = Math.cos(ga) * orbitR;
       var ly = Math.sin(ga) * orbitR * tiltY;
       var gx = cx + lx * cr - ly * sr;
-      var gy = cy + lx * sr + ly * cr + Math.sin(elapsed * 2.2 + g * 0.85) * 4.5;
+      var gy = cy + lx * sr + ly * cr + Math.sin(elapsed * 2.1 + g * 1.4) * 5.0;
 
-      var exG = (gx - vw * 0.5) / (safeRx * 0.95);
-      var eyG = (gy - vh * (portrait ? 0.47 : 0.475)) / (safeRy * 0.95);
-      var sanctuaryMask = clamp01((exG * exG + eyG * eyG - 0.55) / 0.55);
-      if (sanctuaryMask < 0.05) continue;
-
-      var fanTilt = ((gx - cx) / Math.max(1, arrayR)) * 0.26 * burstState;
+      var fanTilt = ((gx - cx) / Math.max(1, arrayR)) * 0.24 * burstState;
       var depth01 = 0.5 + 0.5 * Math.sin(ga);
-      var gScale = (portrait ? 0.145 : 0.215) * (0.82 + 0.32 * depth01);
-      var gAlpha = swordProg * sanctuaryMask * (0.54 + 0.42 * depth01);
+      var gScale = (portrait ? 0.165 : 0.255) * (0.84 + 0.32 * depth01);
+      var gAlpha = swordProg * (0.62 + 0.36 * depth01);
 
       drawSlenderSwordSprite(gx, gy, fanTilt, gScale, g % 2 === 0, gAlpha);
     }
 
-    // B. 22 Soaring Immortal Swords with Expressive Dual-Pass Calligraphic Sword-Qi Ribbons!
     ctx.save();
     ctx.lineCap = 'round';
 
@@ -1561,44 +1648,35 @@ document.documentElement.className =
 
       var headPt = evalSwordStreamPoint(sw, uHead, cx, cy);
 
-      var bx = (headPt.x - vw * 0.5) / (safeRx * 1.15);
-      var by = (headPt.y - vh * (portrait ? 0.47 : 0.475)) / (safeRy * 1.22);
-      var cFade = clamp01((bx * bx + by * by - 0.60) / 0.58);
-      vis *= cFade;
-      if (vis < 0.03) continue;
-
-      // Dual-Pass Tapered Calligraphic Brush Ribbon (Soft Wide Qi-Sheath + Incandescent Core!)
       ctx.save();
       ctx.globalCompositeOperation = 'lighter';
       var segs = 14;
       var prevPt = headPt;
-      var baseW = (sw.tier === 2 ? 8.8 : (sw.tier === 1 ? 5.6 : 3.4)) * (portrait ? 0.84 : 1.0);
+      var baseW = (sw.tier === 2 ? 11.0 : (sw.tier === 1 ? 6.8 : 4.0)) * (portrait ? 0.82 : 1.0);
 
       for (var s = 1; s <= segs; s++) {
         var frac = s / segs;
         var uSample = uHead - frac * sw.ribbonSpan;
         if (uSample < 0) break;
         var pt = evalSwordStreamPoint(sw, uSample, cx, cy);
-        var taper = Math.pow(1 - frac, 1.35);
+        var taper = Math.pow(1 - frac, 1.32);
 
-        // Pass 1: Soft Wide Sword-Qi Aura Ribbon
-        var glowA = vis * taper * (sw.tier === 2 ? 0.36 : 0.26);
+        var glowA = vis * taper * (sw.tier === 2 ? 0.42 : 0.30);
         if (glowA > 0.012) {
           ctx.beginPath();
           ctx.moveTo(prevPt.x, prevPt.y);
           ctx.lineTo(pt.x, pt.y);
           ctx.strokeStyle = sw.isGold
-            ? 'rgba(248, 182, 78,' + glowA.toFixed(3) + ')'
-            : 'rgba(84, 228, 220,' + glowA.toFixed(3) + ')';
+            ? 'rgba(248, 176, 64,' + glowA.toFixed(3) + ')'
+            : 'rgba(92, 232, 224,' + glowA.toFixed(3) + ')';
           ctx.lineWidth = Math.max(1.2, baseW * taper);
           ctx.stroke();
 
-          // Pass 2: Razor White-Gold / Ice-Jade Core Filament
-          var coreA = vis * taper * (sw.tier === 2 ? 0.84 : 0.66);
+          var coreA = vis * taper * (sw.tier === 2 ? 0.90 : 0.72);
           ctx.strokeStyle = sw.isGold
-            ? 'rgba(255, 248, 222,' + coreA.toFixed(3) + ')'
-            : 'rgba(220, 255, 252,' + coreA.toFixed(3) + ')';
-          ctx.lineWidth = Math.max(0.6, baseW * 0.32 * taper);
+            ? 'rgba(255, 250, 228,' + coreA.toFixed(3) + ')'
+            : 'rgba(226, 255, 252,' + coreA.toFixed(3) + ')';
+          ctx.lineWidth = Math.max(0.75, baseW * 0.30 * taper);
           ctx.stroke();
         }
         prevPt = pt;
@@ -1628,18 +1706,18 @@ document.documentElement.className =
     ctx.restore();
   }
 
-  function drawDriftingCloudSea(isFront, elapsed, cxShift, cyShift) {
+  function drawDriftingCloudTier(targetTier, elapsed, cxShift, cyShift) {
     ctx.save();
     for (var i = 0; i < liveClouds.length; i++) {
       var cl = liveClouds[i];
-      if (cl.front !== isFront) continue;
-      var xNorm = ((cl.nx + elapsed * cl.spd) % 1.5 + 1.5) % 1.5 - 0.25;
+      if (cl.tier !== targetTier) continue;
+      var xNorm = ((cl.nx + elapsed * cl.spd) % 1.6 + 1.6) % 1.6 - 0.30;
       var mx = xNorm * vw + cxShift;
       var my = cl.ny * vh + cyShift;
-      var mw = cl.wNorm * Math.max(vw, 580);
-      var mh = mw * 0.45;
+      var mw = cl.wNorm * Math.max(vw, 620);
+      var mh = mw * 0.28;
       ctx.globalAlpha = cl.alpha;
-      ctx.drawImage(cl.warm ? sprites.cloudBillowGold : sprites.cloudBillowJade, mx - mw * 0.5, my - mh * 0.5, mw, mh);
+      ctx.drawImage(cl.warm ? sprites.cloudStreamWarm : sprites.cloudStreamCool, mx - mw * 0.5, my - mh * 0.5, mw, mh);
     }
     ctx.restore();
   }
@@ -1660,15 +1738,28 @@ document.documentElement.className =
       var ex = em.nx * vw + pointer.camX * 15;
       var ey = em.ny * vh + pointer.camY * 11;
       var twinkle = 0.42 + 0.58 * Math.sin(elapsed * 3.5 + em.phase);
-      var ea = twinkle * smoothStep(1.04, 0.80, em.ny) * smoothStep(-0.02, 0.16, em.ny) * 0.80;
+      var ea = twinkle * smoothStep(1.04, 0.80, em.ny) * smoothStep(-0.02, 0.16, em.ny) * 0.86;
       if (ea < 0.04) continue;
 
       var sp = em.gold ? sprites.glowGold : sprites.glowJade;
-      var sz = em.size * 5.0;
+      var sz = em.size * 5.4;
       ctx.globalAlpha = ea;
       ctx.drawImage(sp, ex - sz * 0.5, ey - sz * 0.5, sz, sz);
     }
     ctx.restore();
+  }
+
+  function strokeOctagonDirect(cx, cy, rad, rotOffset) {
+    ctx.beginPath();
+    for (var i = 0; i <= 8; i++) {
+      var a = rotOffset + (i / 8) * Math.PI * 2;
+      var px = cx + Math.cos(a) * rad;
+      var py = cy + Math.sin(a) * rad;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.stroke();
   }
 
   function drawShockwaves(dt, isStatic) {
@@ -1684,20 +1775,20 @@ document.documentElement.className =
       }
       var u = sw.age / sw.maxAge;
       var ease = easeOutCubic(u);
-      var maxR = sw.isClimax ? Math.max(vw, vh) * 0.68 : Math.min(vw, vh) * 0.40;
-      var r = 16 + ease * maxR;
-      var alpha = Math.pow(1 - u, 1.8) * (sw.isClimax ? 0.90 : 0.80);
+      var maxR = sw.isClimax ? Math.max(vw, vh) * 0.74 : Math.min(vw, vh) * 0.44;
+      var r = 18 + ease * maxR;
+      var alpha = Math.pow(1 - u, 1.75) * (sw.isClimax ? 0.96 : 0.86);
 
-      ctx.strokeStyle = 'rgba(255, 222, 146,' + alpha.toFixed(3) + ')';
-      ctx.lineWidth = sw.isClimax ? (3.8 * (1 - u) + 0.9) : (2.4 * (1 - u) + 0.8);
-      strokePolygon(ctx, sw.x, sw.y, r, 8, sw.age * 0.55);
+      ctx.strokeStyle = 'rgba(255, 226, 150,' + alpha.toFixed(3) + ')';
+      ctx.lineWidth = sw.isClimax ? (5.6 * (1 - u) + 1.2) : (3.2 * (1 - u) + 1.0);
+      strokeOctagonDirect(sw.x, sw.y, r, sw.age * 0.55);
 
-      ctx.strokeStyle = 'rgba(120, 242, 232,' + (alpha * 0.65).toFixed(3) + ')';
-      ctx.lineWidth = 1.4;
-      strokePolygon(ctx, sw.x, sw.y, r * 0.83, 8, -sw.age * 0.75 + Math.PI / 8);
+      ctx.strokeStyle = 'rgba(248, 172, 64,' + (alpha * 0.62).toFixed(3) + ')';
+      ctx.lineWidth = 2.2;
+      strokeOctagonDirect(sw.x, sw.y, r * 0.84, -sw.age * 0.75 + Math.PI / 8);
 
       if (!sw.isClimax && u < 0.65) {
-        drawTiltedSealLayer(sprites.midStar, sw.x, sw.y, 32 + ease * 54, 0.82, 0, sw.age * 2.4, (1 - u / 0.65) * 0.60);
+        drawTiltedSealLayer(sprites.midStar, sw.x, sw.y, 34 + ease * 54, 0.82, 0, sw.age * 2.6, (1 - u / 0.65) * 0.70);
       }
     }
     ctx.restore();
@@ -1706,7 +1797,7 @@ document.documentElement.className =
   function drawPointerQiRibbon(dt) {
     if (!pointer.active) return;
     var idle = (performance.now() * 0.001) - pointer.lastSec;
-    var fade = pointer.down ? 0.95 : clamp01(1.3 - idle * 0.85) * pointer.energy;
+    var fade = pointer.down ? 0.96 : clamp01(1.3 - idle * 0.85) * pointer.energy;
     if (fade <= 0.02) return;
 
     qiHead.vx = (qiHead.vx + (pointer.x - qiHead.x) * 26 * dt) * Math.pow(0.78, dt * 60);
@@ -1734,91 +1825,84 @@ document.documentElement.className =
       ctx.moveTo(p0.x, p0.y);
       ctx.lineTo(p1.x, p1.y);
       ctx.strokeStyle = u > 0.55
-        ? 'rgba(255, 244, 208,' + (fade * u * 0.92).toFixed(3) + ')'
-        : 'rgba(246, 188, 92,' + (fade * u * 0.72).toFixed(3) + ')';
-      ctx.lineWidth = 0.8 + Math.pow(u, 1.4) * 4.6;
+        ? 'rgba(255, 248, 214,' + (fade * u * 0.94).toFixed(3) + ')'
+        : 'rgba(248, 186, 84,' + (fade * u * 0.78).toFixed(3) + ')';
+      ctx.lineWidth = 1.0 + Math.pow(u, 1.35) * 5.2;
       ctx.stroke();
     }
 
-    var tipSz = 32;
-    ctx.globalAlpha = fade * 0.88;
+    var tipSz = 38;
+    ctx.globalAlpha = fade * 0.92;
     ctx.drawImage(sprites.glowGold, qiHead.x - tipSz * 0.5, qiHead.y - tipSz * 0.5, tipSz, tipSz);
     ctx.restore();
   }
 
   // ---------------------------------------------------------------------------
-  // 5. Master 4-Act Xuanhuan OP Director Loop
+  // 5. Master 4-Act Pure Xuanhuan OP Director Loop
   // ---------------------------------------------------------------------------
   var rafId = 0;
   var tStart = performance.now() * 0.001;
   var prevSec = tStart;
-  var arraySpin = 0.32;
+  var arraySpin = 0.28;
   var camShake = 0;
   var didClimax = false;
   var climaxBoost = 0;
 
   function renderScene(elapsed, dt, isStatic) {
-    var riftOpen, thunderAmp, sealUnfold, swordProg, coreReveal, camZoom, slashFlash;
+    var riftOpen, thunderAmp, sealUnfold, swordProg, jianDescend, camZoom;
 
     if (isStatic) {
       riftOpen = 1.0;
-      thunderAmp = 0.16;
+      thunderAmp = 0.22;
       sealUnfold = 1.0;
       swordProg = 1.0;
-      coreReveal = 1.0;
+      jianDescend = 1.0;
       camZoom = 1.0;
-      slashFlash = 0.0;
     } else if (elapsed < T_CHENG) {
-      // 【起 · 惊雷裂苍穹】(0.00s - 0.68s)
       var u1 = clamp01(elapsed / T_CHENG);
-      riftOpen = 0.50 + 0.50 * easeOutCubic(u1);
-      thunderAmp = 1.0 - 0.28 * u1;
-      sealUnfold = 0.32 * easeOutCubic(u1);
+      riftOpen = 0.54 + 0.46 * easeOutCubic(u1);
+      thunderAmp = 1.0 - 0.22 * u1;
+      sealUnfold = 0.34 * easeOutCubic(u1);
       swordProg = 0.30 * u1;
-      coreReveal = 0.15 * u1;
-      camZoom = lerp(1.12, 1.04, easeOutCubic(u1));
-      slashFlash = (1 - u1) * 0.60;
-      if (elapsed < 0.06 && camShake < 4) camShake = 6.5;
+      jianDescend = 0.0;
+      camZoom = lerp(1.13, 1.04, easeOutCubic(u1));
+      if (elapsed < 0.06 && camShake < 4) camShake = 7.0;
     } else if (elapsed < T_ZHUAN) {
-      // 【承 · 周天凝神阵】(0.68s - 1.48s)
       var u2 = clamp01((elapsed - T_CHENG) / (T_ZHUAN - T_CHENG));
       riftOpen = 1.0;
-      thunderAmp = 0.72 * (1 - u2 * 0.55);
-      sealUnfold = lerp(0.32, 0.95, easeOutCubic(u2));
-      swordProg = lerp(0.30, 0.90, easeOutCubic(u2));
-      coreReveal = lerp(0.15, 0.60, u2);
-      camZoom = lerp(1.04, 1.07, Math.sin(u2 * Math.PI));
-      slashFlash = u2 > 0.78 ? ((u2 - 0.78) / 0.22) * 0.85 : 0;
+      thunderAmp = 0.78 * (1 - u2 * 0.48);
+      sealUnfold = lerp(0.34, 0.96, easeOutCubic(u2));
+      swordProg = lerp(0.30, 0.92, easeOutCubic(u2));
+      jianDescend = u2 > 0.72 ? ((u2 - 0.72) / 0.28) * 0.42 : 0.0;
+      camZoom = lerp(1.04, 1.08, Math.sin(u2 * Math.PI));
     } else {
-      // 【转 · 万剑破天封】(1.48s - 2.55s) -> 【合 · 云海御剑游】(2.55s+)
       if (!didClimax) {
         didClimax = true;
-        camShake = 8.5;
+        camShake = 9.5;
         climaxBoost = 1.0;
-        spawnShockwave(vw * 0.5, vh * (portrait ? 0.47 : 0.475), true);
+        spawnShockwave(vw * 0.5, vh * (portrait ? 0.445 : 0.455), true);
       }
       var postT = elapsed - T_ZHUAN;
       var u3 = clamp01(postT / (T_HE - T_ZHUAN));
       riftOpen = 1.0;
-      var loopThunder = 0.08 + 0.16 * Math.pow(0.5 + 0.5 * Math.sin(elapsed * 0.82), 6.0);
-      thunderAmp = lerp(0.92, loopThunder, easeOutCubic(clamp01(postT / 0.75)));
+      var loopThunder = 0.14 + 0.20 * Math.pow(0.5 + 0.5 * Math.sin(elapsed * 0.90), 5.0);
+      thunderAmp = lerp(1.0, loopThunder, easeOutCubic(clamp01(postT / 0.75)));
       sealUnfold = 1.0;
       swordProg = 1.0;
-      coreReveal = easeOutCubic(clamp01(postT / 0.45));
-      camZoom = lerp(1.05, 1.0, easeOutCubic(u3));
-      slashFlash = Math.exp(-postT * 6.5);
+      jianDescend = clamp01(0.42 + (postT / 0.48) * 0.58);
+      camZoom = lerp(1.065, 1.0, easeOutCubic(u3));
     }
 
     if (!isStatic) {
-      var spinRate = elapsed < T_ZHUAN ? 0.72 : (0.12 + climaxBoost * 0.52);
+      var spinRate = elapsed < T_ZHUAN ? 0.68 : (0.11 + climaxBoost * 0.50);
       arraySpin += dt * spinRate;
-      climaxBoost *= Math.exp(-dt * 2.4);
+      climaxBoost *= Math.exp(-dt * 2.2);
       camShake *= Math.exp(-dt * 10.5);
       if (!pointer.down) pointer.energy *= Math.exp(-dt * 1.8);
 
       var idleSec = (performance.now() * 0.001) - pointer.lastSec;
-      var targetCamX = idleSec > 1.8 ? Math.sin(elapsed * 0.30) * 0.24 : pointer.nx;
-      var targetCamY = idleSec > 1.8 ? Math.cos(elapsed * 0.22) * 0.18 : pointer.ny;
+      var targetCamX = idleSec > 1.8 ? Math.sin(elapsed * 0.28) * 0.22 : pointer.nx;
+      var targetCamY = idleSec > 1.8 ? Math.cos(elapsed * 0.21) * 0.16 : pointer.ny;
       var follow = 1 - Math.exp(-dt * 4.8);
       pointer.camX += (targetCamX - pointer.camX) * follow;
       pointer.camY += (targetCamY - pointer.camY) * follow;
@@ -1835,62 +1919,53 @@ document.documentElement.className =
       ctx.translate(-vw * 0.5, -vh * 0.5);
     }
 
-    // 1. Seamless Cathedral Heaven-Gate God-Rays, Portal Cloud-Glow & Firmament Stars
-    ctx.drawImage(sprites.skyGodRays, 0, 0, vw, vh);
+    // 1. Seamless Firmament God-Rays, Distant Horizon Mountain Range & Horizon Cloud-Sea
+    ctx.drawImage(sprites.skyFirmament, 0, 0, vw, vh);
 
-    // 2. Razor-Sharp Heaven-Gate Lightning Fissure & Forked Golden Tribulation Thunder
-    drawHeavenGateFissure(pointer.camX * 6, pointer.camY * 4, riftOpen, thunderAmp, elapsed);
+    // 2. Heaven-Cleaving Golden Thunderbolt & Forked Sky-Rift
+    drawHeavenGateFissure(pointer.camX * 6, pointer.camY * 4, riftOpen, thunderAmp, jianDescend, elapsed);
 
-    // 3. Distant Painted Cangshan Mountain Ranges + Mid-Valley Rolling Cloud-Sea
-    ctx.save();
-    ctx.translate(pointer.camX * 9, pointer.camY * 5);
-    ctx.drawImage(sprites.mountainBack, 0, 0, vw, vh);
-    ctx.restore();
-
-    drawDriftingCloudSea(false, elapsed, pointer.camX * 14, pointer.camY * 7);
-
-    // 4. Lower Cloud-Altar Seal Ring in the Mountain Gorge
-    var sealCx = vw * 0.5 + pointer.camX * 12;
-    var sealCy = vh * (portrait ? 0.47 : 0.475) + pointer.camY * 10;
-    var altarR = portrait ? Math.min(vw * 0.39, 152) : Math.min(vw * 0.24, 372);
-    drawLowerAltarArray(sealCx, vh * (portrait ? 0.76 : 0.79) + pointer.camY * 9, altarR, arraySpin, sealUnfold);
-
-    // 5. Grand 3D Tilted Octagonal Bagua & Dao-Star Heavenly Array
-    //    On 390x844 mobile: 156px radius (312px diameter + finials = 336px < 390px -> 27px clean margin each side,
-    //    and inner Bagua circle comfortably frames 181px XIAOJJ wordmark!)
-    var grandR = portrait ? Math.min(vw * 0.40, 156) : Math.min(vh * 0.37, vw * 0.245, 370);
-    var tiltY  = (portrait ? 0.72 : 0.67) + pointer.camY * 0.04;
-    var rollR  = -0.13 + pointer.camX * 0.05;
+    // 3. Monumental Bold Multi-Glow 3D Bagua Array + High-Contrast Yin-Yang Taiji Core
+    var sealCx = vw * 0.5 + pointer.camX * 11;
+    var sealCy = vh * (portrait ? 0.445 : 0.455) + pointer.camY * 9;
+    var grandR = portrait ? Math.min(vw * 0.468, 182) : Math.min(vh * 0.52, vw * 0.345, 520);
+    var tiltY  = (portrait ? 0.76 : 0.68) + pointer.camY * 0.04;
+    var rollR  = -0.10 + pointer.camX * 0.05;
     var daoPulse = 0.5 + 0.5 * Math.pow(0.5 + 0.5 * Math.sin(elapsed * 0.88), 4.0);
 
-    drawGrandHeavenlyArray(sealCx, sealCy, grandR, tiltY, rollR, arraySpin, sealUnfold, climaxBoost + daoPulse * 0.35);
+    drawMonumentalBaguaArray(sealCx, sealCy, grandR, tiltY, rollR, arraySpin, sealUnfold, climaxBoost + daoPulse * 0.38);
 
-    // 6. Foreground Painted Cangshan Crags + Dense Rolling Cloud-Sea Billows
+    // 4. Sculptural Obsidian-Gold Sovereign Jian piercing straight into the Taiji Heart!
+    drawSovereignThunderJian(sealCx, sealCy, jianDescend, climaxBoost, elapsed);
+
+    // 5. STRICT MOUNTAIN-OVER-CLOUD OCCLUSION HIERARCHY (前山实打实遮挡后云，层层云海托孤峰!):
+    //    Layer 1 Opaque Mid-Far Peaks + Baked Mid Cloud-Sea -> Live Mid Cloud Streams ->
+    //    Layer 2 Opaque Near Precipice Crags + Baked Gorge Cloud-Sea -> Live Gorge Cloud Streams ->
+    //    Layer 3 100% Solid Opaque Foreground Corner Cliffs!
     ctx.save();
-    ctx.translate(pointer.camX * 18, pointer.camY * 11);
-    ctx.drawImage(sprites.mountainFront, 0, 0, vw, vh);
+    ctx.translate(pointer.camX * 13, pointer.camY * 6);
+    ctx.drawImage(sprites.peaksLayer1, 0, 0, vw, vh);
     ctx.restore();
 
-    drawDriftingCloudSea(true, elapsed, pointer.camX * 24, pointer.camY * 13);
+    drawDriftingCloudTier(1, elapsed, pointer.camX * 16, pointer.camY * 8);
 
-    // 7. 8 Gate-Guardian Swords + 22 Dual-Pass Sweeping Calligraphic Sword-Qi Ribbons!
-    var burstState = isStatic ? 1.0 : clamp01((elapsed - (T_ZHUAN - 0.15)) / 0.75);
+    ctx.save();
+    ctx.translate(pointer.camX * 19, pointer.camY * 9);
+    ctx.drawImage(sprites.peaksLayer2, 0, 0, vw, vh);
+    ctx.restore();
+
+    drawDriftingCloudTier(2, elapsed, pointer.camX * 23, pointer.camY * 11);
+
+    ctx.save();
+    ctx.translate(pointer.camX * 26, pointer.camY * 13);
+    ctx.drawImage(sprites.peaksLayer3, 0, 0, vw, vh);
+    ctx.restore();
+
+    // 6. 4 Cardinal Gate-Swords + 18 Bold Calligraphic Sword-Qi Arcs
+    var burstState = isStatic ? 1.0 : clamp01((elapsed - (T_ZHUAN - 0.15)) / 0.72);
     drawWanJianFormation(sealCx, sealCy, grandR, tiltY, rollR, elapsed, swordProg, burstState);
 
-    // 8. Soft Borderless Dark-Ink Atmospheric Cushion for XIAOJJ & COMING SOON
-    drawBrandInkCushion(vw * 0.5, vh * (portrait ? 0.47 : 0.475), coreReveal);
-
-    // 9. Climax Anamorphic Sword-Flash, Rising Golden Embers, Octagonal Shockwaves & Qi-Dragon
-    if (slashFlash > 0.02) {
-      ctx.save();
-      ctx.globalCompositeOperation = 'lighter';
-      var sy = vh * (portrait ? 0.47 : 0.475);
-      var sh = (16 + climaxBoost * 24) * slashFlash;
-      ctx.globalAlpha = Math.min(1, slashFlash * 0.90);
-      ctx.drawImage(sprites.glowGold, -vw * 0.1, sy - sh, vw * 1.2, sh * 2);
-      ctx.restore();
-    }
-
+    // 7. Rising Golden Spirit-Embers, Bold Octagonal Shockwaves & Interactive Sword-Qi Dragon
     drawSpiritEmbers(elapsed, dt, isStatic, climaxBoost);
     drawShockwaves(dt, isStatic);
     if (!isStatic) {
