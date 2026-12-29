@@ -1,25 +1,19 @@
 <!DOCTYPE html>
-<html lang="zh-CN" style="background-color:#040910;color-scheme:dark;">
+<html lang="en" style="background-color:#020408;color-scheme:dark;">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#040910">
+<meta name="theme-color" content="#020408">
 <meta name="description" content="Coming Soon">
-<link rel="preload" as="image" href="anime-keyvisual.jpg" fetchpriority="high">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpolygon points='8,1 13,8 8,15 3,8' fill='none' stroke='%23e8c27a' stroke-width='1.2'/%3E%3Ccircle cx='8' cy='8' r='1.6' fill='%23fff1cf'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='5' fill='%23020408' stroke='%23f6c87a' stroke-width='1.5'/%3E%3Cellipse cx='12' cy='12' rx='11' ry='3.2' transform='rotate(-18 12 12)' fill='none' stroke='%23ffe7b3' stroke-width='1.2'/%3E%3C/svg%3E">
 <title>Coming Soon</title>
-<script>
-  if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
-    document.documentElement.classList.add('anim-ready');
-  }
-</script>
 <style>
   :root {
-    --abyss-bg: #040910;
-    --caption-ink: rgba(242, 226, 194, 0.56);
-    --caption-line: rgba(236, 196, 122, 0.28);
+    --void: #020408;
+    --gold-bright: #fff3d4;
+    --ink-muted: rgba(244, 232, 206, 0.84);
   }
 
   *, *::before, *::after {
@@ -34,8 +28,8 @@
     min-height: 100vh;
     min-height: 100dvh;
     overflow: hidden;
-    background-color: #040910 !important;
-    background: #040910 !important;
+    background-color: #020408 !important;
+    background: #020408 !important;
     color-scheme: dark;
   }
 
@@ -48,260 +42,309 @@
     height: 100dvh;
     min-height: 100%;
     overflow: hidden;
-    background-color: #040910 !important;
+    background-color: #020408 !important;
     background:
-      radial-gradient(76% 50% at 50% 15%, rgba(232, 195, 122, 0.14) 0%, rgba(15, 38, 52, 0.32) 48%, rgba(4, 9, 16, 0) 100%),
-      radial-gradient(64% 38% at 50% 78%, rgba(226, 178, 96, 0.09) 0%, rgba(9, 22, 34, 0.26) 56%, rgba(4, 9, 16, 0) 100%),
-      linear-gradient(180deg, #040a12 0%, #081724 38%, #07131e 72%, #040910 100%) !important;
-    color: #f4e8cf;
+      radial-gradient(62% 46% at 50% 45%, rgba(236, 162, 64, 0.13) 0%, rgba(14, 40, 58, 0.22) 48%, rgba(2, 4, 8, 0.98) 100%),
+      #020408 !important;
+    color: var(--gold-bright);
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     user-select: none;
     -webkit-user-select: none;
     touch-action: none;
+    cursor: grab;
   }
 
-  /* Prevent auto-sized preview iframes (starting at 0px height) from collapsing to a white sliver */
+  body:active {
+    cursor: grabbing;
+  }
+
+  /* Prevent auto-sized preview containers starting at 0px height from collapsing */
   @media (max-height: 120px) {
-    html, body, .stage {
-      min-height: 560px !important;
-      height: 560px !important;
+    html, body, .cosmos-stage {
+      min-height: 580px !important;
+      height: 580px !important;
     }
   }
 
-  .stage {
+  .cosmos-stage {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     overflow: hidden;
-    background-color: #040910;
-    background-image:
-      radial-gradient(76% 50% at 50% 15%, rgba(232, 195, 122, 0.15) 0%, rgba(14, 36, 50, 0.32) 48%, rgba(4, 9, 16, 0) 100%),
-      radial-gradient(62% 36% at 50% 76%, rgba(228, 180, 98, 0.09) 0%, rgba(9, 22, 33, 0.24) 55%, rgba(4, 9, 16, 0) 100%),
-      linear-gradient(180deg, #040a12 0%, #081724 38%, #07131e 72%, #040910 100%);
+    background-color: #020408;
   }
 
-  /* Hidden until image decode succeeds so broken-image placeholders never render */
-  #kv-source {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50.2% 48%;
-    opacity: 0;
-    visibility: hidden;
-    filter: brightness(0.94) contrast(1.02);
-    transform: translateZ(0);
-    transition: opacity 0.55s ease;
-    pointer-events: none;
-  }
-
-  @media (max-aspect-ratio: 4/5) {
-    #kv-source {
-      inset: auto;
-      left: 50%;
-      top: 13.6%;
-      width: 214.5%;
-      max-width: none;
-      height: auto;
-      transform: translateX(-50.3%);
-      object-fit: contain;
-      mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 88%, transparent 100%);
-      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 88%, transparent 100%);
-    }
-  }
-
-  /* CSS fallback active when image decoded cleanly but WebGL is unavailable or blocked */
-  html.img-fallback #kv-source {
-    visibility: visible;
-    opacity: 0.94;
-  }
-
-  html.anim-ready.img-fallback #kv-source {
-    animation: fallback-breathe 18s ease-in-out infinite;
-  }
-
-  @keyframes fallback-breathe {
-    0%, 100% { transform: scale(1.005); }
-    50% { transform: scale(1.045); }
-  }
-
-  @media (max-aspect-ratio: 4/5) {
-    @keyframes fallback-breathe {
-      0%, 100% { transform: translateX(-50.3%) scale(1.00); }
-      50% { transform: translateX(-50.3%) scale(1.04); }
-    }
-  }
-
-  html.webgl-ready #kv-source,
-  html.night-fallback #kv-source {
-    opacity: 0;
-    visibility: hidden;
-  }
-
-  #cinema-gl,
-  #atmo-fx {
+  #singularity-gl,
+  #fallback-2d {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     display: block;
-    pointer-events: none;
   }
 
-  #cinema-gl {
+  #singularity-gl {
     z-index: 1;
-    opacity: 0;
-    transition: opacity 0.35s ease;
   }
 
-  html.webgl-ready #cinema-gl {
-    opacity: 1;
-  }
-
-  html.night-fallback #cinema-gl,
-  html.img-fallback #cinema-gl {
+  #fallback-2d {
+    z-index: 0;
     display: none;
   }
 
-  #atmo-fx {
-    z-index: 2;
+  html.fallback-mode #singularity-gl {
+    display: none;
   }
 
-  /* Subtle theatrical film vignette */
-  .film-frame {
+  html.fallback-mode #fallback-2d {
+    display: block;
+  }
+
+  /* Sweeping Anamorphic 2.39:1 Cinema Aperture Bars that Unfurl to Full IMAX on Detonation */
+  .letterbox {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 14vh;
+    background: #010204;
+    z-index: 4;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  .letterbox.top {
+    top: 0;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.82);
+    animation: bar-top-open 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.88s forwards;
+  }
+
+  .letterbox.bottom {
+    bottom: 0;
+    box-shadow: 0 -14px 40px rgba(0, 0, 0, 0.82);
+    animation: bar-bot-open 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.88s forwards;
+  }
+
+  @keyframes bar-top-open {
+    0% { transform: translate3d(0, 0%, 0); }
+    100% { transform: translate3d(0, -105%, 0); }
+  }
+
+  @keyframes bar-bot-open {
+    0% { transform: translate3d(0, 0%, 0); }
+    100% { transform: translate3d(0, 105%, 0); }
+  }
+
+  /* Optical Film Vignette */
+  .optical-frame {
     position: absolute;
     inset: 0;
     z-index: 3;
     pointer-events: none;
     background:
-      radial-gradient(118% 94% at 50% 46%, rgba(3, 7, 12, 0) 58%, rgba(3, 7, 13, 0.34) 85%, rgba(2, 5, 10, 0.78) 100%),
-      linear-gradient(180deg, rgba(3, 8, 14, 0.24) 0%, rgba(3, 8, 14, 0) 14%, rgba(3, 7, 12, 0) 82%, rgba(3, 6, 11, 0.72) 100%);
+      radial-gradient(124% 98% at 50% 46%, rgba(2, 4, 8, 0) 58%, rgba(2, 4, 8, 0.32) 84%, rgba(1, 2, 5, 0.84) 100%);
   }
 
-  /* Restrained bottom Coming Soon whisper (visible by default if JS/animations fail) */
-  main.footer-whisper {
+  /* Theatrical Kinetic Typography Lockup */
+  main.cinema-hud {
     position: absolute;
     left: 0;
     right: 0;
-    bottom: max(22px, env(safe-area-inset-bottom, 0px) + 18px);
-    z-index: 4;
+    bottom: max(36px, env(safe-area-inset-bottom, 0px) + 5.2vh);
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    pointer-events: none;
+    padding: 0 20px;
+  }
+
+  /* Living Horizon Pulse Filament */
+  .horizon-filament {
+    position: relative;
+    width: clamp(140px, 19vw, 236px);
+    height: 1px;
+    background: linear-gradient(90deg,
+      rgba(255, 224, 162, 0) 0%,
+      rgba(238, 184, 104, 0.42) 26%,
+      rgba(255, 244, 214, 0.88) 50%,
+      rgba(130, 226, 255, 0.42) 74%,
+      rgba(130, 226, 255, 0) 100%);
+    overflow: visible;
+    opacity: 0;
+    transform: scaleX(0.06);
+    animation: filament-unfurl 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.92s forwards;
+  }
+
+  .horizon-filament::after {
+    content: "";
+    position: absolute;
+    top: -1.5px;
+    left: 0;
+    width: 34%;
+    height: 4px;
+    border-radius: 999px;
+    background: radial-gradient(ellipse at center, rgba(255, 248, 225, 0.96) 0%, rgba(245, 190, 98, 0.36) 55%, rgba(245, 190, 98, 0) 100%);
+    filter: blur(0.5px);
+    animation: photon-glide 5.5s cubic-bezier(0.37, 0, 0.63, 1) 1.05s infinite;
+  }
+
+  @keyframes filament-unfurl {
+    0% { opacity: 0; transform: scaleX(0.05); }
+    40% { opacity: 1; }
+    100% { opacity: 0.94; transform: scaleX(1); }
+  }
+
+  @keyframes photon-glide {
+    0% { transform: translate3d(-15%, 0, 0) scaleX(0.5); opacity: 0; }
+    18% { opacity: 1; }
+    50% { transform: translate3d(95%, 0, 0) scaleX(1.15); opacity: 0.96; }
+    82% { opacity: 1; }
+    100% { transform: translate3d(200%, 0, 0) scaleX(0.5); opacity: 0; }
+  }
+
+  h1.kinetic-title {
+    margin: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 14px;
-    pointer-events: none;
-  }
-
-  html.anim-ready main.footer-whisper {
-    opacity: 0;
-    transform: translate3d(0, 5px, 0);
-    animation: whisper-in 1.5s cubic-bezier(0.22, 1, 0.36, 1) 1.35s forwards;
-  }
-
-  html.anim-ready.night-fallback main.footer-whisper {
-    animation-delay: 0.25s;
-  }
-
-  .whisper-rule {
-    width: clamp(18px, 2.2vw, 30px);
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--caption-line));
-  }
-
-  .whisper-rule.right {
-    background: linear-gradient(90deg, var(--caption-line), transparent);
-  }
-
-  h1.coming-soon {
-    margin: 0;
-    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
-    font-size: 10.5px;
+    font-size: clamp(12px, 1.3vw, 15px);
     font-weight: 400;
-    letter-spacing: 0.52em;
-    text-indent: 0.52em;
+    letter-spacing: 0.54em;
     text-transform: uppercase;
-    color: var(--caption-ink);
-    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.95), 0 0 24px rgba(4, 9, 16, 0.9);
+    color: var(--ink-muted);
+    text-shadow:
+      0 2px 18px rgba(0, 0, 0, 0.96),
+      0 0 28px rgba(246, 186, 88, 0.26);
     white-space: nowrap;
   }
 
-  @keyframes whisper-in {
-    from {
+  h1.kinetic-title .ch {
+    display: inline-block;
+    opacity: 0;
+    filter: blur(7px);
+    transform: translate3d(0, 13px, 0) scale(1.12);
+    animation:
+      ch-reveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) calc(0.96s + var(--d, 0) * 0.06s) forwards,
+      ch-shimmer 5.5s ease-in-out calc(2.3s + var(--idx, 0) * 0.085s) infinite;
+  }
+
+  h1.kinetic-title .gap {
+    display: inline-block;
+    width: 0.72em;
+    white-space: pre;
+  }
+
+  @keyframes ch-reveal {
+    0% {
       opacity: 0;
-      transform: translate3d(0, 5px, 0);
+      filter: blur(7px);
+      transform: translate3d(0, 13px, 0) scale(1.12);
+      color: #fff8e6;
     }
-    to {
+    55% {
       opacity: 1;
-      transform: translate3d(0, 0, 0);
+      filter: blur(0px);
+    }
+    100% {
+      opacity: 0.88;
+      filter: blur(0px);
+      transform: translate3d(0, 0, 0) scale(1);
+      color: rgba(244, 232, 206, 0.84);
+    }
+  }
+
+  @keyframes ch-shimmer {
+    0%, 72%, 100% {
+      color: rgba(244, 232, 206, 0.82);
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.96), 0 0 22px rgba(246, 186, 88, 0.16);
+    }
+    85% {
+      color: #fffbf0;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.96), 0 0 26px rgba(255, 224, 148, 0.80), 0 0 42px rgba(130, 226, 255, 0.36);
     }
   }
 
   @media (max-width: 640px) {
-    main.footer-whisper {
-      bottom: max(24px, env(safe-area-inset-bottom, 0px) + 18px);
-      gap: 10px;
+    .letterbox {
+      height: 10.5vh;
     }
-    h1.coming-soon {
-      font-size: 9.5px;
-      letter-spacing: 0.44em;
-      text-indent: 0.44em;
+    main.cinema-hud {
+      bottom: max(36px, env(safe-area-inset-bottom, 0px) + 5.6vh);
+      gap: 13px;
     }
-    .whisper-rule {
-      width: 16px;
+    h1.kinetic-title {
+      font-size: 11.5px;
+      letter-spacing: 0.45em;
+    }
+    .horizon-filament {
+      width: 146px;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    main.footer-whisper {
+    .letterbox {
+      display: none;
+    }
+    .horizon-filament,
+    h1.kinetic-title .ch {
       animation: none !important;
-      opacity: 1 !important;
+      opacity: 0.88 !important;
+      filter: none !important;
       transform: none !important;
+    }
+    .horizon-filament::after {
+      animation: none !important;
+      left: 33%;
+      opacity: 0.7;
     }
   }
 </style>
 </head>
-<body style="margin:0;background-color:#040910;color:#f4e8cf;">
-  <div class="stage" aria-hidden="true">
-    <img id="kv-source" src="anime-keyvisual.jpg" alt="" decoding="async" fetchpriority="high">
-    <canvas id="cinema-gl"></canvas>
-    <canvas id="atmo-fx"></canvas>
-    <div class="film-frame"></div>
+<body style="margin:0;background-color:#020408;">
+  <div class="cosmos-stage" aria-hidden="true">
+    <canvas id="singularity-gl"></canvas>
+    <canvas id="fallback-2d"></canvas>
+    <div class="optical-frame"></div>
+    <div class="letterbox top"></div>
+    <div class="letterbox bottom"></div>
   </div>
 
-  <main class="footer-whisper">
-    <span class="whisper-rule" aria-hidden="true"></span>
-    <h1 class="coming-soon">COMING SOON</h1>
-    <span class="whisper-rule right" aria-hidden="true"></span>
+  <main class="cinema-hud">
+    <div class="horizon-filament" aria-hidden="true"></div>
+    <h1 class="kinetic-title" aria-label="COMING SOON">
+      <span class="ch" style="--d:5;--idx:0">C</span><span class="ch" style="--d:4;--idx:1">O</span><span class="ch" style="--d:3;--idx:2">M</span><span class="ch" style="--d:2;--idx:3">I</span><span class="ch" style="--d:1;--idx:4">N</span><span class="ch" style="--d:0;--idx:5">G</span><span class="gap" aria-hidden="true"> </span><span class="ch" style="--d:1;--idx:6">S</span><span class="ch" style="--d:2;--idx:7">O</span><span class="ch" style="--d:3;--idx:8">O</span><span class="ch" style="--d:4;--idx:9">N</span>
+    </h1>
   </main>
 
 <script>
 (function () {
   'use strict';
 
-  var LOOP_SECONDS = 18.0;
-  var INTRO_SECONDS = 3.2;
+  // ===========================================================================
+  // 《SINGULARITY DAWN · 曜蚀奇点》 (Dual-Pass FBO 60fps Cinema Architecture)
+  //   Pass 1 (Offscreen Adaptive FBO): 3D Relativistic Gravitational Lensing,
+  //          High-Contrast Spiral Keplerian Plasma Disk & Shockwave Refraction
+  //   Pass 2 (Native Retina Screen): Bilinear Upsample + 2,200 3D Curl-Vortex
+  //          Fluid Particles with Event-Horizon Occlusion & Near-Lens Bokeh
+  // ===========================================================================
+
   var TAU = Math.PI * 2.0;
-
   var reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  var imgEl = document.getElementById('kv-source');
-  var glCanvas = document.getElementById('cinema-gl');
-  var fxCanvas = document.getElementById('atmo-fx');
-  var fxCtx = fxCanvas.getContext('2d');
 
-  var pointer = { tx: 0, ty: 0, x: 0, y: 0 };
-  window.addEventListener('pointermove', function (e) {
-    if (reducedMotion) return;
-    var nx = (e.clientX / Math.max(1, window.innerWidth)) * 2.0 - 1.0;
-    var ny = (e.clientY / Math.max(1, window.innerHeight)) * 2.0 - 1.0;
-    pointer.tx = Math.max(-1, Math.min(1, nx));
-    pointer.ty = Math.max(-1, Math.min(1, ny));
-  }, { passive: true });
+  var glCanvas = document.getElementById('singularity-gl');
+  var fbCanvas = document.getElementById('fallback-2d');
 
   function clamp(v, lo, hi) {
     return v < lo ? lo : (v > hi ? hi : v);
+  }
+
+  function mix(a, b, t) {
+    return a + (b - a) * t;
   }
 
   function smoothstep(e0, e1, x) {
@@ -309,15 +352,67 @@
     return t * t * (3.0 - 2.0 * t);
   }
 
-  function mix(a, b, t) {
-    return a + (b - a) * t;
+  function ensurePreviewHeight() {
+    if (window.innerHeight > 0 && window.innerHeight < 120) {
+      document.documentElement.style.minHeight = '580px';
+      document.body.style.minHeight = '580px';
+    }
   }
 
+  // Interactive 3D orbital spring state
+  var interact = {
+    down: false,
+    lastX: 0,
+    lastY: 0,
+    targetAz: 0,
+    targetEl: 0,
+    az: 0,
+    el: 0,
+    ptrX: 0,
+    ptrY: 0,
+    smoothPtrX: 0,
+    smoothPtrY: 0,
+    energy: 0
+  };
+
+  window.addEventListener('pointerdown', function (e) {
+    interact.down = true;
+    interact.lastX = e.clientX;
+    interact.lastY = e.clientY;
+    interact.energy = Math.min(1.0, interact.energy + 0.55);
+  }, { passive: true });
+
+  window.addEventListener('pointerup', function () {
+    interact.down = false;
+  }, { passive: true });
+
+  window.addEventListener('pointercancel', function () {
+    interact.down = false;
+  }, { passive: true });
+
+  window.addEventListener('pointermove', function (e) {
+    var vw = Math.max(1, window.innerWidth);
+    var vh = Math.max(1, window.innerHeight);
+    var nx = (e.clientX / vw) * 2.0 - 1.0;
+    var ny = 1.0 - (e.clientY / vh) * 2.0;
+    interact.ptrX = clamp(nx, -1.0, 1.0);
+    interact.ptrY = clamp(ny, -1.0, 1.0);
+
+    if (interact.down) {
+      var dx = (e.clientX - interact.lastX) / vw;
+      var dy = (e.clientY - interact.lastY) / vh;
+      interact.lastX = e.clientX;
+      interact.lastY = e.clientY;
+      interact.targetAz += dx * 2.8;
+      interact.targetEl = clamp(interact.targetEl + dy * 1.45, -0.38, 0.48);
+      interact.energy = Math.min(1.0, interact.energy + Math.hypot(dx, dy) * 3.8);
+    }
+  }, { passive: true });
+
   // ---------------------------------------------------------------------------
-  // 1. Pre-bake Seamless Periodic 4-Channel Cloud & Atmospheric Noise Texture
-  //    Toroidal lattice guarantees zero tile seam in space and time.
+  // 1. Pre-bake Seamless 256x256 4-Channel Multi-Octave Turbulence Texture
   // ---------------------------------------------------------------------------
-  function buildCloudNoiseTextureData(size) {
+  function buildTurbulenceTexture(size) {
     var data = new Uint8Array(size * size * 4);
 
     function hash2(ix, iy, seed) {
@@ -327,7 +422,7 @@
       return ((n ^ (n >>> 16)) >>> 0) / 4294967295.0;
     }
 
-    function periodicValueNoise(nx, ny, period, seed) {
+    function pNoise(nx, ny, period, seed) {
       var gx = nx * period;
       var gy = ny * period;
       var x0 = Math.floor(gx);
@@ -336,29 +431,26 @@
       var yf = gy - y0;
       var u = xf * xf * (3.0 - 2.0 * xf);
       var v = yf * yf * (3.0 - 2.0 * yf);
-
       var ix0 = ((x0 % period) + period) % period;
       var iy0 = ((y0 % period) + period) % period;
       var ix1 = (ix0 + 1) % period;
       var iy1 = (iy0 + 1) % period;
-
       var c00 = hash2(ix0, iy0, seed);
       var c10 = hash2(ix1, iy0, seed);
       var c01 = hash2(ix0, iy1, seed);
       var c11 = hash2(ix1, iy1, seed);
-
       return mix(mix(c00, c10, u), mix(c01, c11, u), v);
     }
 
-    function fbmPeriodic(nx, ny, basePeriod, seed) {
+    function fbm(nx, ny, baseP, octaves, seed) {
       var sum = 0.0;
       var amp = 0.52;
       var norm = 0.0;
-      var p = basePeriod;
-      for (var o = 0; o < 4; o++) {
-        sum += amp * periodicValueNoise(nx, ny, p, seed + o * 97);
+      var p = baseP;
+      for (var o = 0; o < octaves; o++) {
+        sum += amp * pNoise(nx, ny, p, seed + o * 131);
         norm += amp;
-        amp *= 0.5;
+        amp *= 0.52;
         p *= 2;
       }
       return sum / norm;
@@ -369,808 +461,502 @@
       var ny = y / size;
       for (var x = 0; x < size; x++) {
         var nx = x / size;
-        // R: broad billowing valley cloud banks
-        var cBroad = fbmPeriodic(nx, ny, 4, 11);
-        // G: medium drifting mist strata
-        var cMist = fbmPeriodic(nx + 0.23, ny + 0.17, 6, 37);
-        // B: directional heavenly ray & fine vapor modulation
-        var cRay = fbmPeriodic(nx * 1.0, ny * 1.0, 8, 73);
-        // A: micro cloud-edge wisp detail
-        var cFine = fbmPeriodic(nx + 0.41, ny + 0.63, 10, 109);
+        var f1 = fbm(nx, ny, 4, 4, 17);
+        var f2 = fbm(nx + 0.31, ny + 0.19, 6, 4, 59);
+        var ridgeRaw = fbm(nx + 0.11, ny + 0.47, 8, 4, 103);
+        var f3 = 1.0 - Math.abs(ridgeRaw * 2.0 - 1.0);
+        f3 = f3 * f3;
+        var f4 = fbm(nx, ny, 14, 3, 197);
 
-        data[idx++] = clamp(Math.round(cBroad * 255), 0, 255);
-        data[idx++] = clamp(Math.round(cMist * 255), 0, 255);
-        data[idx++] = clamp(Math.round(cRay * 255), 0, 255);
-        data[idx++] = clamp(Math.round(cFine * 255), 0, 255);
+        data[idx++] = clamp(Math.round(f1 * 255), 0, 255);
+        data[idx++] = clamp(Math.round(f2 * 255), 0, 255);
+        data[idx++] = clamp(Math.round(f3 * 255), 0, 255);
+        data[idx++] = clamp(Math.round(f4 * 255), 0, 255);
       }
     }
     return data;
   }
 
   // ---------------------------------------------------------------------------
-  // 2. Pre-bake Paint-Aware 2.5D Depth & Relighting Maps directly from Key Art
-  //     mapA (RGBA):
-  //      R = 2.5D Depth Z (0=far sky, 0.22=peaks, 0.44=cloud/bagua, 0.65=sword, 0.94=near cliffs)
-  //      G = Crisp Emissive Gold Mask (Sword blade filigree + Bagua runes + escort swords)
-  //      B = Soft Optical Gold Bloom Halo (Gaussian blurred warm emissive)
-  //      A = Tassel Breeze Mask (0..1 increasing from jade ring knot to crimson silk tips)
-  //    mapB (RGBA):
-  //      R = Left Storm-Cloud Lightning Emissive + Cloud Scatter
-  //      G = Right Storm-Cloud Lightning Emissive + Cloud Scatter
-  //      B = Cloud-Sea Fluid Undulation Mask (strictly pure cloud pixels, zero architecture/sword)
-  //      A = Heavenly Crepuscular Ray Mask (upper sky shafts behind sword)
+  // 2. Pass 1 Shaders (Offscreen FBO): Ultra-Fast 22-Step Relativistic Geodesic
+  //    Zero transcendental ops inside the loop! Pure Obsidian Event Horizon +
+  //    High-Contrast Sculpted Spiral Plasma Arms + Shockwave & Slit Genesis.
   // ---------------------------------------------------------------------------
-  function separableBlurFloat(src, w, h, radius) {
-    var tmp = new Float32Array(w * h);
-    var dst = new Float32Array(w * h);
-    var sigma = Math.max(1.0, radius * 0.45);
-    var weights = new Float32Array(radius * 2 + 1);
-    var wsum = 0.0;
-    for (var k = -radius; k <= radius; k++) {
-      var wk = Math.exp(-(k * k) / (2.0 * sigma * sigma));
-      weights[k + radius] = wk;
-      wsum += wk;
-    }
-    for (var i = 0; i < weights.length; i++) weights[i] /= wsum;
-
-    for (var y = 0; y < h; y++) {
-      var row = y * w;
-      for (var x = 0; x < w; x++) {
-        var acc = 0.0;
-        for (var dx = -radius; dx <= radius; dx++) {
-          var sx = clamp(x + dx, 0, w - 1);
-          acc += src[row + sx] * weights[dx + radius];
-        }
-        tmp[row + x] = acc;
-      }
-    }
-    for (var y2 = 0; y2 < h; y2++) {
-      for (var x2 = 0; x2 < w; x2++) {
-        var acc2 = 0.0;
-        for (var dy = -radius; dy <= radius; dy++) {
-          var sy = clamp(y2 + dy, 0, h - 1);
-          acc2 += tmp[sy * w + x2] * weights[dy + radius];
-        }
-        dst[y2 * w + x2] = acc2;
-      }
-    }
-    return dst;
-  }
-
-  function buildSceneMapsFromImage(image) {
-    var mw = 480;
-    var mh = 270;
-    var off = document.createElement('canvas');
-    off.width = mw;
-    off.height = mh;
-    var ctx = off.getContext('2d', { willReadFrequently: true });
-    ctx.drawImage(image, 0, 0, mw, mh);
-    var imgData = ctx.getImageData(0, 0, mw, mh).data;
-
-    var n = mw * mh;
-    var rawDepth = new Float32Array(n);
-    var rawGold = new Float32Array(n);
-    var rawTassel = new Float32Array(n);
-    var rawLtL = new Float32Array(n);
-    var rawLtR = new Float32Array(n);
-    var rawCloud = new Float32Array(n);
-    var rawRays = new Float32Array(n);
-
-    for (var y = 0; y < mh; y++) {
-      var v = y / (mh - 1);
-      for (var x = 0; x < mw; x++) {
-        var u = x / (mw - 1);
-        var p = y * mw + x;
-        var pi = p * 4;
-        var r = imgData[pi] / 255.0;
-        var g = imgData[pi + 1] / 255.0;
-        var b = imgData[pi + 2] / 255.0;
-        var lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-
-        // 1) Base depth plane from sky (0.08) -> distant mountain horizon (0.22) -> rolling cloud valley (0.44)
-        var z = 0.08;
-        var valleyT = smoothstep(0.36, 0.56, v);
-        z = mix(0.08, 0.42, valleyT);
-        // Mid-ground mountain ridges (left palace cliff & right arch-bridge peaks)
-        var midLeftPeak = (1.0 - smoothstep(0.14, 0.30, u)) * smoothstep(0.24, 0.36, v) * (1.0 - smoothstep(0.50, 0.62, v));
-        var midRightPeak = smoothstep(0.68, 0.76, u) * (1.0 - smoothstep(0.92, 0.99, u)) * smoothstep(0.38, 0.46, v) * (1.0 - smoothstep(0.58, 0.68, v));
-        z = mix(z, 0.26, clamp(midLeftPeak + midRightPeak, 0.0, 1.0));
-
-        // Near foreground pine & red-blossom cliffs (left & right lower flanks)
-        var fgLeftEnv = (1.0 - smoothstep(0.11, 0.22, u)) * smoothstep(0.34, 0.52, v);
-        var fgRightEnv = smoothstep(0.79, 0.89, u) * smoothstep(0.46, 0.62, v);
-        // Weight foreground cliff slightly stronger on darker rock/pine/red-blossom pixels vs bright valley mist
-        var rockWeight = clamp(1.18 - lum * 0.85 + Math.max(0.0, r - g) * 1.4, 0.35, 1.0);
-        var fgMask = clamp((fgLeftEnv + fgRightEnv) * rockWeight, 0.0, 1.0);
-        z = mix(z, 0.94, fgMask);
-
-        // Hero Chinese Jian envelope (pommel v=0.026 -> crossguard v=0.205 -> tip v=0.758)
-        var guardWidth = 0.017 + 0.020 * Math.exp(-Math.pow((v - 0.205) / 0.028, 2.0));
-        var swordEnv = (1.0 - smoothstep(guardWidth * 0.75, guardWidth * 1.45, Math.abs(u - 0.500))) *
-                       smoothstep(0.020, 0.036, v) * (1.0 - smoothstep(0.752, 0.775, v));
-
-        // Red silk cord, celadon jade ring & crimson silk tassel (u=0.505..0.618, v=0.035..0.325)
-        var redExcess = Math.max(0.0, r - Math.max(g, b));
-        var jadeRing = (1.0 - smoothstep(0.012, 0.024, Math.hypot(u - 0.537, (v - 0.132) * 0.65)));
-        var tasselRegion = smoothstep(0.498, 0.512, u) * (1.0 - smoothstep(0.605, 0.635, u)) *
-                           smoothstep(0.032, 0.050, v) * (1.0 - smoothstep(0.305, 0.340, v));
-        var tasselMask = clamp(tasselRegion * (smoothstep(0.06, 0.22, redExcess) + jadeRing * 0.85), 0.0, 1.0);
-
-        var heroMask = clamp(swordEnv + tasselMask, 0.0, 1.0);
-        z = mix(z, 0.65, heroMask);
-        rawDepth[p] = z;
-
-        // Tassel wind-sway weight: anchored (0) above jade ring v=0.13, swaying gently down to silk tips v=0.31
-        rawTassel[p] = tasselRegion * smoothstep(0.125, 0.285, v) * smoothstep(0.495, 0.525, u);
-
-        // 2) Paint-Aware Emissive Gold Mask (Sword blade & filigree + Bagua trigrams + 3 escort flying swords)
-        var swordBladeGlow = (1.0 - smoothstep(0.014, 0.032, Math.abs(u - 0.500))) *
-                             smoothstep(0.17, 0.22, v) * (1.0 - smoothstep(0.750, 0.778, v)) *
-                             smoothstep(0.45, 0.86, lum);
-        var hiltGold = (1.0 - smoothstep(0.022, 0.042, Math.abs(u - 0.500))) *
-                       smoothstep(0.024, 0.04, v) * (1.0 - smoothstep(0.21, 0.235, v)) *
-                       smoothstep(0.42, 0.80, lum) * 0.55;
-
-        // Perspective ellipse around the Golden Bagua Formation (centered u=0.50, v=0.825)
-        var bdx = (u - 0.500) / 0.31;
-        var bdy = (v - 0.825) / 0.145;
-        var baguaEnv = (1.0 - smoothstep(0.75, 1.18, Math.hypot(bdx, bdy))) * smoothstep(0.67, 0.71, v);
-        var warmGold = clamp((r * 0.62 + g * 0.44 - b * 0.52), 0.0, 1.0);
-        var baguaEmissive = baguaEnv * smoothstep(0.26, 0.56, warmGold) * smoothstep(0.48, 0.84, lum);
-
-        // Escort flying swords (left u=0.20..0.32, v=0.26..0.32; right u=0.64..0.87, v=0.29..0.37)
-        var escortEnv = (
-          smoothstep(0.19, 0.22, u) * (1.0 - smoothstep(0.305, 0.325, u)) *
-          smoothstep(0.255, 0.27, v) * (1.0 - smoothstep(0.31, 0.33, v))
-        ) + (
-          smoothstep(0.64, 0.67, u) * (1.0 - smoothstep(0.86, 0.88, u)) *
-          smoothstep(0.285, 0.30, v) * (1.0 - smoothstep(0.365, 0.385, v))
-        );
-        var escortGlow = clamp(escortEnv, 0.0, 1.0) * smoothstep(0.56, 0.86, lum) * 0.85;
-
-        rawGold[p] = clamp(swordBladeGlow + hiltGold + baguaEmissive + escortGlow, 0.0, 1.0);
-
-        // 3) Storm-Cloud Painted Cyan Lightning Masks (Left cell & Right cell)
-        var cyanEnergy = clamp(b * 0.68 + g * 0.46 - r * 0.58, 0.0, 1.0);
-        var boltBright = smoothstep(0.18, 0.44, cyanEnergy) * smoothstep(0.34, 0.78, lum);
-        var leftStormZone = (1.0 - smoothstep(0.26, 0.35, u)) * (1.0 - smoothstep(0.23, 0.31, v));
-        var rightStormZone = smoothstep(0.75, 0.83, u) * (1.0 - smoothstep(0.24, 0.32, v));
-        rawLtL[p] = leftStormZone * boltBright;
-        rawLtR[p] = rightStormZone * boltBright;
-
-        // 4) Pure Cloud-Sea Mask for gentle fluid undulation (avoid cliffs, mountains, sword, bagua runes)
-        var cloudValley = smoothstep(0.49, 0.58, v) *
-                          smoothstep(0.15, 0.25, u) * (1.0 - smoothstep(0.76, 0.86, u)) *
-                          (1.0 - heroMask) * (1.0 - baguaEmissive * 0.85) *
-                          smoothstep(0.30, 0.52, lum);
-        rawCloud[p] = clamp(cloudValley, 0.0, 1.0);
-
-        // 5) Heavenly Crepuscular God-Ray Mask (fanning from top rift behind sword)
-        var rayZone = (1.0 - smoothstep(0.38, 0.54, v)) *
-                      smoothstep(0.12, 0.26, u) * (1.0 - smoothstep(0.74, 0.88, u)) *
-                      (1.0 - fgMask) * (1.0 - tasselMask * 0.65);
-        rawRays[p] = clamp(rayZone * smoothstep(0.22, 0.68, lum), 0.0, 1.0);
-      }
-    }
-
-    // Smooth depth transitions so 2.5D parallax never shears painted edges harshly
-    var smoothDepth = separableBlurFloat(rawDepth, mw, mh, 9);
-    var crispGold = separableBlurFloat(rawGold, mw, mh, 1);
-    var bloomGold = separableBlurFloat(rawGold, mw, mh, 14);
-    var smoothTassel = separableBlurFloat(rawTassel, mw, mh, 5);
-
-    var ltLCore = separableBlurFloat(rawLtL, mw, mh, 1);
-    var ltLBloom = separableBlurFloat(rawLtL, mw, mh, 16);
-    var ltRCore = separableBlurFloat(rawLtR, mw, mh, 1);
-    var ltRBloom = separableBlurFloat(rawLtR, mw, mh, 16);
-    var smoothCloud = separableBlurFloat(rawCloud, mw, mh, 7);
-    var smoothRays = separableBlurFloat(rawRays, mw, mh, 8);
-
-    var mapAData = new Uint8Array(n * 4);
-    var mapBData = new Uint8Array(n * 4);
-
-    for (var i = 0; i < n; i++) {
-      var o = i * 4;
-      mapAData[o]     = clamp(Math.round(smoothDepth[i] * 255), 0, 255);
-      mapAData[o + 1] = clamp(Math.round(crispGold[i] * 255), 0, 255);
-      mapAData[o + 2] = clamp(Math.round(Math.min(1.0, bloomGold[i] * 1.85) * 255), 0, 255);
-      mapAData[o + 3] = clamp(Math.round(smoothTassel[i] * 255), 0, 255);
-
-      var lL = clamp(ltLCore[i] * 0.78 + ltLBloom[i] * 1.65, 0.0, 1.0);
-      var lR = clamp(ltRCore[i] * 0.78 + ltRBloom[i] * 1.65, 0.0, 1.0);
-      mapBData[o]     = clamp(Math.round(lL * 255), 0, 255);
-      mapBData[o + 1] = clamp(Math.round(lR * 255), 0, 255);
-      mapBData[o + 2] = clamp(Math.round(smoothCloud[i] * 255), 0, 255);
-      mapBData[o + 3] = clamp(Math.round(smoothRays[i] * 255), 0, 255);
-    }
-
-    return { width: mw, height: mh, mapA: mapAData, mapB: mapBData };
-  }
-
-  // ---------------------------------------------------------------------------
-  // 3. WebGL 2.5D Anime Theatrical Compositor Shader
-  // ---------------------------------------------------------------------------
-  var VERT_SRC = [
+  var QUAD_VERT = [
     'attribute vec2 a_pos;',
-    'varying vec2 v_ndc;',
+    'varying vec2 v_uv;',
     'void main() {',
-    '  v_ndc = a_pos;',
+    '  v_uv = a_pos * 0.5 + 0.5;',
     '  gl_Position = vec4(a_pos, 0.0, 1.0);',
     '}'
   ].join('\n');
 
-  var FRAG_SRC = [
+  var SINGULARITY_FRAG = [
     'precision highp float;',
-    'varying vec2 v_ndc;',
+    'varying vec2 v_uv;',
     '',
-    'uniform sampler2D u_keyArt;',
-    'uniform sampler2D u_mapA;',
-    'uniform sampler2D u_mapB;',
     'uniform sampler2D u_noise;',
-    '',
     'uniform vec2 u_res;',
-    'uniform vec2 u_imgSize;',
-    'uniform vec4 u_frame;',       // (uCenter, vTopScreenNorm, duSpan, dvSpan)
-    'uniform vec2 u_camPan;',      // camera pan in UV
-    'uniform vec2 u_parallax;',    // 2.5D parallax vector in UV
-    'uniform float u_phase;',      // seamless loop phase [0, 1)
-    'uniform float u_intro;',      // 0 -> 1 opening reveal progress
-    'uniform vec3 u_swordPulse;',  // (breath, bladeWaveV, baguaRippleR)
-    'uniform vec2 u_lightning;',   // (leftFlash, rightFlash)
-    'uniform float u_tasselSway;', // gentle silk breeze shear
-    'uniform float u_portrait;',   // 0 = landscape, 1 = portrait framing blend
+    'uniform float u_time;',
+    'uniform float u_diskGrow;',   // 0 -> 1 explosive disk radial unfurl
+    'uniform float u_shock;',      // expanding shockwave radius
+    'uniform float u_shockAmp;',   // shockwave amplitude
+    'uniform float u_flare;',      // periodic coronal super-flare [0..1]
+    'uniform vec3 u_camPos;',
+    'uniform vec3 u_camFwd;',
+    'uniform vec3 u_camRight;',
+    'uniform vec3 u_camUp;',
+    'uniform float u_fovScale;',
+    'uniform vec2 u_centerBias;',
+    'uniform vec2 u_pointer;',
     '',
     'const float PI = 3.14159265359;',
     'const float TAU = 6.28318530718;',
+    'const float R_BH = 0.88;',
+    'const float R_BH2 = 0.7744;',
+    '',
+    'vec3 acesFilm(vec3 x) {',
+    '  return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);',
+    '}',
+    '',
+    '// Seamless 3D vector-projected astral nebula + 3D voxel starfield (zero wrap seams, zero pole distortion!)',
+    'vec3 sampleCosmos(vec3 dir, float t) {',
+    '  vec2 pA = dir.xy * 0.72 + dir.z * 0.28;',
+    '  vec2 pB = dir.yz * 0.72 - dir.x * 0.28;',
+    '  vec4 n1 = texture2D(u_noise, pA * 1.15 + vec2(t * 0.005, -t * 0.003));',
+    '  vec4 n2 = texture2D(u_noise, pB * 1.65 + vec2(-t * 0.007, t * 0.004) + n1.rg * 0.08);',
+    '',
+    '  float cloud = smoothstep(0.33, 0.86, n1.r * 0.56 + n2.g * 0.44);',
+    '  float galPlane = exp(-pow((dir.y * 0.85 + dir.x * 0.28 + (n1.g - 0.5) * 0.30) * 2.3, 2.0));',
+    '  vec3 col = vec3(0.007, 0.014, 0.028);',
+    '  col += vec3(0.034, 0.118, 0.188) * cloud * (0.40 + 0.90 * galPlane);',
+    '  col += vec3(0.17, 0.085, 0.03) * (n2.b * n2.b) * galPlane * 0.55;',
+    '',
+    '  // Distortion-free 3D voxel starfield on unit direction vector',
+    '  vec3 p3 = dir * 46.0;',
+    '  vec3 cell = floor(p3);',
+    '  vec3 f = fract(p3) - 0.5;',
+    '  float h = fract(sin(dot(cell, vec3(127.1, 311.7, 74.7))) * 43758.5453);',
+    '  if (h > 0.87) {',
+    '    vec3 jit = (vec3(fract(h * 13.7), fract(h * 29.3), fract(h * 53.1)) - 0.5) * 0.52;',
+    '    float d2 = dot(f - jit, f - jit);',
+    '    float tw = 0.68 + 0.32 * sin(t * (2.5 + fract(h * 11.3) * 3.5) + h * 50.0);',
+    '    float spark = exp(-d2 * 52.0) * smoothstep(0.87, 0.998, h) * tw;',
+    '    vec3 sTint = mix(vec3(0.72, 0.90, 1.0), vec3(1.0, 0.86, 0.62), fract(h * 37.9));',
+    '    col += sTint * spark * 2.8;',
+    '  }',
+    '  return col;',
+    '}',
+    '',
+    '// High-contrast sculpted spiral Keplerian accretion disk (distinct rotating plasma arms!)',
+    'vec4 evalAccretionDisk(vec3 pHit, vec3 rayDir, float t, float diskGrow, float flare) {',
+    '  float r = length(pHit.xz);',
+    '  float innerR = 1.15;',
+    '  float outerR = mix(1.25, 4.45, diskGrow);',
+    '  if (r < innerR * 0.92 || r > outerR) return vec4(0.0);',
+    '',
+    '  float radialEnv = smoothstep(innerR * 0.93, innerR * 1.24, r) * (1.0 - smoothstep(outerR * 0.58, outerR, r));',
+    '  if (radialEnv <= 0.001) return vec4(0.0);',
+    '',
+    '  float angle = atan(pHit.z, pHit.x);',
+    '  // Fast, unmistakably visible Keplerian differential rotation + spiral arms!',
+    '  float omega = 2.75 / pow(max(r, 1.05), 1.08);',
+    '  float spinAngle = angle - t * omega;',
+    '',
+    '  // 3 distinct logarithmic spiral shock arms rotating visibly around the singularity',
+    '  float logR = log(r);',
+    '  float spiralPhase = angle * 3.0 - logR * 7.2 - t * 3.4;',
+    '  float spiralArms = pow(0.5 + 0.5 * sin(spiralPhase), 1.65);',
+    '',
+    '  vec2 uv1 = vec2(spinAngle / TAU + logR * 0.32, logR * 0.92 - t * 0.06);',
+    '  vec2 uv2 = vec2(spinAngle * 2.0 / TAU - logR * 0.48, logR * 1.75 + t * 0.09);',
+    '  vec4 t1 = texture2D(u_noise, uv1);',
+    '  vec4 t2 = texture2D(u_noise, uv2);',
+    '',
+    '  // Sculpted plasma ribbons + deep dark absorption gaps so rotation leaps off the screen!',
+    '  float filaments = mix(t1.b, t2.b, 0.55);',
+    '  float plasma = smoothstep(0.18, 0.88, filaments * 0.48 + spiralArms * 0.36 + t1.r * 0.28);',
+    '  float darkGap = smoothstep(0.36, 0.74, t2.g) * smoothstep(1.38, 3.3, r);',
+    '  plasma *= (1.0 - darkGap * 0.78);',
+    '',
+    '  // Travelling coronal super-flare surge',
+    '  float flareR = 1.18 + flare * 2.95;',
+    '  float flareSurge = exp(-pow((r - flareR) / 0.42, 2.0)) *',
+    '                     (0.55 + 0.45 * sin(angle * 2.0 - t * 6.2)) * sin(flare * PI);',
+    '',
+    '  // Relativistic Doppler beaming (approaching wing incandescent gold-white, receding wing deep copper-cyan)',
+    '  vec3 tang = normalize(vec3(-pHit.z, 0.0, pHit.x));',
+    '  float doppler = clamp(1.0 + 0.54 * dot(tang, -rayDir), 0.42, 1.68);',
+    '  float dopplerBoost = doppler * doppler;',
+    '',
+    '  float hotInner = exp(-(r - innerR) * 1.65);',
+    '  vec3 cHot = vec3(1.0, 0.94, 0.78) * 3.4;',
+    '  vec3 cGold = vec3(1.0, 0.56, 0.14) * 2.25;',
+    '  vec3 cOuter = mix(vec3(0.68, 0.17, 0.04), vec3(0.10, 0.54, 0.76), smoothstep(2.2, 4.1, r) * (0.35 + 0.65 * t1.g)) * 1.45;',
+    '',
+    '  vec3 col = mix(cOuter, cGold, smoothstep(3.5, 1.55, r));',
+    '  col = mix(col, cHot, hotInner * (0.55 + 0.45 * plasma));',
+    '  col *= (0.26 + 1.18 * plasma);',
+    '  col += vec3(0.76, 0.93, 1.0) * flareSurge * 2.3;',
+    '  col *= dopplerBoost * smoothstep(0.0, 0.25, diskGrow);',
+    '',
+    '  float alpha = clamp(radialEnv * (0.22 + 0.78 * plasma) * smoothstep(0.0, 0.2, diskGrow), 0.0, 0.96);',
+    '  return vec4(col * alpha, alpha);',
+    '}',
     '',
     'void main() {',
-    '  vec2 screenUV = vec2(v_ndc.x * 0.5 + 0.5, 0.5 - v_ndc.y * 0.5);',
+    '  float aspect = u_res.x / max(u_res.y, 1.0);',
+    '  vec2 ndc = (v_uv - 0.5 - u_centerBias) * 2.0;',
+    '  vec2 screenP = vec2(ndc.x * aspect, ndc.y);',
     '',
-    '  // Map screenUV into art-directed key-visual UV (1:1 aspect preserved, zero stretching)',
-    '  float uBase = u_frame.x + (screenUV.x - 0.5) * u_frame.z + u_camPan.x;',
-    '  float vBase = (screenUV.y - u_frame.y) / u_frame.w + u_camPan.y;',
+    '  // Opening ignition slit + detonation shockwave spatial refraction',
+    '  float slitLife = (1.0 - smoothstep(0.45, 1.30, u_time)) * smoothstep(0.0, 0.10, u_time);',
+    '  float shockDist = length(screenP);',
+    '  float shockRing = exp(-pow((shockDist - u_shock) / 0.10, 2.0)) * u_shockAmp;',
     '',
-    '  // Periodic drifting cloud-noise coordinates (exact integer harmonic of u_phase)',
-    '  vec2 nCoord1 = vec2(screenUV.x * 0.85 + cos(u_phase * TAU) * 0.045 - u_phase * 1.0, screenUV.y * 1.15 + sin(u_phase * TAU) * 0.025);',
-    '  vec2 nCoord2 = vec2(screenUV.x * 1.35 + u_phase * 1.0, screenUV.y * 1.65 - cos(u_phase * TAU) * 0.03);',
-    '  vec4 nz1 = texture2D(u_noise, nCoord1);',
-    '  vec4 nz2 = texture2D(u_noise, nCoord2);',
-    '  float fb = mix(nz1.r, nz2.g, 0.45);',
-    '  float fbFine = mix(nz1.a, nz2.b, 0.5);',
+    '  vec2 ptrP = vec2(u_pointer.x * aspect, u_pointer.y);',
+    '  vec2 dPtr = screenP - ptrP;',
+    '  float ptrWarp = exp(-dot(dPtr, dPtr) * 4.2) * 0.024;',
     '',
-    '  // Sample coarse scene depth & masks at clamped base UV',
-    '  vec2 clampedBase = clamp(vec2(uBase, vBase), vec2(0.001), vec2(0.999));',
-    '  vec4 mA0 = texture2D(u_mapA, clampedBase);',
-    '  vec4 mB0 = texture2D(u_mapB, clampedBase);',
+    '  vec2 warpedP = screenP * (1.0 - shockRing * 0.095) - normalize(dPtr + 1e-4) * ptrWarp;',
     '',
-    '  // 2.5D multi-plane parallax offset (foreground shifts more than distant peaks/sky)',
-    '  float depth = mA0.r;',
-    '  vec2 pOffset = u_parallax * (depth - 0.34);',
+    '  vec3 rd = normalize(u_camFwd + warpedP.x * u_fovScale * u_camRight + warpedP.y * u_fovScale * u_camUp);',
+    '  vec3 pos = u_camPos;',
+    '  vec3 vel = rd;',
+    '  float maxBoundR2 = dot(u_camPos, u_camPos) * 1.35 + 16.0;',
     '',
-    '  // Subtle high-altitude breeze sway on the crimson silk tassel',
-    '  float tassel = mA0.a;',
-    '  pOffset.x += tassel * u_tasselSway;',
-    '  pOffset.y -= abs(tassel * u_tasselSway) * 0.28;',
+    '  vec3 accumCol = vec3(0.0);',
+    '  float transmittance = 1.0;',
+    '  float minR2 = 1000.0;',
     '',
-    '  // Subtle cloud-sea billow undulation strictly inside pure cloud pixels',
-    '  float cloudMask = mB0.b;',
-    '  vec2 cloudDrift = vec2(nz1.g - 0.5, nz2.r - 0.5) * 0.0055 * cloudMask;',
+    '  // Fast 26-step localized Schwarzschild geodesic integrator with exact segment AA!',
+    '  for (int i = 0; i < 26; i++) {',
+    '    float r2 = dot(pos, pos);',
+    '    if (i > 6 && r2 > maxBoundR2 && dot(pos, vel) > 0.0) {',
+    '      break;',
+    '    }',
     '',
-    '  vec2 uv = vec2(uBase, vBase) + pOffset + cloudDrift;',
-    '  vec2 uvClamped = clamp(uv, vec2(0.001), vec2(0.999));',
+    '    float r = sqrt(r2);',
+    '    float dt = clamp(0.068 + (r - 0.86) * 0.26, 0.058, 1.10);',
+    '    vec3 prevPos = pos;',
     '',
-    '  // Re-sample key art and aligned relighting masks at parallax-displaced UV',
-    '  vec3 art = texture2D(u_keyArt, uvClamped).rgb;',
-    '  vec4 mA = texture2D(u_mapA, uvClamped);',
-    '  vec4 mB = texture2D(u_mapB, uvClamped);',
+    '    // Localized 1/r^5 relativistic bending: dramatic Einstein arches near R_BH, zero outer-star smearing!',
+    '    float invR5 = 1.0 / max(r2 * r2 * r, 0.42);',
+    '    vel = normalize(vel - pos * (1.42 * invR5 * dt));',
+    '    pos = prevPos + vel * dt;',
     '',
-    '  // ---------------------------------------------------------------------',
-    '  // A. Paint-Aware Relighting on the Key Visual',
-    '  // ---------------------------------------------------------------------',
-    '  float goldCore = mA.g;',
-    '  float goldBloom = mA.b;',
+    '    // Exact continuous segment-to-origin closest approach eliminates discrete step jaggies!',
+    '    vec3 seg = pos - prevPos;',
+    '    float segH = clamp(-dot(prevPos, seg) / max(dot(seg, seg), 1e-6), 0.0, 1.0);',
+    '    vec3 closestP = prevPos + seg * segH;',
+    '    float segR2 = dot(closestP, closestP);',
+    '    minR2 = min(minR2, segR2);',
     '',
-    '  // 1) Sword-qi travelling sheen down the blade (v: 0.06 -> 0.76)',
-    '  float bladeBand = exp(-pow((uvClamped.y - u_swordPulse.y) / 0.115, 2.0)) *',
-    '                    (1.0 - smoothstep(0.025, 0.075, abs(uvClamped.x - 0.500)));',
+    '    // Smooth optical event-horizon absorption shell (sub-pixel anti-aliased silhouette!)',
+    '    if (segR2 < 0.865) {',
+    '      float segR = sqrt(segR2);',
+    '      transmittance *= smoothstep(R_BH - 0.018, R_BH + 0.042, segR);',
+    '      if (transmittance < 0.006) {',
+    '        transmittance = 0.0;',
+    '        break;',
+    '      }',
+    '    }',
     '',
-    '  // 2) Concentric resonance wave expanding across painted Bagua trigrams',
-    '  vec2 baguaVec = vec2((uvClamped.x - 0.500) / 0.29, (uvClamped.y - 0.825) / 0.135);',
-    '  float baguaRad = length(baguaVec);',
-    '  float baguaWave = exp(-pow((baguaRad - u_swordPulse.z) / 0.19, 2.0)) *',
-    '                    smoothstep(0.66, 0.72, uvClamped.y) * (1.0 - smoothstep(0.95, 1.25, baguaRad));',
-    '',
-    '  float artLum = dot(art, vec3(0.2126, 0.7152, 0.0722));',
-    '  float hlProtect = 1.0 - smoothstep(0.60, 0.95, artLum) * 0.72;',
-    '  float goldEnergy = u_swordPulse.x * (0.52 + 0.48 * fbFine) + bladeBand * 0.46 + baguaWave * 0.44;',
-    '  vec3 warmGoldTint = vec3(1.0, 0.85, 0.54);',
-    '  art += warmGoldTint * (goldCore * goldEnergy * 0.23 * hlProtect + goldBloom * (u_swordPulse.x * 0.13 + baguaWave * 0.12) * (0.45 + 0.55 * hlProtect));',
-    '',
-    '  // 3) Breathing heavenly crepuscular god-rays fanning from top breach (0.498, 0.01)',
-    '  vec2 rayDelta = vec2((uvClamped.x - 0.498) * 1.45, uvClamped.y + 0.045);',
-    '  float rayAngle = atan(rayDelta.x, rayDelta.y);',
-    '  float raySample = texture2D(u_noise, vec2(rayAngle * 0.42 + sin(u_phase * TAU) * 0.06, length(rayDelta) * 0.55 - u_phase * 1.0)).b;',
-    '  float rayShimmer = (raySample - 0.46) * mB.a * (0.12 + 0.05 * u_swordPulse.x);',
-    '  art += vec3(1.0, 0.90, 0.68) * rayShimmer;',
-    '',
-    '  // 4) Storm-cloud painted lightning flashes (left & right storm cells)',
-    '  float ltL = mB.r;',
-    '  float ltR = mB.g;',
-    '  // Slightly brood between flashes, surge brilliantly on thunder pulse',
-    '  vec3 cyanBoltTint = vec3(0.64, 0.93, 1.0);',
-    '  art += cyanBoltTint * (ltL * (u_lightning.x * 0.85 - 0.07) + ltR * (u_lightning.y * 0.85 - 0.07));',
-    '  // Subtle cool atmospheric sky-scatter during thunder pulse',
-    '  float stormScatter = (u_lightning.x * (1.0 - smoothstep(0.0, 0.55, uvClamped.x)) +',
-    '                        u_lightning.y * smoothstep(0.45, 1.0, uvClamped.x)) *',
-    '                       (1.0 - smoothstep(0.15, 0.62, uvClamped.y));',
-    '  art += vec3(0.28, 0.54, 0.66) * stormScatter * 0.085;',
-    '',
-    '  // ---------------------------------------------------------------------',
-    '  // B. Seamless Atmospheric Sky Crown (v < 0) & Cloud-Sea Abyss (v > 1)',
-    '  //    Essential for dedicated Mobile Portrait framing & Desktop headroom',
-    '  // ---------------------------------------------------------------------',
-    '  // Upper storm-sky & golden heavenly breach crown',
-    '  float gx = (uv.x - 0.498) / mix(0.26, 0.19, u_portrait);',
-    '  float gy = (uv.y - 0.024) / 0.145;',
-    '  float goldCrown = exp(-(gx * gx + gy * gy)) * (0.80 + 0.24 * fb) * (0.94 + 0.12 * u_swordPulse.x);',
-    '  float zenithFade = smoothstep(0.06, -0.24, uv.y + (fb - 0.5) * 0.055);',
-    '',
-    '  float skyCloudTex = pow(clamp(mix(fb, fbFine, 0.35), 0.0, 1.0), 1.15);',
-    '  vec3 skyCol = vec3(0.055, 0.135, 0.172) + vec3(0.135, 0.205, 0.225) * skyCloudTex;',
-    '  // Lightning spill into upper portrait storm canopy',
-    '  float upperLt = (u_lightning.x * (1.0 - smoothstep(0.15, 0.55, uv.x)) + u_lightning.y * smoothstep(0.45, 0.85, uv.x));',
-    '  skyCol += vec3(0.26, 0.52, 0.64) * upperLt * skyCloudTex * 0.28;',
-    '  skyCol += vec3(0.96, 0.86, 0.65) * goldCrown * 0.88;',
-    '  skyCol = mix(skyCol, vec3(0.016, 0.039, 0.063), zenithFade * 0.88);',
-    '',
-    '  // Lower rolling nocturnal cloud-sea abyss & warm Bagua under-glow',
-    '  float bx = (uv.x - 0.500) / 0.24;',
-    '  float by = (uv.y - 0.935) / 0.145;',
-    '  float baguaUnder = exp(-(bx * bx + by * by)) * (0.62 + 0.38 * fb) * (0.92 + 0.18 * u_swordPulse.x);',
-    '  float abyssFade = smoothstep(0.95, 1.38, uv.y + (fb - 0.5) * 0.055);',
-    '',
-    '  // Multi-strata drifting nocturnal clouds below Bagua',
-    '  vec2 lowCloudUV = vec2(screenUV.x * 1.15 - u_phase * 1.0, screenUV.y * 1.85 + sin(u_phase * TAU) * 0.02);',
-    '  float lowBillow = pow(clamp(mix(texture2D(u_noise, lowCloudUV).r, fb, 0.45), 0.0, 1.0), 1.22);',
-    '  vec3 abyssCol = vec3(0.155, 0.215, 0.255) + vec3(0.285, 0.335, 0.370) * lowBillow;',
-    '  abyssCol += vec3(0.95, 0.75, 0.42) * baguaUnder * 0.36;',
-    '  abyssCol = mix(abyssCol, vec3(0.015, 0.031, 0.052), abyssFade * 0.92);',
-    '',
-    '  // Exact C0-continuous alpha blend at v=0 and v=1 (zero horizontal seam)',
-    '  // Wide soft Gaussian protection around sword pommel (u=0.50, v>=0.027)',
-    '  float pommelGuard = exp(-pow((uv.x - 0.500) / 0.058, 2.0));',
-    '  float topEnd = mix(0.135 + (fb - 0.5) * 0.055, 0.024, pommelGuard);',
-    '  float aTop = smoothstep(0.002, max(0.020, topEnd), uv.y);',
-    '',
-    '  float baguaGuard = 1.0 - smoothstep(0.17, 0.27, abs(uv.x - 0.500));',
-    '  float botStart = mix(0.885 + (fb - 0.5) * 0.05, 0.948, baguaGuard);',
-    '  float aBot = 1.0 - smoothstep(min(0.978, botStart), 0.998, uv.y);',
-    '',
-    '  // Side edge safeguard if extreme wide aspect ever exceeds u in [0,1]',
-    '  float aSide = smoothstep(0.001, 0.035, uv.x) * (1.0 - smoothstep(0.965, 0.999, uv.x));',
-    '',
-    '  vec3 col = mix(skyCol, art, aTop);',
-    '  col = mix(abyssCol, col, aBot);',
-    '  col = mix(mix(skyCol, abyssCol, smoothstep(0.25, 0.75, uv.y)), col, aSide);',
-    '',
-    '  // ---------------------------------------------------------------------',
-    '  // C. Subtle Translucent Drifting Valley Mist Veils (Depth-Integrated)',
-    '  // ---------------------------------------------------------------------',
-    '  vec2 mistUV1 = vec2(screenUV.x * 0.92 - u_phase * 1.0, screenUV.y * 1.45 + 0.11);',
-    '  vec2 mistUV2 = vec2(screenUV.x * 1.42 + u_phase * 1.0, screenUV.y * 2.05 + 0.37);',
-    '  float m1 = texture2D(u_noise, mistUV1).r;',
-    '  float m2 = texture2D(u_noise, mistUV2).g;',
-    '  float mistDensity = smoothstep(0.44, 0.84, m1 * 0.62 + m2 * 0.38);',
-    '  // Mist settles gently in the lower-mid cloud valley without obscuring the sword face or text',
-    '  float mistBand = smoothstep(0.42, 0.64, uv.y) * (1.0 - smoothstep(0.96, 1.24, uv.y));',
-    '  float swordKeepClear = 1.0 - 0.62 * exp(-pow((uv.x - 0.500) / 0.055, 2.0)) * (1.0 - smoothstep(0.68, 0.80, uv.y));',
-    '  vec3 mistTint = mix(vec3(0.56, 0.68, 0.75), vec3(0.96, 0.83, 0.58), baguaUnder * 0.65);',
-    '  col = mix(col, mistTint, mistDensity * mistBand * swordKeepClear * 0.115);',
-    '',
-    '  // ---------------------------------------------------------------------',
-    '  // D. Theatrical Opening Entrance Reveal (0 -> 1, frame 0 already visible!)',
-    '  // ---------------------------------------------------------------------',
-    '  if (u_intro < 0.999) {',
-    '    float openEase = smoothstep(0.0, 1.0, u_intro);',
-    '    // Radial awakening centered along the heavenly rift & sword axis',
-    '    float axisDist = length(vec2((uv.x - 0.500) * 1.45, (uv.y - 0.38) * 0.72));',
-    '    float veil = smoothstep(0.15 + openEase * 1.15, 0.85 + openEase * 1.25, axisDist);',
-    '    float baseExp = mix(0.62, 1.0, openEase) * mix(1.0, 0.56, veil * (1.0 - openEase));',
-    '    col *= baseExp;',
-    '    // Opening sword-awakening golden sweep along blade into Bagua',
-    '    float introWaveV = mix(0.18, 0.90, smoothstep(0.05, 0.78, u_intro));',
-    '    float introSweep = exp(-pow((uv.y - introWaveV) / 0.13, 2.0)) * (1.0 - openEase);',
-    '    col += warmGoldTint * (goldCore * 0.38 * hlProtect + goldBloom * 0.18) * introSweep;',
+    '    if (prevPos.y * pos.y <= 0.0 && transmittance > 0.015) {',
+    '      float frac = abs(prevPos.y) / max(abs(prevPos.y - pos.y), 1e-5);',
+    '      vec3 pHit = mix(prevPos, pos, frac);',
+    '      vec4 dSample = evalAccretionDisk(pHit, vel, u_time, u_diskGrow, u_flare);',
+    '      accumCol += dSample.rgb * transmittance;',
+    '      transmittance *= (1.0 - dSample.a);',
+    '    }',
     '  }',
     '',
-    '  // Subtle cinema color polish (protect highlights smoothly)',
-    '  col = max(col, vec3(0.0));',
-    '  col = col / (1.0 + col * 0.045) * 1.042;',
+    '  float minR = sqrt(minR2);',
+    '  float coreAwake = smoothstep(0.05, 0.85, u_time);',
     '',
-    '  gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);',
+    '  // Pure Pitch-Black Obsidian Event Horizon vs Razor-Smooth Incandescent Photon Ring!',
+    '  if (transmittance > 0.005) {',
+    '    vec3 bg = sampleCosmos(vel, u_time);',
+    '    float photonRing = exp(-max(minR - R_BH, 0.0) * 26.0) * coreAwake;',
+    '    float corona = exp(-max(minR - R_BH, 0.0) * 3.6) * coreAwake;',
+    '    bg += vec3(1.0, 0.91, 0.70) * photonRing * 3.3;',
+    '    bg += mix(vec3(1.0, 0.58, 0.18), vec3(0.32, 0.78, 1.0), 0.42) * corona * (0.32 + 0.34 * sin(u_flare * PI));',
+    '    accumCol += bg * transmittance;',
+    '  }',
+    '',
+    '  // Act I Opening: Blazing Anamorphic Ignition Blade & Imploding Radial Energy Streaks',
+    '  if (slitLife > 0.001) {',
+    '    float slitW = smoothstep(0.0, 0.38, u_time) * 2.6;',
+    '    float hEnv = 1.0 - smoothstep(slitW * 0.65, slitW + 0.2, abs(screenP.x));',
+    '    float blade = exp(-abs(screenP.y) * 64.0) * hEnv;',
+    '    float bloom = exp(-abs(screenP.y) * 7.5) * exp(-abs(screenP.x) * 0.95);',
+    '    accumCol += (vec3(1.0, 0.95, 0.82) * blade * 6.0 + vec3(0.42, 0.84, 1.0) * bloom * 2.1) * slitLife;',
+    '  }',
+    '',
+    '  // Act II Detonation & Periodic Coronal Gravitational Shockwave Ring',
+    '  if (u_shockAmp > 0.001) {',
+    '    float rGold = exp(-pow((shockDist - u_shock) / 0.068, 2.0));',
+    '    float rCyan = exp(-pow((shockDist - u_shock * 1.06) / 0.105, 2.0));',
+    '    accumCol += (vec3(1.0, 0.85, 0.50) * rGold * 2.6 + vec3(0.35, 0.86, 1.0) * rCyan * 1.8) * u_shockAmp;',
+    '  }',
+    '',
+    '  // Subtle cinema anamorphic horizontal streak from photon core',
+    '  float ana = exp(-abs(screenP.y) * 5.8) * exp(-abs(screenP.x) * 0.88) * u_diskGrow;',
+    '  accumCol += vec3(1.0, 0.74, 0.38) * ana * (0.11 + 0.15 * sin(u_flare * PI));',
+    '',
+    '  vec3 mapped = acesFilm(accumCol * 0.94);',
+    '  mapped = pow(mapped, vec3(0.95));',
+    '  float dither = (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) / 255.0;',
+    '  gl_FragColor = vec4(clamp(mapped + dither, 0.0, 1.0), 1.0);',
+    '}'
+  ].join('\n');
+
+  var BLIT_FRAG = [
+    'precision mediump float;',
+    'varying vec2 v_uv;',
+    'uniform sampler2D u_tex;',
+    'void main() {',
+    '  gl_FragColor = texture2D(u_tex, v_uv);',
     '}'
   ].join('\n');
 
   // ---------------------------------------------------------------------------
-  // 4. Restrained, Loop-Exact Atmospheric Particle System (2D Bokeh Overlay)
-  //    Every particle trajectory is strictly periodic over LOOP_SECONDS (18s).
+  // 3. Pass 2 Shaders (Full Native DPR): 2,200 3D Curl-Vortex Fluid Particles
   // ---------------------------------------------------------------------------
-  var particles = [];
+  var PT_VERT = [
+    'attribute vec4 a_seed;',
+    '',
+    'uniform float u_time;',
+    'uniform float u_dpr;',
+    'uniform vec2 u_res;',
+    'uniform vec3 u_camPos;',
+    'uniform vec3 u_camFwd;',
+    'uniform vec3 u_camRight;',
+    'uniform vec3 u_camUp;',
+    'uniform float u_fovScale;',
+    'uniform vec2 u_centerBias;',
+    'uniform float u_flare;',
+    '',
+    'varying vec3 v_col;',
+    'varying float v_alpha;',
+    'varying float v_bokeh;',
+    '',
+    'const float TAU = 6.28318530718;',
+    'const float R_BH = 0.88;',
+    '',
+    'void main() {',
+    '  float id = a_seed.x;',
+    '  float rSeed = a_seed.y;',
+    '  float spd = 0.60 + a_seed.z * 0.90;',
+    '  float kind = a_seed.w;',
+    '',
+    '  float life = fract(id + u_time * 0.095 * spd);',
+    '  float implosion = 1.0 - smoothstep(0.0, 0.92, u_time);',
+    '  float burst = smoothstep(0.25, 1.35, u_time);',
+    '',
+    '  float orbitR = mix(1.20, 8.2, pow(life, 0.80)) * (0.65 + 0.70 * rSeed);',
+    '  float implR = 0.95 + (1.0 - clamp(u_time / 0.92, 0.0, 1.0)) * (6.5 * rSeed + 2.2);',
+    '  float r = mix(orbitR, implR, implosion);',
+    '',
+    '  float omega = 2.35 / pow(max(r, 1.0), 0.88);',
+    '  float theta = id * TAU * 17.0 + u_time * omega * (0.78 + 0.45 * spd) + life * 4.5;',
+    '',
+    '  float liftAmp = smoothstep(0.06, 0.95, life) * (0.28 + 2.6 * pow(kind, 1.6));',
+    '  float ySign = (fract(id * 41.0) > 0.5) ? 1.0 : -1.0;',
+    '  float curlX = sin(theta * 2.0 + u_time * 1.25 + rSeed * 6.0) * 0.32 * life;',
+    '  float curlZ = cos(theta * 2.0 - u_time * 1.05 + kind * 6.0) * 0.32 * life;',
+    '  float y = ySign * liftAmp * (0.35 + 0.65 * sin(u_time * 0.8 + id * 23.0 + life * 3.4))',
+    '            + sin(theta * 3.0 - u_time * 1.6) * 0.12 * r;',
+    '',
+    '  vec3 worldP = vec3(cos(theta) * r + curlX, y, sin(theta) * r + curlZ);',
+    '',
+    '  vec3 rel = worldP - u_camPos;',
+    '  float zCam = dot(rel, u_camFwd);',
+    '  if (zCam <= 0.32) {',
+    '    gl_Position = vec4(2.0, 2.0, 2.0, 1.0);',
+    '    gl_PointSize = 0.0;',
+    '    return;',
+    '  }',
+    '',
+    '  // Event-horizon 3D sphere occlusion',
+    '  float dP = length(rel);',
+    '  vec3 dirP = rel / dP;',
+    '  float tCenter = -dot(u_camPos, dirP);',
+    '  float bImpact = length(u_camPos + dirP * max(tCenter, 0.0));',
+    '  if (tCenter > 0.0 && dP > tCenter && bImpact < R_BH * 0.99) {',
+    '    gl_Position = vec4(2.0, 2.0, 2.0, 1.0);',
+    '    gl_PointSize = 0.0;',
+    '    return;',
+    '  }',
+    '',
+    '  float aspect = u_res.x / max(u_res.y, 1.0);',
+    '  float xProj = dot(rel, u_camRight) / (zCam * u_fovScale * aspect);',
+    '  float yProj = dot(rel, u_camUp) / (zCam * u_fovScale);',
+    '',
+    '  gl_Position = vec4(xProj + u_centerBias.x * 2.0, yProj + u_centerBias.y * 2.0, 0.0, 1.0);',
+    '',
+    '  float focusDist = length(u_camPos);',
+    '  float defocus = abs(zCam - focusDist) / max(focusDist, 1.0);',
+    '  float nearBoost = clamp(2.1 / max(zCam, 0.40), 0.22, 4.4);',
+    '  float basePx = (1.35 + 2.25 * rSeed) * nearBoost * (1.0 + defocus * 0.95);',
+    '  gl_PointSize = clamp(basePx * u_dpr, 1.4, 36.0 * u_dpr);',
+    '  v_bokeh = clamp(defocus * 1.05 + smoothstep(2.8, 0.8, zCam), 0.0, 1.0);',
+    '',
+    '  float lifeEnv = smoothstep(0.0, 0.14, life) * (1.0 - smoothstep(0.72, 1.0, life));',
+    '  float nearFade = smoothstep(0.35, 1.35, zCam);',
+    '  float bokehDim = mix(1.0, 0.22, v_bokeh);',
+    '  v_alpha = lifeEnv * nearFade * bokehDim * (0.42 + 0.46 * burst) * (1.0 + 0.32 * sin(u_flare * 3.14159));',
+    '',
+    '  vec3 cGold = vec3(1.0, 0.82, 0.44);',
+    '  vec3 cHot = vec3(1.0, 0.96, 0.86);',
+    '  vec3 cCyan = vec3(0.42, 0.88, 1.0);',
+    '  v_col = (kind > 0.72) ? mix(cGold, cCyan, 0.82) : mix(cHot, cGold, smoothstep(1.3, 4.5, r));',
+    '}'
+  ].join('\n');
 
-  function initParticles() {
-    particles.length = 0;
-    // Deterministic PRNG so layout is curated and balanced every visit
-    var seed = 20261229;
-    function rand() {
-      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-      return seed / 4294967296.0;
-    }
-
-    // A) 28 delicate golden/ivory spiritual light motes (微光灵尘)
-    for (var i = 0; i < 28; i++) {
-      var nearLayer = i < 7;
-      particles.push({
-        kind: 'mote',
-        u0: 0.14 + rand() * 0.72,
-        v0: 0.04 + rand() * 0.90,
-        du: (rand() - 0.42) * 0.085,
-        dv: (rand() < 0.65 ? 1 : -1) * (0.07 + rand() * 0.11), // gentle fall along rays or warm rise above Bagua
-        swayAmp: 0.008 + rand() * 0.016,
-        swayFreq: (rand() < 0.5 ? 1 : 2),
-        cycles: (rand() < 0.65 ? 1 : 2), // exact integer harmonic of 18s loop
-        phase0: rand(),
-        twinkleFreq: 2 + Math.floor(rand() * 3),
-        twinklePhase: rand() * TAU,
-        radius: nearLayer ? (2.4 + rand() * 1.9) : (1.0 + rand() * 1.4),
-        alpha: nearLayer ? (0.15 + rand() * 0.14) : (0.24 + rand() * 0.28),
-        warmth: rand()
-      });
-    }
-
-    // B) 6 ultra-restrained drifting crimson plum petals (散落红梅花瓣, echoing foreground cliff blossoms)
-    for (var j = 0; j < 6; j++) {
-      var fromLeft = (j % 2 === 0);
-      particles.push({
-        kind: 'petal',
-        u0: fromLeft ? (0.04 + rand() * 0.18) : (0.78 + rand() * 0.18),
-        v0: 0.44 + rand() * 0.36,
-        du: fromLeft ? (0.09 + rand() * 0.08) : -(0.09 + rand() * 0.08),
-        dv: 0.10 + rand() * 0.11,
-        swayAmp: 0.012 + rand() * 0.014,
-        swayFreq: 2,
-        cycles: 1,
-        phase0: j / 6.0 + rand() * 0.08,
-        rot0: rand() * TAU,
-        rotCycles: (fromLeft ? 1 : -1),
-        size: 2.8 + rand() * 1.8,
-        alpha: 0.22 + rand() * 0.18
-      });
-    }
-  }
-
-  initParticles();
-
-  // ---------------------------------------------------------------------------
-  // 5. Adaptive Art-Directed Framing Solver (Desktop Panorama vs Mobile Portrait)
-  //    Guarantees exact 1:1 pixel aspect ratio (zero stretching) at every size.
-  // ---------------------------------------------------------------------------
-  function computeFraming(vw, vh, imgW, imgH, zoom) {
-    var screenAspect = vw / Math.max(1, vh);
-    var imgAspect = imgW / Math.max(1, imgH); // 1672 / 941 = 1.776833
-
-    // Smooth blend factor: 0.0 on landscape (>=1.18), 1.0 on portrait (<=0.72)
-    var portraitBlend = 1.0 - smoothstep(0.70, 1.18, screenAspect);
-
-    // Landscape framing: full panoramic cliffs & sword + slight top/bottom breathing cushion
-    // so dolly-in never clips sword pommel (v=0.028) and gives clean nocturnal mist behind COMING SOON
-    var targetHNormLand = 0.942 * zoom;
-    var duLand = Math.min(0.964 / zoom, screenAspect / (targetHNormLand * imgAspect));
-    var hNormLand = screenAspect / (duLand * imgAspect);
-    var vTopLand = Math.max(-0.014, (1.0 - hNormLand) * 0.28);
-    var uCenterLand = 0.500;
-
-    // Dedicated Mobile Portrait framing (e.g. 390x844):
-    // Show complete Bagua circle + outer golden qi + full Chinese Jian & crimson tassel + inner peaks/flying swords,
-    // crowned by storm-cloud heaven (~13.6% top) and resting above rolling nocturnal cloud-sea (~28% bottom).
-    var duPort = 0.466 / zoom;
-    var hNormPort = screenAspect / (duPort * imgAspect);
-    var vTopPort = 0.136 - (hNormPort - 0.558) * 0.38;
-    var uCenterPort = 0.503; // optical balance for rightward crimson silk tassel
-
-    var du = mix(duLand, duPort, portraitBlend);
-    // Lock hNorm strictly to du so pixel aspect ratio is 1.0000:1 at every viewport ratio
-    var hNorm = screenAspect / (du * imgAspect);
-    var vTopScreenNorm = mix(vTopLand, vTopPort, portraitBlend);
-    var uCenter = mix(uCenterLand, uCenterPort, portraitBlend);
-
-    return {
-      uCenter: uCenter,
-      vTop: vTopScreenNorm,
-      du: du,
-      hNorm: hNorm,
-      portrait: portraitBlend
-    };
-  }
-
-  // ---------------------------------------------------------------------------
-  // 6. Lightning Pulse Curve (Realistic Anime Double-Flicker & Cloud Decay)
-  // ---------------------------------------------------------------------------
-  function evalLightningCell(phase, centerPhase) {
-    // Shortest periodic distance on unit circle [0, 1)
-    var d = phase - centerPhase;
-    d = d - Math.floor(d + 0.5);
-    if (d < -0.02 || d > 0.14) return 0.0;
-    // Pre-stroke flicker + main discharge + rolling cloud afterglow
-    var pre = Math.exp(-Math.pow((d - 0.000) / 0.0075, 2.0)) * 0.62;
-    var main = Math.exp(-Math.pow((d - 0.024) / 0.0095, 2.0)) * 1.05;
-    var tail = (d > 0.024) ? Math.exp(-(d - 0.024) / 0.036) * 0.48 : 0.0;
-    return clamp(pre + main + tail, 0.0, 1.25);
-  }
+  var PT_FRAG = [
+    'precision mediump float;',
+    'varying vec3 v_col;',
+    'varying float v_alpha;',
+    'varying float v_bokeh;',
+    '',
+    'void main() {',
+    '  vec2 p = gl_PointCoord * 2.0 - 1.0;',
+    '  float r2 = dot(p, p);',
+    '  if (r2 > 1.0) discard;',
+    '  float r = sqrt(r2);',
+    '',
+    '  float sharpCore = exp(-r2 * 7.0);',
+    '  float softDisc = smoothstep(1.0, 0.64, r) * (0.48 + 0.52 * smoothstep(0.32, 0.84, r));',
+    '  float profile = mix(sharpCore, softDisc, v_bokeh);',
+    '',
+    '  gl_FragColor = vec4(v_col * profile * 1.2, clamp(v_alpha * profile, 0.0, 1.0));',
+    '}'
+  ].join('\n');
 
   // ---------------------------------------------------------------------------
-  // 7. Render Atmospheric Particles onto 2D Overlay Canvas
-  // ---------------------------------------------------------------------------
-  function renderParticles(vw, vh, dpr, phase, intro, framing, camPan) {
-    fxCtx.setTransform(1, 0, 0, 1, 0, 0);
-    fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
-    fxCtx.scale(dpr, dpr);
-
-    var globalFade = mix(0.35, 1.0, smoothstep(0.0, 0.85, intro));
-    var countLimit = framing.portrait > 0.5 ? 24 : particles.length;
-
-    fxCtx.save();
-    for (var i = 0; i < particles.length; i++) {
-      var pt = particles[i];
-      if (framing.portrait > 0.5 && pt.kind === 'mote' && i >= countLimit) continue;
-
-      // Exact periodic lifecycle p in [0, 1)
-      var p = (phase * pt.cycles + pt.phase0) % 1.0;
-      var lifeAlpha = smoothstep(0.0, 0.18, p) * (1.0 - smoothstep(0.80, 1.0, p));
-      if (lifeAlpha <= 0.004) continue;
-
-      var sway = Math.sin((phase * pt.swayFreq + pt.phase0) * TAU) * pt.swayAmp;
-      // Particle position in key-art UV space so it moves coherently with camera framing
-      var uArt = pt.u0 + pt.du * p + sway;
-      var vArt = pt.v0 + pt.dv * p;
-
-      var sx = ((uArt - camPan.x - framing.uCenter) / framing.du + 0.5) * vw;
-      var sy = ((vArt - camPan.y) * framing.hNorm + framing.vTop) * vh;
-
-      // On portrait, allow soft motes to drift naturally into the upper sky & lower cloud-sea
-      if (sx < -24 || sx > vw + 24 || sy < -24 || sy > vh + 24) continue;
-
-      if (pt.kind === 'mote') {
-        var twinkle = 0.68 + 0.32 * Math.sin(phase * pt.twinkleFreq * TAU + pt.twinklePhase);
-        var a = pt.alpha * lifeAlpha * twinkle * globalFade;
-        var rad = pt.radius;
-
-        var grad = fxCtx.createRadialGradient(sx, sy, 0, sx, sy, rad * 3.2);
-        if (pt.warmth > 0.32) {
-          grad.addColorStop(0.0, 'rgba(255, 244, 212, ' + Math.min(1, a * 1.25).toFixed(3) + ')');
-          grad.addColorStop(0.38, 'rgba(246, 202, 122, ' + (a * 0.58).toFixed(3) + ')');
-          grad.addColorStop(1.0, 'rgba(242, 184, 94, 0)');
-        } else {
-          grad.addColorStop(0.0, 'rgba(226, 245, 252, ' + Math.min(1, a * 1.1).toFixed(3) + ')');
-          grad.addColorStop(0.4, 'rgba(158, 212, 228, ' + (a * 0.48).toFixed(3) + ')');
-          grad.addColorStop(1.0, 'rgba(130, 190, 210, 0)');
-        }
-        fxCtx.fillStyle = grad;
-        fxCtx.beginPath();
-        fxCtx.arc(sx, sy, rad * 3.2, 0, TAU);
-        fxCtx.fill();
-      } else {
-        // Soft out-of-focus drifting red plum petal
-        var pa = pt.alpha * lifeAlpha * globalFade;
-        var rot = pt.rot0 + phase * pt.rotCycles * TAU;
-        var tilt = 0.42 + 0.35 * Math.abs(Math.cos(phase * 2.0 * TAU + pt.rot0));
-        fxCtx.save();
-        fxCtx.translate(sx, sy);
-        fxCtx.rotate(rot);
-        var pGrad = fxCtx.createRadialGradient(0, 0, 0, 0, 0, pt.size * 1.5);
-        pGrad.addColorStop(0.0, 'rgba(208, 76, 78, ' + pa.toFixed(3) + ')');
-        pGrad.addColorStop(0.65, 'rgba(168, 52, 58, ' + (pa * 0.55).toFixed(3) + ')');
-        pGrad.addColorStop(1.0, 'rgba(130, 36, 44, 0)');
-        fxCtx.fillStyle = pGrad;
-        fxCtx.beginPath();
-        fxCtx.ellipse(0, 0, pt.size * 1.35, pt.size * tilt, 0, 0, TAU);
-        fxCtx.fill();
-        fxCtx.restore();
-      }
-    }
-    fxCtx.restore();
-  }
-
-  // ---------------------------------------------------------------------------
-  // 8. WebGL Initialization & Main Theatrical Animation Loop
+  // 4. WebGL Helpers
   // ---------------------------------------------------------------------------
   function compileShader(gl, type, src) {
-    var sh = gl.createShader(type);
-    gl.shaderSource(sh, src);
-    gl.compileShader(sh);
-    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
-      gl.deleteShader(sh);
+    var s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+      gl.deleteShader(s);
       return null;
     }
-    return sh;
+    return s;
   }
 
-  function createTextureRGBA(gl, width, height, data, wrapMode) {
-    var tex = gl.createTexture();
-    gl.bindTexture(gl.TEXTURE_2D, tex);
-    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, width, height, 0, gl.RGBA, gl.UNSIGNED_BYTE, data);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrapMode);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wrapMode);
-    return tex;
+  function linkProgram(gl, vsSrc, fsSrc) {
+    var vs = compileShader(gl, gl.VERTEX_SHADER, vsSrc);
+    var fs = compileShader(gl, gl.FRAGMENT_SHADER, fsSrc);
+    if (!vs || !fs) return null;
+    var p = gl.createProgram();
+    gl.attachShader(p, vs);
+    gl.attachShader(p, fs);
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return null;
+    return p;
+  }
+
+  function cross3(a, b) {
+    return [
+      a[1] * b[2] - a[2] * b[1],
+      a[2] * b[0] - a[0] * b[2],
+      a[0] * b[1] - a[1] * b[0]
+    ];
+  }
+
+  function norm3(v) {
+    var len = Math.hypot(v[0], v[1], v[2]) || 1.0;
+    return [v[0] / len, v[1] / len, v[2] / len];
   }
 
   // ---------------------------------------------------------------------------
-  // 8. Graceful Multi-Tier Dark Night-Sky Fallbacks
-  //    - hasImage=true  (WebGL unavailable or file:// tainted canvas): CSS key art + bokeh motes
-  //    - hasImage=false (Image 404 or isolated single-file preview sandbox): Deep starry night sky
+  // 5. High-Impact Canvas2D Vortex Fallback (if WebGL is ever disabled)
   // ---------------------------------------------------------------------------
-  var fallbackActive = false;
-  var nightStars = null;
-
-  function ensurePreviewHeight() {
-    if (window.innerHeight > 0 && window.innerHeight < 120) {
-      document.documentElement.style.minHeight = '560px';
-      document.body.style.minHeight = '560px';
-    }
-  }
-
-  function initNightStars() {
-    if (nightStars) return;
-    nightStars = [];
-    var s = 902107;
-    function rnd() {
-      s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
-      return s / 4294967296.0;
-    }
-    for (var i = 0; i < 64; i++) {
-      nightStars.push({
-        x: rnd(),
-        y: rnd() * 0.78,
-        r: 0.55 + rnd() * 1.15,
-        a: 0.16 + rnd() * 0.42,
-        freq: 1 + Math.floor(rnd() * 3),
-        phi: rnd() * TAU,
-        warm: rnd() > 0.62
-      });
-    }
-  }
-
-  function startFallbackScene(hasImage) {
-    if (fallbackActive) return;
-    fallbackActive = true;
-    ensurePreviewHeight();
-
-    var root = document.documentElement;
-    root.classList.remove('webgl-ready');
-    if (hasImage) {
-      root.classList.remove('night-fallback');
-      root.classList.add('img-fallback');
-    } else {
-      root.classList.remove('img-fallback');
-      root.classList.add('night-fallback');
-      initNightStars();
-    }
-
-    if (!fxCtx) return;
+  function start2DFallback() {
+    document.documentElement.classList.add('fallback-mode');
+    var ctx = fbCanvas.getContext('2d');
+    if (!ctx) return;
 
     var vw = 0, vh = 0, dpr = 1;
-    function resizeFallback() {
+    function resize() {
       ensurePreviewHeight();
-      vw = Math.max(1, window.innerWidth || document.body.clientWidth || 800);
-      vh = Math.max(1, window.innerHeight || document.body.clientHeight || 560);
+      vw = Math.max(1, window.innerWidth || 800);
+      vh = Math.max(1, window.innerHeight || 600);
       dpr = Math.min(window.devicePixelRatio || 1, 2.0);
-      var pw = Math.round(vw * dpr);
-      var ph = Math.round(vh * dpr);
-      if (fxCanvas.width !== pw || fxCanvas.height !== ph) {
-        fxCanvas.width = pw;
-        fxCanvas.height = ph;
-      }
+      fbCanvas.width = Math.round(vw * dpr);
+      fbCanvas.height = Math.round(vh * dpr);
     }
+    window.addEventListener('resize', resize, { passive: true });
+    resize();
 
-    window.addEventListener('resize', resizeFallback, { passive: true });
-    resizeFallback();
+    var motes = [];
+    for (var i = 0; i < 240; i++) {
+      motes.push({
+        a: Math.random() * TAU,
+        r: 0.16 + Math.pow(Math.random(), 0.9) * 0.62,
+        s: 0.4 + Math.random() * 1.1,
+        sz: 1.0 + Math.random() * 2.6,
+        cyan: Math.random() > 0.75
+      });
+    }
 
     var t0 = performance.now();
+    function tick(now) {
+      var t = (now - t0) * 0.001;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.scale(dpr, dpr);
+      ctx.fillStyle = '#020408';
+      ctx.fillRect(0, 0, vw, vh);
 
-    function tickFallback(now) {
-      var elapsed = Math.max(0.0, (now - t0) * 0.001);
-      var phase = reducedMotion ? 0.18 : ((elapsed / LOOP_SECONDS) % 1.0);
-      var theta = phase * TAU;
-      var framing = computeFraming(vw, vh, 1672, 941, 1.0);
+      var cx = vw * 0.5;
+      var cy = vh * 0.45;
+      var scale = Math.min(vw, vh * 0.85) * 0.42;
+      var tilt = vw < vh ? -0.45 : -0.18;
 
-      if (!hasImage) {
-        fxCtx.setTransform(1, 0, 0, 1, 0, 0);
-        fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
-        fxCtx.scale(dpr, dpr);
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(tilt + Math.sin(t * 0.35) * 0.06);
 
-        // Deep nocturnal Xuanhuan sky layers (soft storm-cloud & twilight mist, never white)
-        var skyGrad = fxCtx.createLinearGradient(0, 0, 0, vh);
-        skyGrad.addColorStop(0.00, '#030810');
-        skyGrad.addColorStop(0.36, '#071622');
-        skyGrad.addColorStop(0.72, '#06121c');
-        skyGrad.addColorStop(1.00, '#03070d');
-        fxCtx.fillStyle = skyGrad;
-        fxCtx.fillRect(0, 0, vw, vh);
+      var glow = ctx.createRadialGradient(0, 0, scale * 0.18, 0, 0, scale * 1.25);
+      glow.addColorStop(0, 'rgba(255, 224, 152, 0.48)');
+      glow.addColorStop(0.4, 'rgba(216, 114, 34, 0.22)');
+      glow.addColorStop(1, 'rgba(2, 4, 8, 0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(-vw, -vh, vw * 2, vh * 2);
 
-        // Soft breathing heavenly breach twilight halo
-        var driftX = vw * (0.5 + Math.sin(theta) * 0.025);
-        var riftY = vh * 0.20;
-        var haloR = Math.max(vw, vh) * 0.52;
-        var riftGrad = fxCtx.createRadialGradient(driftX, riftY, 0, driftX, riftY, haloR);
-        var pulse = 0.88 + 0.12 * Math.sin(theta * 2.0);
-        riftGrad.addColorStop(0.00, 'rgba(228, 192, 124, ' + (0.15 * pulse).toFixed(3) + ')');
-        riftGrad.addColorStop(0.38, 'rgba(26, 62, 78, ' + (0.24 * pulse).toFixed(3) + ')');
-        riftGrad.addColorStop(1.00, 'rgba(4, 9, 16, 0)');
-        fxCtx.fillStyle = riftGrad;
-        fxCtx.fillRect(0, 0, vw, vh);
-
-        // Subtle lower valley mist glow
-        var mistY = vh * 0.74;
-        var mistGrad = fxCtx.createRadialGradient(vw * 0.5, mistY, 0, vw * 0.5, mistY, Math.max(vw, vh) * 0.48);
-        mistGrad.addColorStop(0.00, 'rgba(186, 148, 86, ' + (0.08 * pulse).toFixed(3) + ')');
-        mistGrad.addColorStop(0.50, 'rgba(18, 40, 54, 0.18)');
-        mistGrad.addColorStop(1.00, 'rgba(4, 9, 16, 0)');
-        fxCtx.fillStyle = mistGrad;
-        fxCtx.fillRect(0, 0, vw, vh);
-
-        // Quiet distant stars
-        for (var s = 0; s < nightStars.length; s++) {
-          var st = nightStars[s];
-          var tw = 0.62 + 0.38 * Math.sin(theta * st.freq + st.phi);
-          var sa = st.a * tw;
-          fxCtx.fillStyle = st.warm
-            ? ('rgba(248, 226, 182, ' + sa.toFixed(3) + ')')
-            : ('rgba(196, 228, 242, ' + sa.toFixed(3) + ')');
-          fxCtx.beginPath();
-          fxCtx.arc(st.x * vw, st.y * vh, st.r, 0, TAU);
-          fxCtx.fill();
-        }
-
-        // Overlay gentle golden/cyan spiritual motes without clearing the night sky
-        var countLimit = framing.portrait > 0.5 ? 20 : 28;
-        for (var i = 0; i < countLimit && i < particles.length; i++) {
-          var pt = particles[i];
-          if (pt.kind !== 'mote') continue;
-          var p = (phase * pt.cycles + pt.phase0) % 1.0;
-          var lifeA = smoothstep(0.0, 0.18, p) * (1.0 - smoothstep(0.80, 1.0, p));
-          if (lifeA <= 0.004) continue;
-          var sway = Math.sin((phase * pt.swayFreq + pt.phase0) * TAU) * pt.swayAmp;
-          var sx = (pt.u0 + pt.du * p + sway) * vw;
-          var sy = (pt.v0 + pt.dv * p) * vh;
-          var mTwinkle = 0.68 + 0.32 * Math.sin(phase * pt.twinkleFreq * TAU + pt.twinklePhase);
-          var ma = pt.alpha * lifeA * mTwinkle * 0.85;
-          var mGrad = fxCtx.createRadialGradient(sx, sy, 0, sx, sy, pt.radius * 3.0);
-          mGrad.addColorStop(0.0, 'rgba(255, 240, 204, ' + Math.min(1, ma * 1.15).toFixed(3) + ')');
-          mGrad.addColorStop(0.4, 'rgba(240, 194, 114, ' + (ma * 0.52).toFixed(3) + ')');
-          mGrad.addColorStop(1.0, 'rgba(240, 184, 94, 0)');
-          fxCtx.fillStyle = mGrad;
-          fxCtx.beginPath();
-          fxCtx.arc(sx, sy, pt.radius * 3.0, 0, TAU);
-          fxCtx.fill();
-        }
-      } else {
-        renderParticles(vw, vh, dpr, phase, 1.0, framing, { x: 0, y: 0 });
+      for (var i = 0; i < motes.length; i++) {
+        var m = motes[i];
+        var ang = m.a + t * (1.4 / m.r) * 0.38 * m.s;
+        var rx = Math.cos(ang) * m.r * scale * 1.45;
+        var ry = Math.sin(ang) * m.r * scale * 0.34;
+        ctx.fillStyle = m.cyan ? 'rgba(138, 228, 255, 0.72)' : 'rgba(255, 224, 162, 0.84)';
+        ctx.beginPath();
+        ctx.arc(rx, ry, m.sz, 0, TAU);
+        ctx.fill();
       }
 
-      if (!reducedMotion) {
-        requestAnimationFrame(tickFallback);
-      }
+      ctx.fillStyle = '#010205';
+      ctx.beginPath();
+      ctx.arc(0, 0, scale * 0.25, 0, TAU);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255, 236, 192, 0.90)';
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+      ctx.restore();
+
+      if (!reducedMotion) requestAnimationFrame(tick);
     }
-
-    requestAnimationFrame(tickFallback);
+    requestAnimationFrame(tick);
   }
 
   // ---------------------------------------------------------------------------
-  // 9. WebGL Initialization & Main Theatrical Animation Loop
+  // 6. Boot Dual-Pass FBO 3D WebGL Cinema Engine
   // ---------------------------------------------------------------------------
-  function startEngine(image) {
+  function bootWebGL() {
     ensurePreviewHeight();
 
     var gl = null;
@@ -1191,27 +977,29 @@
     }
 
     if (!gl) {
-      startFallbackScene(true);
+      start2DFallback();
       return;
     }
 
-    var vs = compileShader(gl, gl.VERTEX_SHADER, VERT_SRC);
-    var fs = compileShader(gl, gl.FRAGMENT_SHADER, FRAG_SRC);
-    if (!vs || !fs) {
-      startFallbackScene(true);
+    var sgProg = linkProgram(gl, QUAD_VERT, SINGULARITY_FRAG);
+    var blitProg = linkProgram(gl, QUAD_VERT, BLIT_FRAG);
+    var ptProg = linkProgram(gl, PT_VERT, PT_FRAG);
+    if (!sgProg || !blitProg || !ptProg) {
+      start2DFallback();
       return;
     }
 
-    var prog = gl.createProgram();
-    gl.attachShader(prog, vs);
-    gl.attachShader(prog, fs);
-    gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-      startFallbackScene(true);
-      return;
-    }
-
-    gl.useProgram(prog);
+    // Detect software renderer (e.g. SwiftShader) to pick optimal FBO scale immediately
+    var isSoftwareGL = false;
+    try {
+      var dbg = gl.getExtension('WEBGL_debug_renderer_info');
+      if (dbg) {
+        var rendererStr = String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || '');
+        if (/SwiftShader|llvmpipe|Software|Basic Render/i.test(rendererStr)) {
+          isSoftwareGL = true;
+        }
+      }
+    } catch (e) {}
 
     var quadBuf = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
@@ -1220,242 +1008,302 @@
       -1,  1,  1, -1,  1,  1
     ]), gl.STATIC_DRAW);
 
-    var aPos = gl.getAttribLocation(prog, 'a_pos');
-    gl.enableVertexAttribArray(aPos);
-    gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+    var MAX_PARTICLES = 2200;
+    var seedArr = new Float32Array(MAX_PARTICLES * 4);
+    var rng = 20261229;
+    function nextRand() {
+      rng = (Math.imul(rng, 1664525) + 1013904223) >>> 0;
+      return rng / 4294967296.0;
+    }
+    for (var i = 0; i < MAX_PARTICLES; i++) {
+      var o = i * 4;
+      seedArr[o]     = i / MAX_PARTICLES;
+      seedArr[o + 1] = nextRand();
+      seedArr[o + 2] = nextRand();
+      seedArr[o + 3] = nextRand();
+    }
+    var ptBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, ptBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, seedArr, gl.STATIC_DRAW);
 
-    var keyTex, maps, mapATex, mapBTex, noiseTex;
-    try {
-      // Upload key visual texture & build paint-aware depth/relighting maps
-      // (Protected by try/catch against tainted-canvas SecurityError under file://)
-      keyTex = gl.createTexture();
-      gl.bindTexture(gl.TEXTURE_2D, keyTex);
-      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+    var noiseSize = 256;
+    var noiseBytes = buildTurbulenceTexture(noiseSize);
+    var noiseTex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, noiseTex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, noiseSize, noiseSize, 0, gl.RGBA, gl.UNSIGNED_BYTE, noiseBytes);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+
+    // Offscreen FBO for Pass 1 relativistic ray-bending
+    var fbo = gl.createFramebuffer();
+    var fboTex = gl.createTexture();
+    var fboW = 0, fboH = 0;
+    var renderScale = isSoftwareGL ? 0.68 : 0.90;
+
+    function syncFBO(targetW, targetH) {
+      var w = Math.max(240, Math.min(1680, Math.round(targetW * renderScale)));
+      var h = Math.max(240, Math.min(1200, Math.round(targetH * renderScale)));
+      if (w === fboW && h === fboH) return;
+      fboW = w;
+      fboH = h;
+      gl.bindTexture(gl.TEXTURE_2D, fboTex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, fboW, fboH, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-
-      maps = buildSceneMapsFromImage(image);
-      mapATex = createTextureRGBA(gl, maps.width, maps.height, maps.mapA, gl.CLAMP_TO_EDGE);
-      mapBTex = createTextureRGBA(gl, maps.width, maps.height, maps.mapB, gl.CLAMP_TO_EDGE);
-      var noiseData = buildCloudNoiseTextureData(256);
-      noiseTex = createTextureRGBA(gl, 256, 256, noiseData, gl.REPEAT);
-    } catch (err) {
-      startFallbackScene(true);
-      return;
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, fboTex, 0);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     }
 
-    var uLoc = {
-      keyArt: gl.getUniformLocation(prog, 'u_keyArt'),
-      mapA: gl.getUniformLocation(prog, 'u_mapA'),
-      mapB: gl.getUniformLocation(prog, 'u_mapB'),
-      noise: gl.getUniformLocation(prog, 'u_noise'),
-      res: gl.getUniformLocation(prog, 'u_res'),
-      imgSize: gl.getUniformLocation(prog, 'u_imgSize'),
-      frame: gl.getUniformLocation(prog, 'u_frame'),
-      camPan: gl.getUniformLocation(prog, 'u_camPan'),
-      parallax: gl.getUniformLocation(prog, 'u_parallax'),
-      phase: gl.getUniformLocation(prog, 'u_phase'),
-      intro: gl.getUniformLocation(prog, 'u_intro'),
-      swordPulse: gl.getUniformLocation(prog, 'u_swordPulse'),
-      lightning: gl.getUniformLocation(prog, 'u_lightning'),
-      tasselSway: gl.getUniformLocation(prog, 'u_tasselSway'),
-      portrait: gl.getUniformLocation(prog, 'u_portrait')
+    var sgLoc = {
+      aPos: gl.getAttribLocation(sgProg, 'a_pos'),
+      noise: gl.getUniformLocation(sgProg, 'u_noise'),
+      res: gl.getUniformLocation(sgProg, 'u_res'),
+      time: gl.getUniformLocation(sgProg, 'u_time'),
+      diskGrow: gl.getUniformLocation(sgProg, 'u_diskGrow'),
+      shock: gl.getUniformLocation(sgProg, 'u_shock'),
+      shockAmp: gl.getUniformLocation(sgProg, 'u_shockAmp'),
+      flare: gl.getUniformLocation(sgProg, 'u_flare'),
+      camPos: gl.getUniformLocation(sgProg, 'u_camPos'),
+      camFwd: gl.getUniformLocation(sgProg, 'u_camFwd'),
+      camRight: gl.getUniformLocation(sgProg, 'u_camRight'),
+      camUp: gl.getUniformLocation(sgProg, 'u_camUp'),
+      fovScale: gl.getUniformLocation(sgProg, 'u_fovScale'),
+      centerBias: gl.getUniformLocation(sgProg, 'u_centerBias'),
+      pointer: gl.getUniformLocation(sgProg, 'u_pointer')
     };
 
-    gl.uniform1i(uLoc.keyArt, 0);
-    gl.uniform1i(uLoc.mapA, 1);
-    gl.uniform1i(uLoc.mapB, 2);
-    gl.uniform1i(uLoc.noise, 3);
+    var blitLoc = {
+      aPos: gl.getAttribLocation(blitProg, 'a_pos'),
+      tex: gl.getUniformLocation(blitProg, 'u_tex')
+    };
 
-    gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, keyTex);
-    gl.activeTexture(gl.TEXTURE1);
-    gl.bindTexture(gl.TEXTURE_2D, mapATex);
-    gl.activeTexture(gl.TEXTURE2);
-    gl.bindTexture(gl.TEXTURE_2D, mapBTex);
-    gl.activeTexture(gl.TEXTURE3);
-    gl.bindTexture(gl.TEXTURE_2D, noiseTex);
+    var ptLoc = {
+      aSeed: gl.getAttribLocation(ptProg, 'a_seed'),
+      time: gl.getUniformLocation(ptProg, 'u_time'),
+      dpr: gl.getUniformLocation(ptProg, 'u_dpr'),
+      res: gl.getUniformLocation(ptProg, 'u_res'),
+      camPos: gl.getUniformLocation(ptProg, 'u_camPos'),
+      camFwd: gl.getUniformLocation(ptProg, 'u_camFwd'),
+      camRight: gl.getUniformLocation(ptProg, 'u_camRight'),
+      camUp: gl.getUniformLocation(ptProg, 'u_camUp'),
+      fovScale: gl.getUniformLocation(ptProg, 'u_fovScale'),
+      centerBias: gl.getUniformLocation(ptProg, 'u_centerBias'),
+      flare: gl.getUniformLocation(ptProg, 'u_flare')
+    };
 
-    var imgW = image.naturalWidth || 1672;
-    var imgH = image.naturalHeight || 941;
     var vw = 0, vh = 0, dpr = 1;
-    var contextLost = false;
-    var rafId = 0;
-
-    glCanvas.addEventListener('webglcontextlost', function (e) {
-      e.preventDefault();
-      contextLost = true;
-      if (rafId) cancelAnimationFrame(rafId);
-      startFallbackScene(true);
-    }, { once: true });
-
     function resize() {
       ensurePreviewHeight();
       vw = Math.max(1, window.innerWidth || document.body.clientWidth || 800);
-      vh = Math.max(1, window.innerHeight || document.body.clientHeight || 560);
-      dpr = Math.min(window.devicePixelRatio || 1, 2.0);
+      vh = Math.max(1, window.innerHeight || document.body.clientHeight || 600);
+      var maxDpr = isSoftwareGL ? 1.0 : ((vw < 650) ? 1.75 : 1.75);
+      dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
       var pw = Math.round(vw * dpr);
       var ph = Math.round(vh * dpr);
       if (glCanvas.width !== pw || glCanvas.height !== ph) {
         glCanvas.width = pw;
         glCanvas.height = ph;
-        fxCanvas.width = pw;
-        fxCanvas.height = ph;
       }
-      gl.viewport(0, 0, glCanvas.width, glCanvas.height);
+      syncFBO(pw, ph);
     }
 
     window.addEventListener('resize', resize, { passive: true });
     resize();
 
+    var lost = false;
+    glCanvas.addEventListener('webglcontextlost', function (e) {
+      e.preventDefault();
+      lost = true;
+      start2DFallback();
+    }, { once: true });
+
     var t0 = performance.now();
-    var revealed = false;
+    var lastFrameTs = t0;
+    var slowFrames = 0;
 
-    function renderFrame(now) {
-      if (contextLost || fallbackActive) return;
+    function render(now) {
+      if (lost) return;
 
-      var elapsed = Math.max(0.0, (now - t0) * 0.001);
-      var motionScale = reducedMotion ? 0.0 : 1.0;
-
-      pointer.x += (pointer.tx - pointer.x) * 0.045;
-      pointer.y += (pointer.ty - pointer.y) * 0.045;
-
-      var introRaw = reducedMotion ? 1.0 : clamp(elapsed / INTRO_SECONDS, 0.0, 1.0);
-      var introEase = 1.0 - Math.pow(1.0 - introRaw, 3.4);
-
-      var phase = reducedMotion ? 0.18 : ((elapsed / LOOP_SECONDS) % 1.0);
-      var theta = phase * TAU;
-
-      // 1) Camera slow dolly-in & horizontal pan (harmonic loop + opening settle)
-      var introZoomOut = (1.0 - introEase) * 0.036 * motionScale;
-      var loopDolly = (0.5 - 0.5 * Math.cos(theta)) * 0.052 * motionScale;
-      var zoom = (1.0 + loopDolly) / (1.0 + introZoomOut);
-
-      var framing = computeFraming(vw, vh, imgW, imgH, zoom);
-
-      var panAmpX = mix(0.0125, 0.0085, framing.portrait) * motionScale;
-      var panAmpY = mix(0.0055, 0.0045, framing.portrait) * motionScale;
-      var introLiftY = (1.0 - introEase) * -0.012 * motionScale;
-
-      var camPanX = Math.sin(theta) * panAmpX + pointer.x * 0.0045 * motionScale;
-      var camPanY = Math.sin(theta * 2.0 - 0.6) * panAmpY + introLiftY + pointer.y * 0.0030 * motionScale;
-
-      // 2) 2.5D differential parallax vector
-      var parX = (Math.sin(theta + 0.35) * 0.0145 + pointer.x * 0.0085) * mix(1.0, 0.72, framing.portrait) * motionScale;
-      var parY = (Math.cos(theta) * 0.0065 + pointer.y * 0.0045) * motionScale;
-
-      // 3) Sword & Bagua breathing + blade sheen + Bagua ripple
-      var swordBreath = reducedMotion
-        ? 0.45
-        : (0.48 + 0.36 * Math.sin(theta * 2.0 - 0.4) + 0.16 * Math.sin(theta * 3.0 + 0.8));
-
-      var subCycle = (phase * 2.0) % 1.0;
-      var bladeWaveV = (subCycle < 0.56)
-        ? mix(0.05, 0.82, smoothstep(0.0, 0.56, subCycle))
-        : 1.45;
-      var rippleT = clamp((subCycle - 0.30) / 0.54, 0.0, 1.0);
-      var baguaRippleR = (subCycle >= 0.30 && subCycle <= 0.86)
-        ? mix(0.04, 1.18, rippleT)
-        : -1.0;
-
-      // 4) Staggered Storm-Cloud Lightning Flashes
-      var ltLeft = evalLightningCell(phase, 0.21) + evalLightningCell(phase, 0.74) * 0.45;
-      var ltRight = evalLightningCell(phase, 0.56) + evalLightningCell(phase, 0.08) * 0.40;
-      if (!reducedMotion && elapsed < 2.6) {
-        var introBolt = Math.exp(-Math.pow((elapsed - 1.25) / 0.22, 2.0)) * 0.78;
-        ltRight = Math.max(ltRight, introBolt);
-        ltLeft = Math.max(ltLeft, introBolt * 0.45);
-      }
-      if (reducedMotion) {
-        ltLeft = 0.18;
-        ltRight = 0.18;
+      // Live frame-time governor: guarantees butter-smooth framerate on any hardware
+      var dtMs = now - lastFrameTs;
+      lastFrameTs = now;
+      if (dtMs > 34 && renderScale > 0.48) {
+        slowFrames++;
+        if (slowFrames > 5) {
+          renderScale = Math.max(0.48, renderScale - 0.10);
+          syncFBO(glCanvas.width, glCanvas.height);
+          slowFrames = 0;
+        }
+      } else {
+        slowFrames = Math.max(0, slowFrames - 1);
       }
 
-      // 5) High-altitude crimson silk tassel gentle breeze flutter
-      var tasselSway = reducedMotion
-        ? 0.0
-        : (Math.sin(theta * 3.0) * 0.0022 + Math.sin(theta * 5.0 + 1.1) * 0.0011);
+      var t = reducedMotion ? 4.0 : Math.max(0.0, (now - t0) * 0.001);
+      var aspect = vw / Math.max(1, vh);
+      var portrait = 1.0 - smoothstep(0.68, 1.15, aspect);
 
-      gl.useProgram(prog);
-      gl.uniform2f(uLoc.res, glCanvas.width, glCanvas.height);
-      gl.uniform2f(uLoc.imgSize, imgW, imgH);
-      gl.uniform4f(uLoc.frame, framing.uCenter, framing.vTop, framing.du, framing.hNorm);
-      gl.uniform2f(uLoc.camPan, camPanX, camPanY);
-      gl.uniform2f(uLoc.parallax, parX, parY);
-      gl.uniform1f(uLoc.phase, phase);
-      gl.uniform1f(uLoc.intro, introRaw);
-      gl.uniform3f(uLoc.swordPulse, swordBreath, bladeWaveV, baguaRippleR);
-      gl.uniform2f(uLoc.lightning, ltLeft, ltRight);
-      gl.uniform1f(uLoc.tasselSway, tasselSway);
-      gl.uniform1f(uLoc.portrait, framing.portrait);
+      interact.az += (interact.targetAz - interact.az) * 0.08;
+      interact.el += (interact.targetEl - interact.el) * 0.08;
+      if (!interact.down) {
+        interact.targetEl *= 0.992;
+      }
+      interact.smoothPtrX += (interact.ptrX - interact.smoothPtrX) * 0.085;
+      interact.smoothPtrY += (interact.ptrY - interact.smoothPtrY) * 0.085;
+      interact.energy *= 0.96;
 
+      // -----------------------------------------------------------------------
+      // A. 3-Act Theatrical Camera & Accretion Unfurl Choreography
+      //    0.0s - 0.7s: Blazing horizontal slit & distant imploding eclipse seed
+      //    0.7s - 2.3s: Shockwave detonation, disk wing unfurl & sweeping 3D dive
+      //    2.3s - inf : Continuous wide 3D orbital flight & high-speed plasma spin
+      // -----------------------------------------------------------------------
+      var diveT = clamp((t - 0.15) / 2.25, 0.0, 1.0);
+      var diveEase = 1.0 - Math.pow(1.0 - diveT, 3.3);
+      var diskGrow = smoothstep(0.32, 1.95, t);
+
+      // Continuous 3D azimuth orbit + opening whip-pan
+      var azim = t * 0.28 + (1.0 - diveEase) * -1.35 + interact.az + interact.smoothPtrX * 0.16;
+
+      // Dramatic 3D elevation weave (sweeping from high angle down close to the disk plane!)
+      var baseElev = 0.23 + 0.135 * Math.sin(t * 0.42) + 0.04 * Math.cos(t * 0.71);
+      var elev = clamp(baseElev + (1.0 - diveEase) * 0.44 + interact.el + interact.smoothPtrY * 0.10, 0.075, 0.85);
+
+      // Adaptive camera distance: ensure 100% of both blazing accretion wings fit on Mobile Portrait!
+      var narrowFactor = clamp((1.05 - aspect) / 0.60, 0.0, 1.15);
+      var steadyDist = 5.85 + narrowFactor * 4.55 + Math.sin(t * 0.36) * 0.48;
+      var camDist = steadyDist + (1.0 - diveEase) * 8.5;
+
+      var cosEl = Math.cos(elev);
+      var camPos = [
+        Math.cos(azim) * cosEl * camDist,
+        Math.sin(elev) * camDist,
+        Math.sin(azim) * cosEl * camDist
+      ];
+
+      var target = [
+        Math.sin(t * 0.31) * 0.12,
+        mix(-0.04, -0.12, portrait) + Math.cos(t * 0.43) * 0.06,
+        Math.cos(t * 0.31) * 0.12
+      ];
+      var fwd = norm3([target[0] - camPos[0], target[1] - camPos[1], target[2] - camPos[2]]);
+
+      // Banking roll: -11deg on desktop, -27deg diagonal sweep across vertical phone screen!
+      var baseBank = mix(-0.19, -0.47, portrait);
+      var roll = baseBank + Math.sin(t * 0.38) * 0.11 + (1.0 - diveEase) * -0.34 - interact.smoothPtrX * 0.07;
+      var worldUp = [Math.sin(roll), Math.cos(roll), 0.0];
+      var right = norm3(cross3(fwd, worldUp));
+      var up = norm3(cross3(right, fwd));
+
+      var fovScale = mix(0.60, 0.68, portrait);
+      var centerBiasX = 0.0;
+      var centerBiasY = mix(0.045, 0.055, portrait);
+
+      // -----------------------------------------------------------------------
+      // B. Detonation Shockwave (t = 0.72s -> 2.45s) + Periodic 5.5s Coronal Surge
+      // -----------------------------------------------------------------------
+      var shockRadius = 0.0;
+      var shockAmp = 0.0;
+      if (t >= 0.72 && t < 2.48) {
+        var st = (t - 0.72) / 1.76;
+        shockRadius = Math.pow(st, 0.60) * 2.10;
+        shockAmp = Math.sin(Math.min(1.0, st * 4.8) * Math.PI * 0.5) * Math.pow(1.0 - st, 1.55);
+      }
+
+      var flareCycle = ((t - 1.05) / 5.5);
+      var flareFrac = flareCycle - Math.floor(flareCycle);
+      var flare = (t > 1.05 && flareFrac < 0.40) ? (flareFrac / 0.40) : 0.0;
+      if (flare > 0.0 && shockAmp < 0.05) {
+        shockRadius = Math.pow(flare, 0.70) * 1.85;
+        shockAmp = Math.sin(flare * Math.PI) * 0.30;
+      }
+      flare = Math.min(1.0, flare + interact.energy * 0.38);
+
+      // -----------------------------------------------------------------------
+      // Pass 1: Render Relativistic Geodesic Scene into Adaptive Offscreen FBO
+      // -----------------------------------------------------------------------
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+      gl.viewport(0, 0, fboW, fboH);
+      gl.disable(gl.BLEND);
+      gl.useProgram(sgProg);
+
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, noiseTex);
+      gl.uniform1i(sgLoc.noise, 0);
+
+      gl.uniform2f(sgLoc.res, fboW, fboH);
+      gl.uniform1f(sgLoc.time, t);
+      gl.uniform1f(sgLoc.diskGrow, diskGrow);
+      gl.uniform1f(sgLoc.shock, shockRadius);
+      gl.uniform1f(sgLoc.shockAmp, shockAmp);
+      gl.uniform1f(sgLoc.flare, flare);
+      gl.uniform3f(sgLoc.camPos, camPos[0], camPos[1], camPos[2]);
+      gl.uniform3f(sgLoc.camFwd, fwd[0], fwd[1], fwd[2]);
+      gl.uniform3f(sgLoc.camRight, right[0], right[1], right[2]);
+      gl.uniform3f(sgLoc.camUp, up[0], up[1], up[2]);
+      gl.uniform1f(sgLoc.fovScale, fovScale);
+      gl.uniform2f(sgLoc.centerBias, centerBiasX, centerBiasY);
+      gl.uniform2f(sgLoc.pointer, interact.smoothPtrX, interact.smoothPtrY);
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+      gl.enableVertexAttribArray(sgLoc.aPos);
+      gl.vertexAttribPointer(sgLoc.aPos, 2, gl.FLOAT, false, 0, 0);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
 
-      if (fxCtx) {
-        renderParticles(vw, vh, dpr, phase, introRaw, framing, { x: camPanX, y: camPanY });
-      }
+      // -----------------------------------------------------------------------
+      // Pass 2A: Bilinear Blit FBO to Full-Resolution Screen Backbuffer
+      // -----------------------------------------------------------------------
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.viewport(0, 0, glCanvas.width, glCanvas.height);
+      gl.useProgram(blitProg);
 
-      if (!revealed) {
-        revealed = true;
-        document.documentElement.classList.remove('night-fallback', 'img-fallback');
-        document.documentElement.classList.add('webgl-ready');
-      }
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, fboTex);
+      gl.uniform1i(blitLoc.tex, 0);
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+      gl.enableVertexAttribArray(blitLoc.aPos);
+      gl.vertexAttribPointer(blitLoc.aPos, 2, gl.FLOAT, false, 0, 0);
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+      // -----------------------------------------------------------------------
+      // Pass 2B: Native Retina 3D Curl-Vortex Fluid Particles with Lens Bokeh
+      // -----------------------------------------------------------------------
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+      gl.useProgram(ptProg);
+
+      gl.uniform1f(ptLoc.time, t);
+      gl.uniform1f(ptLoc.dpr, dpr);
+      gl.uniform2f(ptLoc.res, glCanvas.width, glCanvas.height);
+      gl.uniform3f(ptLoc.camPos, camPos[0], camPos[1], camPos[2]);
+      gl.uniform3f(ptLoc.camFwd, fwd[0], fwd[1], fwd[2]);
+      gl.uniform3f(ptLoc.camRight, right[0], right[1], right[2]);
+      gl.uniform3f(ptLoc.camUp, up[0], up[1], up[2]);
+      gl.uniform1f(ptLoc.fovScale, fovScale);
+      gl.uniform2f(ptLoc.centerBias, centerBiasX, centerBiasY);
+      gl.uniform1f(ptLoc.flare, flare);
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, ptBuf);
+      gl.enableVertexAttribArray(ptLoc.aSeed);
+      gl.vertexAttribPointer(ptLoc.aSeed, 4, gl.FLOAT, false, 0, 0);
+
+      var ptCount = isSoftwareGL ? 1200 : ((portrait > 0.5) ? 1500 : MAX_PARTICLES);
+      gl.drawArrays(gl.POINTS, 0, ptCount);
 
       if (!reducedMotion) {
-        rafId = requestAnimationFrame(renderFrame);
+        requestAnimationFrame(render);
       }
     }
 
-    rafId = requestAnimationFrame(renderFrame);
+    requestAnimationFrame(render);
   }
 
-  function boot() {
-    ensurePreviewHeight();
-
-    if (imgEl.complete) {
-      if (imgEl.naturalWidth > 0) {
-        startEngine(imgEl);
-      } else {
-        startFallbackScene(false);
-      }
-      return;
-    }
-
-    var settled = false;
-    var guardTimer = setTimeout(function () {
-      if (!settled) {
-        settled = true;
-        if (imgEl.complete && imgEl.naturalWidth > 0) {
-          startEngine(imgEl);
-        } else {
-          startFallbackScene(false);
-        }
-      }
-    }, 4500);
-
-    imgEl.addEventListener('load', function () {
-      if (settled) return;
-      settled = true;
-      clearTimeout(guardTimer);
-      if (imgEl.naturalWidth > 0) {
-        startEngine(imgEl);
-      } else {
-        startFallbackScene(false);
-      }
-    }, { once: true });
-
-    imgEl.addEventListener('error', function () {
-      if (settled) return;
-      settled = true;
-      clearTimeout(guardTimer);
-      startFallbackScene(false);
-    }, { once: true });
-  }
-
-  boot();
+  bootWebGL();
 })();
 </script>
 </body>
