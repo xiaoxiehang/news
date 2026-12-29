@@ -155,7 +155,7 @@
     text-shadow: 0 1px 14px rgba(4, 14, 17, 0.90);
     opacity: 0;
     transform: translate3d(0, 7px, 0);
-    animation: captionFadeIn 2.2s cubic-bezier(0.22, 1, 0.36, 1) 1.15s forwards;
+    animation: captionFadeIn 2.2s cubic-bezier(0.22, 1, 0.36, 1) 1.95s forwards;
   }
 
   .coming-soon::before,
@@ -511,8 +511,6 @@
     var sheepAlpha = new Float32Array(n);
     var fgHard = new Float32Array(n);
     var depthRaw = new Float32Array(n);
-    var warmLum = new Float32Array(n);
-    var furRaw = new Float32Array(n);
 
     for (var y = 0; y < mh; y++) {
       var v = y / (mh - 1);
@@ -536,34 +534,23 @@
         // 2) Foreground Rocky Summit & Bonsai Cliff Pines segmentation
         var ridgeV = evalSummitRidgeV(u);
         var inSummit = smoothstep(ridgeV - 0.018, ridgeV + 0.018, v) * smoothstep(0.315, 0.365, u);
-        var fg = clamp(Math.max(sMask, inSummit), 0.0, 1.0);
-        fgHard[idx] = fg;
-
-        // Cache warm luminance for golden rim extraction
-        warmLum[idx] = Math.max(0.0, rb) * 1.45 + Math.max(0.0, lum - 0.68) * 0.85;
-
-        // 4) Subtle Mountain-Breeze Outer Curly Fleece Breath (chest & dorsal outer curls only!)
-        var chestCurlZone = smoothstep(0.585, 0.600, u) * (1.0 - smoothstep(0.635, 0.658, u)) *
-                            smoothstep(0.31, 0.36, v) * (1.0 - smoothstep(0.56, 0.61, v));
-        var backCurlZone = smoothstep(0.735, 0.785, u) * (1.0 - smoothstep(0.900, 0.918, u)) *
-                           smoothstep(0.32, 0.37, v) * (1.0 - smoothstep(0.52, 0.58, v));
-        furRaw[idx] = clamp(sMask * (chestCurlZone * 0.48 + backCurlZone * 0.45), 0.0, 1.0);
+        fgHard[idx] = clamp(Math.max(sMask, inSummit), 0.0, 1.0);
       }
     }
 
-    // Dilate foreground slightly into empty sky before wide 2-pass Gaussian blur so the entire Sheep
-    // moves rigidly at flat depth=1.0 while the smooth depth ramp sits harmlessly in uniform #0c2b30 sky!
-    var fgDilatedBlur = separableBlur(fgHard, mw, mh, 7);
+    // Dilate foreground slightly into empty sky before wide 2-pass Gaussian blur (18+18) so the entire
+    // Sheep moves rigidly at flat depth=1.0 even under bold 2.5D parallax (Jacobian > 0.80, zero seam!)
+    var fgDilatedBlur = separableBlur(fgHard, mw, mh, 8);
     for (var dIdx = 0; dIdx < n; dIdx++) {
       var dy = Math.floor(dIdx / mw);
       var vD = dy / (mh - 1);
-      var fgSolid = clamp(fgDilatedBlur[dIdx] * 2.25, 0.0, 1.0);
-      var midVal = (1.0 - fgSolid) * smoothstep(0.52, 0.67, vD) * mix(0.30, 0.48, smoothstep(0.58, 0.94, vD));
+      var fgSolid = clamp(fgDilatedBlur[dIdx] * 2.35, 0.0, 1.0);
+      var midVal = (1.0 - fgSolid) * smoothstep(0.50, 0.66, vD) * mix(0.32, 0.52, smoothstep(0.58, 0.94, vD));
       depthRaw[dIdx] = clamp(fgSolid + midVal, 0.0, 1.0);
     }
 
     // Derive morphological silhouette rim of the Divine Sheep (strictly outer contour, zero torso interior!)
-    var sheepBlurWide = separableBlur(sheepAlpha, mw, mh, 4);
+    var sheepBlurWide = separableBlur(sheepAlpha, mw, mh, 5);
     var goldRaw = new Float32Array(n);
     var cloudRaw = new Float32Array(n);
     var fgExpanded = separableBlur(fgHard, mw, mh, 3);
@@ -582,45 +569,56 @@
 
         var sA = sheepAlpha[j];
         // Outer contour rim band of the curly-wool sheep (1.0 right along backlit wool silhouette, 0 inside torso!)
-        var contourBand = clamp(sA * (1.0 - smoothstep(0.52, 0.88, sheepBlurWide[j])) * 2.5, 0.0, 1.0);
+        var contourBand = clamp(sA * (1.0 - smoothstep(0.48, 0.86, sheepBlurWide[j])) * 2.65, 0.0, 1.0);
 
         // Sculpted Curved Golden Horns (u in [0.620..0.755], v in [0.165..0.320])
         var inHornZone = smoothstep(0.618, 0.635, u2) * (1.0 - smoothstep(0.745, 0.765, u2)) *
                          smoothstep(0.160, 0.175, v2) * (1.0 - smoothstep(0.305, 0.328, v2));
-        var hornGold = inHornZone * sA * smoothstep(0.06, 0.22, rb2) * smoothstep(0.26, 0.55, lum2);
+        var hornGold = inHornZone * sA * smoothstep(0.05, 0.20, rb2) * smoothstep(0.24, 0.52, lum2);
 
         // Backlit golden curly wool highlights strictly along outer silhouette (chest curls, neck, backline & rump)
-        var woolRimGold = contourBand * smoothstep(0.46, 0.84, lum2 + rb2 * 1.5);
+        var woolRimGold = contourBand * smoothstep(0.40, 0.80, lum2 + rb2 * 1.55);
 
         // Golden moonlit crest of the rocky summit beneath the sheep
         var ridgeDist = Math.abs(v2 - evalSummitRidgeV(u2));
-        var summitGold = (1.0 - smoothstep(0.005, 0.045, ridgeDist)) * smoothstep(0.46, 0.53, u2) *
+        var summitGold = (1.0 - smoothstep(0.005, 0.048, ridgeDist)) * smoothstep(0.46, 0.53, u2) *
                          (1.0 - smoothstep(0.86, 0.91, u2)) *
-                         smoothstep(0.02, 0.14, rb2) * smoothstep(0.24, 0.54, lum2) * 0.72;
+                         smoothstep(0.02, 0.14, rb2) * smoothstep(0.24, 0.54, lum2) * 0.85;
 
-        goldRaw[j] = clamp(Math.max(hornGold * 1.15, Math.max(woolRimGold * 1.10, summitGold)), 0.0, 1.0);
+        goldRaw[j] = clamp(Math.max(hornGold * 1.20, Math.max(woolRimGold * 1.18, summitGold)), 0.0, 1.0);
 
-        // Cloud-Sea flow mask: active across valley clouds & misty crags (v > 0.53), strictly 0 on Sheep, Cliff & Pines!
-        var notFg = 1.0 - clamp(fgExpanded[j] * 1.55, 0.0, 1.0);
-        var isCloudLum = smoothstep(0.22, 0.62, lum2);
-        cloudRaw[j] = clamp(notFg * smoothstep(0.53, 0.66, v2) * (0.30 + 0.70 * isCloudLum), 0.0, 1.0);
+        // Cloud-Sea flow mask:
+        // - Strictly 0 on Sheep, Foreground Cliff, Bonsai Pines, and stationary dark left Huangshan granite crags!
+        // - High on valley cloud sea (v > 0.52) + subtle horizon cloud-ribbon band behind the sheep's legs!
+        var notFg = 1.0 - clamp(fgExpanded[j] * 1.65, 0.0, 1.0);
+        var isLeftCrag = (1.0 - smoothstep(0.38, 0.48, u2)) * smoothstep(0.54, 0.59, v2) *
+                         (1.0 - smoothstep(0.21, 0.34, lum2)) * (1.0 - smoothstep(-0.04, 0.04, rb2));
+        var isCloudLum = smoothstep(0.24, 0.54, lum2);
+        var valleyClouds = smoothstep(0.51, 0.63, v2) * (0.22 + 0.78 * isCloudLum) * (1.0 - isLeftCrag * 0.92);
+        var horizonRibbon = 0.44 * Math.exp(-Math.pow((v2 - 0.525) / 0.068, 2.0));
+        cloudRaw[j] = clamp(notFg * Math.max(valleyClouds, horizonRibbon), 0.0, 1.0);
       }
     }
 
-    // Two-pass wide Gaussian depth pillow guarantees Jacobian > 0.85 everywhere (zero seam, zero ghosting!)
-    var depthPass1 = separableBlur(depthRaw, mw, mh, 15);
-    var depthSmooth = separableBlur(depthPass1, mw, mh, 15);
-    var goldSmooth = separableBlur(goldRaw, mw, mh, 2);
-    var cloudSmooth = separableBlur(cloudRaw, mw, mh, 4);
-    var furSmooth = separableBlur(furRaw, mw, mh, 5);
+    // Two-pass wide Gaussian depth pillow (18+18) for bold, zero-seam 2.5D parallax
+    var depthPass1 = separableBlur(depthRaw, mw, mh, 18);
+    var depthSmooth = separableBlur(depthPass1, mw, mh, 18);
+
+    // Crisp golden curls + soft outer-sky golden aura (strictly masked to sky 1-sheepAlpha so white torso stays pure!)
+    var goldTight = separableBlur(goldRaw, mw, mh, 2);
+    var goldOuterAura = separableBlur(goldRaw, mw, mh, 8);
+
+    var cloudSmooth = separableBlur(cloudRaw, mw, mh, 3);
+    var heroSmooth = separableBlur(fgHard, mw, mh, 2);
 
     var out = new Uint8Array(n * 4);
     for (var k = 0; k < n; k++) {
       var o = k * 4;
+      var gCombined = clamp(goldTight[k] + goldOuterAura[k] * (1.0 - sheepAlpha[k]) * 0.76, 0.0, 1.0);
       out[o]     = clamp(Math.round(depthSmooth[k] * 255), 0, 255);
-      out[o + 1] = clamp(Math.round(goldSmooth[k] * 255), 0, 255);
+      out[o + 1] = clamp(Math.round(gCombined * 255), 0, 255);
       out[o + 2] = clamp(Math.round(cloudSmooth[k] * 255), 0, 255);
-      out[o + 3] = clamp(Math.round(furSmooth[k] * 255), 0, 255);
+      out[o + 3] = clamp(Math.round(heroSmooth[k] * 255), 0, 255);
     }
     return { width: mw, height: mh, data: out };
   }
@@ -686,23 +684,23 @@
   //      and places the painted Full Moon in the upper-left sky vault directly
   //      along the Divine Sheep's upward gaze!
   // ---------------------------------------------------------------------------
-  function computeFraming(vw, vh, imgW, imgH, zoom) {
+  function computeFraming(vw, vh, imgW, imgH, zoom, dollyPhase) {
+    var dp = dollyPhase || 0.0;
     var screenAspect = vw / Math.max(1, vh);
     var imgAspect = imgW / Math.max(1, imgH);
     var portrait = 1.0 - smoothstep(0.68, 1.08, screenAspect);
 
-    // Landscape (e.g. 1600x1000): u spans [0.032 .. 0.998] so 100% of Moon & 100% of Sheep tail wisps
-    // are framed intact, anchored to bottom with seamless #0c2b30 sky extension at top!
-    var duLand = 0.966 / zoom;
+    // Landscape (e.g. 1600x1000): slow push-in tracks gently toward the Moon-Sheep dialogue axis with clean overscan margin
+    var duLand = 0.916 / zoom;
     var hNormLand = screenAspect / (duLand * imgAspect);
-    var vTopLand = 1.014 - hNormLand;
-    var uCenterLand = 0.515;
+    var vTopLand = (1.0 - 0.974 * hNormLand) + dp * 0.012;
+    var uCenterLand = mix(0.502, 0.530, dp);
 
-    // Portrait (e.g. 390x844): u spans [0.465 .. 0.995] -> complete curly-wool Sheep + summit + cliff pine + valley clouds!
-    var duPort = 0.530 / zoom;
+    // Portrait (e.g. 390x844): frames complete curly-wool Sheep + summit + cliff pine + valley clouds with overscan margin
+    var duPort = 0.506 / zoom;
     var hNormPort = screenAspect / (duPort * imgAspect);
-    var vTopPort = 1.014 - hNormPort;
-    var uCenterPort = 0.730;
+    var vTopPort = (1.0 - 0.974 * hNormPort) + dp * 0.010;
+    var uCenterPort = mix(0.718, 0.736, dp);
 
     var du = mix(duLand, duPort, portrait);
     var hNorm = screenAspect / (du * imgAspect);
@@ -753,11 +751,13 @@
     'uniform vec2 u_moonPos;',    // Moon center in screen UV
     'uniform vec2 u_parallax;',   // 2.5D parallax shift vector in art UV
     'uniform vec2 u_camDrift;',   // Slow autonomous camera drift in art UV
-    'uniform float u_intro;',     // 0 -> 1 ceremonial nocturnal reveal
+    'uniform float u_partT;',     // 0 -> 1 parting cloud-curtain entrance progress (0..3.4s)
+    'uniform float u_dolly;',     // 0 -> 1 slow camera push-in phase
     '',
     'const float MOON_U = 0.1981;',
     'const float MOON_V = 0.1409;',
     'const float IMG_ASPECT = 1.7768;',
+    'const float PI = 3.14159265359;',
     '',
     'vec3 acesFilm(vec3 x) {',
     '  return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);',
@@ -776,14 +776,14 @@
     '  vec2 moonOffsetScreen = vec2((u_parallax.x * 0.35 - u_camDrift.x) / u_frame.z, (u_parallax.y * 0.35 - u_camDrift.y) * u_frame.w);',
     '  vec2 activeMoonPos = u_moonPos + moonOffsetScreen;',
     '',
-    '  // Multi-scale FBM noise samples for cloud sea, lunar veil & golden rim flow',
-    '  vec4 nz1 = texture2D(u_noiseTex, vec2(sUV.x * aspect * 0.65 - u_time * 0.024, sUV.y * 0.85 + u_time * 0.006));',
-    '  vec4 nz2 = texture2D(u_noiseTex, vec2(sUV.x * aspect * 1.35 - u_time * 0.041, sUV.y * 1.65 - u_time * 0.011));',
+    '  // Multi-scale travelling FBM noise samples',
+    '  vec4 nz1 = texture2D(u_noiseTex, vec2(sUV.x * aspect * 0.72 - u_time * 0.055, sUV.y * 0.90 + u_time * 0.012));',
+    '  vec4 nz2 = texture2D(u_noiseTex, vec2(sUV.x * aspect * 1.45 - u_time * 0.092, sUV.y * 1.75 - u_time * 0.018));',
     '',
     '  // -------------------------------------------------------------------',
     '  // 1. Seamless Deep Peacock-Teal Sky Vault (#0c2c2d at painting top v0=0)',
     '  // -------------------------------------------------------------------',
-    '  vec3 zenithTeal = vec3(0.031, 0.125, 0.132);',
+    '  vec3 zenithTeal = vec3(0.029, 0.120, 0.128);',
     '  vec3 artTopTeal = vec3(0.0471, 0.1725, 0.1765); // Exact top_row RGB(12, 44, 45) of curly-wool sheep-year.jpg!',
     '  float skyGradT = smoothstep(0.0, max(0.08, u_frame.y + 0.05), sUV.y);',
     '  vec3 skyCol = mix(zenithTeal, artTopTeal, skyGradT);',
@@ -793,20 +793,19 @@
     '  vec2 stCell = floor(stGrid);',
     '  vec2 stF = fract(stGrid) - 0.5;',
     '  float sh = fract(sin(dot(stCell, vec2(127.1, 311.7))) * 43758.5453);',
-    '  if (sh > 0.905) {',
+    '  if (sh > 0.895) {',
     '    vec2 sj = (vec2(fract(sh * 19.7), fract(sh * 43.3)) - 0.5) * 0.56;',
     '    float sd = length(stF - sj);',
-    '    float twinkle = 0.52 + 0.48 * sin(u_time * (1.5 + fract(sh * 9.1) * 1.8) + sh * 50.0);',
-    '    float starFade = (1.0 - smoothstep(0.32, 0.70, sUV.y)) * u_intro;',
-    '    vec3 starTint = mix(vec3(0.84, 0.92, 0.92), vec3(0.98, 0.90, 0.72), fract(sh * 31.7));',
-    '    skyCol += starTint * exp(-sd * sd * 95.0) * twinkle * 0.46 * starFade;',
+    '    float twinkle = 0.50 + 0.50 * sin(u_time * (2.0 + fract(sh * 9.1) * 2.4) + sh * 50.0);',
+    '    float starFade = (1.0 - smoothstep(0.34, 0.72, sUV.y));',
+    '    vec3 starTint = mix(vec3(0.84, 0.92, 0.92), vec3(1.00, 0.91, 0.72), fract(sh * 31.7));',
+    '    skyCol += starTint * exp(-sd * sd * 90.0) * twinkle * 0.54 * starFade;',
     '  }',
     '',
     '  // On Mobile Portrait, composite the authentic painted Full Moon into the upper-left sky vault!',
     '  if (u_portrait > 0.01) {',
     '    vec2 dMoonScreen = sUV - activeMoonPos;',
-    '    // Map screen delta to art UV delta around (MOON_U, MOON_V) at clean 1:1 isotropic circle scale',
-    '    float moonScalePort = 0.98;',
+    '    float moonScalePort = 0.98 + u_dolly * 0.06;',
     '    vec2 dMoonArt = vec2((dMoonScreen.x * aspect) / (IMG_ASPECT * moonScalePort * 0.48), dMoonScreen.y / (moonScalePort * 0.48));',
     '    float rNorm = length(vec2(dMoonArt.x / 0.0175, dMoonArt.y / 0.0310));',
     '    if (rNorm < 1.65) {',
@@ -821,15 +820,16 @@
     '  float fgDepth = 0.0;',
     '  float goldRim = 0.0;',
     '  float cloudMask = 0.0;',
+    '  float heroMask = 0.0;',
     '',
     '  // -------------------------------------------------------------------',
-    '  // 2. Sample Master Artwork with Monotonic C2 Depth-Pillow Parallax,',
-    '  //    Mountain-Breeze Curly Fleece Breath & Cloud-Sea Wave Advection!',
+    '  // 2. Sample Master Artwork with Bold C2 Depth-Pillow 2.5D Parallax',
+    '  //    & Dual-Phase Continuous Flow-Advection on the Painted Cloud Sea!',
     '  // -------------------------------------------------------------------',
     '  if (v0 > -0.02 && v0 < 1.03 && u0 > -0.03 && u0 < 1.03) {',
     '    vec2 pVec = u_parallax;',
     '',
-    '    // Monotonic C2-smooth depth-pillow parallax (Jacobian > 0.85 everywhere -> zero seam, zero ghosting!)',
+    '    // Monotonic C2-smooth depth-pillow parallax (18+18 Gaussian -> zero seam even at +-45px shift!)',
     '    float smoothDepth = texture2D(u_maskTex, clamp(uv0, vec2(0.002), vec2(0.998))).r;',
     '    vec2 pUV = uv0 + pVec * (smoothDepth - 0.35);',
     '',
@@ -837,125 +837,207 @@
     '    fgDepth = masks.r;',
     '    goldRim = masks.g;',
     '    cloudMask = masks.b;',
-    '    float furWind = masks.a;',
+    '    heroMask = masks.a;',
     '',
-    '    // A) Subtle mountain-breeze breath on outer curly wool fleece',
-    '    float breeze1 = sin(u_time * 1.95 - pUV.x * 16.0 + pUV.y * 10.5);',
-    '    float breeze2 = cos(u_time * 2.85 - pUV.x * 25.0 + pUV.y * 14.0);',
-    '    vec2 furOffset = vec2((breeze1 * 0.0022 + breeze2 * 0.0010), (breeze1 * 0.0012 - breeze2 * 0.0008)) * furWind;',
+    '    // A) Subtle mountain-breeze breathing on outer backlit wool curls only',
+    '    float furEdgeWeight = clamp(goldRim * heroMask * 1.4, 0.0, 1.0) * (1.0 - smoothstep(0.60, 0.72, pUV.y));',
+    '    float breeze1 = sin(u_time * 2.35 - pUV.x * 18.0 + pUV.y * 12.0);',
+    '    float breeze2 = cos(u_time * 3.40 - pUV.x * 26.0 + pUV.y * 16.0);',
+    '    vec2 furOffset = vec2(breeze1 * 0.0026 + breeze2 * 0.0012, breeze1 * 0.0014) * furEdgeWeight;',
     '',
-    '    // B) Painted Cloud-Sea horizontal wave advection (strictly gated by cloudMask so sheep, cliff & pines stay solid!)',
-    '    float cWaveX = (sin(pUV.y * 18.0 - u_time * 1.05 + nz1.r * 3.8) * 0.013 + (nz2.g - 0.5) * 0.017) * cloudMask;',
-    '    float cWaveY = (cos(pUV.x * 11.0 - u_time * 0.78 + nz1.b * 3.2) * 0.0042) * cloudMask;',
+    '    // B) Dual-Phase Continuous Flow-Advection of Painted Cloud Sea (guarded strictly away from Sheep legs!)',
+    '    vec2 baseArtUV = clamp(pUV + furOffset, vec2(0.002), vec2(0.998));',
+    '    float paintedFlowMask = clamp((cloudMask - 0.25) * 1.35, 0.0, 1.0) * smoothstep(0.55, 0.67, pUV.y) * (1.0 - smoothstep(0.47, 0.56, pUV.x));',
+    '    float flowCycle = 5.2;',
+    '    float phA = fract(u_time / flowCycle);',
+    '    float phB = fract(u_time / flowCycle + 0.5);',
+    '    float wFlow = smoothstep(0.0, 1.0, abs(phA * 2.0 - 1.0));',
+    '    vec2 flowVel = vec2(-0.072, -0.007) * paintedFlowMask;',
+    '    vec2 swirl = vec2((nz1.r - 0.5) * 0.022, (nz2.g - 0.5) * 0.009) * paintedFlowMask;',
     '',
-    '    vec2 finalArtUV = clamp(pUV + furOffset + vec2(cWaveX, cWaveY), vec2(0.002), vec2(0.998));',
-    '    vec3 artCol = texture2D(u_artTex, finalArtUV).rgb;',
+    '    vec2 uvA = clamp(baseArtUV + flowVel * (phA - 0.5) + swirl, vec2(0.002), vec2(0.998));',
+    '    vec2 uvB = clamp(baseArtUV + flowVel * (phB - 0.5) + swirl * 0.85, vec2(0.002), vec2(0.998));',
+    '    uvA = mix(uvA, baseArtUV, texture2D(u_maskTex, uvA).a);',
+    '    uvB = mix(uvB, baseArtUV, texture2D(u_maskTex, uvB).a);',
+    '    vec3 artCol = mix(texture2D(u_artTex, uvA).rgb, texture2D(u_artTex, uvB).rgb, wFlow);',
     '',
-    '    // Re-sample crisp golden rim mask at fur-displaced coordinate so rim light tracks outer wool curls!',
-    '    goldRim = texture2D(u_maskTex, finalArtUV).g;',
+    '    // Re-sample golden rim mask at fur-displaced coordinate',
+    '    goldRim = texture2D(u_maskTex, baseArtUV).g;',
     '',
-    '    // Smooth top feather across v0 in [0..0.085] (Moon & horns are > 0.115) for 0.000 seam on all aspects!',
-    '    float topFeather = smoothstep(0.00, 0.085, v0);',
+    '    // Smooth top feather across v0 in [0..0.075] (Moon & horns are > 0.115) for 0.000 seam!',
+    '    float topFeather = smoothstep(0.00, 0.075, v0);',
     '    col = mix(skyCol, artCol, topFeather);',
     '    fgDepth *= topFeather;',
     '    goldRim *= topFeather;',
     '    cloudMask *= topFeather;',
+    '    heroMask *= topFeather;',
     '  }',
     '',
     '  // -------------------------------------------------------------------',
-    '  // 3. 月光呼吸 (Breathing Moonlight Corona, Atmospheric Aura & Slanted Moonbeams)',
+    '  // 3. 月光光晕呼吸扩散 (Spatially Breathing Lunar Corona + Diffusing Rings + Moonbeams)',
     '  // -------------------------------------------------------------------',
-    '  float moonBreath = 0.5 + 0.5 * sin(u_time * 1.18);',
-    '  float moonMicro = 0.5 + 0.5 * sin(u_time * 2.65 + 1.1);',
-    '  float moonPulse = mix(0.70, 1.32, moonBreath * 0.82 + moonMicro * 0.18) * u_intro;',
+    '  float moonBreath = 0.5 - 0.5 * cos(u_time * 1.65); // Full 0 -> 1 -> 0 breath every 3.8s!',
+    '  float moonMicro = 0.5 + 0.5 * sin(u_time * 3.1 + 0.8);',
+    '  float moonPulse = mix(0.62, 1.48, moonBreath * 0.85 + moonMicro * 0.15);',
     '',
     '  vec2 dMoon = vec2((sUV.x - activeMoonPos.x) * aspect, sUV.y - activeMoonPos.y);',
     '  float moonDist = length(dMoon);',
     '',
-    '  // Multi-layered lunar corona (warm champagne core + wide porcelain-silver atmospheric scattering)',
-    '  float innerCorona = exp(-moonDist * 20.5) * 0.34 * moonPulse;',
-    '  float midHalo = exp(-moonDist * 6.0) * 0.148 * moonPulse;',
-    '  float wideAura = exp(-moonDist * 2.1) * 0.064 * moonPulse;',
-    '  col += vec3(1.00, 0.90, 0.66) * innerCorona;',
-    '  col += vec3(0.92, 0.88, 0.76) * midHalo;',
-    '  col += vec3(0.56, 0.78, 0.76) * wideAura;',
+    '  // Spatially expanding & contracting lunar corona (radius swells visibly by ~65% each breath!)',
+    '  float innerFalloff = mix(24.5, 13.8, moonBreath);',
+    '  float midFalloff = mix(7.6, 4.1, moonBreath);',
+    '  float wideFalloff = mix(2.5, 1.55, moonBreath);',
+    '  col += vec3(1.00, 0.91, 0.66) * exp(-moonDist * innerFalloff) * 0.42 * moonPulse;',
+    '  col += vec3(0.95, 0.89, 0.74) * exp(-moonDist * midFalloff) * 0.185 * moonPulse;',
+    '  col += vec3(0.56, 0.80, 0.78) * exp(-moonDist * wideFalloff) * 0.082 * moonPulse;',
     '',
-    '  // Subtle slanted lunar light veil (月华清辉) sweeping from the Moon toward the Divine Sheep & cloud sea',
-    '  vec2 rayDir = normalize(vec2(0.76, 0.65));',
+    '  // Outward-diffusing atmospheric lunar halo waves (月光光晕呼吸扩散波 — silky wide Gaussian!)',
+    '  for (int wi = 0; wi < 2; wi++) {',
+    '    float wp = fract(u_time * 0.263 + float(wi) * 0.5);',
+    '    float waveR = mix(0.025, 0.42, pow(wp, 0.78));',
+    '    float waveWidth = mix(0.032, 0.085, wp);',
+    '    float waveRing = exp(-pow((moonDist - waveR) / waveWidth, 2.0));',
+    '    float waveEnv = sin(wp * PI) * (1.0 - wp * 0.65);',
+    '    col += vec3(0.96, 0.90, 0.74) * waveRing * waveEnv * 0.135 * (1.0 - heroMask * 0.55);',
+    '  }',
+    '',
+    '  // Animated slanted volumetric lunar light shafts (流动月华光束) sweeping toward the Divine Sheep',
+    '  vec2 rayDir = normalize(vec2(0.77, 0.64));',
     '  vec2 rayPerp = vec2(-rayDir.y, rayDir.x);',
     '  float alongRay = dot(dMoon, rayDir);',
     '  float acrossRay = dot(dMoon, rayPerp);',
     '  if (alongRay > -0.05) {',
-    '    float shaftNoise = texture2D(u_noiseTex, vec2(acrossRay * 2.6 + 0.5, alongRay * 0.45 - u_time * 0.022)).r;',
-    '    float shaftNoise2 = texture2D(u_noiseTex, vec2(acrossRay * 5.2 + 0.2, alongRay * 0.75 - u_time * 0.034)).g;',
-    '    float beamEnv = exp(-acrossRay * acrossRay * 8.5) * smoothstep(-0.04, 0.18, alongRay) * exp(-alongRay * 1.15);',
-    '    float shafts = smoothstep(0.32, 0.78, shaftNoise * 0.62 + shaftNoise2 * 0.38);',
-    '    col += vec3(0.95, 0.89, 0.73) * beamEnv * (0.35 + 0.65 * shafts) * 0.088 * moonPulse;',
+    '    float shaftN1 = texture2D(u_noiseTex, vec2(acrossRay * 2.4 + u_time * 0.038, alongRay * 0.42 - u_time * 0.052)).r;',
+    '    float shaftN2 = texture2D(u_noiseTex, vec2(acrossRay * 4.8 - u_time * 0.026, alongRay * 0.70 - u_time * 0.075)).g;',
+    '    float beamEnv = exp(-acrossRay * acrossRay * 6.8) * smoothstep(-0.04, 0.16, alongRay) * exp(-alongRay * 1.02);',
+    '    float shafts = smoothstep(0.26, 0.76, shaftN1 * 0.60 + shaftN2 * 0.40);',
+    '    col += vec3(0.97, 0.90, 0.74) * beamEnv * (0.28 + 0.72 * shafts) * 0.135 * moonPulse * (1.0 - heroMask * 0.45);',
     '  }',
     '',
-    '  // High-sky gossamer lunar mist drifting quietly past the Moon halo',
-    '  vec2 highMistUV = vec2(sUV.x * aspect * 0.48 - u_time * 0.016, sUV.y * 1.15 + 0.12);',
-    '  float highMist = texture2D(u_noiseTex, highMistUV).r * texture2D(u_noiseTex, highMistUV * 1.9 + vec2(-u_time * 0.011, 0.23)).g;',
-    '  float highMistMask = smoothstep(0.24, 0.62, highMist) * exp(-moonDist * 3.2) * (1.0 - smoothstep(0.45, 0.85, fgDepth));',
-    '  col += vec3(0.94, 0.88, 0.74) * highMistMask * 0.14 * moonPulse;',
+    '  // High-sky moonlit cirrus drifting visibly across the lunar halo',
+    '  vec2 highMistUV = vec2(sUV.x * aspect * 0.52 - u_time * 0.046, sUV.y * 1.20 + 0.12);',
+    '  float highMist = texture2D(u_noiseTex, highMistUV).r * texture2D(u_noiseTex, highMistUV * 1.85 + vec2(-u_time * 0.032, 0.23)).g;',
+    '  float highMistMask = smoothstep(0.20, 0.58, highMist) * exp(-moonDist * 2.5) * (1.0 - heroMask);',
+    '  col += vec3(0.95, 0.89, 0.75) * highMistMask * 0.22 * moonPulse;',
     '',
     '  // -------------------------------------------------------------------',
-    '  // 4. 云海流动 (Volumetric Rolling Valley Cloud-Sea + Foreground Cliff Mist)',
-    '  //    Valley clouds flow visibly behind the rocky summit & behind the Sheep!',
+    '  // 4. 云海明显流动翻滚 (3-Layer Rolling Valley Cloud-Sea + Horizon Cloud River + Cliff Mist)',
+    '  //    Strictly occluded behind Sheep, Cliff, Pines & Left Granite Crags!',
     '  // -------------------------------------------------------------------',
-    '  float valleyBand = smoothstep(0.48, 0.66, v0) * (1.0 - smoothstep(0.98, 1.05, v0));',
+    '  float valleyBand = smoothstep(0.44, 0.62, v0) * (1.0 - smoothstep(0.99, 1.06, v0));',
     '',
-    '  // Layer A: Mid-valley rolling sea of clouds (strictly gated by cloudMask so 0 on Sheep & Cliff!)',
-    '  vec2 cUV1 = vec2(u0 * 1.32 - u_time * 0.036, v0 * 2.60 + 0.15);',
-    '  vec2 cUV2 = vec2(u0 * 2.70 - u_time * 0.058, v0 * 4.30 - u_time * 0.009);',
+    '  // Layer A: Deep rolling valley cloud billows with strong lunar crest/trough relief (3x faster & clearer!)',
+    '  vec2 cUV1 = vec2(u0 * 1.25 - u_time * 0.078, v0 * 2.50 + sin(u_time * 0.35 + u0 * 4.0) * 0.04);',
+    '  vec2 cUV2 = vec2(u0 * 2.55 - u_time * 0.128, v0 * 4.20 - u_time * 0.024);',
     '  vec4 cn1 = texture2D(u_noiseTex, cUV1);',
     '  vec4 cn2 = texture2D(u_noiseTex, cUV2);',
-    '  float billow = cn1.r * 0.58 + cn2.g * 0.28 + cn2.b * 0.14;',
-    '  float billowTop = texture2D(u_noiseTex, cUV1 + vec2(0.014, -0.024)).r * 0.6 + cn2.r * 0.4;',
-    '  float cloudDensity = smoothstep(0.34, 0.75, billow) * cloudMask * valleyBand;',
+    '  float billow = cn1.r * 0.55 + cn2.g * 0.30 + cn2.b * 0.15;',
+    '  float billowUpperLeft = texture2D(u_noiseTex, cUV1 + vec2(0.022, -0.034)).r * 0.58 +',
+    '                          texture2D(u_noiseTex, cUV2 + vec2(0.022, -0.034)).g * 0.42;',
+    '  float cloudDensity = smoothstep(0.28, 0.72, billow) * cloudMask * valleyBand * (1.0 - heroMask);',
     '',
-    '  // Top-left lunar rim lighting on rolling cloud billows',
-    '  float cloudLit = clamp((billow - billowTop) * 3.4 + 0.48, 0.0, 1.0);',
-    '  vec3 cloudShadowCol = vec3(0.10, 0.23, 0.25);',
-    '  vec3 cloudCrestCol = vec3(0.92, 0.85, 0.70) * (0.88 + 0.16 * moonBreath);',
-    '  vec3 dynCloudCol = mix(cloudShadowCol, cloudCrestCol, smoothstep(0.24, 0.80, cloudLit));',
-    '  col = mix(col, dynCloudCol, cloudDensity * 0.50);',
+    '  // High-relief top-left lunar chiaroscuro so rolling cloud crests & dark troughs are unmistakable!',
+    '  float cloudLit = clamp((billow - billowUpperLeft) * 4.2 + 0.46, 0.0, 1.0);',
+    '  vec3 cloudShadowCol = vec3(0.06, 0.18, 0.20);',
+    '  vec3 cloudCrestCol = vec3(0.96, 0.90, 0.75) * (0.86 + 0.22 * moonBreath);',
+    '  vec3 dynCloudCol = mix(cloudShadowCol, cloudCrestCol, smoothstep(0.18, 0.78, cloudLit));',
+    '  col = mix(col, dynCloudCol, cloudDensity * 0.64);',
     '',
-    '  // Layer B: Soft foreground summit mist wisps drifting gently across the lower cliff base',
-    '  float fgMistBand = smoothstep(0.75, 0.94, sUV.y);',
-    '  vec2 fmUV1 = vec2(sUV.x * aspect * 0.82 - u_time * 0.048, sUV.y * 2.1 - u_time * 0.007);',
-    '  vec2 fmUV2 = vec2(sUV.x * aspect * 1.65 - u_time * 0.075, sUV.y * 3.3 + 0.31);',
-    '  float fgMistN = texture2D(u_noiseTex, fmUV1).g * 0.62 + texture2D(u_noiseTex, fmUV2).b * 0.38;',
-    '  float fgMistAlpha = smoothstep(0.42, 0.80, fgMistN) * fgMistBand * 0.26;',
-    '  vec3 fgMistTint = mix(vec3(0.12, 0.24, 0.26), vec3(0.70, 0.74, 0.70), smoothstep(0.55, 0.85, fgMistN));',
+    '  // Layer B: Mid-altitude drifting cloud ribbons gliding visibly behind the standing Sheep legs (v0 ~ 0.47..0.72)',
+    '  float ribbonBand = exp(-pow((v0 - 0.57) / 0.095, 2.0)) * (1.0 - heroMask) * cloudMask;',
+    '  vec2 rbUV = vec2(u0 * 1.85 - u_time * 0.105, v0 * 3.8 + 0.42);',
+    '  float rbN = texture2D(u_noiseTex, rbUV).g * 0.6 + texture2D(u_noiseTex, rbUV * 1.9 - vec2(u_time * 0.06, 0.0)).b * 0.4;',
+    '  float rbMask = smoothstep(0.38, 0.76, rbN) * ribbonBand;',
+    '  col = mix(col, mix(vec3(0.14, 0.29, 0.31), vec3(0.92, 0.87, 0.74), smoothstep(0.42, 0.80, rbN)), rbMask * 0.48);',
+    '',
+    '  // Layer C: Foreground cliff-skimming mist plumes sweeping visibly across the lower rocky base',
+    '  float fgMistBand = smoothstep(0.68, 0.93, sUV.y);',
+    '  vec2 fmUV1 = vec2(sUV.x * aspect * 0.78 - u_time * 0.115, sUV.y * 2.0 - u_time * 0.018);',
+    '  vec2 fmUV2 = vec2(sUV.x * aspect * 1.55 - u_time * 0.175, sUV.y * 3.2 + 0.31);',
+    '  float fgMistN = texture2D(u_noiseTex, fmUV1).g * 0.60 + texture2D(u_noiseTex, fmUV2).b * 0.40;',
+    '  float fgMistTop = texture2D(u_noiseTex, fmUV1 + vec2(0.02, -0.03)).g;',
+    '  float fgMistLit = clamp((fgMistN - fgMistTop) * 3.2 + 0.5, 0.0, 1.0);',
+    '  float fgMistAlpha = smoothstep(0.34, 0.76, fgMistN) * fgMistBand * 0.42;',
+    '  vec3 fgMistTint = mix(vec3(0.09, 0.21, 0.23), vec3(0.84, 0.83, 0.75), smoothstep(0.30, 0.82, fgMistLit));',
     '  col = mix(col, fgMistTint, fgMistAlpha);',
     '',
     '  // -------------------------------------------------------------------',
-    '  // 5. 羊毛金边流光 (Silky 24K Champagne-Gold Rim Shimmer along Wool & Horns)',
+    '  // 5. 羊毛金边流光扫过 (Bold 24K Liquid-Gold Rim Sweep + Outer Sky Golden Aura)',
     '  // -------------------------------------------------------------------',
-    '  if (goldRim > 0.004) {',
-    '    // Opening ceremonial golden rim sweep from horns down to wool & cliff (t = 0.2s .. 2.2s)',
-    '    float introSweep = smoothstep(0.0, 1.0, u_intro * 1.35 - clamp(v0, 0.0, 1.0) * 0.35);',
+    '  if (goldRim > 0.003) {',
+    '    // Dramatic 3.0s sweeping 24K light crest racing from horns & snout down chest curls, backline & cliff!',
+    '    float arcCoord = (u0 - 0.57) * 1.55 + (v0 - 0.16) * 0.92 + (nz1.g - 0.5) * 0.12;',
+    '    float sweepPhase = fract(u_time * 0.33 - 0.08);',
+    '    float sweepHead = mix(-0.18, 1.18, sweepPhase);',
+    '    float primarySweep = exp(-pow((arcCoord - sweepHead) / 0.125, 2.0));',
     '',
-    '    // Smooth travelling 24K liquid-gold silk waves gliding along horns, chest curls, backline & tail!',
-    '    float flowPhase1 = u0 * 9.2 + v0 * 7.2 - u_time * 2.10 + nz1.g * 2.2;',
-    '    float flowPhase2 = u0 * 15.5 - v0 * 9.8 - u_time * 2.95 + nz2.r * 2.6;',
-    '    float goldWave1 = pow(0.5 + 0.5 * sin(flowPhase1), 2.6);',
-    '    float goldWave2 = pow(0.5 + 0.5 * sin(flowPhase2), 4.5);',
+    '    // Secondary counter-flowing golden shimmer along the spiral horn ridges & wool curls',
+    '    float spiralWave = pow(0.5 + 0.5 * sin(u0 * 13.0 - v0 * 9.5 - u_time * 3.2 + nz2.r * 2.4), 3.2);',
     '',
-    '    float rimEnergy = goldRim * introSweep * (0.14 + 0.62 * goldWave1 + 0.42 * goldWave2);',
-    '    // Coupled subtly with lunar breathing so moon & golden rim converse harmoniously',
-    '    rimEnergy *= (0.88 + 0.22 * moonBreath);',
+    '    // Extra opening golden surge right as the parting clouds unveil the Divine Sheep (t ~ 1.1s..2.8s)!',
+    '    float revealSurge = exp(-pow((u_partT - 0.58) / 0.26, 2.0)) * 0.75;',
     '',
-    '    vec3 c24KGold = vec3(1.00, 0.79, 0.36);',
-    '    vec3 cChampagne = vec3(1.00, 0.92, 0.70);',
-    '    vec3 rimCol = mix(c24KGold, cChampagne, clamp(goldWave2 * 0.85, 0.0, 1.0));',
-    '    col += rimCol * rimEnergy * 0.64;',
+    '    float rimEnergy = goldRim * (0.12 + 1.38 * primarySweep + 0.48 * spiralWave + revealSurge);',
+    '    rimEnergy *= (0.86 + 0.24 * moonBreath);',
+    '',
+    '    vec3 c24KGold = vec3(1.00, 0.76, 0.28);',
+    '    vec3 cHotChampagne = vec3(1.00, 0.95, 0.78);',
+    '    vec3 rimCol = mix(c24KGold, cHotChampagne, clamp(primarySweep * 0.88 + spiralWave * 0.35, 0.0, 1.0));',
+    '    col += rimCol * rimEnergy * 0.92;',
     '  }',
     '',
-    '  // Synchronized moonlight breathing lift across cloud crests & sheep profile',
-    '  col *= mix(0.38, 1.0, u_intro);',
-    '  col += col * vec3(0.07, 0.065, 0.05) * (moonBreath - 0.5) * clamp(cloudMask + goldRim * 0.8, 0.0, 1.0);',
+    '  // Synchronized moonlight breathing lift across cloud crests & golden wool profile',
+    '  col += col * vec3(0.11, 0.10, 0.075) * (moonBreath - 0.45) * clamp(cloudMask + goldRim * 0.9, 0.0, 1.0);',
+    '',
+    '  // -------------------------------------------------------------------',
+    '  // 6. 入场云雾散开露出神羊 (Theatrical Parting Cloud-Sea Curtain, t = 0..4.50s)',
+    '  //    Thick moonlit mountain cloud banks part laterally & sink into the valley',
+    '  //    to unveil first the Full Moon and then the White Divine Sheep!',
+    '  // -------------------------------------------------------------------',
+    '  if (u_partT < 0.998) {',
+    '    float pt = u_partT;',
+    '    float ptCurve = pow(pt, 0.84);',
+    '',
+    '    // Left cloud bank: glides leftward & slightly downward, unveiling the Moon first',
+    '    vec2 uvL1 = vec2(sUV.x * aspect * 0.65 + ptCurve * 0.72, sUV.y * 0.88 - ptCurve * 0.18);',
+    '    vec2 uvL2 = vec2(sUV.x * aspect * 1.35 + ptCurve * 0.98, sUV.y * 1.65 - ptCurve * 0.26);',
+    '    float nL = texture2D(u_noiseTex, uvL1).r * 0.62 + texture2D(u_noiseTex, uvL2).g * 0.38;',
+    '    float nLTop = texture2D(u_noiseTex, uvL1 + vec2(0.025, -0.035)).r;',
+    '    float edgeL = mix(0.68, -0.35, ptCurve) + (nL - 0.5) * 0.44;',
+    '    float maskL = clamp((1.0 - smoothstep(edgeL - 0.28, edgeL + 0.26, sUV.x)) * smoothstep(0.08, 0.54, nL + 0.16), 0.0, 1.0);',
+    '',
+    '    // Right hero cloud bank: envelopes the Divine Sheep at t=0, then parts rightward & sinks into valley!',
+    '    vec2 uvR1 = vec2(sUV.x * aspect * 0.62 - ptCurve * 0.76, sUV.y * 0.84 - ptCurve * 0.42);',
+    '    vec2 uvR2 = vec2(sUV.x * aspect * 1.28 - ptCurve * 1.05, sUV.y * 1.58 - ptCurve * 0.55);',
+    '    float nR = texture2D(u_noiseTex, uvR1).g * 0.60 + texture2D(u_noiseTex, uvR2).b * 0.40;',
+    '    float nRTop = texture2D(u_noiseTex, uvR1 + vec2(0.025, -0.035)).g;',
+    '    float frontR = (sUV.x - mix(0.14, 1.28, ptCurve)) * 0.72 + (sUV.y - mix(0.10, 1.18, ptCurve)) * 0.68 + (nR - 0.5) * 0.44;',
+    '    float maskR = clamp(smoothstep(-0.28, 0.26, frontR) * smoothstep(0.08, 0.52, nR + 0.18), 0.0, 1.0);',
+    '',
+    '    float curtainFade = 1.0 - smoothstep(0.80, 0.998, pt);',
+    '    float unionMask = 1.0 - (1.0 - maskL) * (1.0 - maskR);',
+    '    float curtainAlpha = clamp(unionMask * 0.94, 0.0, 0.94) * curtainFade;',
+    '',
+    '    if (curtainAlpha > 0.003) {',
+    '      float wBankR = smoothstep(0.0, 1.0, clamp(maskR / max(maskL + maskR, 0.0001), 0.0, 1.0));',
+    '      float cBulk = mix(nL, nR, wBankR);',
+    '      float cTop = mix(nLTop, nRTop, wBankR);',
+    '      float cLit = clamp((cBulk - cTop) * 3.8 + 0.46, 0.0, 1.0);',
+    '',
+    '      vec3 mistDeep = vec3(0.052, 0.168, 0.186);',
+    '      vec3 mistMid = vec3(0.24, 0.40, 0.41);',
+    '      vec3 mistCrest = vec3(0.92, 0.86, 0.72);',
+    '      vec3 curtainCol = mix(mistDeep, mistMid, smoothstep(0.15, 0.62, cLit));',
+    '      curtainCol = mix(curtainCol, mistCrest, smoothstep(0.55, 0.92, cLit) * 0.78);',
+    '',
+    '      // Warm lunar & golden silver-lining glowing through thinning parting cloud edges!',
+    '      float partingRim = curtainAlpha * (1.0 - curtainAlpha) * 4.0;',
+    '      float moonGlowThrough = exp(-moonDist * 3.2) * 0.65;',
+    '      curtainCol += vec3(1.00, 0.88, 0.60) * (partingRim * 0.26 + moonGlowThrough * 0.35);',
+    '',
+    '      col = mix(col, curtainCol, curtainAlpha);',
+    '    }',
+    '  }',
     '',
     '  vec3 mapped = acesFilm(col * 1.02);',
     '  float dither = (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) / 255.0;',
@@ -963,9 +1045,9 @@
     '}'
   ].join('\n');
 
-  // --- Pass B1: Celestial Stardust & Spirit-Gold Motes (星尘) ---
+  // --- Pass B1: Wind-Borne Celestial Stardust River, Spirit-Gold Motes & Soft Bokeh (星尘飘移) ---
   var STARDUST_VERT = [
-    'attribute vec4 a_seed;', // (id, s1, s2, kind: <0.34 = golden rim spirit motes, 0.34..0.92 = sky stardust, >=0.92 = soft bokeh)
+    'attribute vec4 a_seed;', // (id, s1, s2, kind: <0.36 = wool rim spirit gold, 0.36..0.88 = sky stardust river, >=0.88 = foreground bokeh)
     '',
     'uniform float u_time;',
     'uniform float u_dpr;',
@@ -987,66 +1069,65 @@
     '  float s2 = a_seed.z;',
     '  float kind = a_seed.w;',
     '',
-    '  float speed = mix(0.040, 0.082, s2) * (kind > 0.92 ? 0.55 : 1.0);',
+    '  float speed = mix(0.085, 0.165, s2) * (kind >= 0.88 ? 0.72 : 1.0);',
     '  float life = fract(id + u_time * speed);',
     '',
     '  float sx, sy;',
     '  float depthLayer;',
     '',
-    '  if (kind < 0.34) {',
-    '    // Spirit-gold motes detaching strictly from the curly-wool golden rim & horns into the teal night sky!',
+    '  if (kind < 0.36) {',
+    '    // Spirit-gold motes streaming visibly off the curly-wool golden rim & horns into the night sky!',
     '    float uSpawn, vSpawn;',
     '    if (s1 < 0.45) {',
-    '      // Front curly chest & snout golden rim (drifting leftward into night sky)',
     '      float tChest = s1 / 0.45;',
-    '      uSpawn = 0.594 + (s2 - 0.5) * 0.020;',
-    '      vSpawn = mix(0.26, 0.55, tChest);',
+    '      uSpawn = 0.592 + (s2 - 0.5) * 0.022;',
+    '      vSpawn = mix(0.25, 0.56, tChest);',
     '    } else {',
-    '      // Golden horn crown & upper dorsal curly backline (drifting upward into night sky)',
     '      float tCrown = (s1 - 0.45) / 0.55;',
-    '      uSpawn = mix(0.640, 0.880, tCrown);',
-    '      vSpawn = mix(0.175, 0.430, pow(tCrown, 1.25)) - s2 * 0.028;',
+    '      uSpawn = mix(0.635, 0.885, tCrown);',
+    '      vSpawn = mix(0.172, 0.435, pow(tCrown, 1.25)) - s2 * 0.030;',
     '    }',
-    '    float driftU = -life * (0.09 + s2 * 0.11) + sin(life * 5.2 + id * 29.0) * 0.024;',
-    '    float driftV = -life * (0.14 + s2 * 0.16);',
+    '    float driftU = -life * (0.19 + s2 * 0.18) + sin(life * 6.2 + id * 29.0) * 0.036;',
+    '    float driftV = -life * (0.22 + s2 * 0.22) + cos(life * 4.8 + id * 17.0) * 0.020;',
     '    float uArt = uSpawn + driftU;',
     '    float vArt = vSpawn + driftV;',
     '    sx = (uArt - u_frame.x) / u_frame.z + 0.5;',
     '    sy = vArt * u_frame.w + u_frame.y;',
-    '    depthLayer = 0.90;',
+    '    depthLayer = 0.92;',
     '  } else {',
-    '    // Serene celestial stardust floating across the vast peacock-teal negative space',
-    '    float baseX = fract(s1 + u_time * (0.007 + s2 * 0.009));',
-    '    float baseY = s2 * mix(0.76, 0.62, u_portrait);',
-    '    sx = baseX + sin(u_time * 0.62 + id * 37.0) * 0.016;',
-    '    sy = baseY - life * 0.085 + cos(u_time * 0.50 + id * 23.0) * 0.010;',
-    '    depthLayer = (kind > 0.92) ? 1.22 : mix(0.22, 0.66, s1);',
+    '    // Wind-borne celestial stardust river drifting gracefully across the vast negative space!',
+    '    float windSpeedX = mix(0.034, 0.068, s2) * (kind >= 0.88 ? 1.25 : 1.0);',
+    '    float baseX = fract(s1 + u_time * windSpeedX);',
+    '    float baseY = s2 * mix(0.80, 0.66, u_portrait);',
+    '    sx = baseX + sin(u_time * 0.95 + id * 37.0) * 0.024;',
+    '    sy = baseY - life * 0.145 + sin(baseX * 6.283 + u_time * 0.85 + id * 19.0) * 0.028;',
+    '    depthLayer = (kind >= 0.88) ? 1.35 : mix(0.20, 0.72, s1);',
     '  }',
     '',
-    '  // Apply 2.5D parallax proportional to particle depth plane!',
+    '  // Apply bold 2.5D parallax proportional to particle depth plane!',
     '  sx += (u_parallax.x * (depthLayer - 0.35)) / max(u_frame.z, 0.25);',
     '  sy += (u_parallax.y * (depthLayer - 0.35)) * u_frame.w;',
     '',
     '  gl_Position = vec4(sx * 2.0 - 1.0, 1.0 - sy * 2.0, 0.0, 1.0);',
     '',
-    '  float isBokeh = step(0.92, kind);',
+    '  float isBokeh = step(0.88, kind);',
     '  float sz = isBokeh > 0.5',
-    '    ? mix(7.0, 13.5, s1)',
-    '    : (kind < 0.34 ? mix(1.8, 3.6, s2) : mix(1.4, 3.0, s1));',
+    '    ? mix(9.5, 19.5, s1)',
+    '    : (kind < 0.36 ? mix(2.4, 5.2, s2) : mix(1.9, 4.4, s1));',
     '  gl_PointSize = sz * u_dpr;',
     '',
-    '  float env = smoothstep(0.0, 0.18, life) * (1.0 - smoothstep(0.72, 1.0, life));',
-    '  float shimmer = 0.62 + 0.38 * sin(u_time * (2.0 + s1 * 2.2) + id * 43.0);',
-    '  float baseAlpha = isBokeh > 0.5 ? 0.11 : (kind < 0.34 ? 0.72 : 0.52);',
+    '  float env = smoothstep(0.0, 0.16, life) * (1.0 - smoothstep(0.74, 1.0, life));',
+    '  float shimmer = 0.58 + 0.42 * sin(u_time * (2.6 + s1 * 2.8) + id * 43.0);',
+    '  float baseAlpha = isBokeh > 0.5 ? 0.18 : (kind < 0.36 ? 0.88 : 0.68);',
     '  v_alpha = env * shimmer * baseAlpha * u_intro;',
     '  v_softness = isBokeh;',
     '',
-    '  vec3 cChampagne = vec3(1.00, 0.86, 0.54);',
-    '  vec3 cWarmIvory = vec3(0.98, 0.94, 0.84);',
-    '  vec3 cMoonSilver = vec3(0.80, 0.92, 0.90);',
-    '  v_col = (kind < 0.34)',
+    '  vec3 cChampagne = vec3(1.00, 0.86, 0.50);',
+    '  vec3 cWarmIvory = vec3(1.00, 0.95, 0.84);',
+    '  vec3 cMoonSilver = vec3(0.82, 0.94, 0.92);',
+    '  v_col = (kind < 0.36)',
     '    ? mix(cChampagne, cWarmIvory, s1 * 0.45)',
-    '    : mix(cChampagne, cMoonSilver, smoothstep(0.35, 0.95, s2));',
+    '    : mix(cChampagne, cMoonSilver, smoothstep(0.30, 0.92, s2));',
     '}'
   ].join('\n');
 
@@ -1262,8 +1343,8 @@
       -1,  1,  1, -1,  1,  1
     ]), gl.STATIC_DRAW);
 
-    // 300 Curated Celestial Stardust & Spirit-Gold Motes (refined & poetic, never cluttered!)
-    var MAX_STARDUST = 300;
+    // 460 Wind-Borne Celestial Stardust, Spirit-Gold Motes & Soft Bokeh
+    var MAX_STARDUST = 460;
     var dustSeeds = new Float32Array(MAX_STARDUST * 4);
     var rng = 20270206;
     function rand() {
@@ -1298,7 +1379,8 @@
       moonPos: gl.getUniformLocation(sceneProg, 'u_moonPos'),
       parallax: gl.getUniformLocation(sceneProg, 'u_parallax'),
       camDrift: gl.getUniformLocation(sceneProg, 'u_camDrift'),
-      intro: gl.getUniformLocation(sceneProg, 'u_intro')
+      partT: gl.getUniformLocation(sceneProg, 'u_partT'),
+      dolly: gl.getUniformLocation(sceneProg, 'u_dolly')
     };
 
     var dstLoc = {
@@ -1346,48 +1428,49 @@
       start2DFallback(activeSource);
     }, { once: true });
 
-    var t0 = performance.now();
-    var prevTs = t0;
+    var t0 = -1.0;
+    var prevTs = -1.0;
 
     function render(now) {
       if (lost) return;
+      if (t0 < 0.0) {
+        t0 = now;
+        prevTs = now;
+      }
 
       var dt = Math.min(0.05, Math.max(0.001, (now - prevTs) * 0.001));
       prevTs = now;
-      var t = reducedMotion ? 4.0 : Math.max(0.0, (now - t0) * 0.001);
+      var t = reducedMotion ? 5.2 : Math.max(0.0, (now - t0) * 0.001);
       engineTimeSec = t;
 
-      // Smooth damped pointer interpolation for museum-grade inertia
-      var smoothRate = 1.0 - Math.exp(-dt * 4.2);
+      // Smooth damped pointer interpolation
+      var smoothRate = 1.0 - Math.exp(-dt * 4.5);
       pointer.x += (pointer.tx - pointer.x) * smoothRate;
       pointer.y += (pointer.ty - pointer.y) * smoothRate;
 
-      // 1. Ceremonial Opening Reveal (0 -> 2.8s) + Breathing Cinema Camera
-      var introLinear = clamp(t / 2.4, 0.0, 1.0);
-      var introEase = 1.0 - Math.pow(1.0 - introLinear, 3.0);
-      var introLight = smoothstep(0.0, 1.85, t);
-      if (reducedMotion) {
-        introEase = 1.0;
-        introLight = 1.0;
-      }
+      // 1. Theatrical Parting Cloud-Sea Curtain Entrance (0.12s -> 4.50s)
+      var partT = reducedMotion ? 1.0 : smoothstep(0.12, 4.50, t);
 
-      // Opening dolly-out (1.065 -> 1.00) + serene continuous breathing zoom (1.00 <-> 1.028)
-      var zoom = (1.065 - introEase * 0.065) + (0.5 - 0.5 * Math.cos(t * 0.34)) * 0.028;
-      var framing = computeFraming(vw, vh, imgW, imgH, zoom);
+      // 2. Continuous Slow Camera Push-In (镜头缓慢推近: 1.00 -> 1.145 over 9s harmonic dolly)
+      var isPortEst = (vw / Math.max(1, vh)) < 0.88 ? 1.0 : 0.0;
+      var dollyPhase = reducedMotion ? 0.45 : (0.5 - 0.5 * Math.cos(t * (TAU / 18.0)));
+      var zoom = 1.0 + dollyPhase * mix(0.145, 0.115, isPortEst);
+      var framing = computeFraming(vw, vh, imgW, imgH, zoom, dollyPhase);
 
-      // Slow autonomous figure-8 camera drift + subtle opening vertical settle
-      var camDriftX = Math.sin(t * 0.31) * 0.0075 * (1.0 - framing.portrait * 0.35);
-      var camDriftY = Math.cos(t * 0.24) * 0.0048 - (1.0 - introEase) * 0.016;
+      // Slow cinema pan & gentle crane lift as clouds part
+      var openCrane = 1.0 - Math.pow(1.0 - clamp(t / 4.2, 0.0, 1.0), 3.0);
+      var camDriftX = Math.sin(t * 0.36) * 0.011 * (1.0 - framing.portrait * 0.30);
+      var camDriftY = Math.cos(t * 0.28) * 0.0065 - (1.0 - openCrane) * 0.018;
 
-      // 2.5D Multi-Plane Depth Parallax (combines autonomous stereo sway + interactive pointer/touch!)
-      var autoParX = Math.cos(t * 0.44) * 0.0072;
-      var autoParY = Math.sin(t * 0.35) * 0.0042;
-      var parallaxScale = mix(1.0, 0.68, framing.portrait);
-      var parX = (autoParX + pointer.x * 0.0145) * parallaxScale;
-      var parY = (autoParY + pointer.y * 0.0090) * parallaxScale;
+      // 3. Bold 2.5D Multi-Plane Depth Parallax (2.3x stronger autonomous stereo glide + pointer/touch!)
+      var autoParX = Math.sin(t * 0.58) * 0.0165;
+      var autoParY = Math.cos(t * 0.44) * 0.0085;
+      var parallaxScale = mix(1.0, 0.72, framing.portrait);
+      var parX = clamp((autoParX + pointer.x * 0.022) * parallaxScale, -0.029, 0.029);
+      var parY = clamp((autoParY + pointer.y * 0.013) * parallaxScale, -0.018, 0.018);
 
       // -----------------------------------------------------------------------
-      // Pass A: Render 2.5D Scene (Sky + Moon Breath + Cloud-Sea + Sheep Gold Rim)
+      // Pass A: Render 2.5D Scene (Parting Clouds + Rolling Cloud-Sea + Diffusing Moon + Gold Sweep)
       // -----------------------------------------------------------------------
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       gl.viewport(0, 0, glCanvas.width, glCanvas.height);
@@ -1413,7 +1496,8 @@
       gl.uniform2f(scnLoc.moonPos, framing.moonX, framing.moonY);
       gl.uniform2f(scnLoc.parallax, parX, parY);
       gl.uniform2f(scnLoc.camDrift, camDriftX, camDriftY);
-      gl.uniform1f(scnLoc.intro, introLight);
+      gl.uniform1f(scnLoc.partT, partT);
+      gl.uniform1f(scnLoc.dolly, dollyPhase);
 
       gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
       gl.enableVertexAttribArray(scnLoc.aPos);
@@ -1421,7 +1505,7 @@
       gl.drawArrays(gl.TRIANGLES, 0, 6);
 
       // -----------------------------------------------------------------------
-      // Pass B: Render Additive Celestial Stardust & Spirit-Gold Motes (星尘)
+      // Pass B: Render Wind-Borne Celestial Stardust River & Spirit-Gold Motes
       // -----------------------------------------------------------------------
       gl.enable(gl.BLEND);
       gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
@@ -1433,12 +1517,12 @@
       gl.uniform4f(dstLoc.frame, framing.uCenter, framing.vTop, framing.du, framing.hNorm);
       gl.uniform1f(dstLoc.portrait, framing.portrait);
       gl.uniform2f(dstLoc.parallax, parX, parY);
-      gl.uniform1f(dstLoc.intro, smoothstep(0.35, 2.0, t));
+      gl.uniform1f(dstLoc.intro, smoothstep(0.55, 2.55, t));
 
       gl.bindBuffer(gl.ARRAY_BUFFER, dustBuf);
       gl.enableVertexAttribArray(dstLoc.aSeed);
       gl.vertexAttribPointer(dstLoc.aSeed, 4, gl.FLOAT, false, 0, 0);
-      var dustCount = (framing.portrait > 0.5) ? 210 : MAX_STARDUST;
+      var dustCount = (framing.portrait > 0.5) ? 330 : MAX_STARDUST;
       gl.drawArrays(gl.POINTS, 0, dustCount);
       gl.disableVertexAttribArray(dstLoc.aSeed);
 
