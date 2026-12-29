@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="zh-CN" style="background-color:#081d21;color-scheme:dark;">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#081d21">
+<meta name="description" content="Coming Soon">
+<link rel="preload" as="image" href="sheep-year.jpg" fetchpriority="high">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='7.5' fill='none' stroke='%23ebd29b' stroke-width='1.35'/%3E%3Ccircle cx='14.5' cy='9.5' r='1.8' fill='%23f8ead0'/%3E%3C/svg%3E">
+<title>Coming Soon</title>
+<style>
+  :root {
+    --peacock-void: #081d21;
+    --peacock-deep: #0c2b30;
+    --champagne-ink: rgba(245, 233, 206, 0.72);
+    --champagne-rule: rgba(235, 210, 154, 0.28);
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color: #081d21 !important;
+    overflow: hidden;
+    overscroll-behavior: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 100%;
+    background-color: #081d21 !important;
+    background-image:
+      radial-gradient(65% 55% at 22% 16%, rgba(238, 211, 150, 0.08) 0%, rgba(12, 43, 48, 0) 70%),
+      linear-gradient(180deg, #0a252a 0%, #0c2b30 56%, #081b1f 100%);
+    color: var(--champagne-ink);
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+  }
+
+  @media (max-height: 120px) {
+    html, body {
+      min-height: 580px !important;
+      height: 580px !important;
+    }
+  }
+
+  .stage {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #081d21;
+  }
+
+  #sheep-source {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+    left: -9999px;
+    top: -9999px;
+  }
+
+  #gl-stage,
+  #fallback-stage {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  #gl-stage {
+    z-index: 2;
+  }
+
+  #fallback-stage {
+    z-index: 1;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s ease;
+  }
+
+  html.fallback-mode #fallback-stage {
+    opacity: 1;
+  }
+
+  html.fallback-mode #gl-stage {
+    opacity: 0;
+  }
+
+  /* Subtle museum-grade nocturnal vignette preserving central negative space */
+  .vignette {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background:
+      radial-gradient(96% 90% at 52% 46%,
+        rgba(8, 29, 33, 0) 58%,
+        rgba(6, 22, 26, 0.34) 86%,
+        rgba(4, 14, 17, 0.72) 100%),
+      linear-gradient(180deg,
+        rgba(5, 18, 22, 0.24) 0%,
+        rgba(8, 29, 33, 0) 15%,
+        rgba(8, 29, 33, 0) 84%,
+        rgba(4, 14, 17, 0.66) 100%);
+  }
+
+  .caption-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: max(26px, calc(env(safe-area-inset-bottom, 0px) + 22px));
+    z-index: 4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+    padding: 0 24px;
+  }
+
+  .coming-soon {
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    font-family: "Optima", "Cinzel", "Cormorant Garamond", "Noto Serif SC", "PingFang SC", Georgia, serif;
+    font-size: clamp(10px, 0.76vw, 11.5px);
+    font-weight: 400;
+    letter-spacing: 0.50em;
+    padding-left: 0.50em;
+    text-transform: uppercase;
+    color: var(--champagne-ink);
+    text-shadow: 0 1px 14px rgba(4, 14, 17, 0.90);
+    opacity: 0;
+    transform: translate3d(0, 7px, 0);
+    animation: captionFadeIn 2.2s cubic-bezier(0.22, 1, 0.36, 1) 1.15s forwards;
+  }
+
+  .coming-soon::before,
+  .coming-soon::after {
+    content: "";
+    display: block;
+    width: clamp(16px, 2.2vw, 28px);
+    height: 1px;
+    background: linear-gradient(90deg, rgba(235, 210, 154, 0), var(--champagne-rule));
+  }
+
+  .coming-soon::after {
+    background: linear-gradient(90deg, var(--champagne-rule), rgba(235, 210, 154, 0));
+  }
+
+  @keyframes captionFadeIn {
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .caption-bar {
+      bottom: max(28px, calc(env(safe-area-inset-bottom, 0px) + 22px));
+    }
+    .coming-soon {
+      font-size: 10px;
+      letter-spacing: 0.44em;
+      padding-left: 0.44em;
+      gap: 12px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .coming-soon {
+      animation: none;
+      opacity: 0.85;
+      transform: none;
+    }
+  }
+</style>
+</head>
+<body>
+<main class="stage" aria-label="Coming Soon">
+  <img id="sheep-source" src="sheep-year.jpg" alt="" decoding="async">
+  <canvas id="fallback-stage" aria-hidden="true"></canvas>
+  <canvas id="gl-stage" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="caption-bar">
+    <h1 class="coming-soon">COMING SOON</h1>
+  </div>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var TAU = Math.PI * 2;
+  // Exact measured landmarks in site/sheep-year.jpg (1672 x 941):
+  // - Moon center: (0.2011, 0.1222), radii: r_u = 0.0185, r_v = 0.0329
+  // - White Divine Sheep: u in [0.600 .. 0.999], v in [0.126 .. 0.809]
+  // - Zenith peacock-teal sky: RGB(12, 43, 48) -> (0.0471, 0.1686, 0.1882)
+  var MOON_ART_U = 0.2011;
+  var MOON_ART_V = 0.1222;
+  var MOON_RAD_U = 0.0186;
+  var MOON_RAD_V = 0.0330;
+
+  var imgEl = document.getElementById('sheep-source');
+  var glCanvas = document.getElementById('gl-stage');
+  var fbCanvas = document.getElementById('fallback-stage');
+  var reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  function clamp(v, lo, hi) {
+    return v < lo ? lo : (v > hi ? hi : v);
+  }
+
+  function mix(a, b, t) {
+    return a + (b - a) * t;
+  }
+
+  function smoothstep(e0, e1, x) {
+    var t = clamp((x - e0) / (e1 - e0), 0.0, 1.0);
+    return t * t * (3.0 - 2.0 * t);
+  }
+
+  function ensurePreviewHeight() {
+    var h = window.innerHeight || document.documentElement.clientHeight || 0;
+    if (h < 120) {
+      var fallbackH = Math.max(640, Math.round((window.innerWidth || 960) * 0.625));
+      document.documentElement.style.minHeight = fallbackH + 'px';
+      document.body.style.minHeight = fallbackH + 'px';
+      document.body.style.height = fallbackH + 'px';
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // 1. Smooth Pointer Parallax & Gentle Interactive Stardust Wake
+  // ---------------------------------------------------------------------------
+  var pointer = {
+    tx: 0.0,
+    ty: 0.0,
+    x: 0.0,
+    y: 0.0,
+    screenX: 0.5,
+    screenY: 0.35,
+    active: false
+  };
+
+  var MAX_USER_DUST = 160;
+  var userDustData = new Float32Array(MAX_USER_DUST * 4); // (xScreen, yScreen, birthTime, seed)
+  for (var di = 0; di < MAX_USER_DUST; di++) {
+    userDustData[di * 4 + 2] = -99.0;
+  }
+  var userDustCursor = 0;
+  var userDustDirty = false;
+  var engineTimeSec = 0;
+  var lastDustEmitMs = 0;
+
+  function emitUserStardust(nx, ny, count) {
+    if (reducedMotion) return;
+    for (var i = 0; i < count; i++) {
+      var idx = (userDustCursor % MAX_USER_DUST) * 4;
+      userDustCursor++;
+      var ang = (userDustCursor * 2.39996) % TAU;
+      var rad = (0.003 + ((userDustCursor * 19) % 100) * 0.00012);
+      userDustData[idx]     = nx + Math.cos(ang) * rad;
+      userDustData[idx + 1] = ny + Math.sin(ang) * rad;
+      userDustData[idx + 2] = engineTimeSec;
+      userDustData[idx + 3] = ((userDustCursor * 47) % 997) / 997.0;
+    }
+    userDustDirty = true;
+  }
+
+  function onPointerMove(clientX, clientY, isTouch) {
+    var w = Math.max(1, window.innerWidth || 1);
+    var h = Math.max(1, window.innerHeight || 1);
+    var nx = clamp(clientX / w, 0.0, 1.0);
+    var ny = clamp(clientY / h, 0.0, 1.0);
+
+    var prevX = pointer.screenX;
+    var prevY = pointer.screenY;
+    pointer.screenX = nx;
+    pointer.screenY = ny;
+    pointer.tx = (nx - 0.5) * 2.0;
+    pointer.ty = (ny - 0.5) * 2.0;
+    pointer.active = true;
+
+    var nowMs = performance.now();
+    var moveDist = Math.hypot(nx - prevX, ny - prevY);
+    if (moveDist > 0.006 && nowMs - lastDustEmitMs > 28) {
+      lastDustEmitMs = nowMs;
+      emitUserStardust(nx, ny, isTouch ? 3 : 2);
+    }
+  }
+
+  window.addEventListener('pointermove', function (e) {
+    onPointerMove(e.clientX, e.clientY, e.pointerType === 'touch');
+  }, { passive: true });
+
+  window.addEventListener('pointerdown', function (e) {
+    onPointerMove(e.clientX, e.clientY, true);
+    emitUserStardust(pointer.screenX, pointer.screenY, 5);
+  }, { passive: true });
+
+  window.addEventListener('pointerleave', function () {
+    pointer.active = false;
+    pointer.tx = 0.0;
+    pointer.ty = 0.0;
+  }, { passive: true });
+
+  window.addEventListener('touchmove', function (e) {
+    if (e.touches && e.touches[0]) {
+      onPointerMove(e.touches[0].clientX, e.touches[0].clientY, true);
+    }
+  }, { passive: true });
+
+  // ---------------------------------------------------------------------------
+  // 2. High-Craft Procedural Canvas Fallback (ONLY if sheep-year.jpg is blocked
+  //    in an isolated single-file HTML preview sandbox — zero white screen!)
+  // ---------------------------------------------------------------------------
+  function synthesizeProceduralSheepCanvas() {
+    var cw = 1336, ch = 752;
+    var cv = document.createElement('canvas');
+    cv.width = cw;
+    cv.height = ch;
+    var g = cv.getContext('2d');
+
+    // Deep peacock-teal nocturnal sky
+    var sky = g.createLinearGradient(0, 0, 0, ch);
+    sky.addColorStop(0.0, '#0c2b30');
+    sky.addColorStop(0.55, '#13393f');
+    sky.addColorStop(1.0, '#1e464b');
+    g.fillStyle = sky;
+    g.fillRect(0, 0, cw, ch);
+
+    // Warm full moon at (0.2011, 0.1222)
+    var mx = cw * MOON_ART_U, my = ch * MOON_ART_V, mr = ch * MOON_RAD_V;
+    var mGlow = g.createRadialGradient(mx, my, mr * 0.2, mx, my, mr * 3.8);
+    mGlow.addColorStop(0, 'rgba(252, 232, 178, 0.98)');
+    mGlow.addColorStop(0.26, 'rgba(238, 204, 136, 0.92)');
+    mGlow.addColorStop(0.32, 'rgba(218, 186, 126, 0.18)');
+    mGlow.addColorStop(1, 'rgba(12, 43, 48, 0)');
+    g.fillStyle = mGlow;
+    g.beginPath();
+    g.arc(mx, my, mr * 3.8, 0, TAU);
+    g.fill();
+
+    g.fillStyle = '#f5dfb0';
+    g.beginPath();
+    g.arc(mx, my, mr, 0, TAU);
+    g.fill();
+
+    // Distant mountain ridges & sea of clouds
+    g.fillStyle = '#18373b';
+    g.beginPath();
+    g.moveTo(0, ch * 0.68);
+    g.lineTo(cw * 0.14, ch * 0.61);
+    g.lineTo(cw * 0.28, ch * 0.72);
+    g.lineTo(cw * 0.36, ch * 0.69);
+    g.lineTo(cw * 0.52, ch * 0.78);
+    g.lineTo(cw * 0.52, ch);
+    g.lineTo(0, ch);
+    g.closePath();
+    g.fill();
+
+    for (var ci = 0; ci < 28; ci++) {
+      var cx = (ci / 27) * cw * 0.68;
+      var cy = ch * (0.74 + 0.18 * ((ci * 37 % 100) / 100));
+      var cr = 55 + (ci * 29 % 85);
+      var cg = g.createRadialGradient(cx, cy - cr * 0.25, 2, cx, cy, cr);
+      cg.addColorStop(0, 'rgba(226, 210, 178, 0.42)');
+      cg.addColorStop(0.55, 'rgba(124, 146, 146, 0.24)');
+      cg.addColorStop(1, 'rgba(24, 55, 59, 0)');
+      g.fillStyle = cg;
+      g.beginPath();
+      g.arc(cx, cy, cr, 0, TAU);
+      g.fill();
+    }
+
+    // Foreground rocky summit
+    g.fillStyle = '#12292c';
+    g.beginPath();
+    g.moveTo(cw * 0.46, ch);
+    g.lineTo(cw * 0.58, ch * 0.80);
+    g.lineTo(cw * 0.64, ch * 0.73);
+    g.lineTo(cw * 0.80, ch * 0.75);
+    g.lineTo(cw * 0.94, ch * 0.80);
+    g.lineTo(cw, ch * 0.82);
+    g.lineTo(cw, ch);
+    g.closePath();
+    g.fill();
+
+    g.strokeStyle = 'rgba(228, 196, 132, 0.65)';
+    g.lineWidth = 3;
+    g.beginPath();
+    g.moveTo(cw * 0.49, ch * 0.96);
+    g.lineTo(cw * 0.58, ch * 0.80);
+    g.lineTo(cw * 0.64, ch * 0.73);
+    g.lineTo(cw * 0.76, ch * 0.745);
+    g.stroke();
+
+    // Stylized White Divine Sheep silhouette with golden rim & horns
+    g.save();
+    g.shadowColor = 'rgba(248, 216, 144, 0.85)';
+    g.shadowBlur = 14;
+    g.fillStyle = '#ece6dc';
+    // Torso & chest
+    g.beginPath();
+    g.ellipse(cw * 0.77, ch * 0.48, cw * 0.11, ch * 0.085, 0.12, 0, TAU);
+    g.ellipse(cw * 0.695, ch * 0.39, cw * 0.048, ch * 0.12, -0.18, 0, TAU);
+    g.ellipse(cw * 0.675, ch * 0.225, cw * 0.036, ch * 0.030, -0.22, 0, TAU);
+    g.fill();
+    // Legs
+    g.lineWidth = 9;
+    g.strokeStyle = '#e4ddd0';
+    g.beginPath();
+    g.moveTo(cw * 0.71, ch * 0.53); g.lineTo(cw * 0.71, ch * 0.73);
+    g.moveTo(cw * 0.735, ch * 0.53); g.lineTo(cw * 0.73, ch * 0.73);
+    g.moveTo(cw * 0.84, ch * 0.54); g.lineTo(cw * 0.855, ch * 0.76);
+    g.moveTo(cw * 0.875, ch * 0.53); g.lineTo(cw * 0.905, ch * 0.78);
+    g.stroke();
+    // Spiralling golden horn
+    g.strokeStyle = '#dcb468';
+    g.lineWidth = 14;
+    g.lineCap = 'round';
+    g.beginPath();
+    g.arc(cw * 0.758, ch * 0.215, ch * 0.072, -Math.PI * 0.85, Math.PI * 0.62);
+    g.stroke();
+    g.restore();
+
+    return cv;
+  }
+
+  // ---------------------------------------------------------------------------
+  // 3. Paint-Aware 4-Channel Mask Extraction from sheep-year.jpg (512 x 288)
+  //    R = 2.5D Depth Map (1.0 Sheep & Cliff, 0.42 Mid Cloud-Sea, 0.0 Sky/Moon)
+  //    G = 24K Wool & Horn Golden Rim Mask (羊毛金边 + 金角 + 崖脊金线)
+  //    B = Flowing Cloud-Sea Advection Mask (云海流动权重，神羊与前景山崖严格为 0)
+  //    A = Mountain-Breeze Fur Flutter Mask (神羊长尾羽、胸前卷毛与角后金丝微拂)
+  // ---------------------------------------------------------------------------
+  function separableBlur(src, w, h, radius) {
+    if (radius <= 0) return src;
+    var tmp = new Float32Array(w * h);
+    var dst = new Float32Array(w * h);
+    var inv = 1.0 / (radius * 2 + 1);
+
+    for (var y = 0; y < h; y++) {
+      var row = y * w;
+      var sum = 0.0;
+      for (var k = -radius; k <= radius; k++) {
+        sum += src[row + clamp(k, 0, w - 1)];
+      }
+      for (var x = 0; x < w; x++) {
+        tmp[row + x] = sum * inv;
+        sum += src[row + clamp(x + radius + 1, 0, w - 1)] - src[row + clamp(x - radius, 0, w - 1)];
+      }
+    }
+    for (var x2 = 0; x2 < w; x2++) {
+      var sum2 = 0.0;
+      for (var k2 = -radius; k2 <= radius; k2++) {
+        sum2 += tmp[clamp(k2, 0, h - 1) * w + x2];
+      }
+      for (var y2 = 0; y2 < h; y2++) {
+        dst[y2 * w + x2] = sum2 * inv;
+        sum2 += tmp[clamp(y2 + radius + 1, 0, h - 1) * w + x2] - tmp[clamp(y2 - radius, 0, h - 1) * w + x2];
+      }
+    }
+    return dst;
+  }
+
+  // Exact summit ridge curve vRidge(u) separating foreground cliff from mid-valley cloud sea
+  function evalSummitRidgeV(u) {
+    if (u < 0.455) return 1.05;
+    if (u < 0.585) return mix(0.99, 0.785, (u - 0.455) / 0.130);
+    if (u < 0.645) return mix(0.785, 0.722, (u - 0.585) / 0.060);
+    if (u < 0.795) return mix(0.722, 0.744, (u - 0.645) / 0.150);
+    if (u < 0.930) return mix(0.744, 0.795, (u - 0.795) / 0.135);
+    return mix(0.795, 0.815, clamp((u - 0.930) / 0.070, 0.0, 1.0));
+  }
+
+  function buildSheepMasks(source) {
+    var mw = 512, mh = 288;
+    var c = document.createElement('canvas');
+    c.width = mw;
+    c.height = mh;
+    var ctx = c.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(source, 0, 0, mw, mh);
+    var px = ctx.getImageData(0, 0, mw, mh).data;
+
+    var n = mw * mh;
+    var sheepAlpha = new Float32Array(n);
+    var fgHard = new Float32Array(n);
+    var depthRaw = new Float32Array(n);
+    var warmLum = new Float32Array(n);
+    var furRaw = new Float32Array(n);
+
+    for (var y = 0; y < mh; y++) {
+      var v = y / (mh - 1);
+      for (var x = 0; x < mw; x++) {
+        var u = x / (mw - 1);
+        var idx = y * mw + x;
+        var pi = idx * 4;
+        var r = px[pi] / 255.0;
+        var g = px[pi + 1] / 255.0;
+        var b = px[pi + 2] / 255.0;
+        var lum = 0.299 * r + 0.587 * g + 0.114 * b;
+        var rb = r - b; // Sky is strongly negative (-0.13..-0.17); Sheep & Gold are positive (+0.03..+0.45)!
+
+        // 1) Clean Divine Sheep segmentation against cool peacock-teal sky
+        var inSheepBox = smoothstep(0.585, 0.618, u) * (1.0 - smoothstep(0.785, 0.818, v)) * smoothstep(0.10, 0.125, v);
+        var sheepScore = smoothstep(-0.045, 0.035, rb) * smoothstep(0.20, 0.34, lum);
+        var sMask = inSheepBox * sheepScore;
+        sheepAlpha[idx] = sMask;
+
+        // 2) Foreground Rocky Summit segmentation
+        var ridgeV = evalSummitRidgeV(u);
+        var inSummit = smoothstep(ridgeV - 0.016, ridgeV + 0.018, v) * smoothstep(0.455, 0.495, u);
+        var fg = clamp(Math.max(sMask, inSummit), 0.0, 1.0);
+        fgHard[idx] = fg;
+
+        // Cache warm luminance for golden rim extraction
+        warmLum[idx] = Math.max(0.0, rb) * 1.45 + Math.max(0.0, lum - 0.68) * 0.85;
+
+        // 4) Mountain-Breeze Fur Flutter (ONLY trailing tail plumes, floating golden horn-strand, outer chest curls!)
+        var hornRibbonZone = smoothstep(0.795, 0.835, u) * (1.0 - smoothstep(0.92, 0.97, u)) *
+                             smoothstep(0.13, 0.17, v) * (1.0 - smoothstep(0.29, 0.33, v));
+        var tailPlumeZone = smoothstep(0.865, 0.915, u) *
+                            smoothstep(0.35, 0.41, v) * (1.0 - smoothstep(0.74, 0.80, v));
+        var chestCurlZone = smoothstep(0.615, 0.635, u) * (1.0 - smoothstep(0.665, 0.695, u)) *
+                            smoothstep(0.29, 0.34, v) * (1.0 - smoothstep(0.56, 0.61, v));
+        furRaw[idx] = clamp(sMask * (hornRibbonZone * 1.0 + tailPlumeZone * 0.95 + chestCurlZone * 0.55), 0.0, 1.0);
+      }
+    }
+
+    // Dilate foreground slightly into empty sky before wide 2-pass Gaussian blur so the entire Sheep
+    // moves rigidly at flat depth=1.0 while the smooth depth ramp sits harmlessly in uniform #0c2b30 sky!
+    var fgDilatedBlur = separableBlur(fgHard, mw, mh, 7);
+    for (var dIdx = 0; dIdx < n; dIdx++) {
+      var dy = Math.floor(dIdx / mw);
+      var vD = dy / (mh - 1);
+      var fgSolid = clamp(fgDilatedBlur[dIdx] * 2.25, 0.0, 1.0);
+      var midVal = (1.0 - fgSolid) * smoothstep(0.53, 0.67, vD) * mix(0.30, 0.48, smoothstep(0.58, 0.94, vD));
+      depthRaw[dIdx] = clamp(fgSolid + midVal, 0.0, 1.0);
+    }
+
+    // Derive morphological silhouette rim of the Divine Sheep (strictly outer contour, zero torso interior!)
+    var sheepBlurWide = separableBlur(sheepAlpha, mw, mh, 4);
+    var goldRaw = new Float32Array(n);
+    var cloudRaw = new Float32Array(n);
+    var fgExpanded = separableBlur(fgHard, mw, mh, 3);
+
+    for (var y2 = 0; y2 < mh; y2++) {
+      var v2 = y2 / (mh - 1);
+      for (var x2 = 0; x2 < mw; x2++) {
+        var u2 = x2 / (mw - 1);
+        var j = y2 * mw + x2;
+        var pi2 = j * 4;
+        var r2 = px[pi2] / 255.0;
+        var g2 = px[pi2 + 1] / 255.0;
+        var b2 = px[pi2 + 2] / 255.0;
+        var lum2 = 0.299 * r2 + 0.587 * g2 + 0.114 * b2;
+        var rb2 = r2 - b2;
+
+        var sA = sheepAlpha[j];
+        // Outer contour rim band of the sheep (1.0 right along backlit wool silhouette, 0 inside haunch/belly!)
+        var contourBand = clamp(sA * (1.0 - smoothstep(0.52, 0.88, sheepBlurWide[j])) * 2.5, 0.0, 1.0);
+
+        // Golden Horns & trailing golden spirit strand (u in [0.66..0.94], v in [0.11..0.32])
+        var inHornZone = smoothstep(0.665, 0.690, u2) * (1.0 - smoothstep(0.92, 0.955, u2)) *
+                         smoothstep(0.11, 0.13, v2) * (1.0 - smoothstep(0.295, 0.33, v2));
+        var hornGold = inHornZone * sA * smoothstep(0.06, 0.22, rb2) * smoothstep(0.28, 0.56, lum2);
+
+        // Backlit golden wool highlights strictly along outer silhouette (chest curls, brow, backline & tail tips)
+        var woolRimGold = contourBand * smoothstep(0.46, 0.84, lum2 + rb2 * 1.5);
+
+        // Golden moonlit crest of the rocky summit beneath the sheep
+        var ridgeDist = Math.abs(v2 - evalSummitRidgeV(u2));
+        var summitGold = (1.0 - smoothstep(0.005, 0.042, ridgeDist)) * smoothstep(0.48, 0.55, u2) *
+                         smoothstep(0.02, 0.14, rb2) * smoothstep(0.26, 0.55, lum2) * 0.68;
+
+        goldRaw[j] = clamp(Math.max(hornGold * 1.15, Math.max(woolRimGold * 1.08, summitGold)), 0.0, 1.0);
+
+        // Cloud-Sea flow mask: active across valley clouds (v > 0.53), strictly 0 on Sheep & Foreground Cliff!
+        var notFg = 1.0 - clamp(fgExpanded[j] * 1.55, 0.0, 1.0);
+        var isCloudLum = smoothstep(0.20, 0.60, lum2);
+        cloudRaw[j] = clamp(notFg * smoothstep(0.52, 0.64, v2) * (0.38 + 0.62 * isCloudLum), 0.0, 1.0);
+      }
+    }
+
+    // Two-pass wide Gaussian depth pillow guarantees Jacobian > 0.85 everywhere (zero seam, zero ghosting!)
+    var depthPass1 = separableBlur(depthRaw, mw, mh, 15);
+    var depthSmooth = separableBlur(depthPass1, mw, mh, 15);
+    var goldSmooth = separableBlur(goldRaw, mw, mh, 2);
+    var cloudSmooth = separableBlur(cloudRaw, mw, mh, 4);
+    var furSmooth = separableBlur(furRaw, mw, mh, 5);
+
+    var out = new Uint8Array(n * 4);
+    for (var k = 0; k < n; k++) {
+      var o = k * 4;
+      out[o]     = clamp(Math.round(depthSmooth[k] * 255), 0, 255);
+      out[o + 1] = clamp(Math.round(goldSmooth[k] * 255), 0, 255);
+      out[o + 2] = clamp(Math.round(cloudSmooth[k] * 255), 0, 255);
+      out[o + 3] = clamp(Math.round(furSmooth[k] * 255), 0, 255);
+    }
+    return { width: mw, height: mh, data: out };
+  }
+
+  // Seamless tileable 4-channel FBM noise texture (256 x 256)
+  function buildNoiseTexture(size) {
+    var data = new Uint8Array(size * size * 4);
+    function hash2(ix, iy, seed) {
+      var n = Math.imul(ix, 374761393) + Math.imul(iy, 668265263) + Math.imul(seed, 1442695041);
+      n = (n ^ (n >>> 13)) >>> 0;
+      n = Math.imul(n, 1274126177) >>> 0;
+      return ((n ^ (n >>> 16)) >>> 0) / 4294967295.0;
+    }
+    function pNoise(nx, ny, p, seed) {
+      var gx = nx * p, gy = ny * p;
+      var x0 = Math.floor(gx), y0 = Math.floor(gy);
+      var xf = gx - x0, yf = gy - y0;
+      var u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+      var ix0 = ((x0 % p) + p) % p, iy0 = ((y0 % p) + p) % p;
+      var ix1 = (ix0 + 1) % p, iy1 = (iy0 + 1) % p;
+      return mix(
+        mix(hash2(ix0, iy0, seed), hash2(ix1, iy0, seed), u),
+        mix(hash2(ix0, iy1, seed), hash2(ix1, iy1, seed), u),
+        v
+      );
+    }
+    function fbm(nx, ny, baseP, oct, seed) {
+      var s = 0, a = 0.52, norm = 0, p = baseP;
+      for (var o = 0; o < oct; o++) {
+        s += a * pNoise(nx, ny, p, seed + o * 109);
+        norm += a;
+        a *= 0.52;
+        p *= 2;
+      }
+      return s / norm;
+    }
+    var ptr = 0;
+    for (var y = 0; y < size; y++) {
+      var ny = y / size;
+      for (var x = 0; x < size; x++) {
+        var nx = x / size;
+        var f1 = fbm(nx, ny, 3, 4, 23);
+        var f2 = fbm(nx + 0.31, ny + 0.17, 5, 4, 83);
+        var f3 = fbm(nx + 0.11, ny + 0.59, 8, 4, 151);
+        var f4 = fbm(nx, ny, 12, 3, 227);
+        data[ptr++] = clamp(Math.round(f1 * 255), 0, 255);
+        data[ptr++] = clamp(Math.round(f2 * 255), 0, 255);
+        data[ptr++] = clamp(Math.round(f3 * 255), 0, 255);
+        data[ptr++] = clamp(Math.round(f4 * 255), 0, 255);
+      }
+    }
+    return data;
+  }
+
+  // ---------------------------------------------------------------------------
+  // 4. Bespoke Dual-Viewport Composition (Desktop 1600x1000 & Mobile 390x844)
+  //    - Desktop: Panoramic 16:9 negative-space composition (Moon upper-left,
+  //      White Divine Sheep on right summit, rolling Sea of Clouds across valley).
+  //    - Mobile Portrait (390x844): Bespoke vertical fine-art poster framing!
+  //      Frames the complete White Divine Sheep + golden-rimmed summit + valley
+  //      cloud sea across the lower half at 1:1 natural pixel aspect ratio,
+  //      extends seamless deep peacock-teal negative space (#0c2b30) above,
+  //      and places the painted Full Moon in the upper-left sky vault directly
+  //      along the Divine Sheep's upward gaze!
+  // ---------------------------------------------------------------------------
+  function computeFraming(vw, vh, imgW, imgH, zoom) {
+    var screenAspect = vw / Math.max(1, vh);
+    var imgAspect = imgW / Math.max(1, imgH);
+    var portrait = 1.0 - smoothstep(0.68, 1.08, screenAspect);
+
+    // Landscape (e.g. 1600x1000): u spans [0.032 .. 0.998] so 100% of Moon & 100% of Sheep tail wisps
+    // are framed intact, anchored to bottom with seamless #0c2b30 sky extension at top!
+    var duLand = 0.966 / zoom;
+    var hNormLand = screenAspect / (duLand * imgAspect);
+    var vTopLand = 1.014 - hNormLand;
+    var uCenterLand = 0.515;
+
+    // Portrait (e.g. 390x844): u spans [0.486 .. 0.998] -> complete Divine Sheep + cliff + valley clouds,
+    // anchored cleanly to bottom edge with vast upper peacock-teal sky negative space!
+    var duPort = 0.512 / zoom;
+    var hNormPort = screenAspect / (duPort * imgAspect);
+    var vTopPort = 1.014 - hNormPort;
+    var uCenterPort = 0.742;
+
+    var du = mix(duLand, duPort, portrait);
+    var hNorm = screenAspect / (du * imgAspect);
+    var vTop = mix(vTopLand, vTopPort, portrait);
+    var uCenter = mix(uCenterLand, uCenterPort, portrait);
+
+    // Moon screen position: natural painting coords on landscape, upper-left gaze target on portrait!
+    var moonNatX = (MOON_ART_U - uCenter) / du + 0.5;
+    var moonNatY = MOON_ART_V * hNorm + vTop;
+    var moonScreenX = mix(moonNatX, 0.215, portrait);
+    var moonScreenY = mix(moonNatY, 0.220, portrait);
+
+    return {
+      uCenter: uCenter,
+      vTop: vTop,
+      du: du,
+      hNorm: hNorm,
+      portrait: portrait,
+      moonX: moonScreenX,
+      moonY: moonScreenY
+    };
+  }
+
+  // ---------------------------------------------------------------------------
+  // 5. WebGL Shaders
+  // ---------------------------------------------------------------------------
+  var SCENE_VERT = [
+    'attribute vec2 a_pos;',
+    'varying vec2 v_uv;',
+    'void main() {',
+    '  v_uv = vec2(a_pos.x * 0.5 + 0.5, 0.5 - a_pos.y * 0.5);',
+    '  gl_Position = vec4(a_pos, 0.0, 1.0);',
+    '}'
+  ].join('\n');
+
+  var SCENE_FRAG = [
+    'precision highp float;',
+    'varying vec2 v_uv;',
+    '',
+    'uniform sampler2D u_artTex;',
+    'uniform sampler2D u_maskTex;',
+    'uniform sampler2D u_noiseTex;',
+    '',
+    'uniform vec2 u_res;',
+    'uniform float u_time;',
+    'uniform vec4 u_frame;',      // (uCenter, vTop, du, hNorm)
+    'uniform float u_portrait;',
+    'uniform vec2 u_moonPos;',    // Moon center in screen UV
+    'uniform vec2 u_parallax;',   // 2.5D parallax shift vector in art UV
+    'uniform vec2 u_camDrift;',   // Slow autonomous camera drift in art UV
+    'uniform float u_intro;',     // 0 -> 1 ceremonial nocturnal reveal
+    '',
+    'const float MOON_U = 0.2011;',
+    'const float MOON_V = 0.1222;',
+    'const float IMG_ASPECT = 1.7768;',
+    '',
+    'vec3 acesFilm(vec3 x) {',
+    '  return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);',
+    '}',
+    '',
+    'void main() {',
+    '  float aspect = u_res.x / max(u_res.y, 1.0);',
+    '  vec2 sUV = v_uv;',
+    '',
+    '  // Map screen UV -> master painting UV (with exact 1:1 natural pixel aspect ratio)',
+    '  float u0 = u_frame.x + (sUV.x - 0.5) * u_frame.z + u_camDrift.x;',
+    '  float v0 = (sUV.y - u_frame.y) / u_frame.w + u_camDrift.y;',
+    '  vec2 uv0 = vec2(u0, v0);',
+    '',
+    '  // Exact live Moon screen position accounting for camera drift & far-plane parallax',
+    '  vec2 moonOffsetScreen = vec2((u_parallax.x * 0.35 - u_camDrift.x) / u_frame.z, (u_parallax.y * 0.35 - u_camDrift.y) * u_frame.w);',
+    '  vec2 activeMoonPos = u_moonPos + moonOffsetScreen;',
+    '',
+    '  // Multi-scale FBM noise samples for cloud sea, lunar veil & golden rim flow',
+    '  vec4 nz1 = texture2D(u_noiseTex, vec2(sUV.x * aspect * 0.65 - u_time * 0.024, sUV.y * 0.85 + u_time * 0.006));',
+    '  vec4 nz2 = texture2D(u_noiseTex, vec2(sUV.x * aspect * 1.35 - u_time * 0.041, sUV.y * 1.65 - u_time * 0.011));',
+    '',
+    '  // -------------------------------------------------------------------',
+    '  // 1. Seamless Deep Peacock-Teal Sky Vault (#0c2b30 at painting top v0=0)',
+    '  // -------------------------------------------------------------------',
+    '  vec3 zenithTeal = vec3(0.032, 0.126, 0.144);',
+    '  vec3 artTopTeal = vec3(0.0471, 0.1686, 0.1882); // Exact top_row RGB(12, 43, 48) of sheep-year.jpg!',
+    '  float skyGradT = smoothstep(0.0, max(0.08, u_frame.y + 0.05), sUV.y);',
+    '  vec3 skyCol = mix(zenithTeal, artTopTeal, skyGradT);',
+    '',
+    '  // Delicate pinpoint twinkling stars in upper peacock-teal negative space',
+    '  vec2 stGrid = vec2(sUV.x * aspect * 36.0, sUV.y * 36.0);',
+    '  vec2 stCell = floor(stGrid);',
+    '  vec2 stF = fract(stGrid) - 0.5;',
+    '  float sh = fract(sin(dot(stCell, vec2(127.1, 311.7))) * 43758.5453);',
+    '  if (sh > 0.905) {',
+    '    vec2 sj = (vec2(fract(sh * 19.7), fract(sh * 43.3)) - 0.5) * 0.56;',
+    '    float sd = length(stF - sj);',
+    '    float twinkle = 0.52 + 0.48 * sin(u_time * (1.5 + fract(sh * 9.1) * 1.8) + sh * 50.0);',
+    '    float starFade = (1.0 - smoothstep(0.32, 0.70, sUV.y)) * u_intro;',
+    '    vec3 starTint = mix(vec3(0.84, 0.92, 0.92), vec3(0.98, 0.90, 0.72), fract(sh * 31.7));',
+    '    skyCol += starTint * exp(-sd * sd * 95.0) * twinkle * 0.46 * starFade;',
+    '  }',
+    '',
+    '  // On Mobile Portrait, composite the authentic painted Full Moon into the upper-left sky vault!',
+    '  if (u_portrait > 0.01) {',
+    '    vec2 dMoonScreen = sUV - activeMoonPos;',
+    '    // Map screen delta to art UV delta around (MOON_U, MOON_V) at clean 1:1 isotropic circle scale',
+    '    float moonScalePort = 0.84;',
+    '    vec2 dMoonArt = vec2((dMoonScreen.x * aspect) / (IMG_ASPECT * moonScalePort * 0.48), dMoonScreen.y / (moonScalePort * 0.48));',
+    '    float rNorm = length(vec2(dMoonArt.x / 0.022, dMoonArt.y / 0.039));',
+    '    if (rNorm < 1.65) {',
+    '      vec2 moonSampleUV = vec2(MOON_U, MOON_V) + dMoonArt;',
+    '      vec3 moonPatch = texture2D(u_artTex, clamp(moonSampleUV, vec2(0.15, 0.05), vec2(0.25, 0.20))).rgb;',
+    '      float patchBlend = (1.0 - smoothstep(0.95, 1.55, rNorm)) * u_portrait;',
+    '      skyCol = mix(skyCol, moonPatch, patchBlend);',
+    '    }',
+    '  }',
+    '',
+    '  vec3 col = skyCol;',
+    '  float fgDepth = 0.0;',
+    '  float goldRim = 0.0;',
+    '  float cloudMask = 0.0;',
+    '',
+    '  // -------------------------------------------------------------------',
+    '  // 2. Sample Master Artwork with Disocclusion-Guarded 2.5D Parallax,',
+    '  //    Mountain-Breeze Fur Micro-Motion & Cloud-Sea Wave Advection!',
+    '  // -------------------------------------------------------------------',
+    '  if (v0 > -0.02 && v0 < 1.03 && u0 > -0.03 && u0 < 1.03) {',
+    '    vec2 pVec = u_parallax;',
+    '',
+    '    // Monotonic C2-smooth depth-pillow parallax (Jacobian > 0.85 everywhere -> zero seam, zero ghosting!)',
+    '    float smoothDepth = texture2D(u_maskTex, clamp(uv0, vec2(0.002), vec2(0.998))).r;',
+    '    vec2 pUV = uv0 + pVec * (smoothDepth - 0.35);',
+    '',
+    '    vec4 masks = texture2D(u_maskTex, clamp(pUV, vec2(0.002), vec2(0.998)));',
+    '    fgDepth = masks.r;',
+    '    goldRim = masks.g;',
+    '    cloudMask = masks.b;',
+    '    float furWind = masks.a;',
+    '',
+    '    // A) Gentle mountain-breeze flutter on the Divine Sheep long tail plumes, chest curls & golden horn-ribbon',
+    '    float breeze1 = sin(u_time * 1.95 - pUV.x * 16.0 + pUV.y * 10.5);',
+    '    float breeze2 = cos(u_time * 2.85 - pUV.x * 25.0 + pUV.y * 14.0);',
+    '    vec2 furOffset = vec2((breeze1 * 0.0038 + breeze2 * 0.0016), (breeze1 * 0.0020 - breeze2 * 0.0012)) * furWind;',
+    '',
+    '    // B) Painted Cloud-Sea horizontal wave advection (strictly gated by cloudMask so sheep & cliff stay solid!)',
+    '    float cWaveX = (sin(pUV.y * 18.0 - u_time * 1.05 + nz1.r * 3.8) * 0.013 + (nz2.g - 0.5) * 0.017) * cloudMask;',
+    '    float cWaveY = (cos(pUV.x * 11.0 - u_time * 0.78 + nz1.b * 3.2) * 0.0042) * cloudMask;',
+    '',
+    '    vec2 finalArtUV = clamp(pUV + furOffset + vec2(cWaveX, cWaveY), vec2(0.002), vec2(0.998));',
+    '    vec3 artCol = texture2D(u_artTex, finalArtUV).rgb;',
+    '',
+    '    // Re-sample crisp golden rim mask at fur-displaced coordinate so rim light tracks fluttering fur wisps!',
+    '    goldRim = texture2D(u_maskTex, finalArtUV).g;',
+    '',
+    '    // Smooth top feather across v0 in [0..0.075] (Moon & horns are > 0.089) for 0.000 seam on all aspects!',
+    '    float topFeather = smoothstep(0.00, 0.075, v0);',
+    '    col = mix(skyCol, artCol, topFeather);',
+    '    fgDepth *= topFeather;',
+    '    goldRim *= topFeather;',
+    '    cloudMask *= topFeather;',
+    '  }',
+    '',
+    '  // -------------------------------------------------------------------',
+    '  // 3. 月光呼吸 (Breathing Moonlight Corona, Atmospheric Aura & Slanted Moonbeams)',
+    '  // -------------------------------------------------------------------',
+    '  float moonBreath = 0.5 + 0.5 * sin(u_time * 1.18);',
+    '  float moonMicro = 0.5 + 0.5 * sin(u_time * 2.65 + 1.1);',
+    '  float moonPulse = mix(0.70, 1.32, moonBreath * 0.82 + moonMicro * 0.18) * u_intro;',
+    '',
+    '  vec2 dMoon = vec2((sUV.x - activeMoonPos.x) * aspect, sUV.y - activeMoonPos.y);',
+    '  float moonDist = length(dMoon);',
+    '',
+    '  // Multi-layered lunar corona (warm champagne core + wide porcelain-silver atmospheric scattering)',
+    '  float innerCorona = exp(-moonDist * 19.0) * 0.34 * moonPulse;',
+    '  float midHalo = exp(-moonDist * 5.8) * 0.148 * moonPulse;',
+    '  float wideAura = exp(-moonDist * 2.1) * 0.064 * moonPulse;',
+    '  col += vec3(1.00, 0.90, 0.66) * innerCorona;',
+    '  col += vec3(0.92, 0.88, 0.76) * midHalo;',
+    '  col += vec3(0.56, 0.78, 0.76) * wideAura;',
+    '',
+    '  // Subtle slanted lunar light veil (月华清辉) sweeping from the Moon toward the Divine Sheep & cloud sea',
+    '  vec2 rayDir = normalize(vec2(0.76, 0.65));',
+    '  vec2 rayPerp = vec2(-rayDir.y, rayDir.x);',
+    '  float alongRay = dot(dMoon, rayDir);',
+    '  float acrossRay = dot(dMoon, rayPerp);',
+    '  if (alongRay > -0.05) {',
+    '    float shaftNoise = texture2D(u_noiseTex, vec2(acrossRay * 2.6 + 0.5, alongRay * 0.45 - u_time * 0.022)).r;',
+    '    float shaftNoise2 = texture2D(u_noiseTex, vec2(acrossRay * 5.2 + 0.2, alongRay * 0.75 - u_time * 0.034)).g;',
+    '    float beamEnv = exp(-acrossRay * acrossRay * 8.5) * smoothstep(-0.04, 0.18, alongRay) * exp(-alongRay * 1.15);',
+    '    float shafts = smoothstep(0.32, 0.78, shaftNoise * 0.62 + shaftNoise2 * 0.38);',
+    '    col += vec3(0.95, 0.89, 0.73) * beamEnv * (0.35 + 0.65 * shafts) * 0.088 * moonPulse;',
+    '  }',
+    '',
+    '  // High-sky gossamer lunar mist drifting quietly past the Moon halo',
+    '  vec2 highMistUV = vec2(sUV.x * aspect * 0.48 - u_time * 0.016, sUV.y * 1.15 + 0.12);',
+    '  float highMist = texture2D(u_noiseTex, highMistUV).r * texture2D(u_noiseTex, highMistUV * 1.9 + vec2(-u_time * 0.011, 0.23)).g;',
+    '  float highMistMask = smoothstep(0.24, 0.62, highMist) * exp(-moonDist * 3.2) * (1.0 - smoothstep(0.45, 0.85, fgDepth));',
+    '  col += vec3(0.94, 0.88, 0.74) * highMistMask * 0.14 * moonPulse;',
+    '',
+    '  // -------------------------------------------------------------------',
+    '  // 4. 云海流动 (Volumetric Rolling Valley Cloud-Sea + Foreground Cliff Mist)',
+    '  //    Valley clouds flow visibly behind the rocky summit & behind the Sheep!',
+    '  // -------------------------------------------------------------------',
+    '  float valleyBand = smoothstep(0.48, 0.66, v0) * (1.0 - smoothstep(0.98, 1.05, v0));',
+    '',
+    '  // Layer A: Mid-valley rolling sea of clouds (strictly gated by cloudMask so 0 on Sheep & Cliff!)',
+    '  vec2 cUV1 = vec2(u0 * 1.32 - u_time * 0.036, v0 * 2.60 + 0.15);',
+    '  vec2 cUV2 = vec2(u0 * 2.70 - u_time * 0.058, v0 * 4.30 - u_time * 0.009);',
+    '  vec4 cn1 = texture2D(u_noiseTex, cUV1);',
+    '  vec4 cn2 = texture2D(u_noiseTex, cUV2);',
+    '  float billow = cn1.r * 0.58 + cn2.g * 0.28 + cn2.b * 0.14;',
+    '  float billowTop = texture2D(u_noiseTex, cUV1 + vec2(0.014, -0.024)).r * 0.6 + cn2.r * 0.4;',
+    '  float cloudDensity = smoothstep(0.34, 0.75, billow) * cloudMask * valleyBand;',
+    '',
+    '  // Top-left lunar rim lighting on rolling cloud billows',
+    '  float cloudLit = clamp((billow - billowTop) * 3.4 + 0.48, 0.0, 1.0);',
+    '  vec3 cloudShadowCol = vec3(0.10, 0.23, 0.25);',
+    '  vec3 cloudCrestCol = vec3(0.92, 0.85, 0.70) * (0.88 + 0.16 * moonBreath);',
+    '  vec3 dynCloudCol = mix(cloudShadowCol, cloudCrestCol, smoothstep(0.24, 0.80, cloudLit));',
+    '  col = mix(col, dynCloudCol, cloudDensity * 0.50);',
+    '',
+    '  // Layer B: Soft foreground summit mist wisps drifting gently across the lower cliff base',
+    '  float fgMistBand = smoothstep(0.75, 0.94, sUV.y);',
+    '  vec2 fmUV1 = vec2(sUV.x * aspect * 0.82 - u_time * 0.048, sUV.y * 2.1 - u_time * 0.007);',
+    '  vec2 fmUV2 = vec2(sUV.x * aspect * 1.65 - u_time * 0.075, sUV.y * 3.3 + 0.31);',
+    '  float fgMistN = texture2D(u_noiseTex, fmUV1).g * 0.62 + texture2D(u_noiseTex, fmUV2).b * 0.38;',
+    '  float fgMistAlpha = smoothstep(0.42, 0.80, fgMistN) * fgMistBand * 0.26;',
+    '  vec3 fgMistTint = mix(vec3(0.12, 0.24, 0.26), vec3(0.70, 0.74, 0.70), smoothstep(0.55, 0.85, fgMistN));',
+    '  col = mix(col, fgMistTint, fgMistAlpha);',
+    '',
+    '  // -------------------------------------------------------------------',
+    '  // 5. 羊毛金边流光 (Silky 24K Champagne-Gold Rim Shimmer along Wool & Horns)',
+    '  // -------------------------------------------------------------------',
+    '  if (goldRim > 0.004) {',
+    '    // Opening ceremonial golden rim sweep from horns down to wool & cliff (t = 0.2s .. 2.2s)',
+    '    float introSweep = smoothstep(0.0, 1.0, u_intro * 1.35 - clamp(v0, 0.0, 1.0) * 0.35);',
+    '',
+    '    // Smooth travelling 24K liquid-gold silk waves gliding along horns, chest curls, backline & tail!',
+    '    float flowPhase1 = u0 * 9.2 + v0 * 7.2 - u_time * 2.10 + nz1.g * 2.2;',
+    '    float flowPhase2 = u0 * 15.5 - v0 * 9.8 - u_time * 2.95 + nz2.r * 2.6;',
+    '    float goldWave1 = pow(0.5 + 0.5 * sin(flowPhase1), 2.6);',
+    '    float goldWave2 = pow(0.5 + 0.5 * sin(flowPhase2), 4.5);',
+    '',
+    '    float rimEnergy = goldRim * introSweep * (0.14 + 0.62 * goldWave1 + 0.42 * goldWave2);',
+    '    // Coupled subtly with lunar breathing so moon & golden rim converse harmoniously',
+    '    rimEnergy *= (0.88 + 0.22 * moonBreath);',
+    '',
+    '    vec3 c24KGold = vec3(1.00, 0.79, 0.36);',
+    '    vec3 cChampagne = vec3(1.00, 0.92, 0.70);',
+    '    vec3 rimCol = mix(c24KGold, cChampagne, clamp(goldWave2 * 0.85, 0.0, 1.0));',
+    '    col += rimCol * rimEnergy * 0.64;',
+    '  }',
+    '',
+    '  // Synchronized moonlight breathing lift across cloud crests & sheep profile',
+    '  col *= mix(0.38, 1.0, u_intro);',
+    '  col += col * vec3(0.07, 0.065, 0.05) * (moonBreath - 0.5) * clamp(cloudMask + goldRim * 0.8, 0.0, 1.0);',
+    '',
+    '  vec3 mapped = acesFilm(col * 1.02);',
+    '  float dither = (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) / 255.0;',
+    '  gl_FragColor = vec4(clamp(mapped + dither, 0.0, 1.0), 1.0);',
+    '}'
+  ].join('\n');
+
+  // --- Pass B1: Celestial Stardust & Spirit-Gold Motes (星尘) ---
+  var STARDUST_VERT = [
+    'attribute vec4 a_seed;', // (id, s1, s2, kind: <0.34 = golden rim spirit motes, 0.34..0.92 = sky stardust, >=0.92 = soft bokeh)
+    '',
+    'uniform float u_time;',
+    'uniform float u_dpr;',
+    'uniform vec2 u_res;',
+    'uniform vec4 u_frame;',
+    'uniform float u_portrait;',
+    'uniform vec2 u_parallax;',
+    'uniform float u_intro;',
+    '',
+    'varying vec3 v_col;',
+    'varying float v_alpha;',
+    'varying float v_softness;',
+    '',
+    'const float TAU = 6.28318530718;',
+    '',
+    'void main() {',
+    '  float id = a_seed.x;',
+    '  float s1 = a_seed.y;',
+    '  float s2 = a_seed.z;',
+    '  float kind = a_seed.w;',
+    '',
+    '  float speed = mix(0.040, 0.082, s2) * (kind > 0.92 ? 0.55 : 1.0);',
+    '  float life = fract(id + u_time * speed);',
+    '',
+    '  float sx, sy;',
+    '  float depthLayer;',
+    '',
+    '  if (kind < 0.34) {',
+    '    // Spirit-gold motes detaching strictly from the outer golden wool rim & horns into the teal night sky!',
+    '    float uSpawn, vSpawn;',
+    '    if (s1 < 0.45) {',
+    '      // Front chest curls & snout rim (drifting leftward into night sky)',
+    '      float tChest = s1 / 0.45;',
+    '      uSpawn = 0.628 + (s2 - 0.5) * 0.025;',
+    '      vSpawn = mix(0.24, 0.55, tChest);',
+    '    } else {',
+    '      // Golden horn crown & upper dorsal backline (drifting upward into night sky)',
+    '      float tCrown = (s1 - 0.45) / 0.55;',
+    '      uSpawn = mix(0.685, 0.935, tCrown);',
+    '      vSpawn = mix(0.135, 0.385, pow(tCrown, 1.3)) - s2 * 0.03;',
+    '    }',
+    '    float driftU = -life * (0.09 + s2 * 0.11) + sin(life * 5.2 + id * 29.0) * 0.024;',
+    '    float driftV = -life * (0.14 + s2 * 0.16);',
+    '    float uArt = uSpawn + driftU;',
+    '    float vArt = vSpawn + driftV;',
+    '    sx = (uArt - u_frame.x) / u_frame.z + 0.5;',
+    '    sy = vArt * u_frame.w + u_frame.y;',
+    '    depthLayer = 0.90;',
+    '  } else {',
+    '    // Serene celestial stardust floating across the vast peacock-teal negative space',
+    '    float baseX = fract(s1 + u_time * (0.007 + s2 * 0.009));',
+    '    float baseY = s2 * mix(0.76, 0.62, u_portrait);',
+    '    sx = baseX + sin(u_time * 0.62 + id * 37.0) * 0.016;',
+    '    sy = baseY - life * 0.085 + cos(u_time * 0.50 + id * 23.0) * 0.010;',
+    '    depthLayer = (kind > 0.92) ? 1.22 : mix(0.22, 0.66, s1);',
+    '  }',
+    '',
+    '  // Apply 2.5D parallax proportional to particle depth plane!',
+    '  sx += (u_parallax.x * (depthLayer - 0.35)) / max(u_frame.z, 0.25);',
+    '  sy += (u_parallax.y * (depthLayer - 0.35)) * u_frame.w;',
+    '',
+    '  gl_Position = vec4(sx * 2.0 - 1.0, 1.0 - sy * 2.0, 0.0, 1.0);',
+    '',
+    '  float isBokeh = step(0.92, kind);',
+    '  float sz = isBokeh > 0.5',
+    '    ? mix(7.0, 13.5, s1)',
+    '    : (kind < 0.34 ? mix(1.8, 3.6, s2) : mix(1.4, 3.0, s1));',
+    '  gl_PointSize = sz * u_dpr;',
+    '',
+    '  float env = smoothstep(0.0, 0.18, life) * (1.0 - smoothstep(0.72, 1.0, life));',
+    '  float shimmer = 0.62 + 0.38 * sin(u_time * (2.0 + s1 * 2.2) + id * 43.0);',
+    '  float baseAlpha = isBokeh > 0.5 ? 0.11 : (kind < 0.34 ? 0.72 : 0.52);',
+    '  v_alpha = env * shimmer * baseAlpha * u_intro;',
+    '  v_softness = isBokeh;',
+    '',
+    '  vec3 cChampagne = vec3(1.00, 0.86, 0.54);',
+    '  vec3 cWarmIvory = vec3(0.98, 0.94, 0.84);',
+    '  vec3 cMoonSilver = vec3(0.80, 0.92, 0.90);',
+    '  v_col = (kind < 0.34)',
+    '    ? mix(cChampagne, cWarmIvory, s1 * 0.45)',
+    '    : mix(cChampagne, cMoonSilver, smoothstep(0.35, 0.95, s2));',
+    '}'
+  ].join('\n');
+
+  // --- Pass B2: Gentle Interactive Pointer/Touch Stardust Wake ---
+  var USER_DUST_VERT = [
+    'attribute vec4 a_dust;', // (x0, y0, birthTime, seed)
+    'uniform float u_time;',
+    'uniform float u_dpr;',
+    'varying vec3 v_col;',
+    'varying float v_alpha;',
+    'varying float v_softness;',
+    'void main() {',
+    '  float age = u_time - a_dust.z;',
+    '  float maxLife = 1.25 + a_dust.w * 0.95;',
+    '  if (a_dust.z < 0.0 || age < 0.0 || age > maxLife) {',
+    '    gl_Position = vec4(2.0, 2.0, 2.0, 1.0);',
+    '    gl_PointSize = 0.0;',
+    '    return;',
+    '  }',
+    '  float p = age / maxLife;',
+    '  float ang = a_dust.w * 6.2831853;',
+    '  float dx = cos(ang) * 0.022 * p + sin(age * 4.2 + a_dust.w * 17.0) * 0.008 * p;',
+    '  float dy = -0.055 * pow(p, 0.88) + sin(ang) * 0.015 * p;',
+    '  vec2 pos = vec2(a_dust.x + dx, a_dust.y + dy);',
+    '  gl_Position = vec4(pos.x * 2.0 - 1.0, 1.0 - pos.y * 2.0, 0.0, 1.0);',
+    '  gl_PointSize = (2.2 + a_dust.w * 3.2) * (1.0 - p * 0.4) * u_dpr;',
+    '  v_alpha = smoothstep(0.0, 0.12, p) * pow(1.0 - p, 1.65) * 0.78;',
+    '  v_softness = 0.0;',
+    '  v_col = mix(vec3(1.00, 0.94, 0.78), vec3(0.96, 0.82, 0.48), p);',
+    '}'
+  ].join('\n');
+
+  var STARDUST_FRAG = [
+    'precision mediump float;',
+    'varying vec3 v_col;',
+    'varying float v_alpha;',
+    'varying float v_softness;',
+    'void main() {',
+    '  vec2 p = gl_PointCoord * 2.0 - 1.0;',
+    '  float r2 = dot(p, p);',
+    '  if (r2 > 1.0) discard;',
+    '  float mask = (v_softness > 0.5)',
+    '    ? smoothstep(1.0, 0.12, sqrt(r2)) * (0.72 + 0.28 * r2)',
+    '    : exp(-r2 * 4.6);',
+    '  gl_FragColor = vec4(v_col * mask, clamp(v_alpha * mask, 0.0, 1.0));',
+    '}'
+  ].join('\n');
+
+  // ---------------------------------------------------------------------------
+  // 6. WebGL Helpers & Canvas2D Fallback
+  // ---------------------------------------------------------------------------
+  function compileShader(gl, type, src) {
+    var s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+      gl.deleteShader(s);
+      return null;
+    }
+    return s;
+  }
+
+  function linkProgram(gl, vsSrc, fsSrc) {
+    var vs = compileShader(gl, gl.VERTEX_SHADER, vsSrc);
+    var fs = compileShader(gl, gl.FRAGMENT_SHADER, fsSrc);
+    if (!vs || !fs) return null;
+    var p = gl.createProgram();
+    gl.attachShader(p, vs);
+    gl.attachShader(p, fs);
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return null;
+    return p;
+  }
+
+  function start2DFallback(source) {
+    document.documentElement.classList.add('fallback-mode');
+    var ctx = fbCanvas.getContext('2d');
+    if (!ctx) return;
+
+    var vw = 0, vh = 0, dpr = 1;
+    function resize() {
+      ensurePreviewHeight();
+      vw = Math.max(1, window.innerWidth || 800);
+      vh = Math.max(1, window.innerHeight || 600);
+      dpr = Math.min(window.devicePixelRatio || 1, 2.0);
+      fbCanvas.width = Math.round(vw * dpr);
+      fbCanvas.height = Math.round(vh * dpr);
+    }
+    window.addEventListener('resize', resize, { passive: true });
+    resize();
+
+    var imgW = (source && (source.naturalWidth || source.width)) || 1672;
+    var imgH = (source && (source.naturalHeight || source.height)) || 941;
+    var t0 = performance.now();
+
+    function tick(now) {
+      var t = (now - t0) * 0.001;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.scale(dpr, dpr);
+      ctx.fillStyle = '#0c2b30';
+      ctx.fillRect(0, 0, vw, vh);
+      var f = computeFraming(vw, vh, imgW, imgH, 1.0);
+      if (source) {
+        var dw = vw / f.du;
+        var dh = vh * f.hNorm;
+        ctx.drawImage(source, vw * 0.5 - dw * f.uCenter, vh * f.vTop, dw, dh);
+      }
+      var pulse = 0.75 + 0.25 * Math.sin(t * 1.2);
+      var mx = vw * f.moonX, my = vh * f.moonY;
+      var grd = ctx.createRadialGradient(mx, my, 0, mx, my, Math.min(vw, vh) * 0.22);
+      grd.addColorStop(0, 'rgba(250, 228, 174, ' + (0.26 * pulse).toFixed(3) + ')');
+      grd.addColorStop(1, 'rgba(12, 43, 48, 0)');
+      ctx.fillStyle = grd;
+      ctx.beginPath();
+      ctx.arc(mx, my, Math.min(vw, vh) * 0.22, 0, TAU);
+      ctx.fill();
+      if (!reducedMotion) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  // ---------------------------------------------------------------------------
+  // 7. Main 2.5D Nocturnal WebGL Engine
+  // ---------------------------------------------------------------------------
+  function startEngine(artSource) {
+    ensurePreviewHeight();
+
+    var gl = null;
+    try {
+      gl = glCanvas.getContext('webgl', {
+        alpha: false,
+        antialias: false,
+        depth: false,
+        stencil: false,
+        premultipliedAlpha: false,
+        preserveDrawingBuffer: true
+      }) || glCanvas.getContext('experimental-webgl', {
+        alpha: false,
+        preserveDrawingBuffer: true
+      });
+    } catch (e) {
+      gl = null;
+    }
+
+    if (!gl) {
+      start2DFallback(artSource);
+      return;
+    }
+
+    var sceneProg = linkProgram(gl, SCENE_VERT, SCENE_FRAG);
+    var dustProg = linkProgram(gl, STARDUST_VERT, STARDUST_FRAG);
+    var userProg = linkProgram(gl, USER_DUST_VERT, STARDUST_FRAG);
+
+    if (!sceneProg || !dustProg || !userProg) {
+      start2DFallback(artSource);
+      return;
+    }
+
+    var isSoftwareGL = false;
+    try {
+      var dbg = gl.getExtension('WEBGL_debug_renderer_info');
+      if (dbg) {
+        var rStr = String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || '');
+        if (/SwiftShader|llvmpipe|Software|Basic Render/i.test(rStr)) {
+          isSoftwareGL = true;
+        }
+      }
+    } catch (e) {}
+
+    // Upload master key visual & extracted 4-channel masks (with tainted-origin fallback)
+    var artTex = gl.createTexture();
+    var maskTex = gl.createTexture();
+    var activeSource = artSource;
+    var masks = null;
+
+    try {
+      masks = buildSheepMasks(activeSource);
+      gl.bindTexture(gl.TEXTURE_2D, artTex);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, activeSource);
+    } catch (secErr) {
+      activeSource = synthesizeProceduralSheepCanvas();
+      masks = buildSheepMasks(activeSource);
+      gl.bindTexture(gl.TEXTURE_2D, artTex);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, activeSource);
+    }
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+
+    gl.bindTexture(gl.TEXTURE_2D, maskTex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, masks.width, masks.height, 0, gl.RGBA, gl.UNSIGNED_BYTE, masks.data);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+
+    var noiseTex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, noiseTex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 256, 256, 0, gl.RGBA, gl.UNSIGNED_BYTE, buildNoiseTexture(256));
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+
+    // Fullscreen quad
+    var quadBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
+      -1, -1,  1, -1, -1,  1,
+      -1,  1,  1, -1,  1,  1
+    ]), gl.STATIC_DRAW);
+
+    // 300 Curated Celestial Stardust & Spirit-Gold Motes (refined & poetic, never cluttered!)
+    var MAX_STARDUST = 300;
+    var dustSeeds = new Float32Array(MAX_STARDUST * 4);
+    var rng = 20270206;
+    function rand() {
+      rng = (Math.imul(rng, 1664525) + 1013904223) >>> 0;
+      return rng / 4294967296.0;
+    }
+    for (var i = 0; i < MAX_STARDUST; i++) {
+      var o = i * 4;
+      dustSeeds[o]     = i / MAX_STARDUST;
+      dustSeeds[o + 1] = rand();
+      dustSeeds[o + 2] = rand();
+      dustSeeds[o + 3] = rand();
+    }
+    var dustBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, dustBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, dustSeeds, gl.STATIC_DRAW);
+
+    var userBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, userBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, userDustData, gl.DYNAMIC_DRAW);
+
+    // Cache locations
+    var scnLoc = {
+      aPos: gl.getAttribLocation(sceneProg, 'a_pos'),
+      artTex: gl.getUniformLocation(sceneProg, 'u_artTex'),
+      maskTex: gl.getUniformLocation(sceneProg, 'u_maskTex'),
+      noiseTex: gl.getUniformLocation(sceneProg, 'u_noiseTex'),
+      res: gl.getUniformLocation(sceneProg, 'u_res'),
+      time: gl.getUniformLocation(sceneProg, 'u_time'),
+      frame: gl.getUniformLocation(sceneProg, 'u_frame'),
+      portrait: gl.getUniformLocation(sceneProg, 'u_portrait'),
+      moonPos: gl.getUniformLocation(sceneProg, 'u_moonPos'),
+      parallax: gl.getUniformLocation(sceneProg, 'u_parallax'),
+      camDrift: gl.getUniformLocation(sceneProg, 'u_camDrift'),
+      intro: gl.getUniformLocation(sceneProg, 'u_intro')
+    };
+
+    var dstLoc = {
+      aSeed: gl.getAttribLocation(dustProg, 'a_seed'),
+      time: gl.getUniformLocation(dustProg, 'u_time'),
+      dpr: gl.getUniformLocation(dustProg, 'u_dpr'),
+      res: gl.getUniformLocation(dustProg, 'u_res'),
+      frame: gl.getUniformLocation(dustProg, 'u_frame'),
+      portrait: gl.getUniformLocation(dustProg, 'u_portrait'),
+      parallax: gl.getUniformLocation(dustProg, 'u_parallax'),
+      intro: gl.getUniformLocation(dustProg, 'u_intro')
+    };
+
+    var usrLoc = {
+      aDust: gl.getAttribLocation(userProg, 'a_dust'),
+      time: gl.getUniformLocation(userProg, 'u_time'),
+      dpr: gl.getUniformLocation(userProg, 'u_dpr')
+    };
+
+    var imgW = activeSource.naturalWidth || activeSource.width || 1672;
+    var imgH = activeSource.naturalHeight || activeSource.height || 941;
+    var vw = 0, vh = 0, dpr = 1;
+
+    function resize() {
+      ensurePreviewHeight();
+      vw = Math.max(1, window.innerWidth || document.body.clientWidth || 800);
+      vh = Math.max(1, window.innerHeight || document.body.clientHeight || 600);
+      var maxDpr = isSoftwareGL ? 1.15 : 2.0;
+      dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
+      var pw = Math.round(vw * dpr);
+      var ph = Math.round(vh * dpr);
+      if (glCanvas.width !== pw || glCanvas.height !== ph) {
+        glCanvas.width = pw;
+        glCanvas.height = ph;
+      }
+    }
+
+    window.addEventListener('resize', resize, { passive: true });
+    resize();
+
+    var lost = false;
+    glCanvas.addEventListener('webglcontextlost', function (e) {
+      e.preventDefault();
+      lost = true;
+      start2DFallback(activeSource);
+    }, { once: true });
+
+    var t0 = performance.now();
+    var prevTs = t0;
+
+    function render(now) {
+      if (lost) return;
+
+      var dt = Math.min(0.05, Math.max(0.001, (now - prevTs) * 0.001));
+      prevTs = now;
+      var t = reducedMotion ? 4.0 : Math.max(0.0, (now - t0) * 0.001);
+      engineTimeSec = t;
+
+      // Smooth damped pointer interpolation for museum-grade inertia
+      var smoothRate = 1.0 - Math.exp(-dt * 4.2);
+      pointer.x += (pointer.tx - pointer.x) * smoothRate;
+      pointer.y += (pointer.ty - pointer.y) * smoothRate;
+
+      // 1. Ceremonial Opening Reveal (0 -> 2.8s) + Breathing Cinema Camera
+      var introLinear = clamp(t / 2.4, 0.0, 1.0);
+      var introEase = 1.0 - Math.pow(1.0 - introLinear, 3.0);
+      var introLight = smoothstep(0.0, 1.85, t);
+      if (reducedMotion) {
+        introEase = 1.0;
+        introLight = 1.0;
+      }
+
+      // Opening dolly-out (1.065 -> 1.00) + serene continuous breathing zoom (1.00 <-> 1.028)
+      var zoom = (1.065 - introEase * 0.065) + (0.5 - 0.5 * Math.cos(t * 0.34)) * 0.028;
+      var framing = computeFraming(vw, vh, imgW, imgH, zoom);
+
+      // Slow autonomous figure-8 camera drift + subtle opening vertical settle
+      var camDriftX = Math.sin(t * 0.31) * 0.0075 * (1.0 - framing.portrait * 0.35);
+      var camDriftY = Math.cos(t * 0.24) * 0.0048 - (1.0 - introEase) * 0.016;
+
+      // 2.5D Multi-Plane Depth Parallax (combines autonomous stereo sway + interactive pointer/touch!)
+      var autoParX = Math.cos(t * 0.44) * 0.0072;
+      var autoParY = Math.sin(t * 0.35) * 0.0042;
+      var parallaxScale = mix(1.0, 0.68, framing.portrait);
+      var parX = (autoParX + pointer.x * 0.0145) * parallaxScale;
+      var parY = (autoParY + pointer.y * 0.0090) * parallaxScale;
+
+      // -----------------------------------------------------------------------
+      // Pass A: Render 2.5D Scene (Sky + Moon Breath + Cloud-Sea + Sheep Gold Rim)
+      // -----------------------------------------------------------------------
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.viewport(0, 0, glCanvas.width, glCanvas.height);
+      gl.disable(gl.BLEND);
+      gl.useProgram(sceneProg);
+
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, artTex);
+      gl.uniform1i(scnLoc.artTex, 0);
+
+      gl.activeTexture(gl.TEXTURE1);
+      gl.bindTexture(gl.TEXTURE_2D, maskTex);
+      gl.uniform1i(scnLoc.maskTex, 1);
+
+      gl.activeTexture(gl.TEXTURE2);
+      gl.bindTexture(gl.TEXTURE_2D, noiseTex);
+      gl.uniform1i(scnLoc.noiseTex, 2);
+
+      gl.uniform2f(scnLoc.res, glCanvas.width, glCanvas.height);
+      gl.uniform1f(scnLoc.time, t);
+      gl.uniform4f(scnLoc.frame, framing.uCenter, framing.vTop, framing.du, framing.hNorm);
+      gl.uniform1f(scnLoc.portrait, framing.portrait);
+      gl.uniform2f(scnLoc.moonPos, framing.moonX, framing.moonY);
+      gl.uniform2f(scnLoc.parallax, parX, parY);
+      gl.uniform2f(scnLoc.camDrift, camDriftX, camDriftY);
+      gl.uniform1f(scnLoc.intro, introLight);
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+      gl.enableVertexAttribArray(scnLoc.aPos);
+      gl.vertexAttribPointer(scnLoc.aPos, 2, gl.FLOAT, false, 0, 0);
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+      // -----------------------------------------------------------------------
+      // Pass B: Render Additive Celestial Stardust & Spirit-Gold Motes (星尘)
+      // -----------------------------------------------------------------------
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+
+      gl.useProgram(dustProg);
+      gl.uniform1f(dstLoc.time, t);
+      gl.uniform1f(dstLoc.dpr, dpr);
+      gl.uniform2f(dstLoc.res, glCanvas.width, glCanvas.height);
+      gl.uniform4f(dstLoc.frame, framing.uCenter, framing.vTop, framing.du, framing.hNorm);
+      gl.uniform1f(dstLoc.portrait, framing.portrait);
+      gl.uniform2f(dstLoc.parallax, parX, parY);
+      gl.uniform1f(dstLoc.intro, smoothstep(0.35, 2.0, t));
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, dustBuf);
+      gl.enableVertexAttribArray(dstLoc.aSeed);
+      gl.vertexAttribPointer(dstLoc.aSeed, 4, gl.FLOAT, false, 0, 0);
+      var dustCount = (framing.portrait > 0.5) ? 210 : MAX_STARDUST;
+      gl.drawArrays(gl.POINTS, 0, dustCount);
+      gl.disableVertexAttribArray(dstLoc.aSeed);
+
+      // Interactive pointer/touch stardust wake
+      if (userDustDirty) {
+        gl.bindBuffer(gl.ARRAY_BUFFER, userBuf);
+        gl.bufferSubData(gl.ARRAY_BUFFER, 0, userDustData);
+        userDustDirty = false;
+      }
+      if (userDustCursor > 0) {
+        gl.useProgram(userProg);
+        gl.uniform1f(usrLoc.time, t);
+        gl.uniform1f(usrLoc.dpr, dpr);
+        gl.bindBuffer(gl.ARRAY_BUFFER, userBuf);
+        gl.enableVertexAttribArray(usrLoc.aDust);
+        gl.vertexAttribPointer(usrLoc.aDust, 4, gl.FLOAT, false, 0, 0);
+        gl.drawArrays(gl.POINTS, 0, MAX_USER_DUST);
+        gl.disableVertexAttribArray(usrLoc.aDust);
+      }
+
+      if (!reducedMotion) {
+        requestAnimationFrame(render);
+      }
+    }
+
+    requestAnimationFrame(render);
+  }
+
+  // ---------------------------------------------------------------------------
+  // 8. Resilient Bootstrap
+  // ---------------------------------------------------------------------------
+  var booted = false;
+  function bootWith(src) {
+    if (booted) return;
+    booted = true;
+    startEngine(src);
+  }
+
+  ensurePreviewHeight();
+
+  if (imgEl.complete) {
+    if (imgEl.naturalWidth > 0) {
+      bootWith(imgEl);
+    } else {
+      bootWith(synthesizeProceduralSheepCanvas());
+    }
+  } else {
+    imgEl.addEventListener('load', function () {
+      if (imgEl.naturalWidth > 0) {
+        bootWith(imgEl);
+      } else {
+        bootWith(synthesizeProceduralSheepCanvas());
+      }
+    }, { once: true });
+    imgEl.addEventListener('error', function () {
+      bootWith(synthesizeProceduralSheepCanvas());
+    }, { once: true });
+    setTimeout(function () {
+      if (!booted) {
+        if (imgEl.complete && imgEl.naturalWidth > 0) {
+          bootWith(imgEl);
+        } else {
+          bootWith(synthesizeProceduralSheepCanvas());
+        }
+      }
+    }, 2200);
+  }
+})();
+</script>
+</body>
+</html>
