@@ -1,19 +1,20 @@
 <!DOCTYPE html>
-<html lang="en" style="background-color:#020408;color-scheme:dark;">
+<html lang="zh-CN" style="background-color:#040508;color-scheme:dark;">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#020408">
+<meta name="theme-color" content="#040508">
 <meta name="description" content="Coming Soon">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='5' fill='%23020408' stroke='%23f6c87a' stroke-width='1.5'/%3E%3Cellipse cx='12' cy='12' rx='11' ry='3.2' transform='rotate(-18 12 12)' fill='none' stroke='%23ffe7b3' stroke-width='1.2'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="fusang-tree.jpg" fetchpriority="high">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C14.5 7 19 9.5 19 14.5C19 18.6 15.9 22 12 22C8.1 22 5 18.6 5 14.5C5 9.5 9.5 7 12 2Z' fill='none' stroke='%23f5b952' stroke-width='1.5'/%3E%3Ccircle cx='12' cy='14.5' r='2.4' fill='%23ffe6a3'/%3E%3C/svg%3E">
 <title>Coming Soon</title>
 <style>
   :root {
-    --void: #020408;
-    --gold-bright: #fff3d4;
-    --ink-muted: rgba(244, 232, 206, 0.84);
+    --obsidian: #040508;
+    --gold-ink: rgba(248, 228, 184, 0.86);
+    --gold-line: rgba(244, 184, 84, 0.42);
   }
 
   *, *::before, *::after {
@@ -28,8 +29,8 @@
     min-height: 100vh;
     min-height: 100dvh;
     overflow: hidden;
-    background-color: #020408 !important;
-    background: #020408 !important;
+    background-color: #040508 !important;
+    background: #040508 !important;
     color-scheme: dark;
   }
 
@@ -42,42 +43,46 @@
     height: 100dvh;
     min-height: 100%;
     overflow: hidden;
-    background-color: #020408 !important;
+    background-color: #040508 !important;
     background:
-      radial-gradient(62% 46% at 50% 45%, rgba(236, 162, 64, 0.13) 0%, rgba(14, 40, 58, 0.22) 48%, rgba(2, 4, 8, 0.98) 100%),
-      #020408 !important;
-    color: var(--gold-bright);
-    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+      radial-gradient(60% 45% at 50% 38%, rgba(236, 158, 48, 0.12) 0%, rgba(16, 14, 20, 0.45) 54%, rgba(4, 5, 8, 0.98) 100%),
+      #040508 !important;
+    color: var(--gold-ink);
+    font-family: "Songti SC", "Noto Serif SC", Georgia, "Times New Roman", serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     user-select: none;
     -webkit-user-select: none;
     touch-action: none;
-    cursor: grab;
-  }
-
-  body:active {
-    cursor: grabbing;
+    cursor: crosshair;
   }
 
   /* Prevent auto-sized preview containers starting at 0px height from collapsing */
   @media (max-height: 120px) {
-    html, body, .cosmos-stage {
+    html, body, .fusang-stage {
       min-height: 580px !important;
       height: 580px !important;
     }
   }
 
-  .cosmos-stage {
+  .fusang-stage {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     overflow: hidden;
-    background-color: #020408;
+    background-color: #040508;
   }
 
-  #singularity-gl,
+  #fusang-source {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  #fusang-gl,
   #fallback-2d {
     position: absolute;
     inset: 0;
@@ -86,7 +91,7 @@
     display: block;
   }
 
-  #singularity-gl {
+  #fusang-gl {
     z-index: 1;
   }
 
@@ -95,7 +100,7 @@
     display: none;
   }
 
-  html.fallback-mode #singularity-gl {
+  html.fallback-mode #fusang-gl {
     display: none;
   }
 
@@ -103,222 +108,150 @@
     display: block;
   }
 
-  /* Sweeping Anamorphic 2.39:1 Cinema Aperture Bars that Unfurl to Full IMAX on Detonation */
-  .letterbox {
-    position: absolute;
-    left: 0;
-    right: 0;
-    height: 14vh;
-    background: #010204;
-    z-index: 4;
-    pointer-events: none;
-    will-change: transform;
-  }
-
-  .letterbox.top {
-    top: 0;
-    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.82);
-    animation: bar-top-open 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.88s forwards;
-  }
-
-  .letterbox.bottom {
-    bottom: 0;
-    box-shadow: 0 -14px 40px rgba(0, 0, 0, 0.82);
-    animation: bar-bot-open 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.88s forwards;
-  }
-
-  @keyframes bar-top-open {
-    0% { transform: translate3d(0, 0%, 0); }
-    100% { transform: translate3d(0, -105%, 0); }
-  }
-
-  @keyframes bar-bot-open {
-    0% { transform: translate3d(0, 0%, 0); }
-    100% { transform: translate3d(0, 105%, 0); }
-  }
-
-  /* Optical Film Vignette */
-  .optical-frame {
+  /* Subtle Lacquer Vignette */
+  .vignette-overlay {
     position: absolute;
     inset: 0;
-    z-index: 3;
+    z-index: 2;
     pointer-events: none;
     background:
-      radial-gradient(124% 98% at 50% 46%, rgba(2, 4, 8, 0) 58%, rgba(2, 4, 8, 0.32) 84%, rgba(1, 2, 5, 0.84) 100%);
+      radial-gradient(124% 96% at 50% 44%, rgba(4, 5, 8, 0) 58%, rgba(4, 5, 8, 0.34) 84%, rgba(2, 3, 6, 0.84) 100%),
+      linear-gradient(180deg, rgba(3, 4, 7, 0.25) 0%, rgba(3, 4, 7, 0) 14%, rgba(3, 4, 7, 0) 84%, rgba(2, 3, 6, 0.78) 100%);
   }
 
-  /* Theatrical Kinetic Typography Lockup */
-  main.cinema-hud {
+  /* Clean Minimalist Gold Caption Reflected Over the Mirror Lake */
+  main.lake-caption {
     position: absolute;
     left: 0;
     right: 0;
-    bottom: max(36px, env(safe-area-inset-bottom, 0px) + 5.2vh);
-    z-index: 5;
+    bottom: max(26px, env(safe-area-inset-bottom, 0px) + 3.6vh);
+    z-index: 3;
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 15px;
+    gap: 16px;
     pointer-events: none;
     padding: 0 20px;
   }
 
-  /* Living Horizon Pulse Filament */
-  .horizon-filament {
-    position: relative;
-    width: clamp(140px, 19vw, 236px);
+  .gold-rule {
+    width: clamp(24px, 3.2vw, 46px);
     height: 1px;
-    background: linear-gradient(90deg,
-      rgba(255, 224, 162, 0) 0%,
-      rgba(238, 184, 104, 0.42) 26%,
-      rgba(255, 244, 214, 0.88) 50%,
-      rgba(130, 226, 255, 0.42) 74%,
-      rgba(130, 226, 255, 0) 100%);
-    overflow: visible;
+    background: linear-gradient(90deg, transparent, var(--gold-line));
     opacity: 0;
-    transform: scaleX(0.06);
-    animation: filament-unfurl 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.92s forwards;
+    transform: scaleX(0.1);
+    transform-origin: right center;
+    animation: rule-bloom 1.2s cubic-bezier(0.16, 1, 0.3, 1) 1.35s forwards;
   }
 
-  .horizon-filament::after {
-    content: "";
-    position: absolute;
-    top: -1.5px;
-    left: 0;
-    width: 34%;
-    height: 4px;
-    border-radius: 999px;
-    background: radial-gradient(ellipse at center, rgba(255, 248, 225, 0.96) 0%, rgba(245, 190, 98, 0.36) 55%, rgba(245, 190, 98, 0) 100%);
-    filter: blur(0.5px);
-    animation: photon-glide 5.5s cubic-bezier(0.37, 0, 0.63, 1) 1.05s infinite;
+  .gold-rule.right {
+    background: linear-gradient(90deg, var(--gold-line), transparent);
+    transform-origin: left center;
   }
 
-  @keyframes filament-unfurl {
-    0% { opacity: 0; transform: scaleX(0.05); }
-    40% { opacity: 1; }
-    100% { opacity: 0.94; transform: scaleX(1); }
+  @keyframes rule-bloom {
+    0% { opacity: 0; transform: scaleX(0.08); }
+    100% { opacity: 1; transform: scaleX(1); }
   }
 
-  @keyframes photon-glide {
-    0% { transform: translate3d(-15%, 0, 0) scaleX(0.5); opacity: 0; }
-    18% { opacity: 1; }
-    50% { transform: translate3d(95%, 0, 0) scaleX(1.15); opacity: 0.96; }
-    82% { opacity: 1; }
-    100% { transform: translate3d(200%, 0, 0) scaleX(0.5); opacity: 0; }
-  }
-
-  h1.kinetic-title {
+  h1.coming-soon {
     margin: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: clamp(12px, 1.3vw, 15px);
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+    font-size: clamp(11.5px, 1.2vw, 14px);
     font-weight: 400;
     letter-spacing: 0.54em;
     text-transform: uppercase;
-    color: var(--ink-muted);
+    color: var(--gold-ink);
     text-shadow:
-      0 2px 18px rgba(0, 0, 0, 0.96),
-      0 0 28px rgba(246, 186, 88, 0.26);
+      0 2px 14px rgba(0, 0, 0, 0.96),
+      0 0 26px rgba(246, 174, 62, 0.36);
     white-space: nowrap;
   }
 
-  h1.kinetic-title .ch {
+  h1.coming-soon .ch {
     display: inline-block;
     opacity: 0;
-    filter: blur(7px);
-    transform: translate3d(0, 13px, 0) scale(1.12);
+    filter: blur(6px);
+    transform: translate3d(0, 10px, 0);
     animation:
-      ch-reveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) calc(0.96s + var(--d, 0) * 0.06s) forwards,
-      ch-shimmer 5.5s ease-in-out calc(2.3s + var(--idx, 0) * 0.085s) infinite;
+      ch-bloom 1.15s cubic-bezier(0.16, 1, 0.3, 1) calc(1.28s + var(--d, 0) * 0.055s) forwards,
+      ch-ember 6.2s ease-in-out calc(2.6s + var(--idx, 0) * 0.08s) infinite;
   }
 
-  h1.kinetic-title .gap {
+  h1.coming-soon .gap {
     display: inline-block;
     width: 0.72em;
     white-space: pre;
   }
 
-  @keyframes ch-reveal {
+  @keyframes ch-bloom {
     0% {
       opacity: 0;
-      filter: blur(7px);
-      transform: translate3d(0, 13px, 0) scale(1.12);
-      color: #fff8e6;
-    }
-    55% {
-      opacity: 1;
-      filter: blur(0px);
+      filter: blur(6px);
+      transform: translate3d(0, 10px, 0);
+      color: #fff4d2;
     }
     100% {
       opacity: 0.88;
       filter: blur(0px);
-      transform: translate3d(0, 0, 0) scale(1);
-      color: rgba(244, 232, 206, 0.84);
+      transform: translate3d(0, 0, 0);
+      color: var(--gold-ink);
     }
   }
 
-  @keyframes ch-shimmer {
+  @keyframes ch-ember {
     0%, 72%, 100% {
-      color: rgba(244, 232, 206, 0.82);
-      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.96), 0 0 22px rgba(246, 186, 88, 0.16);
+      color: rgba(248, 228, 184, 0.82);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.96), 0 0 22px rgba(246, 174, 62, 0.24);
     }
     85% {
-      color: #fffbf0;
-      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.96), 0 0 26px rgba(255, 224, 148, 0.80), 0 0 42px rgba(130, 226, 255, 0.36);
+      color: #fff9e8;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.96), 0 0 26px rgba(255, 206, 108, 0.85), 0 0 42px rgba(235, 92, 28, 0.42);
     }
   }
 
   @media (max-width: 640px) {
-    .letterbox {
-      height: 10.5vh;
+    main.lake-caption {
+      bottom: max(28px, env(safe-area-inset-bottom, 0px) + 4.0vh);
+      gap: 11px;
     }
-    main.cinema-hud {
-      bottom: max(36px, env(safe-area-inset-bottom, 0px) + 5.6vh);
-      gap: 13px;
-    }
-    h1.kinetic-title {
-      font-size: 11.5px;
+    h1.coming-soon {
+      font-size: 11px;
       letter-spacing: 0.45em;
     }
-    .horizon-filament {
-      width: 146px;
+    .gold-rule {
+      width: 20px;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .letterbox {
-      display: none;
-    }
-    .horizon-filament,
-    h1.kinetic-title .ch {
+    .gold-rule,
+    h1.coming-soon .ch {
       animation: none !important;
       opacity: 0.88 !important;
       filter: none !important;
       transform: none !important;
     }
-    .horizon-filament::after {
-      animation: none !important;
-      left: 33%;
-      opacity: 0.7;
-    }
   }
 </style>
 </head>
-<body style="margin:0;background-color:#020408;">
-  <div class="cosmos-stage" aria-hidden="true">
-    <canvas id="singularity-gl"></canvas>
+<body style="margin:0;background-color:#040508;">
+  <div class="fusang-stage" aria-hidden="true">
+    <img id="fusang-source" src="fusang-tree.jpg" alt="" decoding="async" fetchpriority="high">
+    <canvas id="fusang-gl"></canvas>
     <canvas id="fallback-2d"></canvas>
-    <div class="optical-frame"></div>
-    <div class="letterbox top"></div>
-    <div class="letterbox bottom"></div>
+    <div class="vignette-overlay"></div>
   </div>
 
-  <main class="cinema-hud">
-    <div class="horizon-filament" aria-hidden="true"></div>
-    <h1 class="kinetic-title" aria-label="COMING SOON">
+  <main class="lake-caption">
+    <span class="gold-rule" aria-hidden="true"></span>
+    <h1 class="coming-soon" aria-label="COMING SOON">
       <span class="ch" style="--d:5;--idx:0">C</span><span class="ch" style="--d:4;--idx:1">O</span><span class="ch" style="--d:3;--idx:2">M</span><span class="ch" style="--d:2;--idx:3">I</span><span class="ch" style="--d:1;--idx:4">N</span><span class="ch" style="--d:0;--idx:5">G</span><span class="gap" aria-hidden="true"> </span><span class="ch" style="--d:1;--idx:6">S</span><span class="ch" style="--d:2;--idx:7">O</span><span class="ch" style="--d:3;--idx:8">O</span><span class="ch" style="--d:4;--idx:9">N</span>
     </h1>
+    <span class="gold-rule right" aria-hidden="true"></span>
   </main>
 
 <script>
@@ -326,17 +259,23 @@
   'use strict';
 
   // ===========================================================================
-  // 《SINGULARITY DAWN · 曜蚀奇点》 (Dual-Pass FBO 60fps Cinema Architecture)
-  //   Pass 1 (Offscreen Adaptive FBO): 3D Relativistic Gravitational Lensing,
-  //          High-Contrast Spiral Keplerian Plasma Disk & Shockwave Refraction
-  //   Pass 2 (Native Retina Screen): Bilinear Upsample + 2,200 3D Curl-Vortex
-  //          Fluid Particles with Event-Horizon Occlusion & Near-Lens Bokeh
+  // 《金乌神树 · Sacred Fusang & Fire Phoenix》
+  // Real-Time Hybrid Painterly + 3D Volumetric WebGL VFX Engine:
+  //   1. Molten-Gold Vein Climb (roots -> trunk -> boughs) & Canopy Bloom Burst
+  //   2. Articulated Wing-Flapping 3D Fire Phoenix + 5-Strand Liquid-Flame Tail
+  //      with True 3D Tree Canopy Occlusion (z > 0 front / z < 0 through boughs)
+  //   3. 1,650 Tumbling Golden Blossom Petals & Curl-Turbulence Rising Embers
+  //   4. Live Dynamic Wave-Distorted Dark Mirror Lake Reflection (reflects
+  //      climbing veins, blooming tree, flying Phoenix & user swipe fire!)
+  //   5. Interactive Pointer/Touch Liquid-Fire Ribbon & Live Spark Shower
   // ===========================================================================
 
   var TAU = Math.PI * 2.0;
+  var SHORELINE_V = 0.844; // Exact waterline v in fusang-tree.jpg
   var reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-  var glCanvas = document.getElementById('singularity-gl');
+  var imgEl = document.getElementById('fusang-source');
+  var glCanvas = document.getElementById('fusang-gl');
   var fbCanvas = document.getElementById('fallback-2d');
 
   function clamp(v, lo, hi) {
@@ -359,118 +298,394 @@
     }
   }
 
-  // Interactive 3D orbital spring state
-  var interact = {
+  // ---------------------------------------------------------------------------
+  // 1. Interactive Swipe Liquid-Fire Trail & Live Spark Emitter State
+  // ---------------------------------------------------------------------------
+  var SWIPE_NODES = 46;
+  var swipeNodes = [];
+  for (var sn = 0; sn < SWIPE_NODES; sn++) {
+    swipeNodes.push({ x: 0.5, y: 0.5, age: 10.0, width: 0.0 });
+  }
+
+  var pointer = {
+    active: false,
     down: false,
-    lastX: 0,
-    lastY: 0,
-    targetAz: 0,
-    targetEl: 0,
-    az: 0,
-    el: 0,
-    ptrX: 0,
-    ptrY: 0,
-    smoothPtrX: 0,
-    smoothPtrY: 0,
-    energy: 0
+    x: 0.5,
+    y: 0.42,
+    vx: 0.0,
+    vy: 0.0,
+    heat: 0.0,
+    lastMoveTs: -10.0,
+    rippleUV: [0.5, 0.90, -10.0] // (uScreen, vScreen, triggerTime)
   };
 
+  // Ring buffer for live user-spawned sparks (280 interactive sparks on top of 1,600 ambient petals/embers)
+  var USER_SPARKS = 280;
+  var userSparkData = new Float32Array(USER_SPARKS * 4); // (xScreen, yScreen, birthTime, seed)
+  for (var us = 0; us < USER_SPARKS; us++) {
+    userSparkData[us * 4 + 2] = -99.0;
+  }
+  var userSparkCursor = 0;
+  var userSparkDirty = false;
+  var engineClockSec = 0.0;
+
+  function emitUserSparks(nx, ny, count) {
+    for (var i = 0; i < count; i++) {
+      var o = userSparkCursor * 4;
+      userSparkData[o]     = nx + (Math.random() - 0.5) * 0.018;
+      userSparkData[o + 1] = ny + (Math.random() - 0.5) * 0.018;
+      userSparkData[o + 2] = engineClockSec;
+      userSparkData[o + 3] = Math.random();
+      userSparkCursor = (userSparkCursor + 1) % USER_SPARKS;
+    }
+    userSparkDirty = true;
+  }
+
+  function onPointerInput(clientX, clientY, isDown) {
+    var vw = Math.max(1, window.innerWidth);
+    var vh = Math.max(1, window.innerHeight);
+    var nx = clamp(clientX / vw, 0.0, 1.0);
+    var ny = clamp(clientY / vh, 0.0, 1.0);
+
+    var dx = nx - pointer.x;
+    var dy = ny - pointer.y;
+    var dist = Math.hypot(dx, dy);
+
+    pointer.vx = dx;
+    pointer.vy = dy;
+    pointer.x = nx;
+    pointer.y = ny;
+    pointer.active = true;
+    if (isDown) pointer.down = true;
+
+    if (dist > 0.002 || isDown) {
+      pointer.heat = clamp(pointer.heat + dist * 4.8 + (isDown ? 0.35 : 0.0), 0.0, 1.0);
+      pointer.lastMoveTs = engineClockSec;
+
+      // Push fresh flame node to head of swipe ribbon
+      for (var k = SWIPE_NODES - 1; k > 0; k--) {
+        swipeNodes[k].x = swipeNodes[k - 1].x;
+        swipeNodes[k].y = swipeNodes[k - 1].y;
+        swipeNodes[k].age = swipeNodes[k - 1].age;
+        swipeNodes[k].width = swipeNodes[k - 1].width;
+      }
+      swipeNodes[0].x = nx;
+      swipeNodes[0].y = ny;
+      swipeNodes[0].age = 0.0;
+      swipeNodes[0].width = clamp(0.45 + dist * 16.0, 0.45, 1.35);
+
+      emitUserSparks(nx, ny, isDown ? 7 : 4);
+
+      if (ny > 0.68) {
+        pointer.rippleUV[0] = nx;
+        pointer.rippleUV[1] = ny;
+        pointer.rippleUV[2] = engineClockSec;
+      }
+    }
+  }
+
   window.addEventListener('pointerdown', function (e) {
-    interact.down = true;
-    interact.lastX = e.clientX;
-    interact.lastY = e.clientY;
-    interact.energy = Math.min(1.0, interact.energy + 0.55);
-  }, { passive: true });
-
-  window.addEventListener('pointerup', function () {
-    interact.down = false;
-  }, { passive: true });
-
-  window.addEventListener('pointercancel', function () {
-    interact.down = false;
+    onPointerInput(e.clientX, e.clientY, true);
+    pointer.rippleUV[0] = clamp(e.clientX / Math.max(1, window.innerWidth), 0, 1);
+    pointer.rippleUV[1] = clamp(e.clientY / Math.max(1, window.innerHeight), 0, 1);
+    pointer.rippleUV[2] = engineClockSec;
   }, { passive: true });
 
   window.addEventListener('pointermove', function (e) {
-    var vw = Math.max(1, window.innerWidth);
-    var vh = Math.max(1, window.innerHeight);
-    var nx = (e.clientX / vw) * 2.0 - 1.0;
-    var ny = 1.0 - (e.clientY / vh) * 2.0;
-    interact.ptrX = clamp(nx, -1.0, 1.0);
-    interact.ptrY = clamp(ny, -1.0, 1.0);
+    onPointerInput(e.clientX, e.clientY, false);
+  }, { passive: true });
 
-    if (interact.down) {
-      var dx = (e.clientX - interact.lastX) / vw;
-      var dy = (e.clientY - interact.lastY) / vh;
-      interact.lastX = e.clientX;
-      interact.lastY = e.clientY;
-      interact.targetAz += dx * 2.8;
-      interact.targetEl = clamp(interact.targetEl + dy * 1.45, -0.38, 0.48);
-      interact.energy = Math.min(1.0, interact.energy + Math.hypot(dx, dy) * 3.8);
-    }
+  window.addEventListener('pointerup', function () {
+    pointer.down = false;
+  }, { passive: true });
+
+  window.addEventListener('pointercancel', function () {
+    pointer.down = false;
   }, { passive: true });
 
   // ---------------------------------------------------------------------------
-  // 1. Pre-bake Seamless 256x256 4-Channel Multi-Octave Turbulence Texture
+  // 2. Procedural Sacred Fusang Tree Generator (Self-Contained Sandbox Fallback
+  //    so even isolated single-file HTML preview without fusang-tree.jpg runs
+  //    the FULL 3D WebGL Phoenix, Vein-Climb, Bloom & Lake Reflection engine!)
   // ---------------------------------------------------------------------------
-  function buildTurbulenceTexture(size) {
-    var data = new Uint8Array(size * size * 4);
+  function synthesizeProceduralTreeCanvas() {
+    var cw = 1280, ch = 720;
+    var c = document.createElement('canvas');
+    c.width = cw;
+    c.height = ch;
+    var g = c.getContext('2d');
 
+    // Deep obsidian nocturnal sky
+    var sky = g.createLinearGradient(0, 0, 0, ch * SHORELINE_V);
+    sky.addColorStop(0.0, '#04060b');
+    sky.addColorStop(0.55, '#090e17');
+    sky.addColorStop(1.0, '#121820');
+    g.fillStyle = sky;
+    g.fillRect(0, 0, cw, ch);
+
+    // Subtle canopy ambient aura
+    var aura = g.createRadialGradient(cw * 0.5, ch * 0.38, 10, cw * 0.5, ch * 0.38, cw * 0.36);
+    aura.addColorStop(0.0, 'rgba(210, 138, 42, 0.24)');
+    aura.addColorStop(0.6, 'rgba(90, 52, 16, 0.08)');
+    aura.addColorStop(1.0, 'rgba(4, 6, 11, 0)');
+    g.fillStyle = aura;
+    g.fillRect(0, 0, cw, ch);
+
+    // Distant misty mountains
+    var s = 42077;
+    function rnd() {
+      s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+      return s / 4294967296.0;
+    }
+
+    g.fillStyle = '#0a0f16';
+    g.beginPath();
+    g.moveTo(0, ch * SHORELINE_V);
+    for (var mx = 0; mx <= cw; mx += 32) {
+      var edgeMount = Math.pow(Math.abs(mx / cw - 0.5) * 2.0, 1.3);
+      var mh = ch * (SHORELINE_V - 0.04 - edgeMount * 0.13 - rnd() * 0.035);
+      g.lineTo(mx, mh);
+    }
+    g.lineTo(cw, ch * SHORELINE_V);
+    g.closePath();
+    g.fill();
+
+    // Recursive gnarled Fusang boughs + molten golden veins + blossom clusters
+    var blossomTips = [];
+    function branch(x, y, len, ang, wid, depth) {
+      var nx = x + Math.cos(ang) * len;
+      var ny = y + Math.sin(ang) * len;
+      var cx = (x + nx) * 0.5 + (rnd() - 0.5) * len * 0.28;
+      var cy = (y + ny) * 0.5 + (rnd() - 0.5) * len * 0.18;
+
+      // Dark gnarled bark
+      g.strokeStyle = depth > 5 ? '#1b140d' : '#241a10';
+      g.lineWidth = wid;
+      g.lineCap = 'round';
+      g.beginPath();
+      g.moveTo(x, y);
+      g.quadraticCurveTo(cx, cy, nx, ny);
+      g.stroke();
+
+      // Molten gold fissure vein inside bark
+      if (depth >= 2) {
+        g.strokeStyle = 'rgba(246, 178, 66, ' + (0.32 + depth * 0.07).toFixed(2) + ')';
+        g.lineWidth = Math.max(1.1, wid * 0.18);
+        g.beginPath();
+        g.moveTo(x + (rnd() - 0.5) * wid * 0.25, y);
+        g.quadraticCurveTo(cx, cy, nx, ny);
+        g.stroke();
+      }
+
+      if (depth <= 3) {
+        blossomTips.push({ x: nx, y: ny, r: 22 + depth * 12 });
+      }
+      if (depth <= 0) return;
+
+      var splits = (depth === 7) ? 4 : (depth >= 4 ? 2 + (rnd() > 0.55 ? 1 : 0) : 2);
+      for (var i = 0; i < splits; i++) {
+        var spread = (i - (splits - 1) * 0.5) * (0.46 + rnd() * 0.24) + (rnd() - 0.5) * 0.16;
+        branch(nx, ny, len * (0.68 + rnd() * 0.14), ang + spread, wid * 0.64, depth - 1);
+      }
+    }
+
+    // Roots & rocky islet
+    var baseY = ch * (SHORELINE_V - 0.015);
+    g.fillStyle = '#15120e';
+    g.beginPath();
+    g.ellipse(cw * 0.5, ch * SHORELINE_V, cw * 0.21, ch * 0.026, 0, 0, TAU);
+    g.fill();
+
+    branch(cw * 0.5, baseY, ch * 0.19, -Math.PI * 0.5, 58, 7);
+
+    // Paint thousands of layered translucent golden spirit blossoms
+    for (var b = 0; b < blossomTips.length; b++) {
+      var tip = blossomTips[b];
+      for (var k = 0; k < 18; k++) {
+        var rad = rnd() * tip.r * 1.45;
+        var a = rnd() * TAU;
+        var bx = tip.x + Math.cos(a) * rad * 1.35;
+        var by = tip.y + Math.sin(a) * rad * 0.85;
+        var sz = 3.5 + rnd() * 9.5;
+        var grd = g.createRadialGradient(bx, by, 0, bx, by, sz);
+        grd.addColorStop(0.0, 'rgba(255, 236, 172, ' + (0.45 + rnd() * 0.45).toFixed(2) + ')');
+        grd.addColorStop(0.5, 'rgba(232, 152, 44, ' + (0.25 + rnd() * 0.30).toFixed(2) + ')');
+        grd.addColorStop(1.0, 'rgba(140, 74, 14, 0)');
+        g.fillStyle = grd;
+        g.beginPath();
+        g.arc(bx, by, sz, 0, TAU);
+        g.fill();
+      }
+    }
+
+    // Calm dark lake base
+    g.fillStyle = '#05070c';
+    g.fillRect(0, ch * SHORELINE_V, cw, ch * (1.0 - SHORELINE_V));
+    return c;
+  }
+
+  // ---------------------------------------------------------------------------
+  // 3. Extract Paint-Aware Fusang Masks (448x252 RGBA) & Seamless Turbulence
+  //    R = Tree 3D Occlusion Silhouette (occludes Phoenix when flying behind!)
+  //    G = Molten Bark & Branch Golden Vein Mask (drives climbing vein wave!)
+  //    B = Golden Canopy Blossom Radiance Mask (drives canopy bloom explosion!)
+  //    A = Outer Bough Wind-Sway Flexibility Mask
+  // ---------------------------------------------------------------------------
+  function separableBlur(src, w, h, radius) {
+    var tmp = new Float32Array(w * h);
+    var dst = new Float32Array(w * h);
+    var sigma = Math.max(0.8, radius * 0.48);
+    var weights = new Float32Array(radius * 2 + 1);
+    var wsum = 0;
+    for (var k = -radius; k <= radius; k++) {
+      var wk = Math.exp(-(k * k) / (2 * sigma * sigma));
+      weights[k + radius] = wk;
+      wsum += wk;
+    }
+    for (var i = 0; i < weights.length; i++) weights[i] /= wsum;
+
+    for (var y = 0; y < h; y++) {
+      var row = y * w;
+      for (var x = 0; x < w; x++) {
+        var acc = 0;
+        for (var dx = -radius; dx <= radius; dx++) {
+          acc += src[row + clamp(x + dx, 0, w - 1)] * weights[dx + radius];
+        }
+        tmp[row + x] = acc;
+      }
+    }
+    for (var y2 = 0; y2 < h; y2++) {
+      for (var x2 = 0; x2 < w; x2++) {
+        var acc2 = 0;
+        for (var dy = -radius; dy <= radius; dy++) {
+          acc2 += tmp[clamp(y2 + dy, 0, h - 1) * w + x2] * weights[dy + radius];
+        }
+        dst[y2 * w + x2] = acc2;
+      }
+    }
+    return dst;
+  }
+
+  function buildFusangMasks(source) {
+    var mw = 448, mh = 252;
+    var off = document.createElement('canvas');
+    off.width = mw;
+    off.height = mh;
+    var ctx = off.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(source, 0, 0, mw, mh);
+    var px = ctx.getImageData(0, 0, mw, mh).data;
+
+    var n = mw * mh;
+    var occRaw = new Float32Array(n);
+    var veinRaw = new Float32Array(n);
+    var bloomRaw = new Float32Array(n);
+    var swayRaw = new Float32Array(n);
+
+    for (var y = 0; y < mh; y++) {
+      var v = y / (mh - 1);
+      for (var x = 0; x < mw; x++) {
+        var u = x / (mw - 1);
+        var idx = y * mw + x;
+        var pi = idx * 4;
+        var r = px[pi] / 255.0;
+        var g = px[pi + 1] / 255.0;
+        var b = px[pi + 2] / 255.0;
+        var lum = 0.299 * r + 0.587 * g + 0.114 * b;
+        var warmGold = Math.max(0.0, r * 0.68 + g * 0.38 - b * 0.72);
+
+        // Spatial envelope of the Sacred Tree (canopy ellipse + trunk/roots pyramid)
+        var cdx = (u - 0.495) / 0.385;
+        var cdy = (v - 0.385) / 0.305;
+        var canopyEnv = 1.0 - smoothstep(0.76, 1.12, Math.hypot(cdx, cdy));
+
+        var trunkWidth = 0.055 + 0.155 * smoothstep(0.48, 0.84, v);
+        var trunkEnv = (1.0 - smoothstep(trunkWidth * 0.65, trunkWidth * 1.35, Math.abs(u - 0.498))) *
+                       smoothstep(0.30, 0.44, v) * (1.0 - smoothstep(SHORELINE_V - 0.01, SHORELINE_V + 0.02, v));
+
+        var treeZone = clamp(canopyEnv + trunkEnv, 0.0, 1.0) * (1.0 - smoothstep(SHORELINE_V - 0.015, SHORELINE_V + 0.01, v));
+
+        // 1) Tree 3D Occlusion: solid on trunk & bright boughs, transparent in dark sky gaps between branches!
+        var skyDark = (1.0 - smoothstep(0.05, 0.18, lum)) * (1.0 - trunkEnv * 0.85);
+        var solidTrunk = trunkEnv * smoothstep(0.03, 0.16, lum + warmGold);
+        var canopySolid = canopyEnv * smoothstep(0.08, 0.36, lum + warmGold * 0.9);
+        occRaw[idx] = clamp(Math.max(solidTrunk * 1.15, canopySolid * (1.0 - skyDark * 0.75)), 0.0, 1.0);
+
+        // 2) Molten Bark & Bough Veins: warm crevices on trunk/roots + main dark-bordered inner boughs
+        var barkCrevice = trunkEnv * (smoothstep(0.06, 0.38, warmGold) + smoothstep(0.08, 0.28, r - b) * 0.55);
+        var innerBoughVein = canopyEnv * (1.0 - smoothstep(0.20, 0.56, v) * 0.15) *
+                             smoothstep(0.12, 0.48, warmGold) * (1.0 - smoothstep(0.68, 0.92, lum) * 0.45);
+        veinRaw[idx] = clamp(treeZone * (barkCrevice * 1.25 + innerBoughVein * 0.72), 0.0, 1.0);
+
+        // 3) Golden Canopy Blossoms: warm luminous flowers across the entire umbrella crown
+        var isCanopy = canopyEnv * (1.0 - smoothstep(0.65, 0.74, v));
+        bloomRaw[idx] = clamp(isCanopy * smoothstep(0.10, 0.52, warmGold) * smoothstep(0.12, 0.58, lum), 0.0, 1.0);
+
+        // 4) Wind-Sway Flexibility: outer canopy tips sway most; trunk & roots stay anchored
+        var distFromTrunk = Math.hypot((u - 0.498) * 1.3, Math.max(0.0, 0.56 - v));
+        swayRaw[idx] = clamp(isCanopy * smoothstep(0.10, 0.42, distFromTrunk) * (1.0 - trunkEnv * 0.9), 0.0, 1.0);
+      }
+    }
+
+    var occSmooth = separableBlur(occRaw, mw, mh, 2);
+    var veinSmooth = separableBlur(veinRaw, mw, mh, 2);
+    var bloomSmooth = separableBlur(bloomRaw, mw, mh, 3);
+    var swaySmooth = separableBlur(swayRaw, mw, mh, 8);
+
+    var out = new Uint8Array(n * 4);
+    for (var j = 0; j < n; j++) {
+      var o = j * 4;
+      out[o]     = clamp(Math.round(occSmooth[j] * 255), 0, 255);
+      out[o + 1] = clamp(Math.round(veinSmooth[j] * 255), 0, 255);
+      out[o + 2] = clamp(Math.round(bloomSmooth[j] * 255), 0, 255);
+      out[o + 3] = clamp(Math.round(swaySmooth[j] * 255), 0, 255);
+    }
+    return { width: mw, height: mh, data: out };
+  }
+
+  function buildNoiseTexture(size) {
+    var data = new Uint8Array(size * size * 4);
     function hash2(ix, iy, seed) {
       var n = Math.imul(ix, 374761393) + Math.imul(iy, 668265263) + Math.imul(seed, 1442695041);
       n = (n ^ (n >>> 13)) >>> 0;
       n = Math.imul(n, 1274126177) >>> 0;
       return ((n ^ (n >>> 16)) >>> 0) / 4294967295.0;
     }
-
-    function pNoise(nx, ny, period, seed) {
-      var gx = nx * period;
-      var gy = ny * period;
-      var x0 = Math.floor(gx);
-      var y0 = Math.floor(gy);
-      var xf = gx - x0;
-      var yf = gy - y0;
-      var u = xf * xf * (3.0 - 2.0 * xf);
-      var v = yf * yf * (3.0 - 2.0 * yf);
-      var ix0 = ((x0 % period) + period) % period;
-      var iy0 = ((y0 % period) + period) % period;
-      var ix1 = (ix0 + 1) % period;
-      var iy1 = (iy0 + 1) % period;
-      var c00 = hash2(ix0, iy0, seed);
-      var c10 = hash2(ix1, iy0, seed);
-      var c01 = hash2(ix0, iy1, seed);
-      var c11 = hash2(ix1, iy1, seed);
-      return mix(mix(c00, c10, u), mix(c01, c11, u), v);
+    function pNoise(nx, ny, p, seed) {
+      var gx = nx * p, gy = ny * p;
+      var x0 = Math.floor(gx), y0 = Math.floor(gy);
+      var xf = gx - x0, yf = gy - y0;
+      var u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+      var ix0 = ((x0 % p) + p) % p, iy0 = ((y0 % p) + p) % p;
+      var ix1 = (ix0 + 1) % p, iy1 = (iy0 + 1) % p;
+      return mix(
+        mix(hash2(ix0, iy0, seed), hash2(ix1, iy0, seed), u),
+        mix(hash2(ix0, iy1, seed), hash2(ix1, iy1, seed), u),
+        v
+      );
     }
-
-    function fbm(nx, ny, baseP, octaves, seed) {
-      var sum = 0.0;
-      var amp = 0.52;
-      var norm = 0.0;
-      var p = baseP;
-      for (var o = 0; o < octaves; o++) {
-        sum += amp * pNoise(nx, ny, p, seed + o * 131);
-        norm += amp;
-        amp *= 0.52;
+    function fbm(nx, ny, baseP, oct, seed) {
+      var s = 0, a = 0.52, norm = 0, p = baseP;
+      for (var o = 0; o < oct; o++) {
+        s += a * pNoise(nx, ny, p, seed + o * 107);
+        norm += a;
+        a *= 0.52;
         p *= 2;
       }
-      return sum / norm;
+      return s / norm;
     }
-
     var idx = 0;
     for (var y = 0; y < size; y++) {
       var ny = y / size;
       for (var x = 0; x < size; x++) {
         var nx = x / size;
-        var f1 = fbm(nx, ny, 4, 4, 17);
-        var f2 = fbm(nx + 0.31, ny + 0.19, 6, 4, 59);
-        var ridgeRaw = fbm(nx + 0.11, ny + 0.47, 8, 4, 103);
-        var f3 = 1.0 - Math.abs(ridgeRaw * 2.0 - 1.0);
-        f3 = f3 * f3;
-        var f4 = fbm(nx, ny, 14, 3, 197);
-
+        var f1 = fbm(nx, ny, 4, 4, 19);
+        var f2 = fbm(nx + 0.27, ny + 0.41, 6, 4, 71);
+        var rRaw = fbm(nx + 0.13, ny + 0.53, 8, 4, 139);
+        var f3 = 1.0 - Math.abs(rRaw * 2.0 - 1.0);
+        var f4 = fbm(nx, ny, 12, 3, 211);
         data[idx++] = clamp(Math.round(f1 * 255), 0, 255);
         data[idx++] = clamp(Math.round(f2 * 255), 0, 255);
-        data[idx++] = clamp(Math.round(f3 * 255), 0, 255);
+        data[idx++] = clamp(Math.round(f3 * f3 * 255), 0, 255);
         data[idx++] = clamp(Math.round(f4 * 255), 0, 255);
       }
     }
@@ -478,364 +693,636 @@
   }
 
   // ---------------------------------------------------------------------------
-  // 2. Pass 1 Shaders (Offscreen FBO): Ultra-Fast 22-Step Relativistic Geodesic
-  //    Zero transcendental ops inside the loop! Pure Obsidian Event Horizon +
-  //    High-Contrast Sculpted Spiral Plasma Arms + Shockwave & Slit Genesis.
+  // 4. Adaptive Desktop (1600x1000) vs Mobile Portrait (390x844) Framing
+  //    Guarantees exact 1:1 natural pixel aspect ratio (zero stretching!)
   // ---------------------------------------------------------------------------
-  var QUAD_VERT = [
+  function computeFraming(vw, vh, imgW, imgH, zoom) {
+    var screenAspect = vw / Math.max(1, vh);
+    var imgAspect = imgW / Math.max(1, imgH);
+    var portrait = 1.0 - smoothstep(0.70, 1.18, screenAspect);
+
+    // Landscape: wide panoramic Fusang canopy + dark mirror lake below
+    var duLand = Math.min(0.965 / zoom, screenAspect / (0.965 * zoom * imgAspect));
+    var hNormLand = screenAspect / (duLand * imgAspect);
+    var vTopLand = (1.0 - hNormLand) * 0.34;
+
+    // Mobile Portrait (e.g. 390x844):
+    // Frame entire Fusang umbrella canopy (u=0.14..0.84 -> du=0.72), leaving starry night sky vault
+    // above (top ~20%) for the soaring Phoenix and expansive live mirror lake below (bottom ~42%)!
+    var duPort = 0.725 / zoom;
+    var hNormPort = screenAspect / (duPort * imgAspect);
+    var vTopPort = 0.205 - (hNormPort - 0.36) * 0.35;
+
+    var du = mix(duLand, duPort, portrait);
+    var hNorm = screenAspect / (du * imgAspect);
+    var vTop = mix(vTopLand, vTopPort, portrait);
+
+    return {
+      uCenter: 0.495,
+      vTop: vTop,
+      du: du,
+      hNorm: hNorm,
+      portrait: portrait,
+      shoreScreenY: vTop + SHORELINE_V * hNorm
+    };
+  }
+
+  // ---------------------------------------------------------------------------
+  // 5. 3D Fire Phoenix Orbit Trajectory (Helical Figure-8 Weaving Around Tree!)
+  //    Returns 3D coordinates in key-art normalized space:
+  //      u in [0.12 .. 0.88], v in [0.06 .. 0.64], z in [-1 .. +1]
+  //      z > 0 => IN FRONT of tree canopy (closer to viewer!)
+  //      z < 0 => BEHIND tree canopy (occluded by trunk & boughs!)
+  // ---------------------------------------------------------------------------
+  function evalPhoenixOrbit(t, portrait) {
+    // Phoenix erupts from the blazing tree heart at t = 1.55s right as veins reach the crown!
+    var orbitSpeed = TAU / 6.2;
+    var phi = (t - 1.58) * orbitSpeed;
+
+    var rx = mix(0.335, 0.315, portrait);
+    var uOrbit = 0.495 + Math.sin(phi) * rx;
+    var vOrbit = 0.350 - Math.sin(phi * 2.0 + 0.35) * 0.165 - Math.cos(phi) * 0.055;
+    var zOrbit = Math.cos(phi); // +1 front sweep, -1 behind canopy pass
+
+    var launchT = smoothstep(1.48, 2.55, t);
+    var u = mix(0.495, uOrbit, launchT);
+    var v = mix(0.48, vOrbit, launchT);
+    var z = mix(0.38, zOrbit, launchT);
+
+    var scale = 1.0 + z * 0.26;
+    var frontWeight = smoothstep(-0.16, 0.20, z);
+    var visible = smoothstep(1.42, 1.78, t);
+
+    return { u: u, v: v, z: z, scale: scale, front: frontWeight, vis: visible, phi: phi };
+  }
+
+  // ---------------------------------------------------------------------------
+  // 6. WebGL Shaders
+  // ---------------------------------------------------------------------------
+
+  // --- Pass A1: Volumetric Liquid-Flame Silk Ribbon (HDR-scaled to avoid 8-bit white clipping!) ---
+  var RIBBON_VERT = [
+    'attribute vec2 a_pos;',
+    'attribute vec3 a_meta;',
+    'attribute float a_alpha;',
+    'varying vec3 v_meta;',
+    'varying float v_alpha;',
+    'void main() {',
+    '  v_meta = a_meta;',
+    '  v_alpha = a_alpha;',
+    '  vec2 ndc = vec2(a_pos.x * 2.0 - 1.0, 1.0 - a_pos.y * 2.0);',
+    '  gl_Position = vec4(ndc, 0.0, 1.0);',
+    '}'
+  ].join('\n');
+
+  var RIBBON_FRAG = [
+    'precision highp float;',
+    'varying vec3 v_meta;',
+    'varying float v_alpha;',
+    'uniform sampler2D u_noise;',
+    'uniform float u_time;',
+    'uniform float u_seedOffset;',
+    '',
+    'void main() {',
+    '  float along = clamp(v_meta.x, 0.0, 1.0);',
+    '  float across = v_meta.y;',
+    '  float front = v_meta.z;',
+    '',
+    '  vec2 fuv1 = vec2(along * 2.8 - u_time * 1.55 + u_seedOffset, across * 0.42 + 0.5);',
+    '  vec2 fuv2 = vec2(along * 5.6 - u_time * 2.45 - u_seedOffset, across * 0.82 + 0.5);',
+    '  vec4 n1 = texture2D(u_noise, fuv1);',
+    '  vec4 n2 = texture2D(u_noise, fuv2);',
+    '',
+    '  float warp = (n1.r - 0.5) * 0.72 * smoothstep(0.0, 0.50, along) + (n2.g - 0.5) * 0.36;',
+    '  float dist = abs(across + warp);',
+    '',
+    '  float core = exp(-dist * dist * 10.5) * (1.0 - along * 0.62);',
+    '  float silkStrands = smoothstep(1.02, 0.10, dist) * (0.40 + 0.85 * n2.b) * smoothstep(0.18, 0.86, n1.g + (1.0 - dist) * 0.42);',
+    '  float tailFade = smoothstep(0.0, 0.035, along) * pow(1.0 - along, 1.25);',
+    '  float energy = (core * 1.15 + silkStrands * 0.85) * tailFade * v_alpha;',
+    '',
+    '  if (energy < 0.004) discard;',
+    '',
+    '  // Saturated oriental fire encoded at 0.36x scale so 8-bit FBO preserves rich vermilion-gold hue!',
+    '  vec3 cCore = vec3(1.0, 0.86, 0.42) * 0.52;',
+    '  vec3 cGold = vec3(1.0, 0.44, 0.05) * 0.42;',
+    '  vec3 cVermilion = vec3(0.86, 0.11, 0.01) * 0.34;',
+    '',
+    '  vec3 col = mix(cVermilion, cGold, clamp(1.0 - along * 0.68 - dist * 0.52 + n1.b * 0.28, 0.0, 1.0));',
+    '  col = mix(col, cCore, clamp(core * 0.92, 0.0, 1.0));',
+    '',
+    '  gl_FragColor = vec4(col * energy, energy * 0.36 * front);',
+    '}'
+  ].join('\n');
+
+  // --- Pass A2: Graceful Curved-Wing Painterly Celestial Fire Phoenix ---
+  var PHOENIX_VERT = [
+    'attribute vec2 a_quad;',
+    'uniform vec2 u_center;',
+    'uniform vec2 u_dir;',
+    'uniform vec2 u_size;',
+    'varying vec2 v_local;',
+    'void main() {',
+    '  v_local = a_quad;',
+    '  vec2 perp = vec2(-u_dir.y, u_dir.x);',
+    '  vec2 offset = (u_dir * a_quad.x + perp * a_quad.y) * u_size;',
+    '  vec2 pos = u_center + offset;',
+    '  vec2 ndc = vec2(pos.x * 2.0 - 1.0, 1.0 - pos.y * 2.0);',
+    '  gl_Position = vec4(ndc, 0.0, 1.0);',
+    '}'
+  ].join('\n');
+
+  var PHOENIX_FRAG = [
+    'precision highp float;',
+    'varying vec2 v_local;',
+    'uniform sampler2D u_noise;',
+    'uniform float u_time;',
+    'uniform float u_flap;',
+    'uniform float u_bank;',
+    'uniform float u_front;',
+    'uniform float u_vis;',
+    '',
+    'float segDist(vec2 p, vec2 a, vec2 b) {',
+    '  vec2 pa = p - a, ba = b - a;',
+    '  float h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-5), 0.0, 1.0);',
+    '  return length(pa - ba * h);',
+    '}',
+    '',
+    'void main() {',
+    '  vec2 p = v_local;',
+    '  if (dot(p, p) > 1.0) discard;',
+    '',
+    '  vec4 nz = texture2D(u_noise, p * 0.95 + vec2(-u_time * 1.4, u_time * 0.45));',
+    '  vec4 nz2 = texture2D(u_noise, p * 1.85 + vec2(-u_time * 2.2, -u_time * 0.6));',
+    '',
+    '  // 1) Slender S-curved Phoenix neck, sculpted head & torso (+X head, -X tail)',
+    '  float spineS = sin(p.x * 4.5 - u_time * 5.2) * 0.020;',
+    '  vec2 pb = vec2(p.x, p.y - spineS);',
+    '  float bodyD = segDist(pb, vec2(-0.26, 0.0), vec2(0.42, 0.0));',
+    '  float bodyRad = mix(0.022, 0.050, smoothstep(-0.28, 0.06, pb.x)) * (1.0 - smoothstep(0.14, 0.43, pb.x) * 0.58);',
+    '  float body = smoothstep(bodyRad * 1.45, bodyRad * 0.22, bodyD);',
+    '  float head = smoothstep(0.046, 0.012, length((pb - vec2(0.41, 0.0)) * vec2(0.92, 1.42)));',
+    '',
+    '  // Noble curved phoenix beak & delicate backward-swept crown plumes (凤首与凤冠)',
+    '  float beak = smoothstep(0.014, 0.002, segDist(pb, vec2(0.43, 0.0), vec2(0.53, -0.005)));',
+    '  float crestWave = sin(u_time * 7.2) * 0.014;',
+    '  float crest = smoothstep(0.011, 0.002, segDist(pb, vec2(0.39, 0.014), vec2(0.20, 0.082 + crestWave))) +',
+    '                smoothstep(0.010, 0.002, segDist(pb, vec2(0.38, -0.012), vec2(0.21, -0.074 - crestWave)));',
+    '',
+    '  // 2) Grand Soaring Crescent Flame Wings with 7 Sculpted Primary Flight Feathers (流火飞羽双翼)',
+    '  float wings = 0.0;',
+    '  float wingRimCore = 0.0;',
+    '  float flameEdge = 0.0;',
+    '  for (int s = -1; s <= 1; s += 2) {',
+    '    float side = float(s);',
+    '    float spanScale = clamp(1.0 + side * u_bank * 0.36, 0.58, 1.28);',
+    '    float wingSpan = (0.90 - abs(u_flap) * 0.14) * spanScale;',
+    '    float ySide = pb.y * side;',
+    '    float yNorm = ySide / max(wingSpan, 0.2);',
+    '',
+    '    if (yNorm > 0.015 && yNorm < 1.03) {',
+    '      // Graceful falcon/phoenix leading-edge arch: curves forward at wrist, sweeps back to sharp tip!',
+    '      float archFwd = 0.21 * sin(clamp(yNorm, 0.0, 1.0) * 2.28);',
+    '      float sweepBack = 0.44 * yNorm * yNorm - u_flap * 0.22 * pow(yNorm, 1.25);',
+    '      float xLead = 0.12 + archFwd - sweepBack;',
+    '',
+    '      // 7 fanned primary flight feathers along outer wing + licking FBM flame tongues!',
+    '      float featherPhase = yNorm * 7.2 - 0.35;',
+    '      float featherBell = pow(max(0.0, sin(fract(featherPhase) * 3.14159)), 0.55);',
+    '      float featherFan = mix(1.0, 0.66 + 0.46 * featherBell, smoothstep(0.22, 0.56, yNorm));',
+    '      float flameTongues = (nz.r * 0.55 + nz2.b * 0.45) * 0.11;',
+    '      float baseChord = 0.31 * sin(pow(clamp(yNorm, 0.0, 1.0), 0.60) * 3.04) + 0.035;',
+    '      float chord = baseChord * featherFan + flameTongues;',
+    '      float dxBehind = xLead - pb.x;',
+    '',
+    '      if (dxBehind > -0.028 && dxBehind < chord) {',
+    '        float uChord = clamp(dxBehind / max(chord, 0.03), 0.0, 1.0);',
+    '        float leadEdge = smoothstep(-0.025, 0.028, dxBehind);',
+    '        float tipTaper = 1.0 - smoothstep(0.86, 1.02, yNorm);',
+    '        // Crisp layered feather barbs & fiery notches between primary feathers',
+    '        float featherNotch = mix(1.0, 0.48 + 0.52 * featherBell, smoothstep(0.35, 0.85, uChord) * smoothstep(0.24, 0.55, yNorm));',
+    '        float wMask = leadEdge * pow(1.0 - uChord, 0.62) * tipTaper * featherNotch;',
+    '        wings += wMask;',
+    '        wingRimCore += leadEdge * exp(-max(dxBehind, 0.0) * 32.0) * tipTaper;',
+    '        flameEdge += wMask * smoothstep(0.24, 0.88, uChord);',
+    '      }',
+    '    }',
+    '  }',
+    '',
+    '  // 3) Soft Short Tail-Root Fan (fuses seamlessly into the curved 3D ribbon with zero straight tangent prongs!)',
+    '  float tailFan = 0.0;',
+    '  if (pb.x < -0.10 && pb.x > -0.46) {',
+    '    float tProg = (-0.10 - pb.x) / 0.36;',
+    '    float fanHalfW = 0.028 + tProg * 0.075;',
+    '    float fanMask = (1.0 - smoothstep(fanHalfW * 0.45, fanHalfW, abs(pb.y))) * (1.0 - tProg);',
+    '    tailFan = fanMask * (0.72 + 0.45 * nz2.g);',
+    '  }',
+    '',
+    '  float aura = exp(-dot(pb - vec2(0.08, 0.0), pb - vec2(0.08, 0.0)) * 18.0) * 0.32;',
+    '  float total = clamp(body * 1.20 + head * 1.15 + beak * 1.35 + crest * 0.95 + wings * 1.08 + tailFan * 0.85 + aura, 0.0, 1.85) * u_vis;',
+    '  if (total < 0.005) discard;',
+    '',
+    '  // Saturated HDR-encoded palette (matches RIBBON_FRAG 0.36x FBO scale — zero white clipping!)',
+    '  vec3 cHotGold = vec3(1.0, 0.90, 0.50) * 0.58;',
+    '  vec3 cAmber = vec3(1.0, 0.46, 0.05) * 0.46;',
+    '  vec3 cVermilion = vec3(0.92, 0.11, 0.012) * 0.38;',
+    '',
+    '  vec3 col = mix(cAmber, cVermilion, clamp(flameEdge * 1.05 + smoothstep(0.02, -0.42, pb.x) * 0.65, 0.0, 1.0));',
+    '  col = mix(col, cHotGold, clamp(body * 0.88 + head * 0.92 + beak + crest * 0.78 + wingRimCore * 0.92, 0.0, 1.0));',
+    '',
+    '  gl_FragColor = vec4(col * total, total * 0.36 * u_front);',
+    '}'
+  ].join('\n');
+
+  // --- Pass B: Main Composite (Fusang Tree + Vein Climb + Canopy Bloom + 3D Occlusion + Live Mirror Lake) ---
+  var SCENE_VERT = [
     'attribute vec2 a_pos;',
     'varying vec2 v_uv;',
     'void main() {',
-    '  v_uv = a_pos * 0.5 + 0.5;',
+    '  v_uv = vec2(a_pos.x * 0.5 + 0.5, 0.5 - a_pos.y * 0.5);',
     '  gl_Position = vec4(a_pos, 0.0, 1.0);',
     '}'
   ].join('\n');
 
-  var SINGULARITY_FRAG = [
+  var SCENE_FRAG = [
     'precision highp float;',
     'varying vec2 v_uv;',
     '',
+    'uniform sampler2D u_treeTex;',
+    'uniform sampler2D u_treeMap;',
+    'uniform sampler2D u_fireTex;',
     'uniform sampler2D u_noise;',
+    '',
     'uniform vec2 u_res;',
     'uniform float u_time;',
-    'uniform float u_diskGrow;',   // 0 -> 1 explosive disk radial unfurl
-    'uniform float u_shock;',      // expanding shockwave radius
-    'uniform float u_shockAmp;',   // shockwave amplitude
-    'uniform float u_flare;',      // periodic coronal super-flare [0..1]
-    'uniform vec3 u_camPos;',
-    'uniform vec3 u_camFwd;',
-    'uniform vec3 u_camRight;',
-    'uniform vec3 u_camUp;',
-    'uniform float u_fovScale;',
-    'uniform vec2 u_centerBias;',
-    'uniform vec2 u_pointer;',
+    'uniform vec4 u_frame;',        // (uCenter, vTop, du, hNorm)
+    'uniform float u_shoreY;',      // shoreline in screenUV.y
+    'uniform vec3 u_intro;',        // (veinClimbV, canopyBloomR, globalAwake)
+    'uniform vec4 u_phoenixLight;', // (pxScreen, pyScreen, intensity, frontWeight)
+    'uniform vec3 u_swipeLight;',   // (sxScreen, syScreen, heat)
+    'uniform vec3 u_ripple;',       // (rxScreen, ryScreen, ageSec)
+    'uniform vec2 u_camDrift;',
     '',
-    'const float PI = 3.14159265359;',
     'const float TAU = 6.28318530718;',
-    'const float R_BH = 0.88;',
-    'const float R_BH2 = 0.7744;',
+    'const float SHORE_V = 0.844;',
     '',
     'vec3 acesFilm(vec3 x) {',
     '  return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);',
     '}',
     '',
-    '// Seamless 3D vector-projected astral nebula + 3D voxel starfield (zero wrap seams, zero pole distortion!)',
-    'vec3 sampleCosmos(vec3 dir, float t) {',
-    '  vec2 pA = dir.xy * 0.72 + dir.z * 0.28;',
-    '  vec2 pB = dir.yz * 0.72 - dir.x * 0.28;',
-    '  vec4 n1 = texture2D(u_noise, pA * 1.15 + vec2(t * 0.005, -t * 0.003));',
-    '  vec4 n2 = texture2D(u_noise, pB * 1.65 + vec2(-t * 0.007, t * 0.004) + n1.rg * 0.08);',
+    '// Evaluate upper world (night sky + Sacred Fusang Tree + 3D occluded Fire Phoenix & Swipe Fire)',
+    'vec3 evalUpperWorld(vec2 sUV, float aspect) {',
+    '  float uArt = u_frame.x + (sUV.x - 0.5) * u_frame.z + u_camDrift.x;',
+    '  float vArt = (sUV.y - u_frame.y) / u_frame.w + u_camDrift.y;',
     '',
-    '  float cloud = smoothstep(0.33, 0.86, n1.r * 0.56 + n2.g * 0.44);',
-    '  float galPlane = exp(-pow((dir.y * 0.85 + dir.x * 0.28 + (n1.g - 0.5) * 0.30) * 2.3, 2.0));',
-    '  vec3 col = vec3(0.007, 0.014, 0.028);',
-    '  col += vec3(0.034, 0.118, 0.188) * cloud * (0.40 + 0.90 * galPlane);',
-    '  col += vec3(0.17, 0.085, 0.03) * (n2.b * n2.b) * galPlane * 0.55;',
+    '  vec4 nz1 = texture2D(u_noise, sUV * vec2(1.4, 1.1) + vec2(u_time * 0.015, -u_time * 0.022));',
+    '  vec4 nz2 = texture2D(u_noise, sUV * vec2(2.7, 2.2) + vec2(-u_time * 0.028, u_time * 0.018));',
     '',
-    '  // Distortion-free 3D voxel starfield on unit direction vector',
-    '  vec3 p3 = dir * 46.0;',
-    '  vec3 cell = floor(p3);',
-    '  vec3 f = fract(p3) - 0.5;',
-    '  float h = fract(sin(dot(cell, vec3(127.1, 311.7, 74.7))) * 43758.5453);',
-    '  if (h > 0.87) {',
-    '    vec3 jit = (vec3(fract(h * 13.7), fract(h * 29.3), fract(h * 53.1)) - 0.5) * 0.52;',
-    '    float d2 = dot(f - jit, f - jit);',
-    '    float tw = 0.68 + 0.32 * sin(t * (2.5 + fract(h * 11.3) * 3.5) + h * 50.0);',
-    '    float spark = exp(-d2 * 52.0) * smoothstep(0.87, 0.998, h) * tw;',
-    '    vec3 sTint = mix(vec3(0.72, 0.90, 1.0), vec3(1.0, 0.86, 0.62), fract(h * 37.9));',
-    '    col += sTint * spark * 2.8;',
+    '  // Base deep obsidian starry night sky (matched seamlessly to painting sky tone on mobile portrait!)',
+    '  vec3 nightSky = mix(vec3(0.011, 0.015, 0.026), vec3(0.028, 0.041, 0.062), smoothstep(0.0, 0.36, sUV.y));',
+    '  // Subtle procedural twinkling stars in upper vault',
+    '  vec2 stGrid = vec2(sUV.x * aspect * 52.0, sUV.y * 52.0);',
+    '  vec2 stCell = floor(stGrid);',
+    '  vec2 stF = fract(stGrid) - 0.5;',
+    '  float sh = fract(sin(dot(stCell, vec2(127.1, 311.7))) * 43758.5453);',
+    '  if (sh > 0.88) {',
+    '    vec2 sj = (vec2(fract(sh * 17.3), fract(sh * 41.9)) - 0.5) * 0.55;',
+    '    float sd = length(stF - sj);',
+    '    float stw = 0.65 + 0.35 * sin(u_time * 2.8 + sh * 40.0);',
+    '    nightSky += vec3(0.95, 0.88, 0.72) * exp(-sd * sd * 75.0) * stw * 0.55 * (1.0 - smoothstep(0.42, 0.82, sUV.y));',
     '  }',
-    '  return col;',
-    '}',
     '',
-    '// High-contrast sculpted spiral Keplerian accretion disk (distinct rotating plasma arms!)',
-    'vec4 evalAccretionDisk(vec3 pHit, vec3 rayDir, float t, float diskGrow, float flare) {',
-    '  float r = length(pHit.xz);',
-    '  float innerR = 1.15;',
-    '  float outerR = mix(1.25, 4.45, diskGrow);',
-    '  if (r < innerR * 0.92 || r > outerR) return vec4(0.0);',
+    '  vec3 worldCol = nightSky;',
+    '  float treeOcc = 0.0;',
     '',
-    '  float radialEnv = smoothstep(innerR * 0.93, innerR * 1.24, r) * (1.0 - smoothstep(outerR * 0.58, outerR, r));',
-    '  if (radialEnv <= 0.001) return vec4(0.0);',
+    '  if (vArt > -0.02 && vArt < SHORE_V + 0.02 && uArt > -0.02 && uArt < 1.02) {',
+    '    vec2 baseUV = clamp(vec2(uArt, vArt), vec2(0.001), vec2(0.999));',
+    '    vec4 m0 = texture2D(u_treeMap, baseUV);',
+    '    float swayWeight = m0.a;',
     '',
-    '  float angle = atan(pHit.z, pHit.x);',
-    '  // Fast, unmistakably visible Keplerian differential rotation + spiral arms!',
-    '  float omega = 2.75 / pow(max(r, 1.05), 1.08);',
-    '  float spinAngle = angle - t * omega;',
+    '    // Dynamic Canopy Wind Sway + Phoenix Wake Gust!',
+    '    vec2 dPhx = vec2((sUV.x - u_phoenixLight.x) * aspect, sUV.y - u_phoenixLight.y);',
+    '    float phxGust = exp(-dot(dPhx, dPhx) * 14.0) * u_phoenixLight.z;',
+    '    float windX = (sin(u_time * 1.55 + uArt * 7.5 + vArt * 4.0) * 0.0042 +',
+    '                   cos(u_time * 2.7 - vArt * 9.0) * 0.0020 +',
+    '                   dPhx.x * phxGust * 0.018) * swayWeight;',
+    '    float windY = (cos(u_time * 1.35 + uArt * 6.0) * 0.0024 + dPhx.y * phxGust * 0.012) * swayWeight;',
     '',
-    '  // 3 distinct logarithmic spiral shock arms rotating visibly around the singularity',
-    '  float logR = log(r);',
-    '  float spiralPhase = angle * 3.0 - logR * 7.2 - t * 3.4;',
-    '  float spiralArms = pow(0.5 + 0.5 * sin(spiralPhase), 1.65);',
+    '    vec2 uv = clamp(vec2(uArt + windX, vArt + windY), vec2(0.001), vec2(0.999));',
+    '    vec3 art = texture2D(u_treeTex, uv).rgb;',
+    '    vec4 masks = texture2D(u_treeMap, uv);',
+    '    treeOcc = masks.r;',
+    '    float veinMask = masks.g;',
+    '    float bloomMask = masks.b;',
     '',
-    '  vec2 uv1 = vec2(spinAngle / TAU + logR * 0.32, logR * 0.92 - t * 0.06);',
-    '  vec2 uv2 = vec2(spinAngle * 2.0 / TAU - logR * 0.48, logR * 1.75 + t * 0.09);',
-    '  vec4 t1 = texture2D(u_noise, uv1);',
-    '  vec4 t2 = texture2D(u_noise, uv2);',
+    '    // -------------------------------------------------------------------',
+    '    // ACT I CHOREOGRAPHY: Molten-Gold Vein Climb -> Explosive Canopy Bloom!',
+    '    // -------------------------------------------------------------------',
+    '    float climbFrontV = u_intro.x; // sweeps from 0.86 UPWARD to 0.12!',
+    '    float bloomRadius = u_intro.y; // explodes from 0.0 OUTWARD to 0.75!',
+    '    float globalAwake = u_intro.z; // 0 -> 1 overall nocturnal lift',
     '',
-    '  // Sculpted plasma ribbons + deep dark absorption gaps so rotation leaps off the screen!',
-    '  float filaments = mix(t1.b, t2.b, 0.55);',
-    '  float plasma = smoothstep(0.18, 0.88, filaments * 0.48 + spiralArms * 0.36 + t1.r * 0.28);',
-    '  float darkGap = smoothstep(0.36, 0.74, t2.g) * smoothstep(1.38, 3.3, r);',
-    '  plasma *= (1.0 - darkGap * 0.78);',
+    '    // 1) Dormant state before bloom wave hits: dim golden blossoms to dark nocturnal foliage',
+    '    float branchJitter = (nz1.r - 0.5) * 0.075;',
+    '    float veinReached = smoothstep(climbFrontV - 0.045, climbFrontV + 0.055, uv.y + branchJitter);',
+    '    float veinHeadFlare = exp(-pow((uv.y + branchJitter - climbFrontV) / 0.062, 2.0)) *',
+    '                          smoothstep(0.02, 0.94, 1.0 - globalAwake * 0.72);',
     '',
-    '  // Travelling coronal super-flare surge',
-    '  float flareR = 1.18 + flare * 2.95;',
-    '  float flareSurge = exp(-pow((r - flareR) / 0.42, 2.0)) *',
-    '                     (0.55 + 0.45 * sin(angle * 2.0 - t * 6.2)) * sin(flare * PI);',
+    '    // Radial blossom detonation wave expanding from tree heart (0.495, 0.42)',
+    '    float distHeart = length(vec2((uv.x - 0.495) * 1.15, (uv.y - 0.42) * 1.35)) + (nz2.g - 0.5) * 0.08;',
+    '    float canopyLit = smoothstep(bloomRadius + 0.05, max(0.001, bloomRadius - 0.09), distHeart) * smoothstep(0.01, 0.08, bloomRadius);',
+    '    float bloomShockRing = exp(-pow((distHeart - bloomRadius) / 0.068, 2.0)) *',
+    '                           smoothstep(0.02, 0.12, bloomRadius) * (1.0 - smoothstep(0.54, 0.75, bloomRadius));',
     '',
-    '  // Relativistic Doppler beaming (approaching wing incandescent gold-white, receding wing deep copper-cyan)',
-    '  vec3 tang = normalize(vec3(-pHit.z, 0.0, pHit.x));',
-    '  float doppler = clamp(1.0 + 0.54 * dot(tang, -rayDir), 0.42, 1.68);',
-    '  float dopplerBoost = doppler * doppler;',
+    '    // Modulate base painting: trunk wakes with veins, canopy wakes explosively with bloom wave!',
+    '    float baseDim = mix(0.15, 1.0, globalAwake);',
+    '    float blossomSuppress = mix(0.09, 1.0, canopyLit);',
+    '    vec3 litArt = art * mix(baseDim, blossomSuppress, clamp(bloomMask * 1.65, 0.0, 1.0));',
     '',
-    '  float hotInner = exp(-(r - innerR) * 1.65);',
-    '  vec3 cHot = vec3(1.0, 0.94, 0.78) * 3.4;',
-    '  vec3 cGold = vec3(1.0, 0.56, 0.14) * 2.25;',
-    '  vec3 cOuter = mix(vec3(0.68, 0.17, 0.04), vec3(0.10, 0.54, 0.76), smoothstep(2.2, 4.1, r) * (0.35 + 0.65 * t1.g)) * 1.45;',
+    '    // Continuous living molten-gold vein pulse climbing up the bark!',
+    '    float veinPulseWave = 0.5 + 0.5 * sin(uv.y * 18.0 + u_time * 3.6 + nz1.b * 4.0);',
+    '    float veinGlow = veinMask * veinReached * (0.30 + 0.44 * veinPulseWave + veinHeadFlare * 3.1);',
+    '    litArt += vec3(1.0, 0.72, 0.20) * veinGlow;',
+    '    litArt += vec3(1.0, 0.92, 0.62) * veinMask * veinHeadFlare * 2.1;',
     '',
-    '  vec3 col = mix(cOuter, cGold, smoothstep(3.5, 1.55, r));',
-    '  col = mix(col, cHot, hotInner * (0.55 + 0.45 * plasma));',
-    '  col *= (0.26 + 1.18 * plasma);',
-    '  col += vec3(0.76, 0.93, 1.0) * flareSurge * 2.3;',
-    '  col *= dopplerBoost * smoothstep(0.0, 0.25, diskGrow);',
+    '    // Canopy blossom detonation ring + continuous sparkling golden flower shimmer',
+    '    float flowerSparkle = 0.55 + 0.45 * sin(u_time * 2.4 + uv.x * 22.0 + uv.y * 17.0 + nz2.r * 6.28);',
+    '    litArt += vec3(1.0, 0.82, 0.38) * bloomMask * (bloomShockRing * 2.6 + canopyLit * flowerSparkle * 0.24);',
     '',
-    '  float alpha = clamp(radialEnv * (0.22 + 0.78 * plasma) * smoothstep(0.0, 0.2, diskGrow), 0.0, 0.96);',
-    '  return vec4(col * alpha, alpha);',
+    '    // Dynamic orange-gold firelight cast onto tree boughs & bark by the flying 3D Phoenix & Swipe Fire!',
+    '    float phxIllum = exp(-dot(dPhx, dPhx) * 7.5) * u_phoenixLight.z;',
+    '    vec2 dSwp = vec2((sUV.x - u_swipeLight.x) * aspect, sUV.y - u_swipeLight.y);',
+    '    float swpIllum = exp(-dot(dSwp, dSwp) * 9.5) * u_swipeLight.z;',
+    '    litArt += vec3(1.0, 0.54, 0.12) * (treeOcc * 0.58 + bloomMask * 0.68) * (phxIllum * 0.90 + swpIllum * 0.80);',
+    '',
+    '    // Curved umbrella-arch sky feather so upper portrait sky has zero horizontal seam!',
+    '    float topArch = 0.15 * pow(abs(uArt - 0.495) * 2.0, 1.5);',
+    '    float skyBgSuppress = mix(0.65, 1.0, clamp(treeOcc * 2.2 + bloomMask * 2.0 + smoothstep(0.18, 0.46, vArt), 0.0, 1.0));',
+    '    float edgeFade = smoothstep(0.00, 0.095 + topArch, vArt) *',
+    '                     smoothstep(0.00, 0.075, uArt) * (1.0 - smoothstep(0.925, 1.00, uArt)) * skyBgSuppress;',
+    '    worldCol = mix(nightSky, litArt, edgeFade);',
+    '    treeOcc *= edgeFade;',
+    '  }',
+    '',
+    '  // ---------------------------------------------------------------------',
+    '  // Composite 3D Fire Phoenix, 100-Zhang Flame Tail & Swipe Fire Ribbon',
+    '  // with HDR Radiance Unpacking & True 3D Tree Canopy Occlusion!',
+    '  // ---------------------------------------------------------------------',
+    '  vec2 fireUV = clamp(vec2(sUV.x, 1.0 - sUV.y), vec2(0.001), vec2(0.999));',
+    '  vec4 fire = texture2D(u_fireTex, fireUV);',
+    '  float totalFireLum = max(fire.r, max(fire.g, fire.b));',
+    '  if (totalFireLum > 0.001) {',
+    '    // Unpack 0.36x-encoded FBO color into rich HDR vermilion-amber-gold radiance!',
+    '    vec3 fireHDR = pow(max(fire.rgb, vec3(0.0)), vec3(1.16)) * 4.45;',
+    '    float frontRatio = clamp(fire.a / max(totalFireLum * 0.62, 1e-4), 0.0, 1.0);',
+    '    // Behind tree (frontRatio=0): occluded by trunk/boughs (treeOcc), glowing warmly through leaf gaps!',
+    '    float behindVis = 1.0 - treeOcc * 0.88;',
+    '    float occFactor = mix(behindVis, 1.0, frontRatio);',
+    '    worldCol += fireHDR * occFactor;',
+    '    worldCol += vec3(1.0, 0.36, 0.05) * pow(totalFireLum, 1.35) * 0.52 * occFactor;',
+    '    // Warm subsurface leaf scatter when Phoenix passes behind golden blossoms!',
+    '    worldCol += vec3(1.0, 0.48, 0.10) * totalFireLum * (1.0 - frontRatio) * treeOcc * 0.48;',
+    '  }',
+    '',
+    '  return worldCol;',
     '}',
     '',
     'void main() {',
     '  float aspect = u_res.x / max(u_res.y, 1.0);',
-    '  vec2 ndc = (v_uv - 0.5 - u_centerBias) * 2.0;',
-    '  vec2 screenP = vec2(ndc.x * aspect, ndc.y);',
+    '  vec3 col;',
     '',
-    '  // Opening ignition slit + detonation shockwave spatial refraction',
-    '  float slitLife = (1.0 - smoothstep(0.45, 1.30, u_time)) * smoothstep(0.0, 0.10, u_time);',
-    '  float shockDist = length(screenP);',
-    '  float shockRing = exp(-pow((shockDist - u_shock) / 0.10, 2.0)) * u_shockAmp;',
+    '  if (v_uv.y <= u_shoreY) {',
+    '    col = evalUpperWorld(v_uv, aspect);',
     '',
-    '  vec2 ptrP = vec2(u_pointer.x * aspect, u_pointer.y);',
-    '  vec2 dPtr = screenP - ptrP;',
-    '  float ptrWarp = exp(-dot(dPtr, dPtr) * 4.2) * 0.024;',
-    '',
-    '  vec2 warpedP = screenP * (1.0 - shockRing * 0.095) - normalize(dPtr + 1e-4) * ptrWarp;',
-    '',
-    '  vec3 rd = normalize(u_camFwd + warpedP.x * u_fovScale * u_camRight + warpedP.y * u_fovScale * u_camUp);',
-    '  vec3 pos = u_camPos;',
-    '  vec3 vel = rd;',
-    '  float maxBoundR2 = dot(u_camPos, u_camPos) * 1.35 + 16.0;',
-    '',
-    '  vec3 accumCol = vec3(0.0);',
-    '  float transmittance = 1.0;',
-    '  float minR2 = 1000.0;',
-    '',
-    '  // Fast 26-step localized Schwarzschild geodesic integrator with exact segment AA!',
-    '  for (int i = 0; i < 26; i++) {',
-    '    float r2 = dot(pos, pos);',
-    '    if (i > 6 && r2 > maxBoundR2 && dot(pos, vel) > 0.0) {',
-    '      break;',
+    '    // Opening t=0.05..0.60s: falling golden meteor fire-seed plunging into roots!',
+    '    if (u_time < 0.72) {',
+    '      float seedT = clamp(u_time / 0.36, 0.0, 1.0);',
+    '      float seedY = mix(u_shoreY - 0.50, u_shoreY - 0.015, seedT * seedT);',
+    '      vec2 dSeed = vec2((v_uv.x - 0.5) * aspect, v_uv.y - seedY);',
+    '      float seedCore = exp(-dot(dSeed, dSeed) * 650.0) * (1.0 - smoothstep(0.32, 0.68, u_time));',
+    '      float seedTrail = exp(-pow(dSeed.x * 38.0, 2.0)) * smoothstep(seedY - 0.22, seedY, v_uv.y) *',
+    '                        (1.0 - smoothstep(seedY, seedY + 0.02, v_uv.y)) * (1.0 - smoothstep(0.28, 0.55, u_time));',
+    '      col += vec3(1.0, 0.88, 0.55) * (seedCore * 3.6 + seedTrail * 1.5);',
     '    }',
     '',
-    '    float r = sqrt(r2);',
-    '    float dt = clamp(0.068 + (r - 0.86) * 0.26, 0.058, 1.10);',
-    '    vec3 prevPos = pos;',
+    '    // Subtle horizon lake-mist veil hovering right along the shoreline',
+    '    float mistDist = abs(v_uv.y - u_shoreY);',
+    '    float mistNoise = texture2D(u_noise, vec2(v_uv.x * 1.8 + u_time * 0.02, 0.35)).r;',
+    '    float shoreMist = exp(-mistDist * 28.0) * (0.45 + 0.55 * mistNoise) * 0.20;',
+    '    col = mix(col, vec3(0.07, 0.08, 0.10) + vec3(0.15, 0.09, 0.035) * u_intro.z, shoreMist);',
+    '  } else {',
+    '    // -------------------------------------------------------------------',
+    '    // LIVE DYNAMIC WAVE-SLICED DARK MIRROR LAKE REFLECTION!',
+    '    // Reflects climbing veins, blooming tree, 3D Phoenix & Swipe Fire!',
+    '    // -------------------------------------------------------------------',
+    '    float depthInLake = (v_uv.y - u_shoreY) / max(1.0 - u_shoreY, 0.08);',
+    '    float portraitMix = clamp((1.05 - aspect) * 1.6, 0.0, 1.0);',
     '',
-    '    // Localized 1/r^5 relativistic bending: dramatic Einstein arches near R_BH, zero outer-star smearing!',
-    '    float invR5 = 1.0 / max(r2 * r2 * r, 0.42);',
-    '    vel = normalize(vel - pos * (1.42 * invR5 * dt));',
-    '    pos = prevPos + vel * dt;',
+    '    // Perspective foreshortened multi-octave travelling horizontal water ripples',
+    '    float waveFreqY = mix(28.0, 42.0, portraitMix) / (0.16 + depthInLake * 0.85);',
+    '    vec2 wuv1 = vec2(v_uv.x * 2.4 + u_time * 0.042, depthInLake * 5.2 - u_time * 0.11);',
+    '    vec2 wuv2 = vec2(v_uv.x * 5.6 - u_time * 0.058, depthInLake * 10.5 + u_time * 0.08);',
+    '    vec4 wn1 = texture2D(u_noise, wuv1);',
+    '    vec4 wn2 = texture2D(u_noise, wuv2);',
     '',
-    '    // Exact continuous segment-to-origin closest approach eliminates discrete step jaggies!',
-    '    vec3 seg = pos - prevPos;',
-    '    float segH = clamp(-dot(prevPos, seg) / max(dot(seg, seg), 1e-6), 0.0, 1.0);',
-    '    vec3 closestP = prevPos + seg * segH;',
-    '    float segR2 = dot(closestP, closestP);',
-    '    minR2 = min(minR2, segR2);',
+    '    float swell = sin(depthInLake * waveFreqY - u_time * 3.5 + wn1.r * 5.4);',
+    '    float bandShear = sin(depthInLake * waveFreqY * 1.85 - u_time * 4.6 + wn2.b * 4.2);',
+    '    float micro = cos(v_uv.x * 36.0 + depthInLake * waveFreqY * 1.5 + u_time * 4.1 + wn2.g * 4.0);',
     '',
-    '    // Smooth optical event-horizon absorption shell (sub-pixel anti-aliased silhouette!)',
-    '    if (segR2 < 0.865) {',
-    '      float segR = sqrt(segR2);',
-    '      transmittance *= smoothstep(R_BH - 0.018, R_BH + 0.042, segR);',
-    '      if (transmittance < 0.006) {',
-    '        transmittance = 0.0;',
-    '        break;',
-    '      }',
+    '    // Expanding concentric impact ripples (1. Opening fire-seed drop at t=0.32s; 2. User click/swipe on lake!)',
+    '    float ringWave = 0.0;',
+    '    if (u_time > 0.30 && u_time < 3.6) {',
+    '      float rAge = u_time - 0.30;',
+    '      vec2 dDrop = vec2((v_uv.x - 0.5) * aspect, (v_uv.y - (u_shoreY + 0.02)) * 2.4);',
+    '      float rDist = length(dDrop);',
+    '      ringWave += sin((rDist - rAge * 0.42) * 52.0) * exp(-abs(rDist - rAge * 0.42) * 14.0) * exp(-rAge * 0.92);',
+    '    }',
+    '    if (u_ripple.z >= 0.0 && u_ripple.z < 2.8) {',
+    '      vec2 dUser = vec2((v_uv.x - u_ripple.x) * aspect, (v_uv.y - max(u_ripple.y, u_shoreY + 0.01)) * 2.2);',
+    '      float uDist = length(dUser);',
+    '      ringWave += sin((uDist - u_ripple.z * 0.38) * 56.0) * exp(-abs(uDist - u_ripple.z * 0.38) * 15.0) * exp(-u_ripple.z * 1.1);',
     '    }',
     '',
-    '    if (prevPos.y * pos.y <= 0.0 && transmittance > 0.015) {',
-    '      float frac = abs(prevPos.y) / max(abs(prevPos.y - pos.y), 1e-5);',
-    '      vec3 pHit = mix(prevPos, pos, frac);',
-    '      vec4 dSample = evalAccretionDisk(pHit, vel, u_time, u_diskGrow, u_flare);',
-    '      accumCol += dSample.rgb * transmittance;',
-    '      transmittance *= (1.0 - dSample.a);',
-    '    }',
+    '    // Horizontal water-streak slicing breaks reflection into unmistakable liquid shimmer bands!',
+    '    float ampX = (0.006 + mix(0.020, 0.036, portraitMix) * pow(depthInLake, 0.85));',
+    '    float ampY = (0.003 + 0.014 * depthInLake);',
+    '    float dx = (swell * 0.58 + bandShear * 0.36 + micro * 0.18 + (wn1.g - 0.5) * 0.75 + ringWave * 1.65) * ampX;',
+    '    float dy = ((wn2.r - 0.5) * 0.65 + swell * 0.35 + ringWave * 1.2) * ampY;',
+    '',
+    '    // Perspective vertical foreshortening across shoreline (prevents 1:1 upside-down clone on tall mobile screens!)',
+    '    float vCompress = mix(1.04, 1.36, portraitMix);',
+    '    float reflY = u_shoreY - (v_uv.y - u_shoreY) * vCompress + dy;',
+    '    vec2 reflUV = vec2(clamp(v_uv.x + dx, 0.002, 0.998), clamp(reflY, 0.002, u_shoreY - 0.002));',
+    '',
+    '    vec3 reflected = evalUpperWorld(reflUV, aspect) * smoothstep(-0.04, 0.05, reflY);',
+    '',
+    '    // Dark wave-trough banding + Fresnel obsidian-lacquer water absorption',
+    '    float waveTrough = 0.62 + 0.38 * smoothstep(-0.70, 0.85, swell * 0.72 + bandShear * 0.28);',
+    '    float fresnel = mix(0.58, mix(0.16, 0.05, portraitMix), pow(clamp(depthInLake, 0.0, 1.0), 0.72)) * waveTrough;',
+    '    vec3 waterBase = mix(vec3(0.010, 0.015, 0.024), vec3(0.006, 0.009, 0.016), clamp(depthInLake, 0.0, 1.0));',
+    '    col = waterBase + reflected * fresnel;',
+    '',
+    '    // Specular golden glints on water ripple crests!',
+    '    float reflLum = dot(reflected, vec3(0.38, 0.44, 0.18));',
+    '    float crestGlint = smoothstep(0.62, 0.97, swell * 0.55 + bandShear * 0.25 + micro * 0.30 + ringWave * 1.4);',
+    '    col += vec3(1.0, 0.74, 0.28) * crestGlint * reflLum * 0.42 * (1.0 - depthInLake * 0.62);',
+    '',
+    '    // Shoreline mist blend',
+    '    float shoreMist2 = exp(-(v_uv.y - u_shoreY) * 32.0) * 0.22;',
+    '    col = mix(col, vec3(0.07, 0.08, 0.10) + vec3(0.15, 0.09, 0.035) * u_intro.z, shoreMist2);',
     '  }',
     '',
-    '  float minR = sqrt(minR2);',
-    '  float coreAwake = smoothstep(0.05, 0.85, u_time);',
-    '',
-    '  // Pure Pitch-Black Obsidian Event Horizon vs Razor-Smooth Incandescent Photon Ring!',
-    '  if (transmittance > 0.005) {',
-    '    vec3 bg = sampleCosmos(vel, u_time);',
-    '    float photonRing = exp(-max(minR - R_BH, 0.0) * 26.0) * coreAwake;',
-    '    float corona = exp(-max(minR - R_BH, 0.0) * 3.6) * coreAwake;',
-    '    bg += vec3(1.0, 0.91, 0.70) * photonRing * 3.3;',
-    '    bg += mix(vec3(1.0, 0.58, 0.18), vec3(0.32, 0.78, 1.0), 0.42) * corona * (0.32 + 0.34 * sin(u_flare * PI));',
-    '    accumCol += bg * transmittance;',
-    '  }',
-    '',
-    '  // Act I Opening: Blazing Anamorphic Ignition Blade & Imploding Radial Energy Streaks',
-    '  if (slitLife > 0.001) {',
-    '    float slitW = smoothstep(0.0, 0.38, u_time) * 2.6;',
-    '    float hEnv = 1.0 - smoothstep(slitW * 0.65, slitW + 0.2, abs(screenP.x));',
-    '    float blade = exp(-abs(screenP.y) * 64.0) * hEnv;',
-    '    float bloom = exp(-abs(screenP.y) * 7.5) * exp(-abs(screenP.x) * 0.95);',
-    '    accumCol += (vec3(1.0, 0.95, 0.82) * blade * 6.0 + vec3(0.42, 0.84, 1.0) * bloom * 2.1) * slitLife;',
-    '  }',
-    '',
-    '  // Act II Detonation & Periodic Coronal Gravitational Shockwave Ring',
-    '  if (u_shockAmp > 0.001) {',
-    '    float rGold = exp(-pow((shockDist - u_shock) / 0.068, 2.0));',
-    '    float rCyan = exp(-pow((shockDist - u_shock * 1.06) / 0.105, 2.0));',
-    '    accumCol += (vec3(1.0, 0.85, 0.50) * rGold * 2.6 + vec3(0.35, 0.86, 1.0) * rCyan * 1.8) * u_shockAmp;',
-    '  }',
-    '',
-    '  // Subtle cinema anamorphic horizontal streak from photon core',
-    '  float ana = exp(-abs(screenP.y) * 5.8) * exp(-abs(screenP.x) * 0.88) * u_diskGrow;',
-    '  accumCol += vec3(1.0, 0.74, 0.38) * ana * (0.11 + 0.15 * sin(u_flare * PI));',
-    '',
-    '  vec3 mapped = acesFilm(accumCol * 0.94);',
-    '  mapped = pow(mapped, vec3(0.95));',
+    '  vec3 mapped = acesFilm(col * 1.04);',
     '  float dither = (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) / 255.0;',
     '  gl_FragColor = vec4(clamp(mapped + dither, 0.0, 1.0), 1.0);',
     '}'
   ].join('\n');
 
-  var BLIT_FRAG = [
-    'precision mediump float;',
-    'varying vec2 v_uv;',
-    'uniform sampler2D u_tex;',
-    'void main() {',
-    '  gl_FragColor = texture2D(u_tex, v_uv);',
-    '}'
-  ].join('\n');
-
-  // ---------------------------------------------------------------------------
-  // 3. Pass 2 Shaders (Full Native DPR): 2,200 3D Curl-Vortex Fluid Particles
-  // ---------------------------------------------------------------------------
-  var PT_VERT = [
-    'attribute vec4 a_seed;',
+  // --- Pass C1: 1,600 Ambient 3D Swirling Golden Blossom Petals & Rising Fire Embers ---
+  var AMBIENT_PT_VERT = [
+    'attribute vec4 a_seed;', // (id, rx, ry, kind: <0.44 = golden petal, >=0.44 = rising ember)
     '',
     'uniform float u_time;',
     'uniform float u_dpr;',
     'uniform vec2 u_res;',
-    'uniform vec3 u_camPos;',
-    'uniform vec3 u_camFwd;',
-    'uniform vec3 u_camRight;',
-    'uniform vec3 u_camUp;',
-    'uniform float u_fovScale;',
-    'uniform vec2 u_centerBias;',
-    'uniform float u_flare;',
+    'uniform vec4 u_frame;',
+    'uniform float u_shoreY;',
+    'uniform float u_bloomAwake;',
+    'uniform vec2 u_phoenixPos;',
     '',
     'varying vec3 v_col;',
     'varying float v_alpha;',
-    'varying float v_bokeh;',
+    'varying vec3 v_shape;', // (isPetal, rotAngle, tiltAspect)
     '',
     'const float TAU = 6.28318530718;',
-    'const float R_BH = 0.88;',
     '',
     'void main() {',
     '  float id = a_seed.x;',
-    '  float rSeed = a_seed.y;',
-    '  float spd = 0.60 + a_seed.z * 0.90;',
+    '  float s1 = a_seed.y;',
+    '  float s2 = a_seed.z;',
     '  float kind = a_seed.w;',
+    '  float isPetal = (kind < 0.44) ? 1.0 : 0.0;',
     '',
-    '  float life = fract(id + u_time * 0.095 * spd);',
-    '  float implosion = 1.0 - smoothstep(0.0, 0.92, u_time);',
-    '  float burst = smoothstep(0.25, 1.35, u_time);',
+    '  float spd = mix(0.085, 0.145, s2) * (isPetal > 0.5 ? 0.82 : 1.18);',
+    '  float life = fract(id + u_time * spd);',
     '',
-    '  float orbitR = mix(1.20, 8.2, pow(life, 0.80)) * (0.65 + 0.70 * rSeed);',
-    '  float implR = 0.95 + (1.0 - clamp(u_time / 0.92, 0.0, 1.0)) * (6.5 * rSeed + 2.2);',
-    '  float r = mix(orbitR, implR, implosion);',
+    '  // Explosive outward petal & spark burst when canopy blooms at t = 1.38s..2.7s!',
+    '  float bloomBurst = exp(-pow(max(u_time - 1.64, 0.0) / 0.88, 2.0)) * smoothstep(1.34, 1.64, u_time);',
     '',
-    '  float omega = 2.35 / pow(max(r, 1.0), 0.88);',
-    '  float theta = id * TAU * 17.0 + u_time * omega * (0.78 + 0.45 * spd) + life * 4.5;',
+    '  float uArt, vArt;',
+    '  if (isPetal > 0.5) {',
+    '    // Golden spirit petals detach across the Fusang umbrella canopy & swirl across the entire sky/lake!',
+    '    float ang0 = s1 * TAU;',
+    '    float rCanopy = pow(s2, 0.65) * 0.34;',
+    '    float uSpawn = 0.495 + cos(ang0) * rCanopy * 1.08;',
+    '    float vSpawn = 0.375 + sin(ang0) * rCanopy * 0.72;',
     '',
-    '  float liftAmp = smoothstep(0.06, 0.95, life) * (0.28 + 2.6 * pow(kind, 1.6));',
-    '  float ySign = (fract(id * 41.0) > 0.5) ? 1.0 : -1.0;',
-    '  float curlX = sin(theta * 2.0 + u_time * 1.25 + rSeed * 6.0) * 0.32 * life;',
-    '  float curlZ = cos(theta * 2.0 - u_time * 1.05 + kind * 6.0) * 0.32 * life;',
-    '  float y = ySign * liftAmp * (0.35 + 0.65 * sin(u_time * 0.8 + id * 23.0 + life * 3.4))',
-    '            + sin(theta * 3.0 - u_time * 1.6) * 0.12 * r;',
-    '',
-    '  vec3 worldP = vec3(cos(theta) * r + curlX, y, sin(theta) * r + curlZ);',
-    '',
-    '  vec3 rel = worldP - u_camPos;',
-    '  float zCam = dot(rel, u_camFwd);',
-    '  if (zCam <= 0.32) {',
-    '    gl_Position = vec4(2.0, 2.0, 2.0, 1.0);',
-    '    gl_PointSize = 0.0;',
-    '    return;',
+    '    // Sweeping vortex wind driven by the orbiting Phoenix!',
+    '    float windDir = sin(u_time * 0.48 + id * 9.0);',
+    '    float gustX = (life * (0.34 * windDir + (s1 - 0.5) * 0.42)) + sin(life * 7.5 + id * 25.0) * 0.055;',
+    '    float gustY = life * (0.28 + s2 * 0.24) - sin(life * 3.14159) * 0.08 * bloomBurst;',
+    '    uArt = uSpawn + gustX * (1.0 + bloomBurst * 0.85);',
+    '    vArt = vSpawn + gustY;',
+    '  } else {',
+    '    // Rising molten fire embers: half from tree boughs/roots, half trailing the flying Phoenix!',
+    '    float followPhx = step(0.72, kind);',
+    '    float uBase = mix(0.16 + s1 * 0.68, (u_phoenixPos.x - 0.5) * u_frame.z + u_frame.x + (s1 - 0.5) * 0.14, followPhx);',
+    '    float vBase = mix(0.24 + s2 * 0.58, (u_phoenixPos.y - u_frame.y) / u_frame.w + (s2 - 0.5) * 0.14, followPhx);',
+    '    float curlX = sin(life * 9.0 + id * 31.0 + u_time * 1.6) * 0.065 * life;',
+    '    uArt = uBase + curlX + (s1 - 0.5) * 0.18 * life;',
+    '    vArt = vBase - life * (0.34 + s2 * 0.28);',
     '  }',
     '',
-    '  // Event-horizon 3D sphere occlusion',
-    '  float dP = length(rel);',
-    '  vec3 dirP = rel / dP;',
-    '  float tCenter = -dot(u_camPos, dirP);',
-    '  float bImpact = length(u_camPos + dirP * max(tCenter, 0.0));',
-    '  if (tCenter > 0.0 && dP > tCenter && bImpact < R_BH * 0.99) {',
-    '    gl_Position = vec4(2.0, 2.0, 2.0, 1.0);',
-    '    gl_PointSize = 0.0;',
-    '    return;',
+    '  float sx = (uArt - u_frame.x) / u_frame.z + 0.5;',
+    '  float sy = vArt * u_frame.w + u_frame.y;',
+    '',
+    '  gl_Position = vec4(sx * 2.0 - 1.0, 1.0 - sy * 2.0, 0.0, 1.0);',
+    '',
+    '  // Near-camera depth layer particles render larger with dreamy bokeh!',
+    '  float nearLayer = smoothstep(0.86, 1.0, fract(id * 53.7));',
+    '  float sz = isPetal > 0.5',
+    '    ? (mix(4.2, 8.2, s1) + nearLayer * 9.5)',
+    '    : (mix(2.0, 4.4, s2) + nearLayer * 5.5);',
+    '  gl_PointSize = sz * u_dpr;',
+    '',
+    '  float env = smoothstep(0.0, 0.14, life) * (1.0 - smoothstep(0.72, 1.0, life));',
+    '  // Dim particles gently if they drift below shoreline so lake stays dark mirror',
+    '  float lakeDim = mix(1.0, 0.32, smoothstep(u_shoreY - 0.02, u_shoreY + 0.12, sy));',
+    '  float awakeGate = isPetal > 0.5 ? u_bloomAwake : smoothstep(0.15, 0.95, u_time);',
+    '  v_alpha = env * lakeDim * awakeGate * mix(0.88, 0.42, nearLayer) * (1.0 + bloomBurst * 0.45);',
+    '',
+    '  float rot = id * 40.0 + u_time * (1.8 + s1 * 2.6) * (s2 > 0.5 ? 1.0 : -1.0);',
+    '  float tilt = 0.32 + 0.68 * abs(cos(u_time * (2.2 + s2 * 2.4) + id * 19.0));',
+    '  v_shape = vec3(isPetal, rot, tilt);',
+    '',
+    '  if (isPetal > 0.5) {',
+    '    float catchLight = pow(tilt, 2.0);',
+    '    v_col = mix(vec3(1.0, 0.72, 0.20), vec3(1.0, 0.95, 0.76), catchLight);',
+    '  } else {',
+    '    v_col = mix(vec3(1.0, 0.34, 0.06), vec3(1.0, 0.86, 0.44), 1.0 - life * 0.75);',
     '  }',
-    '',
-    '  float aspect = u_res.x / max(u_res.y, 1.0);',
-    '  float xProj = dot(rel, u_camRight) / (zCam * u_fovScale * aspect);',
-    '  float yProj = dot(rel, u_camUp) / (zCam * u_fovScale);',
-    '',
-    '  gl_Position = vec4(xProj + u_centerBias.x * 2.0, yProj + u_centerBias.y * 2.0, 0.0, 1.0);',
-    '',
-    '  float focusDist = length(u_camPos);',
-    '  float defocus = abs(zCam - focusDist) / max(focusDist, 1.0);',
-    '  float nearBoost = clamp(2.1 / max(zCam, 0.40), 0.22, 4.4);',
-    '  float basePx = (1.35 + 2.25 * rSeed) * nearBoost * (1.0 + defocus * 0.95);',
-    '  gl_PointSize = clamp(basePx * u_dpr, 1.4, 36.0 * u_dpr);',
-    '  v_bokeh = clamp(defocus * 1.05 + smoothstep(2.8, 0.8, zCam), 0.0, 1.0);',
-    '',
-    '  float lifeEnv = smoothstep(0.0, 0.14, life) * (1.0 - smoothstep(0.72, 1.0, life));',
-    '  float nearFade = smoothstep(0.35, 1.35, zCam);',
-    '  float bokehDim = mix(1.0, 0.22, v_bokeh);',
-    '  v_alpha = lifeEnv * nearFade * bokehDim * (0.42 + 0.46 * burst) * (1.0 + 0.32 * sin(u_flare * 3.14159));',
-    '',
-    '  vec3 cGold = vec3(1.0, 0.82, 0.44);',
-    '  vec3 cHot = vec3(1.0, 0.96, 0.86);',
-    '  vec3 cCyan = vec3(0.42, 0.88, 1.0);',
-    '  v_col = (kind > 0.72) ? mix(cGold, cCyan, 0.82) : mix(cHot, cGold, smoothstep(1.3, 4.5, r));',
     '}'
   ].join('\n');
 
-  var PT_FRAG = [
+  // --- Pass C2: Live User Swipe Sparks ---
+  var USER_PT_VERT = [
+    'attribute vec4 a_spark;', // (xScreen0, yScreen0, birthTime, seed)
+    'uniform float u_time;',
+    'uniform float u_dpr;',
+    'varying vec3 v_col;',
+    'varying float v_alpha;',
+    'varying vec3 v_shape;',
+    'void main() {',
+    '  float age = u_time - a_spark.z;',
+    '  float maxLife = 0.95 + a_spark.w * 0.85;',
+    '  if (a_spark.z < 0.0 || age < 0.0 || age > maxLife) {',
+    '    gl_Position = vec4(2.0, 2.0, 2.0, 1.0);',
+    '    gl_PointSize = 0.0;',
+    '    return;',
+    '  }',
+    '  float p = age / maxLife;',
+    '  float ang = a_spark.w * 6.2831853;',
+    '  float driftX = cos(ang) * 0.055 * p + sin(age * 8.0 + a_spark.w * 20.0) * 0.014 * p;',
+    '  float driftY = -0.11 * pow(p, 0.85) + sin(ang) * 0.035 * p;',
+    '  vec2 pos = vec2(a_spark.x + driftX, a_spark.y + driftY);',
+    '  gl_Position = vec4(pos.x * 2.0 - 1.0, 1.0 - pos.y * 2.0, 0.0, 1.0);',
+    '  float isPet = step(0.68, fract(a_spark.w * 13.7));',
+    '  gl_PointSize = (isPet > 0.5 ? (5.5 + a_spark.w * 5.0) : (3.0 + a_spark.w * 4.5)) * (1.0 - p * 0.45) * u_dpr;',
+    '  v_alpha = (1.0 - p) * (1.0 - p) * 0.95;',
+    '  v_shape = vec3(isPet, age * 5.0 + a_spark.w * 12.0, 0.45 + 0.55 * abs(cos(age * 6.0)));',
+    '  v_col = mix(vec3(1.0, 0.95, 0.78), vec3(1.0, 0.42, 0.08), p * 0.85);',
+    '}'
+  ].join('\n');
+
+  var PARTICLE_FRAG = [
     'precision mediump float;',
     'varying vec3 v_col;',
     'varying float v_alpha;',
-    'varying float v_bokeh;',
-    '',
+    'varying vec3 v_shape;', // (isPetal, rot, tilt)
     'void main() {',
     '  vec2 p = gl_PointCoord * 2.0 - 1.0;',
-    '  float r2 = dot(p, p);',
-    '  if (r2 > 1.0) discard;',
-    '  float r = sqrt(r2);',
-    '',
-    '  float sharpCore = exp(-r2 * 7.0);',
-    '  float softDisc = smoothstep(1.0, 0.64, r) * (0.48 + 0.52 * smoothstep(0.32, 0.84, r));',
-    '  float profile = mix(sharpCore, softDisc, v_bokeh);',
-    '',
-    '  gl_FragColor = vec4(v_col * profile * 1.2, clamp(v_alpha * profile, 0.0, 1.0));',
+    '  float mask = 0.0;',
+    '  if (v_shape.x > 0.5) {',
+    '    // Rotate & foreshorten into an authentic pointed golden Fusang blossom petal!',
+    '    float c = cos(v_shape.y), s = sin(v_shape.y);',
+    '    vec2 q = vec2(c * p.x - s * p.y, s * p.x + c * p.y);',
+    '    q.y /= max(v_shape.z, 0.22);',
+    '    // Pointed teardrop blossom petal contour',
+    '    float widthCurve = (1.0 - q.x * 0.42) * 0.56;',
+    '    float d = length(vec2(q.x * 0.88, q.y / max(widthCurve, 0.15)));',
+    '    if (d > 1.0) discard;',
+    '    mask = smoothstep(1.0, 0.32, d);',
+    '  } else {',
+    '    float r2 = dot(p, p);',
+    '    if (r2 > 1.0) discard;',
+    '    mask = exp(-r2 * 4.8);',
+    '  }',
+    '  gl_FragColor = vec4(v_col * mask * 1.25, clamp(v_alpha * mask, 0.0, 1.0));',
     '}'
   ].join('\n');
 
   // ---------------------------------------------------------------------------
-  // 4. WebGL Helpers
+  // 7. WebGL Compilation & Geometry Builders
   // ---------------------------------------------------------------------------
   function compileShader(gl, type, src) {
     var s = gl.createShader(type);
@@ -860,23 +1347,49 @@
     return p;
   }
 
-  function cross3(a, b) {
-    return [
-      a[1] * b[2] - a[2] * b[1],
-      a[2] * b[0] - a[0] * b[2],
-      a[0] * b[1] - a[1] * b[0]
-    ];
-  }
+  // Build triangle-strip vertex data for a curved flame ribbon: 6 floats per vertex (x, y, along, across, front, alpha)
+  function writeRibbonStrip(dst, floatOffset, pts, count, halfWidthUV, alphaGain) {
+    var ptr = floatOffset;
+    var aspect = Math.max(1, window.innerWidth) / Math.max(1, window.innerHeight);
+    for (var i = 0; i < count; i++) {
+      var curr = pts[i];
+      var prev = pts[Math.max(0, i - 1)];
+      var next = pts[Math.min(count - 1, i + 1)];
+      var tx = (next.x - prev.x) * aspect;
+      var ty = (next.y - prev.y);
+      var tLen = Math.hypot(tx, ty) || 1.0;
+      var nx = (-ty / tLen) / aspect;
+      var ny = (tx / tLen);
 
-  function norm3(v) {
-    var len = Math.hypot(v[0], v[1], v[2]) || 1.0;
-    return [v[0] / len, v[1] / len, v[2] / len];
+      var along = i / Math.max(1, count - 1);
+      var taper = (0.38 + 0.95 * Math.sin(Math.min(1.0, along * 1.15) * Math.PI * 0.85)) * (curr.w || 1.0);
+      var hw = halfWidthUV * taper;
+      var a = (curr.a !== undefined ? curr.a : 1.0) * alphaGain;
+      var fr = (curr.front !== undefined ? curr.front : 1.0);
+
+      // Left vertex (-1)
+      dst[ptr++] = curr.x - nx * hw;
+      dst[ptr++] = curr.y - ny * hw;
+      dst[ptr++] = along;
+      dst[ptr++] = -1.0;
+      dst[ptr++] = fr;
+      dst[ptr++] = a;
+
+      // Right vertex (+1)
+      dst[ptr++] = curr.x + nx * hw;
+      dst[ptr++] = curr.y + ny * hw;
+      dst[ptr++] = along;
+      dst[ptr++] = 1.0;
+      dst[ptr++] = fr;
+      dst[ptr++] = a;
+    }
+    return ptr;
   }
 
   // ---------------------------------------------------------------------------
-  // 5. High-Impact Canvas2D Vortex Fallback (if WebGL is ever disabled)
+  // 8. Canvas2D Fallback (if WebGL is completely disabled)
   // ---------------------------------------------------------------------------
-  function start2DFallback() {
+  function start2DFallback(source) {
     document.documentElement.classList.add('fallback-mode');
     var ctx = fbCanvas.getContext('2d');
     if (!ctx) return;
@@ -893,70 +1406,39 @@
     window.addEventListener('resize', resize, { passive: true });
     resize();
 
-    var motes = [];
-    for (var i = 0; i < 240; i++) {
-      motes.push({
-        a: Math.random() * TAU,
-        r: 0.16 + Math.pow(Math.random(), 0.9) * 0.62,
-        s: 0.4 + Math.random() * 1.1,
-        sz: 1.0 + Math.random() * 2.6,
-        cyan: Math.random() > 0.75
-      });
-    }
-
     var t0 = performance.now();
     function tick(now) {
       var t = (now - t0) * 0.001;
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.scale(dpr, dpr);
-      ctx.fillStyle = '#020408';
+      ctx.fillStyle = '#040508';
       ctx.fillRect(0, 0, vw, vh);
-
-      var cx = vw * 0.5;
-      var cy = vh * 0.45;
-      var scale = Math.min(vw, vh * 0.85) * 0.42;
-      var tilt = vw < vh ? -0.45 : -0.18;
-
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.rotate(tilt + Math.sin(t * 0.35) * 0.06);
-
-      var glow = ctx.createRadialGradient(0, 0, scale * 0.18, 0, 0, scale * 1.25);
-      glow.addColorStop(0, 'rgba(255, 224, 152, 0.48)');
-      glow.addColorStop(0.4, 'rgba(216, 114, 34, 0.22)');
-      glow.addColorStop(1, 'rgba(2, 4, 8, 0)');
-      ctx.fillStyle = glow;
-      ctx.fillRect(-vw, -vh, vw * 2, vh * 2);
-
-      for (var i = 0; i < motes.length; i++) {
-        var m = motes[i];
-        var ang = m.a + t * (1.4 / m.r) * 0.38 * m.s;
-        var rx = Math.cos(ang) * m.r * scale * 1.45;
-        var ry = Math.sin(ang) * m.r * scale * 0.34;
-        ctx.fillStyle = m.cyan ? 'rgba(138, 228, 255, 0.72)' : 'rgba(255, 224, 162, 0.84)';
-        ctx.beginPath();
-        ctx.arc(rx, ry, m.sz, 0, TAU);
-        ctx.fill();
+      if (source) {
+        var f = computeFraming(vw, vh, 1344, 756, 1.0);
+        var dw = vw / f.du;
+        var dh = vh * f.hNorm;
+        ctx.drawImage(source, vw * 0.5 - dw * f.uCenter, vh * f.vTop, dw, dh);
       }
-
-      ctx.fillStyle = '#010205';
+      var phx = evalPhoenixOrbit(t + 2.0, vw < vh ? 1 : 0);
+      var px = vw * phx.u;
+      var py = vh * (0.2 + phx.v * 0.55);
+      var grd = ctx.createRadialGradient(px, py, 0, px, py, 75);
+      grd.addColorStop(0, 'rgba(255, 236, 175, 0.95)');
+      grd.addColorStop(0.4, 'rgba(245, 120, 28, 0.55)');
+      grd.addColorStop(1, 'rgba(200, 40, 10, 0)');
+      ctx.fillStyle = grd;
       ctx.beginPath();
-      ctx.arc(0, 0, scale * 0.25, 0, TAU);
+      ctx.arc(px, py, 75, 0, TAU);
       ctx.fill();
-      ctx.strokeStyle = 'rgba(255, 236, 192, 0.90)';
-      ctx.lineWidth = 2.2;
-      ctx.stroke();
-      ctx.restore();
-
       if (!reducedMotion) requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);
   }
 
   // ---------------------------------------------------------------------------
-  // 6. Boot Dual-Pass FBO 3D WebGL Cinema Engine
+  // 9. Main Hybrid 3D WebGL Engine
   // ---------------------------------------------------------------------------
-  function bootWebGL() {
+  function startEngine(treeSource) {
     ensurePreviewHeight();
 
     var gl = null;
@@ -977,30 +1459,94 @@
     }
 
     if (!gl) {
-      start2DFallback();
+      start2DFallback(treeSource);
       return;
     }
 
-    var sgProg = linkProgram(gl, QUAD_VERT, SINGULARITY_FRAG);
-    var blitProg = linkProgram(gl, QUAD_VERT, BLIT_FRAG);
-    var ptProg = linkProgram(gl, PT_VERT, PT_FRAG);
-    if (!sgProg || !blitProg || !ptProg) {
-      start2DFallback();
+    var ribProg = linkProgram(gl, RIBBON_VERT, RIBBON_FRAG);
+    var phxProg = linkProgram(gl, PHOENIX_VERT, PHOENIX_FRAG);
+    var scnProg = linkProgram(gl, SCENE_VERT, SCENE_FRAG);
+    var ambProg = linkProgram(gl, AMBIENT_PT_VERT, PARTICLE_FRAG);
+    var usrProg = linkProgram(gl, USER_PT_VERT, PARTICLE_FRAG);
+
+    if (!ribProg || !phxProg || !scnProg || !ambProg || !usrProg) {
+      start2DFallback(treeSource);
       return;
     }
 
-    // Detect software renderer (e.g. SwiftShader) to pick optimal FBO scale immediately
     var isSoftwareGL = false;
     try {
       var dbg = gl.getExtension('WEBGL_debug_renderer_info');
       if (dbg) {
-        var rendererStr = String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || '');
-        if (/SwiftShader|llvmpipe|Software|Basic Render/i.test(rendererStr)) {
+        var rStr = String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || '');
+        if (/SwiftShader|llvmpipe|Software|Basic Render/i.test(rStr)) {
           isSoftwareGL = true;
         }
       }
     } catch (e) {}
 
+    // Upload Fusang Tree texture & extracted paint-aware masks (with tainted-canvas fallback!)
+    var treeTex = gl.createTexture();
+    var mapTex = gl.createTexture();
+    var activeSource = treeSource;
+    var masks = null;
+    try {
+      masks = buildFusangMasks(activeSource);
+      gl.bindTexture(gl.TEXTURE_2D, treeTex);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, activeSource);
+    } catch (secErr) {
+      // If file:// origin tainted external image, seamlessly swap to procedural high-craft canvas!
+      activeSource = synthesizeProceduralTreeCanvas();
+      masks = buildFusangMasks(activeSource);
+      gl.bindTexture(gl.TEXTURE_2D, treeTex);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, activeSource);
+    }
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+
+    gl.bindTexture(gl.TEXTURE_2D, mapTex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, masks.width, masks.height, 0, gl.RGBA, gl.UNSIGNED_BYTE, masks.data);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+
+    var noiseTex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, noiseTex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 256, 256, 0, gl.RGBA, gl.UNSIGNED_BYTE, buildNoiseTexture(256));
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+
+    // Offscreen Fire FBO (stores live 3D Fire Phoenix, 3-strand Flame Tail & User Swipe Fire!)
+    var fireFbo = gl.createFramebuffer();
+    var fireTex = gl.createTexture();
+    var fireW = 0, fireH = 0;
+
+    function syncFireFBO(pw, ph) {
+      var scale = isSoftwareGL ? 0.62 : 0.78;
+      var w = Math.max(256, Math.min(1440, Math.round(pw * scale)));
+      var h = Math.max(256, Math.min(1080, Math.round(ph * scale)));
+      if (w === fireW && h === fireH) return;
+      fireW = w;
+      fireH = h;
+      gl.bindTexture(gl.TEXTURE_2D, fireTex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, fireW, fireH, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fireFbo);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, fireTex, 0);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    }
+
+    // Geometry buffers
     var quadBuf = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
@@ -1008,100 +1554,100 @@
       -1,  1,  1, -1,  1,  1
     ]), gl.STATIC_DRAW);
 
-    var MAX_PARTICLES = 2200;
-    var seedArr = new Float32Array(MAX_PARTICLES * 4);
-    var rng = 20261229;
-    function nextRand() {
+    // Dynamic ribbon buffer (holds 3 Phoenix tail strands x 64 nodes + 1 swipe ribbon x 46 nodes)
+    var TAIL_NODES = 64;
+    var ribbonBuf = gl.createBuffer();
+    var ribbonFloats = new Float32Array((TAIL_NODES * 3 + SWIPE_NODES) * 2 * 6);
+
+    // 1,650 Ambient Golden Petals & Embers
+    var MAX_AMBIENT = 1650;
+    var ambSeeds = new Float32Array(MAX_AMBIENT * 4);
+    var rng = 20260808;
+    function rand() {
       rng = (Math.imul(rng, 1664525) + 1013904223) >>> 0;
       return rng / 4294967296.0;
     }
-    for (var i = 0; i < MAX_PARTICLES; i++) {
+    for (var i = 0; i < MAX_AMBIENT; i++) {
       var o = i * 4;
-      seedArr[o]     = i / MAX_PARTICLES;
-      seedArr[o + 1] = nextRand();
-      seedArr[o + 2] = nextRand();
-      seedArr[o + 3] = nextRand();
+      ambSeeds[o]     = i / MAX_AMBIENT;
+      ambSeeds[o + 1] = rand();
+      ambSeeds[o + 2] = rand();
+      ambSeeds[o + 3] = rand();
     }
-    var ptBuf = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, ptBuf);
-    gl.bufferData(gl.ARRAY_BUFFER, seedArr, gl.STATIC_DRAW);
+    var ambBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, ambBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, ambSeeds, gl.STATIC_DRAW);
 
-    var noiseSize = 256;
-    var noiseBytes = buildTurbulenceTexture(noiseSize);
-    var noiseTex = gl.createTexture();
-    gl.bindTexture(gl.TEXTURE_2D, noiseTex);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, noiseSize, noiseSize, 0, gl.RGBA, gl.UNSIGNED_BYTE, noiseBytes);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+    var usrBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, usrBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, userSparkData, gl.DYNAMIC_DRAW);
 
-    // Offscreen FBO for Pass 1 relativistic ray-bending
-    var fbo = gl.createFramebuffer();
-    var fboTex = gl.createTexture();
-    var fboW = 0, fboH = 0;
-    var renderScale = isSoftwareGL ? 0.68 : 0.90;
-
-    function syncFBO(targetW, targetH) {
-      var w = Math.max(240, Math.min(1680, Math.round(targetW * renderScale)));
-      var h = Math.max(240, Math.min(1200, Math.round(targetH * renderScale)));
-      if (w === fboW && h === fboH) return;
-      fboW = w;
-      fboH = h;
-      gl.bindTexture(gl.TEXTURE_2D, fboTex);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, fboW, fboH, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
-      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, fboTex, 0);
-      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-    }
-
-    var sgLoc = {
-      aPos: gl.getAttribLocation(sgProg, 'a_pos'),
-      noise: gl.getUniformLocation(sgProg, 'u_noise'),
-      res: gl.getUniformLocation(sgProg, 'u_res'),
-      time: gl.getUniformLocation(sgProg, 'u_time'),
-      diskGrow: gl.getUniformLocation(sgProg, 'u_diskGrow'),
-      shock: gl.getUniformLocation(sgProg, 'u_shock'),
-      shockAmp: gl.getUniformLocation(sgProg, 'u_shockAmp'),
-      flare: gl.getUniformLocation(sgProg, 'u_flare'),
-      camPos: gl.getUniformLocation(sgProg, 'u_camPos'),
-      camFwd: gl.getUniformLocation(sgProg, 'u_camFwd'),
-      camRight: gl.getUniformLocation(sgProg, 'u_camRight'),
-      camUp: gl.getUniformLocation(sgProg, 'u_camUp'),
-      fovScale: gl.getUniformLocation(sgProg, 'u_fovScale'),
-      centerBias: gl.getUniformLocation(sgProg, 'u_centerBias'),
-      pointer: gl.getUniformLocation(sgProg, 'u_pointer')
+    // Cache attribute & uniform locations
+    var ribLoc = {
+      aPos: gl.getAttribLocation(ribProg, 'a_pos'),
+      aMeta: gl.getAttribLocation(ribProg, 'a_meta'),
+      aAlpha: gl.getAttribLocation(ribProg, 'a_alpha'),
+      noise: gl.getUniformLocation(ribProg, 'u_noise'),
+      time: gl.getUniformLocation(ribProg, 'u_time'),
+      seedOffset: gl.getUniformLocation(ribProg, 'u_seedOffset')
     };
 
-    var blitLoc = {
-      aPos: gl.getAttribLocation(blitProg, 'a_pos'),
-      tex: gl.getUniformLocation(blitProg, 'u_tex')
+    var phxLoc = {
+      aQuad: gl.getAttribLocation(phxProg, 'a_quad'),
+      center: gl.getUniformLocation(phxProg, 'u_center'),
+      dir: gl.getUniformLocation(phxProg, 'u_dir'),
+      size: gl.getUniformLocation(phxProg, 'u_size'),
+      noise: gl.getUniformLocation(phxProg, 'u_noise'),
+      time: gl.getUniformLocation(phxProg, 'u_time'),
+      flap: gl.getUniformLocation(phxProg, 'u_flap'),
+      bank: gl.getUniformLocation(phxProg, 'u_bank'),
+      front: gl.getUniformLocation(phxProg, 'u_front'),
+      vis: gl.getUniformLocation(phxProg, 'u_vis')
     };
 
-    var ptLoc = {
-      aSeed: gl.getAttribLocation(ptProg, 'a_seed'),
-      time: gl.getUniformLocation(ptProg, 'u_time'),
-      dpr: gl.getUniformLocation(ptProg, 'u_dpr'),
-      res: gl.getUniformLocation(ptProg, 'u_res'),
-      camPos: gl.getUniformLocation(ptProg, 'u_camPos'),
-      camFwd: gl.getUniformLocation(ptProg, 'u_camFwd'),
-      camRight: gl.getUniformLocation(ptProg, 'u_camRight'),
-      camUp: gl.getUniformLocation(ptProg, 'u_camUp'),
-      fovScale: gl.getUniformLocation(ptProg, 'u_fovScale'),
-      centerBias: gl.getUniformLocation(ptProg, 'u_centerBias'),
-      flare: gl.getUniformLocation(ptProg, 'u_flare')
+    var scnLoc = {
+      aPos: gl.getAttribLocation(scnProg, 'a_pos'),
+      treeTex: gl.getUniformLocation(scnProg, 'u_treeTex'),
+      treeMap: gl.getUniformLocation(scnProg, 'u_treeMap'),
+      fireTex: gl.getUniformLocation(scnProg, 'u_fireTex'),
+      noise: gl.getUniformLocation(scnProg, 'u_noise'),
+      res: gl.getUniformLocation(scnProg, 'u_res'),
+      time: gl.getUniformLocation(scnProg, 'u_time'),
+      frame: gl.getUniformLocation(scnProg, 'u_frame'),
+      shoreY: gl.getUniformLocation(scnProg, 'u_shoreY'),
+      intro: gl.getUniformLocation(scnProg, 'u_intro'),
+      phoenixLight: gl.getUniformLocation(scnProg, 'u_phoenixLight'),
+      swipeLight: gl.getUniformLocation(scnProg, 'u_swipeLight'),
+      ripple: gl.getUniformLocation(scnProg, 'u_ripple'),
+      camDrift: gl.getUniformLocation(scnProg, 'u_camDrift')
     };
 
+    var ambLoc = {
+      aSeed: gl.getAttribLocation(ambProg, 'a_seed'),
+      time: gl.getUniformLocation(ambProg, 'u_time'),
+      dpr: gl.getUniformLocation(ambProg, 'u_dpr'),
+      res: gl.getUniformLocation(ambProg, 'u_res'),
+      frame: gl.getUniformLocation(ambProg, 'u_frame'),
+      shoreY: gl.getUniformLocation(ambProg, 'u_shoreY'),
+      bloomAwake: gl.getUniformLocation(ambProg, 'u_bloomAwake'),
+      phoenixPos: gl.getUniformLocation(ambProg, 'u_phoenixPos')
+    };
+
+    var usrLoc = {
+      aSpark: gl.getAttribLocation(usrProg, 'a_spark'),
+      time: gl.getUniformLocation(usrProg, 'u_time'),
+      dpr: gl.getUniformLocation(usrProg, 'u_dpr')
+    };
+
+    var imgW = activeSource.naturalWidth || activeSource.width || 1344;
+    var imgH = activeSource.naturalHeight || activeSource.height || 756;
     var vw = 0, vh = 0, dpr = 1;
+
     function resize() {
       ensurePreviewHeight();
       vw = Math.max(1, window.innerWidth || document.body.clientWidth || 800);
       vh = Math.max(1, window.innerHeight || document.body.clientHeight || 600);
-      var maxDpr = isSoftwareGL ? 1.0 : ((vw < 650) ? 1.75 : 1.75);
+      var maxDpr = isSoftwareGL ? 1.0 : 1.75;
       dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
       var pw = Math.round(vw * dpr);
       var ph = Math.round(vh * dpr);
@@ -1109,7 +1655,7 @@
         glCanvas.width = pw;
         glCanvas.height = ph;
       }
-      syncFBO(pw, ph);
+      syncFireFBO(pw, ph);
     }
 
     window.addEventListener('resize', resize, { passive: true });
@@ -1119,181 +1665,295 @@
     glCanvas.addEventListener('webglcontextlost', function (e) {
       e.preventDefault();
       lost = true;
-      start2DFallback();
+      start2DFallback(activeSource);
     }, { once: true });
 
+    // Pre-allocate tail point scratch arrays (zero GC pressure!)
+    var tailPtsA = [], tailPtsB = [], tailPtsC = [], swipePts = [];
+    for (var ti = 0; ti < TAIL_NODES; ti++) {
+      tailPtsA.push({ x: 0.5, y: 0.5, w: 1, front: 1, a: 1 });
+      tailPtsB.push({ x: 0.5, y: 0.5, w: 1, front: 1, a: 1 });
+      tailPtsC.push({ x: 0.5, y: 0.5, w: 1, front: 1, a: 1 });
+    }
+    for (var si = 0; si < SWIPE_NODES; si++) {
+      swipePts.push({ x: 0.5, y: 0.5, w: 1, front: 1, a: 0 });
+    }
+
     var t0 = performance.now();
-    var lastFrameTs = t0;
-    var slowFrames = 0;
+    var prevTs = t0;
 
     function render(now) {
       if (lost) return;
 
-      // Live frame-time governor: guarantees butter-smooth framerate on any hardware
-      var dtMs = now - lastFrameTs;
-      lastFrameTs = now;
-      if (dtMs > 34 && renderScale > 0.48) {
-        slowFrames++;
-        if (slowFrames > 5) {
-          renderScale = Math.max(0.48, renderScale - 0.10);
-          syncFBO(glCanvas.width, glCanvas.height);
-          slowFrames = 0;
-        }
-      } else {
-        slowFrames = Math.max(0, slowFrames - 1);
+      var dtSec = Math.min(0.05, Math.max(0.001, (now - prevTs) * 0.001));
+      prevTs = now;
+      var t = reducedMotion ? 4.4 : Math.max(0.0, (now - t0) * 0.001);
+      engineClockSec = t;
+
+      pointer.heat = Math.max(0.0, pointer.heat - dtSec * 0.65);
+
+      // Age user swipe ribbon nodes & curl them gently upward like rising embers
+      var activeSwipeCount = 0;
+      for (var k = 0; k < SWIPE_NODES; k++) {
+        swipeNodes[k].age += dtSec;
+        swipeNodes[k].y -= dtSec * 0.025 * Math.min(1.5, swipeNodes[k].age * 2.0);
+        var lifeA = Math.max(0.0, 1.0 - swipeNodes[k].age / 1.15);
+        swipePts[k].x = swipeNodes[k].x;
+        swipePts[k].y = swipeNodes[k].y;
+        swipePts[k].w = swipeNodes[k].width;
+        swipePts[k].front = 1.0;
+        swipePts[k].a = lifeA * lifeA;
+        if (lifeA > 0.01) activeSwipeCount = k + 1;
       }
 
-      var t = reducedMotion ? 4.0 : Math.max(0.0, (now - t0) * 0.001);
+      // -----------------------------------------------------------------------
+      // 1. Entrance Choreography & Camera Breathing
+      //    0.05s - 0.38s: Golden fire-seed plunges into lake roots
+      //    0.26s - 1.68s: Molten-gold veins climb visibly UP dark trunk & boughs!
+      //    1.36s - 2.68s: Canopy explodes radially into thousands of golden flowers!
+      //    1.45s -> inf : Fire Phoenix erupts from tree heart & spirals in 3D!
+      // -----------------------------------------------------------------------
+      var openZoomEase = 1.0 - Math.pow(1.0 - clamp(t / 2.7, 0.0, 1.0), 3.0);
+      var zoom = (1.035 - openZoomEase * 0.035) + (0.5 - 0.5 * Math.cos(t * 0.38)) * 0.036;
+
+      var framing = computeFraming(vw, vh, imgW, imgH, zoom);
       var aspect = vw / Math.max(1, vh);
-      var portrait = 1.0 - smoothstep(0.68, 1.15, aspect);
 
-      interact.az += (interact.targetAz - interact.az) * 0.08;
-      interact.el += (interact.targetEl - interact.el) * 0.08;
-      if (!interact.down) {
-        interact.targetEl *= 0.992;
+      var camDriftX = Math.sin(t * 0.34) * 0.0085 + (pointer.active ? (pointer.x - 0.5) * 0.007 : 0.0);
+      var camDriftY = Math.cos(t * 0.27) * 0.0045 + (1.0 - openZoomEase) * 0.018;
+
+      var veinClimbV = mix(0.86, 0.12, smoothstep(0.26, 1.68, t));
+      var canopyBloomR = mix(0.0, 0.75, smoothstep(1.36, 2.68, t));
+      var globalAwake = smoothstep(1.22, 2.80, t);
+      var bloomAwake = smoothstep(1.38, 2.15, t);
+
+      // -----------------------------------------------------------------------
+      // 2. Compute 3D Fire Phoenix Kinematics & 3 Intertwined 100-Zhang Flame Ribbons
+      // -----------------------------------------------------------------------
+      var phxNow = evalPhoenixOrbit(t, framing.portrait);
+      var phxAhead = evalPhoenixOrbit(t + 0.04, framing.portrait);
+
+      function artToScreenX(uArt) {
+        return (uArt - camDriftX - framing.uCenter) / framing.du + 0.5;
       }
-      interact.smoothPtrX += (interact.ptrX - interact.smoothPtrX) * 0.085;
-      interact.smoothPtrY += (interact.ptrY - interact.smoothPtrY) * 0.085;
-      interact.energy *= 0.96;
-
-      // -----------------------------------------------------------------------
-      // A. 3-Act Theatrical Camera & Accretion Unfurl Choreography
-      //    0.0s - 0.7s: Blazing horizontal slit & distant imploding eclipse seed
-      //    0.7s - 2.3s: Shockwave detonation, disk wing unfurl & sweeping 3D dive
-      //    2.3s - inf : Continuous wide 3D orbital flight & high-speed plasma spin
-      // -----------------------------------------------------------------------
-      var diveT = clamp((t - 0.15) / 2.25, 0.0, 1.0);
-      var diveEase = 1.0 - Math.pow(1.0 - diveT, 3.3);
-      var diskGrow = smoothstep(0.32, 1.95, t);
-
-      // Continuous 3D azimuth orbit + opening whip-pan
-      var azim = t * 0.28 + (1.0 - diveEase) * -1.35 + interact.az + interact.smoothPtrX * 0.16;
-
-      // Dramatic 3D elevation weave (sweeping from high angle down close to the disk plane!)
-      var baseElev = 0.23 + 0.135 * Math.sin(t * 0.42) + 0.04 * Math.cos(t * 0.71);
-      var elev = clamp(baseElev + (1.0 - diveEase) * 0.44 + interact.el + interact.smoothPtrY * 0.10, 0.075, 0.85);
-
-      // Adaptive camera distance: ensure 100% of both blazing accretion wings fit on Mobile Portrait!
-      var narrowFactor = clamp((1.05 - aspect) / 0.60, 0.0, 1.15);
-      var steadyDist = 5.85 + narrowFactor * 4.55 + Math.sin(t * 0.36) * 0.48;
-      var camDist = steadyDist + (1.0 - diveEase) * 8.5;
-
-      var cosEl = Math.cos(elev);
-      var camPos = [
-        Math.cos(azim) * cosEl * camDist,
-        Math.sin(elev) * camDist,
-        Math.sin(azim) * cosEl * camDist
-      ];
-
-      var target = [
-        Math.sin(t * 0.31) * 0.12,
-        mix(-0.04, -0.12, portrait) + Math.cos(t * 0.43) * 0.06,
-        Math.cos(t * 0.31) * 0.12
-      ];
-      var fwd = norm3([target[0] - camPos[0], target[1] - camPos[1], target[2] - camPos[2]]);
-
-      // Banking roll: -11deg on desktop, -27deg diagonal sweep across vertical phone screen!
-      var baseBank = mix(-0.19, -0.47, portrait);
-      var roll = baseBank + Math.sin(t * 0.38) * 0.11 + (1.0 - diveEase) * -0.34 - interact.smoothPtrX * 0.07;
-      var worldUp = [Math.sin(roll), Math.cos(roll), 0.0];
-      var right = norm3(cross3(fwd, worldUp));
-      var up = norm3(cross3(right, fwd));
-
-      var fovScale = mix(0.60, 0.68, portrait);
-      var centerBiasX = 0.0;
-      var centerBiasY = mix(0.045, 0.055, portrait);
-
-      // -----------------------------------------------------------------------
-      // B. Detonation Shockwave (t = 0.72s -> 2.45s) + Periodic 5.5s Coronal Surge
-      // -----------------------------------------------------------------------
-      var shockRadius = 0.0;
-      var shockAmp = 0.0;
-      if (t >= 0.72 && t < 2.48) {
-        var st = (t - 0.72) / 1.76;
-        shockRadius = Math.pow(st, 0.60) * 2.10;
-        shockAmp = Math.sin(Math.min(1.0, st * 4.8) * Math.PI * 0.5) * Math.pow(1.0 - st, 1.55);
+      function artToScreenY(vArt) {
+        return (vArt - camDriftY) * framing.hNorm + framing.vTop;
       }
 
-      var flareCycle = ((t - 1.05) / 5.5);
-      var flareFrac = flareCycle - Math.floor(flareCycle);
-      var flare = (t > 1.05 && flareFrac < 0.40) ? (flareFrac / 0.40) : 0.0;
-      if (flare > 0.0 && shockAmp < 0.05) {
-        shockRadius = Math.pow(flare, 0.70) * 1.85;
-        shockAmp = Math.sin(flare * Math.PI) * 0.30;
+      var pxS = artToScreenX(phxNow.u);
+      var pyS = artToScreenY(phxNow.v);
+      var pxNext = artToScreenX(phxAhead.u);
+      var pyNext = artToScreenY(phxAhead.v);
+
+      var vxScreen = (pxNext - pxS) * aspect;
+      var vyScreen = (pyNext - pyS);
+      var vLen = Math.hypot(vxScreen, vyScreen) || 1.0;
+      var dirX = (vxScreen / vLen);
+      var dirY = (vyScreen / vLen);
+
+      var birdRadiusY = mix(0.136, 0.112, framing.portrait) * phxNow.scale;
+      var tailRootX = pxS - dirX * (birdRadiusY / aspect) * 0.22;
+      var tailRootY = pyS - dirY * birdRadiusY * 0.22;
+
+      // Sample historical 3D orbit points for the 100-zhang sweeping flame tail (spanning 2.20 seconds of flight!)
+      var tailSpanSec = 2.20;
+      for (var n = 0; n < TAIL_NODES; n++) {
+        var frac = n / (TAIL_NODES - 1);
+        var histT = t - frac * tailSpanSec;
+        var st = evalPhoenixOrbit(histT, framing.portrait);
+
+        // Lock ribbon head directly inside Phoenix tail base, blending smoothly into 3D orbit wake!
+        var ox = artToScreenX(st.u);
+        var oy = artToScreenY(st.v);
+        var rootLock = Math.pow(1.0 - frac, 3.6);
+        var bx = mix(ox, tailRootX, rootLock);
+        var by = mix(oy, tailRootY, rootLock);
+
+        // Intertwined triple-helix flame streamers billowing in thermal wind!
+        var swayAmp = smoothstep(0.04, 0.48, frac);
+        var wave1 = Math.sin(t * 5.2 - frac * 11.0) * 0.018 * swayAmp;
+        var wave2 = Math.cos(t * 4.4 - frac * 9.5 + 2.1) * 0.022 * swayAmp;
+        var thermalLift = -0.024 * frac * frac;
+
+        tailPtsA[n].x = bx + (wave1 * 0.45) / Math.max(aspect, 0.65);
+        tailPtsA[n].y = by + wave1 + thermalLift;
+        tailPtsA[n].w = st.scale;
+        tailPtsA[n].front = st.front;
+        tailPtsA[n].a = st.vis;
+
+        tailPtsB[n].x = bx - (wave2 * 0.62) / Math.max(aspect, 0.65);
+        tailPtsB[n].y = by + wave2 * 0.90 + thermalLift * 0.8;
+        tailPtsB[n].w = st.scale * 0.70;
+        tailPtsB[n].front = st.front;
+        tailPtsB[n].a = st.vis * 0.76;
+
+        tailPtsC[n].x = bx + (wave2 * 0.52) / Math.max(aspect, 0.65);
+        tailPtsC[n].y = by - wave1 * 0.85 + thermalLift * 1.2;
+        tailPtsC[n].w = st.scale * 0.60;
+        tailPtsC[n].front = st.front;
+        tailPtsC[n].a = st.vis * 0.66;
       }
-      flare = Math.min(1.0, flare + interact.energy * 0.38);
+
+      var baseRibbonWidth = mix(0.024, 0.019, framing.portrait);
+      var ptr = 0;
+      ptr = writeRibbonStrip(ribbonFloats, ptr, tailPtsA, TAIL_NODES, baseRibbonWidth, 1.05);
+      var countA = TAIL_NODES * 2;
+      var offsetB = ptr;
+      ptr = writeRibbonStrip(ribbonFloats, ptr, tailPtsB, TAIL_NODES, baseRibbonWidth * 0.76, 0.84);
+      var offsetC = ptr;
+      ptr = writeRibbonStrip(ribbonFloats, ptr, tailPtsC, TAIL_NODES, baseRibbonWidth * 0.66, 0.72);
+      var offsetSwipe = ptr;
+      if (activeSwipeCount >= 2) {
+        ptr = writeRibbonStrip(ribbonFloats, ptr, swipePts, activeSwipeCount, baseRibbonWidth * 0.80, 1.15);
+      }
 
       // -----------------------------------------------------------------------
-      // Pass 1: Render Relativistic Geodesic Scene into Adaptive Offscreen FBO
+      // Pass A: Render 3D Phoenix, 100-Zhang Flame Tail & User Swipe Fire into FBO
       // -----------------------------------------------------------------------
-      gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
-      gl.viewport(0, 0, fboW, fboH);
-      gl.disable(gl.BLEND);
-      gl.useProgram(sgProg);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fireFbo);
+      gl.viewport(0, 0, fireW, fireH);
+      gl.clearColor(0.0, 0.0, 0.0, 0.0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.ONE, gl.ONE); // HDR additive accumulation for both RGB & front-weighted Alpha!
 
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, noiseTex);
-      gl.uniform1i(sgLoc.noise, 0);
 
-      gl.uniform2f(sgLoc.res, fboW, fboH);
-      gl.uniform1f(sgLoc.time, t);
-      gl.uniform1f(sgLoc.diskGrow, diskGrow);
-      gl.uniform1f(sgLoc.shock, shockRadius);
-      gl.uniform1f(sgLoc.shockAmp, shockAmp);
-      gl.uniform1f(sgLoc.flare, flare);
-      gl.uniform3f(sgLoc.camPos, camPos[0], camPos[1], camPos[2]);
-      gl.uniform3f(sgLoc.camFwd, fwd[0], fwd[1], fwd[2]);
-      gl.uniform3f(sgLoc.camRight, right[0], right[1], right[2]);
-      gl.uniform3f(sgLoc.camUp, up[0], up[1], up[2]);
-      gl.uniform1f(sgLoc.fovScale, fovScale);
-      gl.uniform2f(sgLoc.centerBias, centerBiasX, centerBiasY);
-      gl.uniform2f(sgLoc.pointer, interact.smoothPtrX, interact.smoothPtrY);
+      // A1: Draw 3 intertwined Phoenix tail ribbons + interactive user swipe ribbon
+      gl.useProgram(ribProg);
+      gl.uniform1i(ribLoc.noise, 0);
+      gl.uniform1f(ribLoc.time, t);
 
-      gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
-      gl.enableVertexAttribArray(sgLoc.aPos);
-      gl.vertexAttribPointer(sgLoc.aPos, 2, gl.FLOAT, false, 0, 0);
-      gl.drawArrays(gl.TRIANGLES, 0, 6);
+      gl.bindBuffer(gl.ARRAY_BUFFER, ribbonBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, ribbonFloats.subarray(0, ptr), gl.DYNAMIC_DRAW);
+
+      var STRIDE = 24; // 6 floats * 4 bytes
+      gl.enableVertexAttribArray(ribLoc.aPos);
+      gl.vertexAttribPointer(ribLoc.aPos, 2, gl.FLOAT, false, STRIDE, 0);
+      gl.enableVertexAttribArray(ribLoc.aMeta);
+      gl.vertexAttribPointer(ribLoc.aMeta, 3, gl.FLOAT, false, STRIDE, 8);
+      gl.enableVertexAttribArray(ribLoc.aAlpha);
+      gl.vertexAttribPointer(ribLoc.aAlpha, 1, gl.FLOAT, false, STRIDE, 20);
+
+      if (phxNow.vis > 0.005) {
+        gl.uniform1f(ribLoc.seedOffset, 0.0);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, countA);
+        gl.uniform1f(ribLoc.seedOffset, 0.37);
+        gl.drawArrays(gl.TRIANGLE_STRIP, (offsetB / 6), countA);
+        gl.uniform1f(ribLoc.seedOffset, 0.71);
+        gl.drawArrays(gl.TRIANGLE_STRIP, (offsetC / 6), countA);
+      }
+
+      if (activeSwipeCount >= 2) {
+        gl.uniform1f(ribLoc.seedOffset, 0.53);
+        gl.drawArrays(gl.TRIANGLE_STRIP, (offsetSwipe / 6), activeSwipeCount * 2);
+      }
+
+      gl.disableVertexAttribArray(ribLoc.aMeta);
+      gl.disableVertexAttribArray(ribLoc.aAlpha);
+
+      // A2: Draw Articulated Wing-Flapping Celestial Fire Phoenix Bird
+      if (phxNow.vis > 0.005) {
+        gl.useProgram(phxProg);
+        gl.uniform1i(phxLoc.noise, 0);
+        gl.uniform1f(phxLoc.time, t);
+        gl.uniform2f(phxLoc.center, pxS, pyS);
+        // Convert screen direction back to aspect-aware UV basis
+        gl.uniform2f(phxLoc.dir, dirX, dirY);
+        gl.uniform2f(phxLoc.size, birdRadiusY / aspect, birdRadiusY);
+
+        // Avian wingbeat modulation: energetic flaps on upward climb, graceful outstretched glide on dive!
+        var climbRate = -dirY;
+        var glideEnv = smoothstep(-0.55, 0.35, climbRate) * 0.68 + 0.32;
+        var flap = Math.sin(t * 9.6) * glideEnv + 0.15 * (1.0 - glideEnv);
+        var bank = Math.sin(phxNow.phi) * 0.52;
+
+        gl.uniform1f(phxLoc.flap, flap);
+        gl.uniform1f(phxLoc.bank, bank);
+        gl.uniform1f(phxLoc.front, phxNow.front);
+        gl.uniform1f(phxLoc.vis, phxNow.vis);
+
+        gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+        gl.enableVertexAttribArray(phxLoc.aQuad);
+        gl.vertexAttribPointer(phxLoc.aQuad, 2, gl.FLOAT, false, 0, 0);
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+      }
 
       // -----------------------------------------------------------------------
-      // Pass 2A: Bilinear Blit FBO to Full-Resolution Screen Backbuffer
+      // Pass B: Main Screen Composite (Tree + Veins + Bloom + 3D Occlusion + Live Mirror Lake)
       // -----------------------------------------------------------------------
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       gl.viewport(0, 0, glCanvas.width, glCanvas.height);
-      gl.useProgram(blitProg);
+      gl.disable(gl.BLEND);
+      gl.useProgram(scnProg);
 
       gl.activeTexture(gl.TEXTURE0);
-      gl.bindTexture(gl.TEXTURE_2D, fboTex);
-      gl.uniform1i(blitLoc.tex, 0);
+      gl.bindTexture(gl.TEXTURE_2D, treeTex);
+      gl.uniform1i(scnLoc.treeTex, 0);
+
+      gl.activeTexture(gl.TEXTURE1);
+      gl.bindTexture(gl.TEXTURE_2D, mapTex);
+      gl.uniform1i(scnLoc.treeMap, 1);
+
+      gl.activeTexture(gl.TEXTURE2);
+      gl.bindTexture(gl.TEXTURE_2D, fireTex);
+      gl.uniform1i(scnLoc.fireTex, 2);
+
+      gl.activeTexture(gl.TEXTURE3);
+      gl.bindTexture(gl.TEXTURE_2D, noiseTex);
+      gl.uniform1i(scnLoc.noise, 3);
+
+      gl.uniform2f(scnLoc.res, glCanvas.width, glCanvas.height);
+      gl.uniform1f(scnLoc.time, t);
+      gl.uniform4f(scnLoc.frame, framing.uCenter, framing.vTop, framing.du, framing.hNorm);
+      gl.uniform1f(scnLoc.shoreY, clamp(framing.shoreScreenY, 0.35, 0.92));
+      gl.uniform3f(scnLoc.intro, veinClimbV, canopyBloomR, globalAwake);
+      gl.uniform4f(scnLoc.phoenixLight, pxS, pyS, phxNow.vis * (0.75 + 0.35 * phxNow.front), phxNow.front);
+      gl.uniform3f(scnLoc.swipeLight, pointer.x, pointer.y, pointer.heat);
+      gl.uniform3f(scnLoc.ripple, pointer.rippleUV[0], pointer.rippleUV[1], t - pointer.rippleUV[2]);
+      gl.uniform2f(scnLoc.camDrift, camDriftX, camDriftY);
 
       gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
-      gl.enableVertexAttribArray(blitLoc.aPos);
-      gl.vertexAttribPointer(blitLoc.aPos, 2, gl.FLOAT, false, 0, 0);
+      gl.enableVertexAttribArray(scnLoc.aPos);
+      gl.vertexAttribPointer(scnLoc.aPos, 2, gl.FLOAT, false, 0, 0);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
 
       // -----------------------------------------------------------------------
-      // Pass 2B: Native Retina 3D Curl-Vortex Fluid Particles with Lens Bokeh
+      // Pass C: 1,650 Tumbling Golden Blossom Petals, Rising Embers & User Swipe Sparks
       // -----------------------------------------------------------------------
       gl.enable(gl.BLEND);
       gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
-      gl.useProgram(ptProg);
 
-      gl.uniform1f(ptLoc.time, t);
-      gl.uniform1f(ptLoc.dpr, dpr);
-      gl.uniform2f(ptLoc.res, glCanvas.width, glCanvas.height);
-      gl.uniform3f(ptLoc.camPos, camPos[0], camPos[1], camPos[2]);
-      gl.uniform3f(ptLoc.camFwd, fwd[0], fwd[1], fwd[2]);
-      gl.uniform3f(ptLoc.camRight, right[0], right[1], right[2]);
-      gl.uniform3f(ptLoc.camUp, up[0], up[1], up[2]);
-      gl.uniform1f(ptLoc.fovScale, fovScale);
-      gl.uniform2f(ptLoc.centerBias, centerBiasX, centerBiasY);
-      gl.uniform1f(ptLoc.flare, flare);
+      gl.useProgram(ambProg);
+      gl.uniform1f(ambLoc.time, t);
+      gl.uniform1f(ambLoc.dpr, dpr);
+      gl.uniform2f(ambLoc.res, glCanvas.width, glCanvas.height);
+      gl.uniform4f(ambLoc.frame, framing.uCenter, framing.vTop, framing.du, framing.hNorm);
+      gl.uniform1f(ambLoc.shoreY, clamp(framing.shoreScreenY, 0.35, 0.92));
+      gl.uniform1f(ambLoc.bloomAwake, bloomAwake);
+      gl.uniform2f(ambLoc.phoenixPos, pxS, pyS);
 
-      gl.bindBuffer(gl.ARRAY_BUFFER, ptBuf);
-      gl.enableVertexAttribArray(ptLoc.aSeed);
-      gl.vertexAttribPointer(ptLoc.aSeed, 4, gl.FLOAT, false, 0, 0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, ambBuf);
+      gl.enableVertexAttribArray(ambLoc.aSeed);
+      gl.vertexAttribPointer(ambLoc.aSeed, 4, gl.FLOAT, false, 0, 0);
+      var ambCount = isSoftwareGL ? 1150 : ((framing.portrait > 0.5) ? 1250 : MAX_AMBIENT);
+      gl.drawArrays(gl.POINTS, 0, ambCount);
 
-      var ptCount = isSoftwareGL ? 1200 : ((portrait > 0.5) ? 1500 : MAX_PARTICLES);
-      gl.drawArrays(gl.POINTS, 0, ptCount);
+      // Live user swipe sparks
+      gl.useProgram(usrProg);
+      if (userSparkDirty) {
+        gl.bindBuffer(gl.ARRAY_BUFFER, usrBuf);
+        gl.bufferSubData(gl.ARRAY_BUFFER, 0, userSparkData);
+        userSparkDirty = false;
+      } else {
+        gl.bindBuffer(gl.ARRAY_BUFFER, usrBuf);
+      }
+      gl.uniform1f(usrLoc.time, t);
+      gl.uniform1f(usrLoc.dpr, dpr);
+      gl.enableVertexAttribArray(usrLoc.aSpark);
+      gl.vertexAttribPointer(usrLoc.aSpark, 4, gl.FLOAT, false, 0, 0);
+      gl.drawArrays(gl.POINTS, 0, USER_SPARKS);
 
       if (!reducedMotion) {
         requestAnimationFrame(render);
@@ -1303,7 +1963,54 @@
     requestAnimationFrame(render);
   }
 
-  bootWebGL();
+  // ---------------------------------------------------------------------------
+  // 10. Boot Loader: Uses High-Res fusang-tree.jpg over HTTP, or Seamless
+  //     Procedural Fusang Tree Canvas inside Isolated Single-File Previews!
+  // ---------------------------------------------------------------------------
+  function boot() {
+    ensurePreviewHeight();
+
+    if (imgEl.complete) {
+      if (imgEl.naturalWidth > 0) {
+        startEngine(imgEl);
+      } else {
+        startEngine(synthesizeProceduralTreeCanvas());
+      }
+      return;
+    }
+
+    var booted = false;
+    var guard = setTimeout(function () {
+      if (!booted) {
+        booted = true;
+        if (imgEl.complete && imgEl.naturalWidth > 0) {
+          startEngine(imgEl);
+        } else {
+          startEngine(synthesizeProceduralTreeCanvas());
+        }
+      }
+    }, 3500);
+
+    imgEl.addEventListener('load', function () {
+      if (booted) return;
+      booted = true;
+      clearTimeout(guard);
+      if (imgEl.naturalWidth > 0) {
+        startEngine(imgEl);
+      } else {
+        startEngine(synthesizeProceduralTreeCanvas());
+      }
+    }, { once: true });
+
+    imgEl.addEventListener('error', function () {
+      if (booted) return;
+      booted = true;
+      clearTimeout(guard);
+      startEngine(synthesizeProceduralTreeCanvas());
+    }, { once: true });
+  }
+
+  boot();
 })();
 </script>
 </body>
