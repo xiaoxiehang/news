@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" style="background-color:#040910;color-scheme:dark;">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -10,6 +10,11 @@
 <link rel="preload" as="image" href="anime-keyvisual.jpg" fetchpriority="high">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpolygon points='8,1 13,8 8,15 3,8' fill='none' stroke='%23e8c27a' stroke-width='1.2'/%3E%3Ccircle cx='8' cy='8' r='1.6' fill='%23fff1cf'/%3E%3C/svg%3E">
 <title>Coming Soon</title>
+<script>
+  if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    document.documentElement.classList.add('anim-ready');
+  }
+</script>
 <style>
   :root {
     --abyss-bg: #040910;
@@ -21,38 +26,63 @@
     box-sizing: border-box;
   }
 
-  html, body {
+  html {
     margin: 0;
     padding: 0;
     width: 100%;
     height: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
     overflow: hidden;
-    background: var(--abyss-bg);
-    color: #f4e8cf;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    background-color: #040910 !important;
+    background: #040910 !important;
+    color-scheme: dark;
   }
 
   body {
-    position: fixed;
-    inset: 0;
+    margin: 0;
+    padding: 0;
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 100%;
+    overflow: hidden;
+    background-color: #040910 !important;
+    background:
+      radial-gradient(76% 50% at 50% 15%, rgba(232, 195, 122, 0.14) 0%, rgba(15, 38, 52, 0.32) 48%, rgba(4, 9, 16, 0) 100%),
+      radial-gradient(64% 38% at 50% 78%, rgba(226, 178, 96, 0.09) 0%, rgba(9, 22, 34, 0.26) 56%, rgba(4, 9, 16, 0) 100%),
+      linear-gradient(180deg, #040a12 0%, #081724 38%, #07131e 72%, #040910 100%) !important;
+    color: #f4e8cf;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     user-select: none;
     -webkit-user-select: none;
     touch-action: none;
   }
 
+  /* Prevent auto-sized preview iframes (starting at 0px height) from collapsing to a white sliver */
+  @media (max-height: 120px) {
+    html, body, .stage {
+      min-height: 560px !important;
+      height: 560px !important;
+    }
+  }
+
   .stage {
-    position: fixed;
+    position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     overflow: hidden;
-    background:
-      radial-gradient(80% 55% at 50% 18%, rgba(232, 195, 122, 0.14) 0%, rgba(12, 28, 38, 0.18) 52%, rgba(4, 9, 16, 0.96) 100%),
-      var(--abyss-bg);
+    background-color: #040910;
+    background-image:
+      radial-gradient(76% 50% at 50% 15%, rgba(232, 195, 122, 0.15) 0%, rgba(14, 36, 50, 0.32) 48%, rgba(4, 9, 16, 0) 100%),
+      radial-gradient(62% 36% at 50% 76%, rgba(228, 180, 98, 0.09) 0%, rgba(9, 22, 33, 0.24) 55%, rgba(4, 9, 16, 0) 100%),
+      linear-gradient(180deg, #040a12 0%, #081724 38%, #07131e 72%, #040910 100%);
   }
 
-  /* Native image source & graceful no-JS / pre-hydration backdrop */
+  /* Hidden until image decode succeeds so broken-image placeholders never render */
   #kv-source {
     position: absolute;
     inset: 0;
@@ -60,10 +90,11 @@
     height: 100%;
     object-fit: cover;
     object-position: 50.2% 48%;
-    opacity: 0.92;
+    opacity: 0;
+    visibility: hidden;
     filter: brightness(0.94) contrast(1.02);
     transform: translateZ(0);
-    transition: opacity 0.45s ease;
+    transition: opacity 0.55s ease;
     pointer-events: none;
   }
 
@@ -82,8 +113,32 @@
     }
   }
 
-  html.webgl-ready #kv-source {
+  /* CSS fallback active when image decoded cleanly but WebGL is unavailable or blocked */
+  html.img-fallback #kv-source {
+    visibility: visible;
+    opacity: 0.94;
+  }
+
+  html.anim-ready.img-fallback #kv-source {
+    animation: fallback-breathe 18s ease-in-out infinite;
+  }
+
+  @keyframes fallback-breathe {
+    0%, 100% { transform: scale(1.005); }
+    50% { transform: scale(1.045); }
+  }
+
+  @media (max-aspect-ratio: 4/5) {
+    @keyframes fallback-breathe {
+      0%, 100% { transform: translateX(-50.3%) scale(1.00); }
+      50% { transform: translateX(-50.3%) scale(1.04); }
+    }
+  }
+
+  html.webgl-ready #kv-source,
+  html.night-fallback #kv-source {
     opacity: 0;
+    visibility: hidden;
   }
 
   #cinema-gl,
@@ -98,6 +153,17 @@
 
   #cinema-gl {
     z-index: 1;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+
+  html.webgl-ready #cinema-gl {
+    opacity: 1;
+  }
+
+  html.night-fallback #cinema-gl,
+  html.img-fallback #cinema-gl {
+    display: none;
   }
 
   #atmo-fx {
@@ -115,9 +181,9 @@
       linear-gradient(180deg, rgba(3, 8, 14, 0.24) 0%, rgba(3, 8, 14, 0) 14%, rgba(3, 7, 12, 0) 82%, rgba(3, 6, 11, 0.72) 100%);
   }
 
-  /* Restrained bottom Coming Soon whisper */
+  /* Restrained bottom Coming Soon whisper (visible by default if JS/animations fail) */
   main.footer-whisper {
-    position: fixed;
+    position: absolute;
     left: 0;
     right: 0;
     bottom: max(22px, env(safe-area-inset-bottom, 0px) + 18px);
@@ -127,9 +193,16 @@
     justify-content: center;
     gap: 14px;
     pointer-events: none;
+  }
+
+  html.anim-ready main.footer-whisper {
     opacity: 0;
     transform: translate3d(0, 5px, 0);
     animation: whisper-in 1.5s cubic-bezier(0.22, 1, 0.36, 1) 1.35s forwards;
+  }
+
+  html.anim-ready.night-fallback main.footer-whisper {
+    animation-delay: 0.25s;
   }
 
   .whisper-rule {
@@ -183,14 +256,14 @@
 
   @media (prefers-reduced-motion: reduce) {
     main.footer-whisper {
-      animation: none;
-      opacity: 1;
-      transform: none;
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
     }
   }
 </style>
 </head>
-<body>
+<body style="margin:0;background-color:#040910;color:#f4e8cf;">
   <div class="stage" aria-hidden="true">
     <img id="kv-source" src="anime-keyvisual.jpg" alt="" decoding="async" fetchpriority="high">
     <canvas id="cinema-gl"></canvas>
@@ -933,37 +1006,213 @@
     return tex;
   }
 
+  // ---------------------------------------------------------------------------
+  // 8. Graceful Multi-Tier Dark Night-Sky Fallbacks
+  //    - hasImage=true  (WebGL unavailable or file:// tainted canvas): CSS key art + bokeh motes
+  //    - hasImage=false (Image 404 or isolated single-file preview sandbox): Deep starry night sky
+  // ---------------------------------------------------------------------------
+  var fallbackActive = false;
+  var nightStars = null;
+
+  function ensurePreviewHeight() {
+    if (window.innerHeight > 0 && window.innerHeight < 120) {
+      document.documentElement.style.minHeight = '560px';
+      document.body.style.minHeight = '560px';
+    }
+  }
+
+  function initNightStars() {
+    if (nightStars) return;
+    nightStars = [];
+    var s = 902107;
+    function rnd() {
+      s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+      return s / 4294967296.0;
+    }
+    for (var i = 0; i < 64; i++) {
+      nightStars.push({
+        x: rnd(),
+        y: rnd() * 0.78,
+        r: 0.55 + rnd() * 1.15,
+        a: 0.16 + rnd() * 0.42,
+        freq: 1 + Math.floor(rnd() * 3),
+        phi: rnd() * TAU,
+        warm: rnd() > 0.62
+      });
+    }
+  }
+
+  function startFallbackScene(hasImage) {
+    if (fallbackActive) return;
+    fallbackActive = true;
+    ensurePreviewHeight();
+
+    var root = document.documentElement;
+    root.classList.remove('webgl-ready');
+    if (hasImage) {
+      root.classList.remove('night-fallback');
+      root.classList.add('img-fallback');
+    } else {
+      root.classList.remove('img-fallback');
+      root.classList.add('night-fallback');
+      initNightStars();
+    }
+
+    if (!fxCtx) return;
+
+    var vw = 0, vh = 0, dpr = 1;
+    function resizeFallback() {
+      ensurePreviewHeight();
+      vw = Math.max(1, window.innerWidth || document.body.clientWidth || 800);
+      vh = Math.max(1, window.innerHeight || document.body.clientHeight || 560);
+      dpr = Math.min(window.devicePixelRatio || 1, 2.0);
+      var pw = Math.round(vw * dpr);
+      var ph = Math.round(vh * dpr);
+      if (fxCanvas.width !== pw || fxCanvas.height !== ph) {
+        fxCanvas.width = pw;
+        fxCanvas.height = ph;
+      }
+    }
+
+    window.addEventListener('resize', resizeFallback, { passive: true });
+    resizeFallback();
+
+    var t0 = performance.now();
+
+    function tickFallback(now) {
+      var elapsed = Math.max(0.0, (now - t0) * 0.001);
+      var phase = reducedMotion ? 0.18 : ((elapsed / LOOP_SECONDS) % 1.0);
+      var theta = phase * TAU;
+      var framing = computeFraming(vw, vh, 1672, 941, 1.0);
+
+      if (!hasImage) {
+        fxCtx.setTransform(1, 0, 0, 1, 0, 0);
+        fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+        fxCtx.scale(dpr, dpr);
+
+        // Deep nocturnal Xuanhuan sky layers (soft storm-cloud & twilight mist, never white)
+        var skyGrad = fxCtx.createLinearGradient(0, 0, 0, vh);
+        skyGrad.addColorStop(0.00, '#030810');
+        skyGrad.addColorStop(0.36, '#071622');
+        skyGrad.addColorStop(0.72, '#06121c');
+        skyGrad.addColorStop(1.00, '#03070d');
+        fxCtx.fillStyle = skyGrad;
+        fxCtx.fillRect(0, 0, vw, vh);
+
+        // Soft breathing heavenly breach twilight halo
+        var driftX = vw * (0.5 + Math.sin(theta) * 0.025);
+        var riftY = vh * 0.20;
+        var haloR = Math.max(vw, vh) * 0.52;
+        var riftGrad = fxCtx.createRadialGradient(driftX, riftY, 0, driftX, riftY, haloR);
+        var pulse = 0.88 + 0.12 * Math.sin(theta * 2.0);
+        riftGrad.addColorStop(0.00, 'rgba(228, 192, 124, ' + (0.15 * pulse).toFixed(3) + ')');
+        riftGrad.addColorStop(0.38, 'rgba(26, 62, 78, ' + (0.24 * pulse).toFixed(3) + ')');
+        riftGrad.addColorStop(1.00, 'rgba(4, 9, 16, 0)');
+        fxCtx.fillStyle = riftGrad;
+        fxCtx.fillRect(0, 0, vw, vh);
+
+        // Subtle lower valley mist glow
+        var mistY = vh * 0.74;
+        var mistGrad = fxCtx.createRadialGradient(vw * 0.5, mistY, 0, vw * 0.5, mistY, Math.max(vw, vh) * 0.48);
+        mistGrad.addColorStop(0.00, 'rgba(186, 148, 86, ' + (0.08 * pulse).toFixed(3) + ')');
+        mistGrad.addColorStop(0.50, 'rgba(18, 40, 54, 0.18)');
+        mistGrad.addColorStop(1.00, 'rgba(4, 9, 16, 0)');
+        fxCtx.fillStyle = mistGrad;
+        fxCtx.fillRect(0, 0, vw, vh);
+
+        // Quiet distant stars
+        for (var s = 0; s < nightStars.length; s++) {
+          var st = nightStars[s];
+          var tw = 0.62 + 0.38 * Math.sin(theta * st.freq + st.phi);
+          var sa = st.a * tw;
+          fxCtx.fillStyle = st.warm
+            ? ('rgba(248, 226, 182, ' + sa.toFixed(3) + ')')
+            : ('rgba(196, 228, 242, ' + sa.toFixed(3) + ')');
+          fxCtx.beginPath();
+          fxCtx.arc(st.x * vw, st.y * vh, st.r, 0, TAU);
+          fxCtx.fill();
+        }
+
+        // Overlay gentle golden/cyan spiritual motes without clearing the night sky
+        var countLimit = framing.portrait > 0.5 ? 20 : 28;
+        for (var i = 0; i < countLimit && i < particles.length; i++) {
+          var pt = particles[i];
+          if (pt.kind !== 'mote') continue;
+          var p = (phase * pt.cycles + pt.phase0) % 1.0;
+          var lifeA = smoothstep(0.0, 0.18, p) * (1.0 - smoothstep(0.80, 1.0, p));
+          if (lifeA <= 0.004) continue;
+          var sway = Math.sin((phase * pt.swayFreq + pt.phase0) * TAU) * pt.swayAmp;
+          var sx = (pt.u0 + pt.du * p + sway) * vw;
+          var sy = (pt.v0 + pt.dv * p) * vh;
+          var mTwinkle = 0.68 + 0.32 * Math.sin(phase * pt.twinkleFreq * TAU + pt.twinklePhase);
+          var ma = pt.alpha * lifeA * mTwinkle * 0.85;
+          var mGrad = fxCtx.createRadialGradient(sx, sy, 0, sx, sy, pt.radius * 3.0);
+          mGrad.addColorStop(0.0, 'rgba(255, 240, 204, ' + Math.min(1, ma * 1.15).toFixed(3) + ')');
+          mGrad.addColorStop(0.4, 'rgba(240, 194, 114, ' + (ma * 0.52).toFixed(3) + ')');
+          mGrad.addColorStop(1.0, 'rgba(240, 184, 94, 0)');
+          fxCtx.fillStyle = mGrad;
+          fxCtx.beginPath();
+          fxCtx.arc(sx, sy, pt.radius * 3.0, 0, TAU);
+          fxCtx.fill();
+        }
+      } else {
+        renderParticles(vw, vh, dpr, phase, 1.0, framing, { x: 0, y: 0 });
+      }
+
+      if (!reducedMotion) {
+        requestAnimationFrame(tickFallback);
+      }
+    }
+
+    requestAnimationFrame(tickFallback);
+  }
+
+  // ---------------------------------------------------------------------------
+  // 9. WebGL Initialization & Main Theatrical Animation Loop
+  // ---------------------------------------------------------------------------
   function startEngine(image) {
-    var gl = glCanvas.getContext('webgl', {
-      alpha: false,
-      antialias: false,
-      depth: false,
-      stencil: false,
-      premultipliedAlpha: false,
-      preserveDrawingBuffer: true
-    }) || glCanvas.getContext('experimental-webgl', {
-      alpha: false,
-      preserveDrawingBuffer: true
-    });
+    ensurePreviewHeight();
+
+    var gl = null;
+    try {
+      gl = glCanvas.getContext('webgl', {
+        alpha: false,
+        antialias: false,
+        depth: false,
+        stencil: false,
+        premultipliedAlpha: false,
+        preserveDrawingBuffer: true
+      }) || glCanvas.getContext('experimental-webgl', {
+        alpha: false,
+        preserveDrawingBuffer: true
+      });
+    } catch (e) {
+      gl = null;
+    }
 
     if (!gl) {
-      // Fallback stays on CSS #kv-source
+      startFallbackScene(true);
       return;
     }
 
     var vs = compileShader(gl, gl.VERTEX_SHADER, VERT_SRC);
     var fs = compileShader(gl, gl.FRAGMENT_SHADER, FRAG_SRC);
-    if (!vs || !fs) return;
+    if (!vs || !fs) {
+      startFallbackScene(true);
+      return;
+    }
 
     var prog = gl.createProgram();
     gl.attachShader(prog, vs);
     gl.attachShader(prog, fs);
     gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+      startFallbackScene(true);
+      return;
+    }
 
     gl.useProgram(prog);
 
-    // Fullscreen quad
     var quadBuf = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
@@ -975,24 +1224,29 @@
     gl.enableVertexAttribArray(aPos);
     gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
 
-    // Upload key visual texture
-    var keyTex = gl.createTexture();
-    gl.bindTexture(gl.TEXTURE_2D, keyTex);
-    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    var keyTex, maps, mapATex, mapBTex, noiseTex;
+    try {
+      // Upload key visual texture & build paint-aware depth/relighting maps
+      // (Protected by try/catch against tainted-canvas SecurityError under file://)
+      keyTex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, keyTex);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
 
-    // Build paint-aware depth & relighting maps + periodic cloud noise
-    var maps = buildSceneMapsFromImage(image);
-    var mapATex = createTextureRGBA(gl, maps.width, maps.height, maps.mapA, gl.CLAMP_TO_EDGE);
-    var mapBTex = createTextureRGBA(gl, maps.width, maps.height, maps.mapB, gl.CLAMP_TO_EDGE);
-    var noiseData = buildCloudNoiseTextureData(256);
-    var noiseTex = createTextureRGBA(gl, 256, 256, noiseData, gl.REPEAT);
+      maps = buildSceneMapsFromImage(image);
+      mapATex = createTextureRGBA(gl, maps.width, maps.height, maps.mapA, gl.CLAMP_TO_EDGE);
+      mapBTex = createTextureRGBA(gl, maps.width, maps.height, maps.mapB, gl.CLAMP_TO_EDGE);
+      var noiseData = buildCloudNoiseTextureData(256);
+      noiseTex = createTextureRGBA(gl, 256, 256, noiseData, gl.REPEAT);
+    } catch (err) {
+      startFallbackScene(true);
+      return;
+    }
 
-    // Uniform locations
     var uLoc = {
       keyArt: gl.getUniformLocation(prog, 'u_keyArt'),
       mapA: gl.getUniformLocation(prog, 'u_mapA'),
@@ -1028,10 +1282,20 @@
     var imgW = image.naturalWidth || 1672;
     var imgH = image.naturalHeight || 941;
     var vw = 0, vh = 0, dpr = 1;
+    var contextLost = false;
+    var rafId = 0;
+
+    glCanvas.addEventListener('webglcontextlost', function (e) {
+      e.preventDefault();
+      contextLost = true;
+      if (rafId) cancelAnimationFrame(rafId);
+      startFallbackScene(true);
+    }, { once: true });
 
     function resize() {
-      vw = Math.max(1, window.innerWidth);
-      vh = Math.max(1, window.innerHeight);
+      ensurePreviewHeight();
+      vw = Math.max(1, window.innerWidth || document.body.clientWidth || 800);
+      vh = Math.max(1, window.innerHeight || document.body.clientHeight || 560);
       dpr = Math.min(window.devicePixelRatio || 1, 2.0);
       var pw = Math.round(vw * dpr);
       var ph = Math.round(vh * dpr);
@@ -1051,25 +1315,23 @@
     var revealed = false;
 
     function renderFrame(now) {
+      if (contextLost || fallbackActive) return;
+
       var elapsed = Math.max(0.0, (now - t0) * 0.001);
       var motionScale = reducedMotion ? 0.0 : 1.0;
 
-      // Smooth pointer damping
       pointer.x += (pointer.tx - pointer.x) * 0.045;
       pointer.y += (pointer.ty - pointer.y) * 0.045;
 
-      // Opening entrance progress (0 -> 1 over INTRO_SECONDS, immediately 1 if reduced motion)
       var introRaw = reducedMotion ? 1.0 : clamp(elapsed / INTRO_SECONDS, 0.0, 1.0);
-      // Quintic ease-out for theatrical camera settle
       var introEase = 1.0 - Math.pow(1.0 - introRaw, 3.4);
 
-      // Exact seamless harmonic loop phase in [0, 1)
       var phase = reducedMotion ? 0.18 : ((elapsed / LOOP_SECONDS) % 1.0);
       var theta = phase * TAU;
 
       // 1) Camera slow dolly-in & horizontal pan (harmonic loop + opening settle)
       var introZoomOut = (1.0 - introEase) * 0.036 * motionScale;
-      var loopDolly = (0.5 - 0.5 * Math.cos(theta)) * 0.052 * motionScale; // 1.000 -> 1.052 -> 1.000
+      var loopDolly = (0.5 - 0.5 * Math.cos(theta)) * 0.052 * motionScale;
       var zoom = (1.0 + loopDolly) / (1.0 + introZoomOut);
 
       var framing = computeFraming(vw, vh, imgW, imgH, zoom);
@@ -1081,27 +1343,25 @@
       var camPanX = Math.sin(theta) * panAmpX + pointer.x * 0.0045 * motionScale;
       var camPanY = Math.sin(theta * 2.0 - 0.6) * panAmpY + introLiftY + pointer.y * 0.0030 * motionScale;
 
-      // 2) 2.5D differential parallax vector (coupled organically to camera orbit + pointer)
+      // 2) 2.5D differential parallax vector
       var parX = (Math.sin(theta + 0.35) * 0.0145 + pointer.x * 0.0085) * mix(1.0, 0.72, framing.portrait) * motionScale;
       var parY = (Math.cos(theta) * 0.0065 + pointer.y * 0.0045) * motionScale;
 
-      // 3) Sword & Bagua breathing + blade sheen + Bagua ripple (2 harmonic pulses per 18s cycle)
+      // 3) Sword & Bagua breathing + blade sheen + Bagua ripple
       var swordBreath = reducedMotion
         ? 0.45
         : (0.48 + 0.36 * Math.sin(theta * 2.0 - 0.4) + 0.16 * Math.sin(theta * 3.0 + 0.8));
 
-      var subCycle = (phase * 2.0) % 1.0; // 9s sub-harmonic
-      // Blade light wave glides from hilt (0.08) to sword tip (0.76) during first half of sub-cycle
+      var subCycle = (phase * 2.0) % 1.0;
       var bladeWaveV = (subCycle < 0.56)
         ? mix(0.05, 0.82, smoothstep(0.0, 0.56, subCycle))
         : 1.45;
-      // When blade wave reaches sword tip (~0.34), Bagua ripple expands outward (0.04 -> 1.18)
       var rippleT = clamp((subCycle - 0.30) / 0.54, 0.0, 1.0);
       var baguaRippleR = (subCycle >= 0.30 && subCycle <= 0.86)
         ? mix(0.04, 1.18, rippleT)
         : -1.0;
 
-      // 4) Staggered Storm-Cloud Lightning Flashes (+ subtle entrance thunder at t ~ 1.35s)
+      // 4) Staggered Storm-Cloud Lightning Flashes
       var ltLeft = evalLightningCell(phase, 0.21) + evalLightningCell(phase, 0.74) * 0.45;
       var ltRight = evalLightningCell(phase, 0.56) + evalLightningCell(phase, 0.08) * 0.40;
       if (!reducedMotion && elapsed < 2.6) {
@@ -1134,29 +1394,65 @@
 
       gl.drawArrays(gl.TRIANGLES, 0, 6);
 
-      renderParticles(vw, vh, dpr, phase, introRaw, framing, { x: camPanX, y: camPanY });
+      if (fxCtx) {
+        renderParticles(vw, vh, dpr, phase, introRaw, framing, { x: camPanX, y: camPanY });
+      }
 
       if (!revealed) {
         revealed = true;
+        document.documentElement.classList.remove('night-fallback', 'img-fallback');
         document.documentElement.classList.add('webgl-ready');
       }
 
       if (!reducedMotion) {
-        requestAnimationFrame(renderFrame);
+        rafId = requestAnimationFrame(renderFrame);
       }
     }
 
-    requestAnimationFrame(renderFrame);
+    rafId = requestAnimationFrame(renderFrame);
   }
 
   function boot() {
-    if (imgEl.complete && imgEl.naturalWidth > 0) {
-      startEngine(imgEl);
-    } else {
-      imgEl.addEventListener('load', function () {
+    ensurePreviewHeight();
+
+    if (imgEl.complete) {
+      if (imgEl.naturalWidth > 0) {
         startEngine(imgEl);
-      }, { once: true });
+      } else {
+        startFallbackScene(false);
+      }
+      return;
     }
+
+    var settled = false;
+    var guardTimer = setTimeout(function () {
+      if (!settled) {
+        settled = true;
+        if (imgEl.complete && imgEl.naturalWidth > 0) {
+          startEngine(imgEl);
+        } else {
+          startFallbackScene(false);
+        }
+      }
+    }, 4500);
+
+    imgEl.addEventListener('load', function () {
+      if (settled) return;
+      settled = true;
+      clearTimeout(guardTimer);
+      if (imgEl.naturalWidth > 0) {
+        startEngine(imgEl);
+      } else {
+        startFallbackScene(false);
+      }
+    }, { once: true });
+
+    imgEl.addEventListener('error', function () {
+      if (settled) return;
+      settled = true;
+      clearTimeout(guardTimer);
+      startFallbackScene(false);
+    }, { once: true });
   }
 
   boot();
