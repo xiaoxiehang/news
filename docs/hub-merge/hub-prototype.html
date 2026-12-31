@@ -921,10 +921,10 @@
   }
 
   .log-table-wrap { overflow-x: auto; }
-  .clean-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .clean-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
   .clean-table th {
     text-align: left;
-    padding: 11px 16px;
+    padding: 10px 10px;
     font-size: 11.5px;
     font-weight: 600;
     color: var(--ink-3);
@@ -932,11 +932,13 @@
     white-space: nowrap;
   }
   .clean-table td {
-    padding: 12px 16px;
+    padding: 11px 10px;
     border-bottom: 1px solid var(--hairline);
     vertical-align: middle;
     white-space: nowrap;
   }
+  .clean-table th:first-child, .clean-table td:first-child { padding-left: 18px; }
+  .clean-table th:last-child, .clean-table td:last-child { padding-right: 18px; text-align: right; }
   .clean-table tr:last-child td { border-bottom: 0; }
   .clean-table tr:hover td { background: rgba(128, 128, 136, 0.04); }
 
@@ -953,6 +955,118 @@
   }
   .remark-btn.is-empty { color: var(--ink-3); }
   .remark-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  .analytics-body {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--hairline);
+    background: var(--surface);
+  }
+  .hourly-chart {
+    display: grid;
+    grid-template-columns: repeat(24, minmax(0, 1fr));
+    gap: 4px;
+    align-items: end;
+    height: 92px;
+    padding: 10px 4px 4px;
+  }
+  .hr-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+    height: 100%;
+    padding: 2px 1px;
+    border-radius: 5px;
+  }
+  .hr-col:hover, .hr-col.is-selected { background: var(--surface-2); }
+  .hr-bar-wrap {
+    width: 100%;
+    max-width: 16px;
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+  }
+  .hr-bar {
+    width: 100%;
+    border-radius: 3px 3px 1px 1px;
+    background: var(--accent);
+    opacity: 0.72;
+  }
+  .hr-col.is-selected .hr-bar { opacity: 1; background: var(--ink-1); }
+  .hr-lbl {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .rank-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .rank-box {
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    background: var(--surface);
+  }
+  .rank-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-3);
+    margin-bottom: 8px;
+  }
+  .rank-item {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 8px;
+    margin-bottom: 4px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    text-align: left;
+    overflow: hidden;
+  }
+  .rank-item:last-child { margin-bottom: 0; }
+  .rank-item:hover { background: var(--surface-2); }
+  .rank-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    background: var(--accent-soft);
+    pointer-events: none;
+  }
+  .rank-left, .rank-right {
+    position: relative;
+    z-index: 1;
+  }
+  .rank-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .rank-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 500;
+  }
+  @media (max-width: 900px) {
+    .rank-grid { grid-template-columns: 1fr; }
+    .hourly-chart { gap: 2px; }
+    .hr-lbl { font-size: 8px; }
+  }
 
   /* ── Comfy 域：极简三模式（视频 / 图片 / 故事成片六步流程） ── */
   .recovery-banner {
@@ -1699,21 +1813,21 @@
       { name: '全球股市板块', desc: '美股 11 大行业 ETF 与全球 10 大股指，新浪源实时现查红涨绿跌', oldHost: '原 1.xiaojj.pro/stock.html', target: { domain: 'news', sub: 'stock' } },
       { name: 'GitHub 趋势', desc: '新星榜、热榜与 11 垂直分类实时查询，失败 503 不回退静态快照', oldHost: '原 1.xiaojj.pro/github.html', target: { domain: 'news', sub: 'github' } },
       { name: '降价雷达', desc: 'Apple / Steam / Epic / Google Play / 其他 6-Tab 全局折扣好价流', oldHost: '原 price.xiaojj.pro', target: { domain: 'price', sub: 'all' } },
-      { name: '连接记录与管理 🔒', desc: '用量自查页、vnstat 近 14 天流量、IP 备注、一人一 Token + GCP UUID 管理（订阅保持 feed 域）', oldHost: '原 log.xiaojj.pro', target: { domain: 'log', sub: 'traffic' } },
+      { name: '连接记录与管理 🔒', desc: '近30天连接分析(地区/域名与来源排行/按小时/搜索/CSV)、vnstat 14天流量、IP备注、Token+UUID管理', oldHost: '原 log.xiaojj.pro', target: { domain: 'log', sub: 'traffic' } },
       { name: 'Comfy 生成入口 🔒', desc: '极简三模式（视频 / 图片 / 故事成片六步流程）、G4→A100→L4 一键启动与作品库持久化', oldHost: '原 comfy.xiaojj.pro', target: { domain: 'comfy', sub: 'story' } }
     ],
     productsExternal: [
       { name: '个人主页', desc: 'xiaojj.pro 主站门户（保留不动）', host: 'xiaojj.pro', url: 'https://xiaojj.pro/' },
-      { name: '订阅分发服务', desc: '客户端订阅拉取专用域名（保持独立不动）', host: 'feed.xiaojj.pro', url: 'https://feed.xiaojj.pro/' },
+      { name: '订阅与独立用量页', desc: '保留 feed.xiaojj.pro/sub/<token> 与 /usage/<token> 免登录用量页不变', host: 'feed.xiaojj.pro', url: 'https://feed.xiaojj.pro/' },
       { name: '鸡仔电视浏览器', desc: 'Android TV 大屏浏览器与 APK 下载（news 仓库保留不动）', host: 'tv.xiaojj.pro', url: 'https://tv.xiaojj.pro/' },
       { name: '图像工具与电影站', desc: 'pic / img / moss / video 保持独立运行', host: 'pic · video.xiaojj.pro', url: 'https://pic.xiaojj.pro/' }
     ],
     opsServices: [
-      { name: 'Vercel 项目 jj-hub（hub.xiaojj.pro 主落点）', host: '前端统一壳 + Serverless BFF 网关', latency: '28 ms', detail: '承载合并后全部 UI、同源鉴权会话与行情/GitHub/Steam API' },
-      { name: 'mu-node 实时早报引擎', host: 'CORS 直连 / Edge 心跳流式透传', latency: '18.4 s (生成)', detail: '避开普通函数超时上限，18–46 秒实时选稿不中断，失败 503 零静态回退' },
-      { name: 'GCP 443 SNI 分流网关 · log 后端', host: 'vnstat + UUID 配额守护（feed 域订阅不动）', latency: '136 ms', detail: 'jj-hub Node BFF 验 Cookie 后注入管理密钥指定 SNI 回源 GCP' },
-      { name: 'GCP 443 SNI 分流网关 · comfy 后端', host: 'G4 → A100 → L4 调度 + HTTP 短轮询状态', latency: '142 ms', detail: '短请求提交任务 + 2s 轮询替代 WebSocket，大视频签名票据直下' },
-      { name: 'xiaoxiehang/news 定时巡检管线', host: 'daily-update.yml · price-watch.yml · tv', latency: '08:00 BJT', detail: '原仓保留不动，持续产出低价 JSON 与 GitHub 夜间 AI 点评' }
+      { name: 'Vercel 项目 jj-hub（绑定私有仓 xiaoxiehang/jj-hub）', host: '前端统一壳 + Node Serverless BFF', latency: '28 ms', detail: '解耦外部每日整站重发脚本为纯 JSON 数据更新，锁死 Git 唯一部署源防覆盖' },
+      { name: 'mu-node 实时早报引擎', host: 'CORS 直连 (65s) / Edge 心跳流备选', latency: '18.4 s (生成)', detail: '避开普通函数超时上限，18–46 秒实时选稿不中断，失败 503 零静态回退' },
+      { name: 'GCP 443 HAProxy SNI → Caddy · log 后端', host: '删公网 DNS 保留 SNI+Caddy · X-Hub-Origin-Secret 封口', latency: '136 ms', detail: 'log 新增 /api/v1/* JSON 接口供 BFF 回源；feed 域 /sub 与 /usage 公网保持不动' },
+      { name: 'GCP 443 HAProxy SNI → Caddy · comfy 后端', host: 'G4 → A100 → L4 调度 + 2s HTTP 短轮询', latency: '142 ms', detail: 'comfy 新增 /api/v1/* 任务与作品库 JSON 接口；大视频签发 60s 票据直下' },
+      { name: 'xiaoxiehang/news 定时巡检管线', host: 'daily-update.yml · price-watch.yml · tv', latency: '08:00 BJT', detail: '原仓保留不动，jj-hub 经白名单接口读取 raw/tv 静态 JSON（5min 边缘缓存）' }
     ],
     opsAccounts: [
       { item: 'Google AI Ultra 20x 主账号', masked: 'jj.u20x****@gmail.com', plain: 'jj.u20x.master@gmail.com', note: 'GCP 结算账号绑定中，每月 $100 赠金自动抵扣 e2-micro IP 与流量' },
@@ -1843,10 +1957,32 @@
       { id: 'u4', name: '访客备用-04', token: 'tok_guest5f91', uuid: '2d70c815-9a14-43e2-8f60-51a9c30788b1', nodes: ['GCP'], quotaGb: 10, usedGb: 1.85, status: 'disabled' }
     ],
     ipRecords: [
-      { id: 'ip1', ip: '114.242.186.41', remark: '北京联通家宽路由器', user: 'JJ-主力自用', uuidTail: '91a3', node: 'GCP', traffic: '42.6 GB', conns: 1842, lastSeen: '10:02:14 在线' },
-      { id: 'ip2', ip: '223.104.39.118', remark: 'iPhone 16 Pro 移动5G', user: 'JJ-主力自用', uuidTail: '91a3', node: 'GCP', traffic: '11.4 GB', conns: 624, lastSeen: '09:58:03 在线' },
-      { id: 'ip3', ip: '183.192.64.205', remark: '上海电信工位 Wi-Fi', user: '小林 (iPhone + Mac)', uuidTail: '5e2c', node: 'GCP', traffic: '4.28 GB', conns: 319, lastSeen: '09:51:47 在线' },
-      { id: 'ip4', ip: '120.236.112.79', remark: '', user: '阿杰-测试号', uuidTail: '0f44', node: 'GCP', traffic: '10.00 GB', conns: 910, lastSeen: '昨日 22:16 (已超限停用)' }
+      { id: 'ip1', ip: '114.242.186.41', region: '中国 · 北京 · 联通 AS4808', remark: '北京联通家宽路由器', user: 'JJ-主力自用', uuidTail: '91a3', node: 'GCP', traffic: '42.6 GB', conns: 6420, lastSeen: '11:28:14 在线' },
+      { id: 'ip2', ip: '223.104.39.118', region: '中国 · 北京 · 移动 AS56048', remark: 'iPhone 16 Pro 移动5G', user: 'JJ-主力自用', uuidTail: '91a3', node: 'GCP', traffic: '11.4 GB', conns: 3910, lastSeen: '11:24:03 在线' },
+      { id: 'ip3', ip: '183.192.64.205', region: '中国 · 上海 · 电信 AS4812', remark: '上海电信工位 Wi-Fi', user: '小林 (iPhone + Mac)', uuidTail: '5e2c', node: 'GCP', traffic: '4.28 GB', conns: 2680, lastSeen: '10:51:47 在线' },
+      { id: 'ip4', ip: '120.236.112.79', region: '中国 · 广东深圳 · 移动 AS9808', remark: '深圳移动5G热点', user: '阿杰-测试号', uuidTail: '0f44', node: 'GCP', traffic: '10.00 GB', conns: 1390, lastSeen: '12-28 22:16 (已超限停用)' },
+      { id: 'ip5', ip: '61.148.244.19', region: '中国 · 北京 · 联通 AS4808', remark: '', user: 'JJ-主力自用', uuidTail: '91a3', node: 'JP-Edge', traffic: '1.92 GB', conns: 420, lastSeen: '12-19 16:40' }
+    ],
+    hourlyStats: [
+      180, 120, 75, 42, 30, 38, 95, 260, 540, 890, 1120, 980,
+      760, 840, 1060, 1150, 990, 870, 790, 940, 1240, 1380, 960, 470
+    ],
+    domainRanks: [
+      { domain: 'api.anthropic.com', conns: 3840, share: 25.9 },
+      { domain: 'googlevideo.com', conns: 2910, share: 19.6 },
+      { domain: 'api.github.com', conns: 2150, share: 14.5 },
+      { domain: 'developers.google.com', conns: 1420, share: 9.6 },
+      { domain: 'chatgpt.com', conns: 1080, share: 7.3 }
+    ],
+    connLogs30d: [
+      { time: '2026-12-31 11:28:14', daysAgo: 0, hour: 11, ipId: 'ip1', domain: 'api.anthropic.com:443', user: 'JJ-主力自用', uuidTail: '91a3', node: 'GCP', reqs: 42 },
+      { time: '2026-12-31 10:46:09', daysAgo: 0, hour: 10, ipId: 'ip2', domain: 'api.github.com:443', user: 'JJ-主力自用', uuidTail: '91a3', node: 'GCP', reqs: 19 },
+      { time: '2026-12-31 09:51:47', daysAgo: 0, hour: 9, ipId: 'ip3', domain: 'googlevideo.com:443', user: '小林 (iPhone + Mac)', uuidTail: '5e2c', node: 'GCP', reqs: 64 },
+      { time: '2026-12-29 21:34:12', daysAgo: 2, hour: 21, ipId: 'ip1', domain: 'developers.google.com:443', user: 'JJ-主力自用', uuidTail: '91a3', node: 'GCP', reqs: 28 },
+      { time: '2026-12-28 22:15:50', daysAgo: 3, hour: 22, ipId: 'ip4', domain: 'googlevideo.com:443', user: '阿杰-测试号', uuidTail: '0f44', node: 'GCP', reqs: 115 },
+      { time: '2026-12-24 15:18:03', daysAgo: 7, hour: 15, ipId: 'ip3', domain: 'chatgpt.com:443', user: '小林 (iPhone + Mac)', uuidTail: '5e2c', node: 'GCP', reqs: 31 },
+      { time: '2026-12-19 16:40:22', daysAgo: 12, hour: 16, ipId: 'ip5', domain: 'api.anthropic.com:443', user: 'JJ-主力自用', uuidTail: '91a3', node: 'JP-Edge', reqs: 17 },
+      { time: '2026-12-06 21:12:08', daysAgo: 25, hour: 21, ipId: 'ip1', domain: 'api.github.com:443', user: 'JJ-主力自用', uuidTail: '91a3', node: 'GCP', reqs: 53 }
     ],
 
     /* ── comfy 域真实数据：视频 / 图片 / 故事成片六步流程 + 项目与作品库持久化 ── */
@@ -1925,6 +2061,9 @@
     selfCheckInput: 'tok_xiaolin3a18',
     selfCheckResultToken: 'tok_xiaolin3a18',
     vnSelectedIdx: 13,      // 默认选中第 14 天（今日 12-31）
+    logRange: '30d',        // '1d' | '7d' | '30d'（近 30 天连接日志分析）
+    logAnalyticsOpen: true, // 连接记录分析面板（域名/来源排行 + 24h按小时统计）渐进披露开关
+    logHourFilter: null,    // null | 0..23 按小时筛选
     ipSearchQuery: '',
     editingUserId: null,    // 设置弹窗正在编辑的用户 ID（'new' 表示新建）
     editingIpId: null,
@@ -2490,11 +2629,45 @@
   }
 
   /* ==========================================================================
-     4. 连接域 (原 log.xiaojj.pro 真实功能对等：
-        用量自查页 + 管理员鉴权门 + vnstat 近14天柱图 + IP备注 +
-        一人一Token & 一人一GCP UUID + 节点勾选默认只GCP + 配额默认10GB/0不限/超限自动停用 + 设置弹窗单保存；
-        订阅链接保持在 feed.xiaojj.pro 独立分发不动)
+     4. 连接域 (原 log.xiaojj.pro 全功能对等：
+        1) 用量自查页：聚合入口，保留既有 feed.xiaojj.pro/sub/<token> 与 /usage/<token> 链接不变
+        2) vnstat 近14天每日柱状面板
+        3) 连接记录分析（近30天日志）：来源IP地区、域名/来源排行、24h按小时统计、搜索、CSV导出、IP备注编辑
+        4) 用户管理：一人一Token + 一人一GCP UUID、节点默认只勾GCP、配额默认10GB/0不限/超限自动停用、单保存设置弹窗)
      ========================================================================== */
+  function getFilteredConnLogs() {
+    var maxDays = STATE.logRange === '1d' ? 0 : (STATE.logRange === '7d' ? 7 : 30);
+    var q = STATE.ipSearchQuery.trim().toLowerCase();
+    var ipMap = {};
+    DATA.ipRecords.forEach(function (r) { ipMap[r.id] = r; });
+
+    return DATA.connLogs30d.map(function (c) {
+      var ipInfo = ipMap[c.ipId] || { ip: '0.0.0.0', region: '未知地区', remark: '' };
+      return {
+        time: c.time,
+        daysAgo: c.daysAgo,
+        hour: c.hour,
+        ipId: c.ipId,
+        ip: ipInfo.ip,
+        region: ipInfo.region,
+        remark: ipInfo.remark,
+        domain: c.domain,
+        user: c.user,
+        uuidTail: c.uuidTail,
+        node: c.node,
+        reqs: c.reqs
+      };
+    }).filter(function (row) {
+      if (row.daysAgo > maxDays) return false;
+      if (STATE.logHourFilter !== null && row.hour !== STATE.logHourFilter) return false;
+      if (q) {
+        var hay = (row.ip + ' ' + row.region + ' ' + row.remark + ' ' + row.domain + ' ' + row.user + ' ' + row.node).toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+  }
+
   function renderSelfCheckView() {
     var matched = null;
     DATA.logUsers.forEach(function (u) {
@@ -2522,9 +2695,10 @@
         statusBadge = '<span class="tag tag-green">正常启用</span>';
       }
 
-      var feedUrl = 'https://feed.xiaojj.pro/' + matched.token;
+      var subUrl = 'https://feed.xiaojj.pro/sub/' + matched.token;
+      var usageUrl = 'https://feed.xiaojj.pro/usage/' + matched.token;
       resHtml = '<div class="panel" style="margin-top:14px;">' +
-        '<div class="panel-head"><span class="panel-title">个人用量自查结果（仅返回当前 Token 本人配额状态）</span>' + statusBadge + '</div>' +
+        '<div class="panel-head"><span class="panel-title">个人用量自查结果（Hub 聚合快捷核验 · 既有 feed 域独立页面永久保留）</span>' + statusBadge + '</div>' +
         '<div style="padding:20px;">' +
           '<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">' +
             '<div class="stat-big">' + matched.usedGb.toFixed(2) + ' GB <span>/ ' + (isUnlimited ? '不限流量 (配额 0)' : matched.quotaGb + '.00 GB 配额') + '</span></div>' +
@@ -2534,10 +2708,20 @@
           (matched.status === 'auto_disabled'
             ? '<p style="font-size:12.5px;color:var(--red);margin-top:6px;">当前已用流量达到 ' + matched.quotaGb + ' GB 配额上限，系统已自动停用该 UUID 节点权限。</p>'
             : '<p style="font-size:12.5px;color:var(--ink-3);margin-top:6px;">' + (isUnlimited ? '当前 Token 配额设为 0（无上限）。' : '剩余可用流量 ' + Math.max(0, matched.quotaGb - matched.usedGb).toFixed(2) + ' GB，超出上限将自动停用。') + '</p>') +
-          '<div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--hairline);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">' +
-            '<div style="min-width:0;"><div style="font-size:12px;color:var(--ink-3);margin-bottom:3px;">专属订阅链接（托管于 feed.xiaojj.pro，保持原有域名不动）</div>' +
-            '<code class="mono" style="font-size:12.5px;word-break:break-all;">https://feed.xiaojj.pro/' + esc(maskStr(matched.token, 6, 4)) + '</code></div>' +
-            '<button class="btn btn-primary" type="button" data-copy-text="' + esc(feedUrl) + '">复制 feed 订阅链接</button>' +
+          '<div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--hairline);display:flex;flex-direction:column;gap:10px;">' +
+            '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">' +
+              '<div style="min-width:0;"><div style="font-size:12px;color:var(--ink-3);margin-bottom:2px;">订阅拉取地址（feed.xiaojj.pro/sub/&lt;token&gt; 原样保留不动）</div>' +
+              '<code class="mono" style="font-size:12.5px;word-break:break-all;">https://feed.xiaojj.pro/sub/' + esc(maskStr(matched.token, 6, 4)) + '</code></div>' +
+              '<button class="btn btn-primary btn-sm" type="button" data-copy-text="' + esc(subUrl) + '">复制订阅 (/sub/)</button>' +
+            '</div>' +
+            '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">' +
+              '<div style="min-width:0;"><div style="font-size:12px;color:var(--ink-3);margin-bottom:2px;">独立免登录用量页（feed.xiaojj.pro/usage/&lt;token&gt; 供单用户书签直访，保持有效）</div>' +
+              '<code class="mono" style="font-size:12.5px;word-break:break-all;">https://feed.xiaojj.pro/usage/' + esc(maskStr(matched.token, 6, 4)) + '</code></div>' +
+              '<div style="display:flex;gap:6px;">' +
+                '<button class="btn btn-sm" type="button" data-copy-text="' + esc(usageUrl) + '">复制用量页 (/usage/)</button>' +
+                '<a class="btn btn-sm" href="' + esc(usageUrl) + '" target="_blank" rel="noopener noreferrer">打开 ↗</a>' +
+              '</div>' +
+            '</div>' +
           '</div>' +
         '</div>' +
       '</div>';
@@ -2545,8 +2729,8 @@
 
     return '<div class="selfcheck-card">' +
       '<div class="panel" style="padding:20px;">' +
-        '<div style="font-size:15px;font-weight:600;margin-bottom:4px;">用量自查页</div>' +
-        '<p class="row-sub" style="font-size:13px;margin-bottom:14px;">输入一人一专属 Token 自查当前流量与配额状态（无法查看全机 vnstat、连接 IP 记录与他人账户）。</p>' +
+        '<div style="font-size:15px;font-weight:600;margin-bottom:4px;">用量自查聚合入口</div>' +
+        '<p class="row-sub" style="font-size:13px;margin-bottom:14px;">输入 Token 快捷核验配额；既有外部免登录页 <code class="mono">feed.xiaojj.pro/usage/&lt;token&gt;</code> 与订阅 <code class="mono">feed.xiaojj.pro/sub/&lt;token&gt;</code> 完全保留不变。</p>' +
         '<form id="selfcheck-form" style="display:flex;gap:8px;flex-wrap:wrap;">' +
           '<input class="input-box mono" id="selfcheck-token-inp" type="text" value="' + esc(STATE.selfCheckInput) + '" placeholder="输入个人订阅 Token…" style="flex:1;min-width:200px;">' +
           '<button class="btn btn-primary" type="submit">查询用量</button>' +
@@ -2590,21 +2774,21 @@
         { id: 'selfcheck', name: '用量自查页' },
         { id: 'admin-gate', name: '连接记录与管理后台' }
       ];
-      var topPub = renderSegmented('log', publicTabs, '<span class="live-meta">订阅分发保持 feed.xiaojj.pro 不动</span>');
+      var topPub = renderSegmented('log', publicTabs, '<span class="live-meta">保留 feed.xiaojj.pro/sub/* 与 /usage/* 不动</span>');
       var abnPub = renderAbnormalState('连接 · 用量自查', false);
       if (abnPub) return topPub + abnPub;
       return topPub + (STATE.sub.log === 'selfcheck'
         ? renderSelfCheckView()
-        : renderAdminGateCard('log 管理与连接记录 · 管理员鉴权门', '查看 GCP 服务器 vnstat 流量面板、连接 IP 备注以及管理一人一 Token / GCP UUID 配额需验证管理员会话。'));
+        : renderAdminGateCard('log 管理与连接记录分析 · 管理员鉴权门', '查看 vnstat 近14天流量、近30天连接记录分析（来源地区/域名与来源排行/按小时统计/CSV导出）、IP备注及 Token+UUID 配额管理需验证管理员会话。'));
     }
 
     if (['traffic', 'users', 'selfcheck'].indexOf(STATE.sub.log) === -1) STATE.sub.log = 'traffic';
     var adminTabs = [
-      { id: 'traffic', name: '流量与连接记录', count: DATA.ipRecords.length },
+      { id: 'traffic', name: '流量与连接记录', count: '30天' },
       { id: 'users', name: '用户与配额管理', count: DATA.logUsers.length },
       { id: 'selfcheck', name: '用量自查页' }
     ];
-    var rightAdmin = '<span class="live-meta"><span class="status-dot"></span><span>GCP 443 SNI 回源已认证 · feed 域不动</span></span>' +
+    var rightAdmin = '<span class="live-meta"><span class="status-dot"></span><span>HAProxy SNI → Caddy 密钥校验已认证</span></span>' +
       (STATE.sub.log === 'users' ? '<button class="btn btn-primary" type="button" data-open-user-modal="new">+ 新增用户</button>' : '');
 
     var top = renderSegmented('log', adminTabs, rightAdmin);
@@ -2636,24 +2820,78 @@
         '</button>';
       }).join('');
 
-      var q = STATE.ipSearchQuery.trim().toLowerCase();
-      var ipList = DATA.ipRecords.filter(function (r) {
-        if (!q) return true;
-        return r.ip.indexOf(q) !== -1 || r.remark.toLowerCase().indexOf(q) !== -1 || r.user.toLowerCase().indexOf(q) !== -1;
-      });
+      /* 连接记录分析（近 30 天日志、按小时分布、域名/来源 IP 地区排行、搜索、CSV 导出） */
+      var rangeSummary = STATE.logRange === '1d' ? '今日 518 条连接' : (STATE.logRange === '7d' ? '近 7 天 3,640 条连接' : '近 30 天 14,820 条连接');
+      var maxHr = Math.max.apply(null, DATA.hourlyStats) || 1;
+      var hourMult = STATE.logRange === '1d' ? 0.04 : (STATE.logRange === '7d' ? 0.25 : 1);
+      var hourlyBars = DATA.hourlyStats.map(function (val, hr) {
+        var scaled = Math.max(1, Math.round(val * hourMult));
+        var hPct = Math.max(10, Math.round((val / maxHr) * 100));
+        var lbl = (hr < 10 ? '0' : '') + hr;
+        var sel = STATE.logHourFilter === hr;
+        return '<button class="hr-col ' + (sel ? 'is-selected' : '') + '" type="button" data-hour-filter="' + hr + '" title="' + lbl + ':00-' + lbl + ':59 共 ' + scaled + ' 次连接">' +
+          '<div class="hr-bar-wrap"><div class="hr-bar" style="height:' + hPct + '%"></div></div>' +
+          '<span class="hr-lbl">' + lbl + '</span>' +
+        '</button>';
+      }).join('');
 
-      var ipRows = ipList.map(function (r) {
-        var remarkCell = '<button class="remark-btn ' + (r.remark ? '' : 'is-empty') + '" type="button" data-edit-ip="' + r.id + '">' +
-          '<span>' + esc(r.remark || '+ 添加 IP 备注') + '</span>' +
+      var domainRankHtml = DATA.domainRanks.map(function (d, i) {
+        var cnt = Math.max(1, Math.round(d.conns * hourMult));
+        return '<button class="rank-item" type="button" data-quick-filter="' + esc(d.domain) + '">' +
+          '<span class="rank-fill" style="width:' + Math.round(d.share * 2.4) + '%"></span>' +
+          '<span class="rank-left"><span class="mono" style="color:var(--ink-3);font-size:11.5px;">#' + (i + 1) + '</span><span class="rank-name mono">' + esc(d.domain) + '</span></span>' +
+          '<span class="rank-right mono" style="font-size:12px;color:var(--ink-2);">' + cnt + ' 次 (' + d.share + '%)</span>' +
+        '</button>';
+      }).join('');
+
+      var maxIpConn = DATA.ipRecords[0] ? DATA.ipRecords[0].conns : 1;
+      var ipRankHtml = DATA.ipRecords.map(function (r, i) {
+        var cnt = Math.max(1, Math.round(r.conns * hourMult));
+        var wPct = Math.round((r.conns / maxIpConn) * 72);
+        return '<button class="rank-item" type="button" data-quick-filter="' + esc(r.ip) + '">' +
+          '<span class="rank-fill" style="width:' + wPct + '%"></span>' +
+          '<span class="rank-left"><span class="mono" style="color:var(--ink-3);font-size:11.5px;">#' + (i + 1) + '</span><span class="rank-name mono">' + esc(r.ip) + '</span><span class="tag" style="height:19px;font-size:10.5px;">' + esc(r.region.replace('中国 · ', '').split(' AS')[0]) + '</span></span>' +
+          '<span class="rank-right mono" style="font-size:12px;color:var(--ink-2);">' + cnt + ' 次</span>' +
+        '</button>';
+      }).join('');
+
+      var analyticsHtml = STATE.logAnalyticsOpen ? (
+        '<div class="analytics-body">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:4px;">' +
+            '<span style="font-size:12px;font-weight:600;color:var(--ink-2);">24 小时按小时连接统计（00h–23h，点击柱体按时段过滤日志）</span>' +
+            (STATE.logHourFilter !== null
+              ? '<button class="btn-ghost" type="button" data-action="clear-log-filters" style="font-size:12px;">已筛 ' + (STATE.logHourFilter < 10 ? '0' : '') + STATE.logHourFilter + ':00 时段 · 清除 ×</button>'
+              : '<span class="mono" style="font-size:11.5px;color:var(--ink-3);">晚高峰 20:00–22:00 · 日间峰值 10:00 / 15:00</span>') +
+          '</div>' +
+          '<div class="hourly-chart" role="group" aria-label="按小时连接统计">' + hourlyBars + '</div>' +
+          '<div class="rank-grid">' +
+            '<div class="rank-box">' +
+              '<div class="rank-head"><span>访问目标域名排行 Top 5</span><span>点击联动筛选</span></div>' +
+              domainRankHtml +
+            '</div>' +
+            '<div class="rank-box">' +
+              '<div class="rank-head"><span>来源 IP 与地区排行 Top 5</span><span>点击联动筛选</span></div>' +
+              ipRankHtml +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      ) : '';
+
+      var filteredLogs = getFilteredConnLogs();
+      var hasActiveFilter = STATE.ipSearchQuery.trim() !== '' || STATE.logHourFilter !== null;
+      var logRowsHtml = filteredLogs.map(function (r) {
+        var remarkCell = '<button class="remark-btn ' + (r.remark ? '' : 'is-empty') + '" type="button" data-edit-ip="' + r.ipId + '">' +
+          '<span>' + esc(r.remark || '+ 添加备注') + '</span>' +
           '<span style="opacity:0.6;">✎</span></button>';
         return '<tr>' +
+          '<td class="mono" style="color:var(--ink-2);">' + esc(r.time) + '</td>' +
           '<td class="mono" style="font-weight:600;">' + esc(r.ip) + '</td>' +
+          '<td><span class="tag">' + esc(r.region) + '</span></td>' +
           '<td>' + remarkCell + '</td>' +
-          '<td>' + esc(r.user) + '</td>' +
-          '<td class="mono" style="color:var(--ink-2);">****-' + esc(r.uuidTail) + '</td>' +
+          '<td class="mono" style="font-weight:500;">' + esc(r.domain) + '</td>' +
+          '<td>' + esc(r.user) + ' <span class="mono" style="color:var(--ink-3);font-size:11.5px;">(****-' + esc(r.uuidTail) + ')</span></td>' +
           '<td><span class="tag tag-blue">' + esc(r.node) + '</span></td>' +
-          '<td class="mono">' + esc(r.traffic) + ' (' + r.conns + ' 次)</td>' +
-          '<td class="mono" style="color:var(--ink-2);">' + esc(r.lastSeen) + '</td>' +
+          '<td class="mono">' + r.reqs + ' 次</td>' +
         '</tr>';
       }).join('');
 
@@ -2667,12 +2905,25 @@
         '</div>' +
         '<div class="panel">' +
           '<div class="panel-head">' +
-            '<span class="panel-title">连接客户端记录与 IP 备注（点击任意备注可直接编辑保存）</span>' +
-            '<input class="input-box" id="ip-search-inp" type="search" placeholder="搜 IP / 备注 / 用户…" value="' + esc(STATE.ipSearchQuery) + '" style="width:196px;height:30px;font-size:12.5px;">' +
+            '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+              '<span class="panel-title">连接记录分析（' + esc(rangeSummary) + '）</span>' +
+              '<div class="segmented" style="padding:2px;border-radius:8px;">' +
+                [['1d', '今日'], ['7d', '近 7 天'], ['30d', '近 30 天']].map(function (rg) {
+                  return '<button class="seg-btn" type="button" style="min-height:26px;padding:0 10px;font-size:12px;" aria-selected="' + (STATE.logRange === rg[0] ? 'true' : 'false') + '" data-log-range="' + rg[0] + '">' + rg[1] + '</button>';
+                }).join('') +
+              '</div>' +
+            '</div>' +
+            '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+              '<input class="input-box" id="ip-search-inp" type="search" placeholder="搜域名 / 来源IP / 地区 / 备注…" value="' + esc(STATE.ipSearchQuery) + '" style="width:206px;height:30px;font-size:12.5px;">' +
+              (hasActiveFilter ? '<button class="btn btn-sm" type="button" data-action="clear-log-filters">重置筛选</button>' : '') +
+              '<button class="btn btn-sm" type="button" data-action="toggle-log-analytics">' + (STATE.logAnalyticsOpen ? '收起排行与分时 −' : '展开排行与分时 +') + '</button>' +
+              '<button class="btn btn-primary btn-sm" type="button" data-action="export-log-csv">导出 CSV</button>' +
+            '</div>' +
           '</div>' +
+          analyticsHtml +
           '<div class="log-table-wrap"><table class="clean-table">' +
-            '<thead><tr><th>客户端 IP</th><th>IP 备注</th><th>归属用户</th><th>GCP UUID</th><th>节点</th><th>累计流量 / 连接</th><th>最近活跃</th></tr></thead>' +
-            '<tbody>' + (ipRows || '<tr><td colspan="7" style="text-align:center;padding:28px;color:var(--ink-3);">无匹配连接 IP</td></tr>') + '</tbody>' +
+            '<thead><tr><th>时间</th><th>来源 IP</th><th>来源 IP 地区</th><th>IP 备注</th><th>目标域名</th><th>归属用户 (UUID)</th><th>节点</th><th>聚合连接</th></tr></thead>' +
+            '<tbody>' + (logRowsHtml || '<tr><td colspan="8" style="text-align:center;padding:28px;color:var(--ink-3);">当前筛选条件下无连接日志</td></tr>') + '</tbody>' +
           '</table></div>' +
         '</div>';
     }
@@ -2686,7 +2937,8 @@
         : (u.status === 'auto_disabled' ? '<span class="tag tag-red">超限自动停用</span>' : '<span class="tag tag-amber">已停用</span>');
       var barCls = u.status === 'auto_disabled' ? 'is-err' : (isUnlim ? 'is-good' : (pct >= 85 ? 'is-warn' : ''));
       var nodeTags = u.nodes.map(function (n) { return '<span class="tag tag-blue">' + esc(n) + '</span>'; }).join('');
-      var feedLink = 'https://feed.xiaojj.pro/' + u.token;
+      var subLink = 'https://feed.xiaojj.pro/sub/' + u.token;
+      var usageLink = 'https://feed.xiaojj.pro/usage/' + u.token;
 
       return '<div class="list-row">' +
         '<div class="row-main">' +
@@ -2696,7 +2948,7 @@
             nodeTags +
           '</div>' +
           '<div class="row-meta" style="margin-top:4px;">' +
-            '<span class="mono">Token: ' + esc(maskStr(u.token, 6, 4)) + '</span>' +
+            '<span class="mono">订阅: feed.xiaojj.pro/sub/' + esc(maskStr(u.token, 5, 4)) + '</span>' +
             '<span class="mono">GCP UUID: ' + esc(maskStr(u.uuid, 8, 4)) + '</span>' +
           '</div>' +
           '<div style="max-width:380px;margin-top:8px;">' +
@@ -2708,9 +2960,10 @@
           '</div>' +
         '</div>' +
         '<div class="row-side">' +
-          '<button class="btn" type="button" data-copy-text="' + esc(feedLink) + '">复制 feed 订阅</button>' +
-          '<button class="btn" type="button" data-open-user-modal="' + u.id + '">设置</button>' +
-          '<button class="btn ' + (u.status === 'active' ? 'btn-danger' : 'btn-primary') + '" type="button" data-toggle-user="' + u.id + '">' +
+          '<button class="btn btn-sm" type="button" data-copy-text="' + esc(subLink) + '">复制 /sub/</button>' +
+          '<button class="btn btn-sm" type="button" data-copy-text="' + esc(usageLink) + '">复制 /usage/</button>' +
+          '<button class="btn btn-sm" type="button" data-open-user-modal="' + u.id + '">设置</button>' +
+          '<button class="btn btn-sm ' + (u.status === 'active' ? 'btn-danger' : 'btn-primary') + '" type="button" data-toggle-user="' + u.id + '">' +
             (u.status === 'active' ? '停用' : '启用') +
           '</button>' +
         '</div>' +
@@ -2761,7 +3014,7 @@
             '<input class="input-box" id="mu-name" type="text" required value="' + esc(u.name) + '" placeholder="例如：小林-主力机" style="width:100%;">' +
           '</div>' +
           '<div>' +
-            '<div class="form-label"><span>专属订阅 Token（对应 feed.xiaojj.pro 订阅）</span><button class="btn-ghost" type="button" data-action="regen-modal-token" style="font-size:12px;">重新生成</button></div>' +
+            '<div class="form-label"><span>专属订阅 Token（feed.xiaojj.pro/sub/&lt;token&gt; 及 /usage/&lt;token&gt;）</span><button class="btn-ghost" type="button" data-action="regen-modal-token" style="font-size:12px;">重新生成</button></div>' +
             '<input class="input-box mono" id="mu-token" type="text" readonly value="' + esc(u.token) + '" style="width:100%;background:var(--surface-2);">' +
           '</div>' +
           '<div>' +
@@ -3419,7 +3672,7 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(txt).catch(function () {});
       }
-      showToast('已复制 feed 域订阅链接：' + maskStr(txt, 26, 4));
+      showToast('已复制链接：' + maskStr(txt, 30, 4));
       return;
     }
 
@@ -3427,6 +3680,53 @@
     if (vnBar) {
       STATE.vnSelectedIdx = parseInt(vnBar.getAttribute('data-vn-idx'), 10) || 0;
       render();
+      return;
+    }
+
+    var logRg = t.closest('[data-log-range]');
+    if (logRg) {
+      STATE.logRange = logRg.getAttribute('data-log-range');
+      render();
+      return;
+    }
+
+    var hrBtn = t.closest('[data-hour-filter]');
+    if (hrBtn) {
+      var hVal = parseInt(hrBtn.getAttribute('data-hour-filter'), 10);
+      STATE.logHourFilter = STATE.logHourFilter === hVal ? null : hVal;
+      render();
+      return;
+    }
+
+    var qfBtn = t.closest('[data-quick-filter]');
+    if (qfBtn) {
+      var qv = qfBtn.getAttribute('data-quick-filter');
+      STATE.ipSearchQuery = STATE.ipSearchQuery === qv ? '' : qv;
+      render();
+      return;
+    }
+
+    if (t.closest('[data-action="toggle-log-analytics"]')) {
+      STATE.logAnalyticsOpen = !STATE.logAnalyticsOpen;
+      render();
+      return;
+    }
+
+    if (t.closest('[data-action="clear-log-filters"]')) {
+      STATE.ipSearchQuery = '';
+      STATE.logHourFilter = null;
+      render();
+      return;
+    }
+
+    if (t.closest('[data-action="export-log-csv"]')) {
+      var rows = getFilteredConnLogs();
+      var csvLines = ['时间,来源IP,来源地区,IP备注,目标域名,归属用户,节点,聚合连接数'];
+      rows.forEach(function (r) {
+        var cols = [r.time, r.ip, r.region, r.remark || '', r.domain, r.user, r.node, String(r.reqs)];
+        csvLines.push(cols.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(','));
+      });
+      triggerDownload('log-connections-' + STATE.logRange + '.csv', '\uFEFF' + csvLines.join('\n'));
       return;
     }
 
