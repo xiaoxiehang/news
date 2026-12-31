@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="referrer" content="no-referrer">
 <title>hub.xiaojj.pro · 统一工作台样板</title>
-<meta name="description" content="hub.xiaojj.pro 大合并单文件可交互 UI 样板（总览 / 资讯 / 低价 / 连接 / 生图）">
+<meta name="description" content="hub.xiaojj.pro 四站合并单文件可交互 UI 样板（总览 / 资讯 / 低价 / 连接 / Comfy）">
 <style>
   /* ==========================================================================
      hub.xiaojj.pro · Apple Minimalist Baseline
@@ -21,21 +21,20 @@
     --surface: #ffffff;
     --surface-2: #f2f2f7;
     --surface-3: #e5e5ea;
-    --chrome-bg: rgba(251, 251, 253, 0.82);
+    --chrome-bg: rgba(251, 251, 253, 0.84);
 
     --ink-1: #1d1d1f;
     --ink-2: #515154;
     --ink-3: #86868b;
 
     --hairline: rgba(0, 0, 0, 0.08);
-    --hairline-strong: rgba(0, 0, 0, 0.15);
+    --hairline-strong: rgba(0, 0, 0, 0.16);
 
     --accent: #0071e3;
     --accent-hover: #0077ed;
     --accent-soft: rgba(0, 113, 227, 0.10);
     --on-accent: #ffffff;
 
-    /* 语义色：股市沿用既有红涨绿跌习惯；状态沿用 Apple HIG 语义色 */
     --red: #d70015;
     --red-soft: rgba(215, 0, 21, 0.09);
     --green: #248a3d;
@@ -45,7 +44,7 @@
 
     --shadow-seg: 0 1px 3px rgba(0, 0, 0, 0.10), 0 0 0 0.5px rgba(0, 0, 0, 0.05);
     --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.03);
-    --shadow-float: 0 12px 36px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.06);
+    --shadow-float: 0 14px 38px rgba(0, 0, 0, 0.14), 0 0 0 1px rgba(0, 0, 0, 0.06);
 
     --radius-xs: 6px;
     --radius-sm: 9px;
@@ -63,7 +62,7 @@
     --surface: #151518;
     --surface-2: #202025;
     --surface-3: #2c2c33;
-    --chrome-bg: rgba(15, 15, 18, 0.82);
+    --chrome-bg: rgba(15, 15, 18, 0.84);
 
     --ink-1: #f5f5f7;
     --ink-2: #a1a1a6;
@@ -86,7 +85,7 @@
 
     --shadow-seg: 0 1px 3px rgba(0, 0, 0, 0.45), 0 0 0 0.5px rgba(255, 255, 255, 0.08);
     --shadow-card: none;
-    --shadow-float: 0 18px 44px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.10);
+    --shadow-float: 0 18px 44px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(255, 255, 255, 0.10);
   }
 
   *, *::before, *::after {
@@ -117,15 +116,8 @@
   }
 
   a { color: inherit; text-decoration: none; }
-  button, input, select, textarea {
-    font: inherit;
-    color: inherit;
-  }
-  button {
-    background: none;
-    border: 0;
-    cursor: pointer;
-  }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { background: none; border: 0; cursor: pointer; }
 
   :focus-visible {
     outline: 2px solid var(--accent);
@@ -150,7 +142,7 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* ── 顶部全局导航（52px 半透明毛玻璃，PC 单行五域，无多余装饰） ── */
+  /* ── 顶部全局导航栏（52px 半透明毛玻璃，单行五域） ── */
   .global-header {
     position: sticky;
     top: 0;
@@ -220,10 +212,7 @@
     white-space: nowrap;
   }
 
-  .pnav-btn:hover {
-    color: var(--ink-1);
-    background: var(--surface-2);
-  }
+  .pnav-btn:hover { color: var(--ink-1); background: var(--surface-2); }
 
   .pnav-btn.is-active {
     color: var(--ink-1);
@@ -247,9 +236,7 @@
     align-items: center;
     color: var(--ink-3);
   }
-  .lock-indicator.is-unlocked {
-    color: var(--green);
-  }
+  .lock-indicator.is-unlocked { color: var(--green); }
 
   .header-utils {
     justify-self: end;
@@ -272,16 +259,8 @@
     transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.12s ease;
     white-space: nowrap;
   }
-
-  .util-pill:hover {
-    border-color: var(--hairline-strong);
-    color: var(--ink-1);
-  }
-
-  .util-pill:active {
-    transform: scale(0.98);
-  }
-
+  .util-pill:hover { border-color: var(--hairline-strong); color: var(--ink-1); }
+  .util-pill:active { transform: scale(0.98); }
   .util-pill kbd {
     font-family: var(--font-mono);
     font-size: 11px;
@@ -298,7 +277,7 @@
     font-weight: 500;
   }
 
-  /* ── 页内二级控制条（无标题栏、无营销题头，首屏直出主流程） ── */
+  /* ── 主工作区与二级分段控制栏（零营销题头、零标题栏） ── */
   .workspace {
     flex: 1;
     width: 100%;
@@ -339,9 +318,7 @@
     white-space: nowrap;
     transition: background-color 0.18s var(--ease-apple), color 0.18s var(--ease-apple), box-shadow 0.18s var(--ease-apple);
   }
-
   .seg-btn:hover { color: var(--ink-1); }
-
   .seg-btn[aria-selected="true"] {
     background: var(--surface);
     color: var(--ink-1);
@@ -355,15 +332,13 @@
     color: var(--ink-3);
     font-variant-numeric: tabular-nums;
   }
-  .seg-btn[aria-selected="true"] .seg-count {
-    color: var(--accent);
-  }
+  .seg-btn[aria-selected="true"] .seg-count { color: var(--accent); }
 
   .subbar-right {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px 12px;
+    gap: 8px 10px;
     min-width: 0;
   }
 
@@ -385,8 +360,9 @@
   }
   .status-dot.is-warn { background: var(--amber); }
   .status-dot.is-err { background: var(--red); }
+  .status-dot.is-off { background: var(--ink-3); }
 
-  /* ── 通用按钮与表单控件 ── */
+  /* ── 按钮与输入组件 ── */
   .btn {
     display: inline-flex;
     align-items: center;
@@ -405,6 +381,13 @@
   }
   .btn:hover { border-color: var(--hairline-strong); background: var(--surface-2); }
   .btn:active { transform: scale(0.98); }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+  .btn-sm {
+    min-height: 30px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
 
   .btn-primary {
     background: var(--accent);
@@ -412,28 +395,20 @@
     color: var(--on-accent);
     font-weight: 600;
   }
-  .btn-primary:hover {
-    background: var(--accent-hover);
-    border-color: var(--accent-hover);
-  }
+  .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
 
   .btn-ghost {
     border-color: transparent;
     background: transparent;
     color: var(--accent);
   }
-  .btn-ghost:hover {
-    background: var(--accent-soft);
-    border-color: transparent;
-  }
+  .btn-ghost:hover { background: var(--accent-soft); border-color: transparent; }
 
   .btn-danger {
     color: var(--red);
-    border-color: rgba(215, 0, 21, 0.22);
+    border-color: rgba(215, 0, 21, 0.24);
   }
-  .btn-danger:hover {
-    background: var(--red-soft);
-  }
+  .btn-danger:hover { background: var(--red-soft); }
 
   .input-box {
     height: 36px;
@@ -453,7 +428,7 @@
     box-shadow: 0 0 0 3px var(--accent-soft);
   }
 
-  /* ── 胶囊筛选条（GitHub 13 分类 / Price 6 分类 / 股市二级） ── */
+  /* ── 胶囊条与摘要条 ── */
   .pill-strip {
     display: flex;
     align-items: center;
@@ -480,10 +455,7 @@
     white-space: nowrap;
     transition: all 0.16s var(--ease-apple);
   }
-  .filter-pill:hover {
-    color: var(--ink-1);
-    border-color: var(--hairline-strong);
-  }
+  .filter-pill:hover { color: var(--ink-1); border-color: var(--hairline-strong); }
   .filter-pill.is-active {
     background: var(--ink-1);
     border-color: var(--ink-1);
@@ -497,7 +469,6 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* ── 关键指标摘要条（克制单行，拒绝对称大卡片堆砌） ── */
   .metric-strip {
     display: flex;
     flex-wrap: wrap;
@@ -510,12 +481,7 @@
     margin-bottom: 16px;
     font-size: 13px;
   }
-
-  .metric-item {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 8px;
-  }
+  .metric-item { display: inline-flex; align-items: baseline; gap: 8px; }
   .metric-label { color: var(--ink-3); }
   .metric-val {
     font-family: var(--font-mono);
@@ -528,7 +494,7 @@
   .metric-val.is-good { color: var(--green); }
   .metric-val.is-warn { color: var(--amber); }
 
-  /* ── 面板容器与分组列表（Apple Settings 风格干净分割） ── */
+  /* ── 面板与列表 ── */
   .panel {
     background: var(--surface);
     border: 1px solid var(--hairline);
@@ -536,19 +502,18 @@
     box-shadow: var(--shadow-card);
     overflow: hidden;
   }
-
   .panel + .panel { margin-top: 16px; }
 
   .panel-head {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px 16px;
     padding: 13px 20px;
     border-bottom: 1px solid var(--hairline);
     background: var(--surface);
   }
-
   .panel-title {
     font-size: 13px;
     font-weight: 600;
@@ -560,7 +525,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    gap: 16px 24px;
+    gap: 14px 24px;
     padding: 16px 20px;
     border-bottom: 1px solid var(--hairline);
     transition: background-color 0.15s ease;
@@ -573,11 +538,11 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px 10px;
+    gap: 7px 10px;
     margin-bottom: 4px;
   }
   .row-title {
-    font-size: 15.5px;
+    font-size: 15px;
     font-weight: 600;
     color: var(--ink-1);
     line-height: 1.38;
@@ -596,11 +561,10 @@
     font-size: 12px;
     color: var(--ink-3);
   }
-
   .row-side {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 8px;
     flex-shrink: 0;
   }
 
@@ -623,7 +587,6 @@
   .tag-amber { background: var(--amber-soft); color: var(--amber); }
   .tag-blue { background: var(--accent-soft); color: var(--accent); }
 
-  /* 渐进披露折叠块 */
   .disclosure {
     margin-top: 14px;
     background: var(--surface);
@@ -643,11 +606,8 @@
     text-align: left;
   }
   .disclosure-btn:hover { color: var(--ink-1); background: var(--surface-2); }
-  .disclosure-body {
-    border-top: 1px solid var(--hairline);
-  }
+  .disclosure-body { border-top: 1px solid var(--hairline); }
 
-  /* ── Google 额度双栏网格 ── */
   .two-col-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -669,40 +629,41 @@
   }
   .stat-big {
     font-family: var(--font-mono);
-    font-size: 28px;
+    font-size: 26px;
     font-weight: 700;
     letter-spacing: -0.02em;
     color: var(--ink-1);
     font-variant-numeric: tabular-nums;
   }
   .stat-big span {
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 500;
     color: var(--ink-3);
   }
+
   .progress-track {
     height: 7px;
     border-radius: 99px;
     background: var(--surface-2);
     overflow: hidden;
-    margin: 12px 0 8px;
+    margin: 10px 0 6px;
   }
   .progress-fill {
     height: 100%;
     border-radius: 99px;
     background: var(--accent);
-    transition: width 0.3s var(--ease-apple);
+    transition: width 0.28s var(--ease-apple);
   }
   .progress-fill.is-good { background: var(--green); }
   .progress-fill.is-warn { background: var(--amber); }
+  .progress-fill.is-err { background: var(--red); }
 
-  /* ── 产品入口卡片矩阵 ── */
+  /* ── 产品入口矩阵 ── */
   .product-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
     gap: 12px;
   }
-
   .prod-card {
     display: flex;
     flex-direction: column;
@@ -715,27 +676,10 @@
     text-align: left;
     transition: border-color 0.16s ease, transform 0.16s var(--ease-apple);
   }
-  .prod-card:hover {
-    border-color: var(--hairline-strong);
-    transform: translateY(-1px);
-  }
-  .prod-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
-  .prod-name {
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--ink-1);
-  }
-  .prod-desc {
-    font-size: 13px;
-    color: var(--ink-2);
-    margin-top: 4px;
-    line-height: 1.48;
-  }
+  .prod-card:hover { border-color: var(--hairline-strong); transform: translateY(-1px); }
+  .prod-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .prod-name { font-size: 15px; font-weight: 600; color: var(--ink-1); }
+  .prod-desc { font-size: 13px; color: var(--ink-2); margin-top: 4px; line-height: 1.48; }
   .prod-foot {
     display: flex;
     align-items: center;
@@ -747,18 +691,15 @@
     border-top: 1px solid var(--hairline);
   }
 
-  /* ── 早报 & GitHub 资讯流 ── */
+  /* ── 早报 / GitHub / 股市 / 低价 ── */
   .briefing-row {
     display: grid;
     grid-template-columns: 36px minmax(0, 1fr);
     gap: 14px;
     padding: 18px 20px;
     border-bottom: 1px solid var(--hairline);
-    transition: background-color 0.15s ease;
   }
   .briefing-row:last-child { border-bottom: 0; }
-  .briefing-row:hover { background: rgba(128, 128, 136, 0.04); }
-
   .briefing-idx {
     font-family: var(--font-mono);
     font-size: 13px;
@@ -778,21 +719,9 @@
     color: var(--ink-2);
     line-height: 1.55;
   }
-  .gh-insight b {
-    color: var(--ink-1);
-    font-weight: 600;
-    margin-right: 6px;
-  }
+  .gh-insight b { color: var(--ink-1); font-weight: 600; margin-right: 6px; }
+  .lang-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
 
-  .lang-dot {
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    margin-right: 5px;
-  }
-
-  /* ── 股市实时热力行 ── */
   .stock-row {
     position: relative;
     display: grid;
@@ -804,14 +733,7 @@
     overflow: hidden;
   }
   .stock-row:last-child { border-bottom: 0; }
-  .stock-heat {
-    position: absolute;
-    right: 0;
-    top: 0;
-    bottom: 0;
-    pointer-events: none;
-    opacity: 0.55;
-  }
+  .stock-heat { position: absolute; right: 0; top: 0; bottom: 0; pointer-events: none; opacity: 0.55; }
   .stock-quote {
     position: relative;
     display: inline-flex;
@@ -820,27 +742,17 @@
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
   }
-  .stock-price {
-    font-size: 13.5px;
-    color: var(--ink-2);
-  }
-  .stock-chg {
-    min-width: 78px;
-    text-align: right;
-    font-size: 16px;
-    font-weight: 600;
-  }
+  .stock-price { font-size: 13.5px; color: var(--ink-2); }
+  .stock-chg { min-width: 78px; text-align: right; font-size: 16px; font-weight: 600; }
   .stock-chg.is-up { color: var(--red); }
   .stock-chg.is-down { color: var(--green); }
   .stock-chg.is-flat { color: var(--ink-3); }
 
-  /* ── 低价 6-Tab 双列横卡 ── */
   .deals-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
   }
-
   .deal-card {
     display: grid;
     grid-template-columns: 124px minmax(0, 1fr);
@@ -852,10 +764,7 @@
     align-items: center;
     transition: border-color 0.16s ease, transform 0.16s var(--ease-apple);
   }
-  .deal-card:hover {
-    border-color: var(--hairline-strong);
-    transform: translateY(-1px);
-  }
+  .deal-card:hover { border-color: var(--hairline-strong); transform: translateY(-1px); }
   .deal-thumb {
     position: relative;
     width: 124px;
@@ -866,11 +775,7 @@
     border: 1px solid var(--hairline);
     flex-shrink: 0;
   }
-  .deal-thumb svg {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
+  .deal-thumb svg { width: 100%; height: 100%; display: block; }
   .deal-rank {
     position: absolute;
     left: 6px;
@@ -924,117 +829,99 @@
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
   }
-  .deal-now {
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--ink-1);
-  }
-  .deal-region {
-    font-size: 12px;
-    color: var(--ink-2);
-  }
-  .deal-was {
-    font-size: 12px;
-    color: var(--ink-3);
-    text-decoration: line-through;
-  }
+  .deal-now { font-size: 16px; font-weight: 700; color: var(--ink-1); }
+  .deal-region { font-size: 12px; color: var(--ink-2); }
+  .deal-was { font-size: 12px; color: var(--ink-3); text-decoration: line-through; }
 
-  /* ── 苹果式安全鉴权门（连接管理 & ComfyUI 零密钥裸奔拦截） ── */
+  /* ── 鉴权门与用量自查页 ── */
   .auth-gate-wrap {
-    max-width: 440px;
-    margin: 36px auto;
+    max-width: 480px;
+    margin: 28px auto;
     background: var(--surface);
     border: 1px solid var(--hairline);
     border-radius: var(--radius-lg);
-    padding: 28px;
+    padding: 26px;
     box-shadow: var(--shadow-card);
   }
   .auth-icon {
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
     border-radius: 10px;
     background: var(--surface-2);
     display: grid;
     place-items: center;
     color: var(--ink-1);
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
-  .auth-title {
-    font-size: 18px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    margin-bottom: 6px;
-  }
-  .auth-desc {
-    font-size: 13px;
-    color: var(--ink-2);
-    line-height: 1.55;
-    margin-bottom: 18px;
-  }
-  .auth-field {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    margin-bottom: 14px;
-  }
-  .auth-field label {
-    font-size: 12.5px;
-    font-weight: 600;
-    color: var(--ink-2);
-  }
-  .auth-demo-box {
-    margin-top: 16px;
-    padding-top: 14px;
-    border-top: 1px solid var(--hairline);
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .auth-note {
-    font-size: 11.5px;
-    color: var(--ink-3);
-    line-height: 1.5;
+  .auth-title { font-size: 17.5px; font-weight: 600; margin-bottom: 6px; }
+  .auth-desc { font-size: 13px; color: var(--ink-2); line-height: 1.55; margin-bottom: 16px; }
+  .auth-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+  .auth-field label { font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
+
+  .selfcheck-card {
+    max-width: 680px;
+    margin: 12px auto 0;
   }
 
-  /* ── 连接记录表格与流量柱图 ── */
-  .bars-7d {
+  /* ── log 域：vnstat 近 14 天柱状面板 ── */
+  .vnstat-chart {
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
+    grid-template-columns: repeat(14, minmax(0, 1fr));
     gap: 8px;
     align-items: end;
-    height: 76px;
-    margin-top: 14px;
-    padding-top: 8px;
+    height: 136px;
+    padding: 18px 20px 14px;
   }
-  .bar-col {
+  .vn-col {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 5px;
-    height: 100%;
     justify-content: flex-end;
+    gap: 6px;
+    height: 100%;
+    padding: 4px 2px;
+    border-radius: 8px;
+    transition: background-color 0.14s ease;
   }
-  .bar-stick {
-    width: 100%;
-    max-width: 28px;
-    border-radius: 5px 5px 2px 2px;
-    background: var(--accent);
-    opacity: 0.82;
+  .vn-col:hover, .vn-col.is-selected {
+    background: var(--surface-2);
   }
-  .bar-lbl {
+  .vn-val {
     font-family: var(--font-mono);
     font-size: 10.5px;
     color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .vn-col.is-selected .vn-val {
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .vn-bar-wrap {
+    width: 100%;
+    max-width: 24px;
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+  }
+  .vn-bar {
+    width: 100%;
+    border-radius: 5px 5px 2px 2px;
+    background: var(--accent);
+    opacity: 0.78;
+    transition: height 0.25s var(--ease-apple), opacity 0.15s ease;
+  }
+  .vn-col.is-selected .vn-bar {
+    opacity: 1;
+  }
+  .vn-date {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
   }
 
-  .log-table-wrap {
-    overflow-x: auto;
-  }
-  .clean-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13px;
-  }
+  .log-table-wrap { overflow-x: auto; }
+  .clean-table { width: 100%; border-collapse: collapse; font-size: 13px; }
   .clean-table th {
     text-align: left;
     padding: 11px 16px;
@@ -1053,10 +940,50 @@
   .clean-table tr:last-child td { border-bottom: 0; }
   .clean-table tr:hover td { background: rgba(128, 128, 136, 0.04); }
 
-  /* ── ComfyUI 三模式生成工作台 ── */
+  .remark-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 6px;
+    border: 1px dashed var(--hairline-strong);
+    background: var(--surface-2);
+    font-size: 12px;
+    color: var(--ink-1);
+  }
+  .remark-btn.is-empty { color: var(--ink-3); }
+  .remark-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── Comfy 域：极简三模式（视频 / 图片 / 故事成片六步流程） ── */
+  .recovery-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    padding: 10px 16px;
+    margin-bottom: 14px;
+    border-radius: var(--radius-md);
+    background: var(--accent-soft);
+    border: 1px solid rgba(0, 113, 227, 0.22);
+    font-size: 13px;
+  }
+
+  .gpu-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 34px;
+    padding: 0 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--hairline);
+    background: var(--surface);
+    font-size: 12.5px;
+  }
+
   .comfy-layout {
     display: grid;
-    grid-template-columns: minmax(310px, 0.95fr) minmax(0, 1.35fr);
+    grid-template-columns: minmax(300px, 0.92fr) minmax(0, 1.38fr);
     gap: 16px;
     align-items: start;
   }
@@ -1072,7 +999,7 @@
   }
   .prompt-area {
     width: 100%;
-    min-height: 98px;
+    min-height: 92px;
     padding: 10px 12px;
     border-radius: var(--radius-sm);
     border: 1px solid var(--hairline);
@@ -1087,12 +1014,7 @@
     border-color: var(--accent);
     box-shadow: 0 0 0 3px var(--accent-soft);
   }
-  .chip-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 7px;
-  }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
   .mini-chip {
     font-size: 11.5px;
     padding: 4px 9px;
@@ -1101,79 +1023,27 @@
     color: var(--ink-2);
     border: 1px solid transparent;
   }
-  .mini-chip:hover {
-    color: var(--ink-1);
-    border-color: var(--hairline-strong);
-  }
+  .mini-chip:hover { color: var(--ink-1); border-color: var(--hairline-strong); }
 
-  .ratio-grid {
+  .opt-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
     gap: 6px;
   }
-  .ratio-btn {
-    height: 36px;
+  .opt-btn {
+    min-height: 35px;
+    padding: 0 10px;
     border-radius: var(--radius-sm);
     border: 1px solid var(--hairline);
     background: var(--surface);
-    font-family: var(--font-mono);
     font-size: 12.5px;
     color: var(--ink-2);
   }
-  .ratio-btn.is-active {
+  .opt-btn.is-active {
     border-color: var(--accent);
     background: var(--accent-soft);
     color: var(--accent);
     font-weight: 600;
-  }
-
-  .dropzone {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px;
-    border-radius: var(--radius-sm);
-    border: 1px dashed var(--hairline-strong);
-    background: var(--surface-2);
-  }
-  .drop-thumb {
-    width: 56px;
-    height: 56px;
-    border-radius: 7px;
-    overflow: hidden;
-    flex-shrink: 0;
-    border: 1px solid var(--hairline);
-  }
-  .drop-thumb svg {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
-
-  .preset-cards {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-  }
-  .preset-card {
-    padding: 11px 12px;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--hairline);
-    background: var(--surface);
-    text-align: left;
-  }
-  .preset-card.is-active {
-    border-color: var(--accent);
-    background: var(--accent-soft);
-  }
-  .preset-card strong {
-    display: block;
-    font-size: 13px;
-    color: var(--ink-1);
-  }
-  .preset-card span {
-    font-size: 11.5px;
-    color: var(--ink-2);
   }
 
   .stage-box {
@@ -1185,7 +1055,7 @@
   .canvas-frame {
     position: relative;
     width: 100%;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 9;
     border-radius: var(--radius-md);
     overflow: hidden;
     background: var(--surface-2);
@@ -1193,15 +1063,12 @@
     display: grid;
     place-items: center;
   }
-  .canvas-frame svg {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
+  .canvas-frame svg { width: 100%; height: 100%; display: block; }
+
   .gen-overlay {
     position: absolute;
     inset: 0;
-    background: rgba(12, 12, 16, 0.72);
+    background: rgba(12, 12, 16, 0.74);
     backdrop-filter: blur(8px);
     display: flex;
     flex-direction: column;
@@ -1210,24 +1077,101 @@
     gap: 10px;
     color: #fff;
     padding: 24px;
+    text-align: center;
   }
-  .history-strip {
+
+  /* 故事成片六步流程导航条 */
+  .story-stepper {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-    margin-top: 14px;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 16px;
   }
-  .hist-item {
+  .step-pill {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 11px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--hairline);
+    background: var(--surface);
+    text-align: left;
+    font-size: 12.5px;
+    color: var(--ink-2);
+    transition: all 0.16s var(--ease-apple);
+  }
+  .step-pill:hover { border-color: var(--hairline-strong); color: var(--ink-1); }
+  .step-pill.is-active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .step-pill.is-done .step-num {
+    background: var(--green);
+    color: #fff;
+  }
+  .step-num {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--surface-2);
+    color: var(--ink-2);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .step-pill.is-active .step-num {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .shot-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .shot-card {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .shot-preview {
+    width: 100%;
+    aspect-ratio: 16 / 9;
     border-radius: var(--radius-sm);
     overflow: hidden;
-    border: 2px solid transparent;
-    aspect-ratio: 16 / 10;
+    border: 1px solid var(--hairline);
     background: var(--surface-2);
+    position: relative;
   }
-  .hist-item.is-active { border-color: var(--accent); }
-  .hist-item svg { width: 100%; height: 100%; display: block; }
+  .shot-preview svg { width: 100%; height: 100%; display: block; }
 
-  /* ── 加载 / 空 / 503 错误 统一状态块 ── */
+  .library-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 12px;
+    padding: 16px 20px;
+  }
+  .lib-card {
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-md);
+    padding: 13px;
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .lib-card.is-current { border-color: var(--accent); }
+
+  /* ── 状态块（加载 / 空 / 503） ── */
   .state-card {
     background: var(--surface);
     border: 1px solid var(--hairline);
@@ -1245,30 +1189,11 @@
     place-items: center;
     color: var(--ink-2);
   }
-  .state-icon.is-err {
-    background: var(--red-soft);
-    color: var(--red);
-  }
-  .state-title {
-    font-size: 16.5px;
-    font-weight: 600;
-    color: var(--ink-1);
-    margin-bottom: 6px;
-  }
-  .state-desc {
-    font-size: 13.5px;
-    color: var(--ink-2);
-    max-width: 440px;
-    margin: 0 auto 18px;
-    line-height: 1.6;
-  }
-  .skl-row {
-    padding: 18px 20px;
-    border-bottom: 1px solid var(--hairline);
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-  }
+  .state-icon.is-err { background: var(--red-soft); color: var(--red); }
+  .state-title { font-size: 16.5px; font-weight: 600; margin-bottom: 6px; }
+  .state-desc { font-size: 13.5px; color: var(--ink-2); max-width: 440px; margin: 0 auto 18px; line-height: 1.6; }
+
+  .skl-row { padding: 18px 20px; border-bottom: 1px solid var(--hairline); display: flex; flex-direction: column; gap: 9px; }
   .skl-bar {
     height: 13px;
     border-radius: 4px;
@@ -1276,33 +1201,66 @@
     background-size: 200% 100%;
     animation: shimmer 1.4s linear infinite;
   }
-  @keyframes shimmer {
-    from { background-position: 200% 0; }
-    to { background-position: -200% 0; }
-  }
+  @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 
-  /* ── 抽屉 / 命令面板 (⌘K) / 弹窗 ── */
+  /* ── 弹窗（管理页单保存设置弹窗 / IP备注弹窗 / 命令面板）与抽屉 ── */
   .backdrop {
     position: fixed;
     inset: 0;
-    z-index: 90;
-    background: rgba(0, 0, 0, 0.32);
+    z-index: 95;
+    background: rgba(0, 0, 0, 0.34);
     backdrop-filter: blur(4px);
     display: none;
-    align-items: flex-start;
+    align-items: center;
     justify-content: center;
-    padding: 10vh 16px 24px;
+    padding: 16px;
   }
   .backdrop.is-open { display: flex; }
 
   .modal-card {
     width: 100%;
     max-width: 520px;
+    max-height: 90svh;
+    overflow-y: auto;
     background: var(--surface);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-float);
-    overflow: hidden;
   }
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .modal-body { padding: 18px 20px; }
+  .modal-foot {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 14px 20px;
+    border-top: 1px solid var(--hairline);
+    background: var(--surface-2);
+  }
+
+  .check-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .check-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--hairline);
+    background: var(--surface);
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .check-pill input { accent-color: var(--accent); width: 15px; height: 15px; }
 
   .cmd-input {
     width: 100%;
@@ -1315,11 +1273,7 @@
     color: var(--ink-1);
   }
   .cmd-input:focus { outline: none; }
-  .cmd-list {
-    max-height: 340px;
-    overflow-y: auto;
-    padding: 6px;
-  }
+  .cmd-list { max-height: 340px; overflow-y: auto; padding: 6px; }
   .cmd-item {
     width: 100%;
     display: flex;
@@ -1330,23 +1284,19 @@
     font-size: 13.5px;
     text-align: left;
   }
-  .cmd-item:hover, .cmd-item.is-selected {
-    background: var(--accent-soft);
-    color: var(--accent);
-  }
+  .cmd-item:hover, .cmd-item.is-selected { background: var(--accent-soft); color: var(--accent); }
 
-  /* 右侧滑出归档/详情抽屉 */
   .drawer-backdrop {
     position: fixed;
     inset: 0;
-    z-index: 85;
+    z-index: 88;
     background: rgba(0, 0, 0, 0.28);
     display: none;
     justify-content: flex-end;
   }
   .drawer-backdrop.is-open { display: flex; }
   .drawer-sheet {
-    width: min(380px, 100vw);
+    width: min(400px, 100vw);
     height: 100%;
     background: var(--surface);
     border-left: 1px solid var(--hairline);
@@ -1361,18 +1311,10 @@
     padding: 16px 20px;
     border-bottom: 1px solid var(--hairline);
   }
-  .drawer-body {
-    flex: 1;
-    overflow-y: auto;
-    padding: 12px;
-  }
+  .drawer-body { flex: 1; overflow-y: auto; padding: 14px; }
 
-  /* ── 底部移动端单手拇指标签栏（仅 <= 768px 显示） ── */
-  .mobile-tabbar {
-    display: none;
-  }
+  .mobile-tabbar { display: none; }
 
-  /* ── 样板验收状态切换胶囊（可折叠，方便逐项验收加载/空/503/鉴权态） ── */
   .inspector-bar {
     position: fixed;
     right: 18px;
@@ -1390,31 +1332,16 @@
     font-size: 12px;
   }
   .inspector-bar.is-hidden { display: none; }
-  .insp-label {
-    font-weight: 600;
-    color: var(--ink-3);
-    padding: 0 6px;
-  }
-  .insp-btn {
-    padding: 4px 9px;
-    border-radius: var(--radius-pill);
-    color: var(--ink-2);
-    font-size: 11.5px;
-    font-weight: 500;
-  }
+  .insp-label { font-weight: 600; color: var(--ink-3); padding: 0 6px; }
+  .insp-btn { padding: 4px 9px; border-radius: var(--radius-pill); color: var(--ink-2); font-size: 11.5px; font-weight: 500; }
   .insp-btn:hover { color: var(--ink-1); background: var(--surface-2); }
-  .insp-btn.is-active {
-    background: var(--ink-1);
-    color: var(--canvas);
-    font-weight: 600;
-  }
+  .insp-btn.is-active { background: var(--ink-1); color: var(--canvas); font-weight: 600; }
 
-  /* ── Toast ── */
   .toast {
     position: fixed;
     left: 50%;
     bottom: 80px;
-    z-index: 110;
+    z-index: 120;
     transform: translateX(-50%) translateY(8px);
     padding: 9px 18px;
     border-radius: var(--radius-pill);
@@ -1428,17 +1355,15 @@
     transition: opacity 0.2s var(--ease-apple), transform 0.2s var(--ease-apple);
     white-space: nowrap;
   }
-  .toast.is-visible {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
+  .toast.is-visible { opacity: 1; transform: translateX(-50%) translateY(0); }
 
   /* ── 响应式断点 ── */
-  @media (max-width: 1024px) {
-    .deals-grid,
-    .comfy-layout,
-    .two-col-grid {
+  @media (max-width: 1080px) {
+    .deals-grid, .comfy-layout, .two-col-grid, .shot-grid {
       grid-template-columns: 1fr;
+    }
+    .story-stepper {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 
@@ -1448,37 +1373,15 @@
       --nav-h: 48px;
     }
 
-    .global-header-inner {
-      grid-template-columns: 1fr auto;
-    }
-
-    .primary-nav {
-      display: none;
-    }
-
-    .brand-host {
-      display: none;
-    }
-
-    .util-pill kbd,
-    .util-text-hide-sm {
-      display: none;
-    }
+    .global-header-inner { grid-template-columns: 1fr auto; }
+    .primary-nav, .brand-host, .util-pill kbd, .util-text-hide-sm { display: none; }
 
     .workspace {
       padding: 12px var(--pad-x) calc(92px + env(safe-area-inset-bottom));
     }
 
-    .subbar {
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .segmented {
-      display: flex;
-      width: 100%;
-    }
-
+    .subbar { gap: 10px; margin-bottom: 12px; }
+    .segmented { display: flex; width: 100%; }
     .seg-btn {
       flex: 1 0 auto;
       justify-content: center;
@@ -1493,34 +1396,43 @@
       gap: 10px;
       padding: 14px 16px;
     }
-
     .row-side {
-      justify-content: space-between;
+      justify-content: flex-start;
+      flex-wrap: wrap;
       width: 100%;
     }
+
+    .vnstat-chart {
+      gap: 3px;
+      padding: 14px 10px 12px;
+      height: 124px;
+    }
+    .vn-val { font-size: 9px; }
+    .vn-date { font-size: 9.5px; }
+
+    .story-stepper {
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .story-stepper::-webkit-scrollbar { display: none; }
+    .step-pill { flex: 0 0 auto; }
 
     .deal-card {
       grid-template-columns: 104px minmax(0, 1fr);
       gap: 12px;
       padding: 12px;
     }
-    .deal-thumb {
-      width: 104px;
-      height: 72px;
-    }
+    .deal-thumb { width: 104px; height: 72px; }
 
     .stock-row {
       grid-template-columns: 28px minmax(0, 1fr) auto;
       padding: 13px 14px;
       gap: 8px 10px;
     }
-    .stock-quote {
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 2px;
-    }
+    .stock-quote { flex-direction: column; align-items: flex-end; gap: 2px; }
 
-    /* 移动端底部拇指可达五域标签栏 */
     .mobile-tabbar {
       position: fixed;
       left: 0;
@@ -1535,7 +1447,6 @@
       -webkit-backdrop-filter: saturate(180%) blur(20px);
       border-top: 1px solid var(--hairline);
     }
-
     .mtab-btn {
       display: flex;
       flex-direction: column;
@@ -1548,10 +1459,7 @@
       font-size: 11px;
       font-weight: 500;
     }
-    .mtab-btn.is-active {
-      color: var(--accent);
-      font-weight: 600;
-    }
+    .mtab-btn.is-active { color: var(--accent); font-weight: 600; }
 
     .inspector-bar {
       right: 12px;
@@ -1561,12 +1469,10 @@
       overflow-x: auto;
     }
 
-    .drawer-backdrop {
-      align-items: flex-end;
-    }
+    .drawer-backdrop { align-items: flex-end; }
     .drawer-sheet {
       width: 100%;
-      height: 72svh;
+      height: 74svh;
       border-left: 0;
       border-top: 1px solid var(--hairline);
       border-radius: 18px 18px 0 0;
@@ -1574,10 +1480,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-      animation: none !important;
-      transition: none !important;
-    }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
   }
 </style>
 </head>
@@ -1602,13 +1505,13 @@
         <span class="lock-indicator" id="nav-lock-log" aria-hidden="true"></span>
       </button>
       <button class="pnav-btn" id="pnav-comfy" data-domain="comfy" type="button">
-        <span>生图</span>
+        <span>Comfy</span>
         <span class="lock-indicator" id="nav-lock-comfy" aria-hidden="true"></span>
       </button>
     </nav>
 
     <div class="header-utils">
-      <button class="util-pill session-badge" id="session-status-btn" type="button" style="display:none;" title="点击立即锁定会话"></button>
+      <button class="util-pill session-badge" id="session-status-btn" type="button" style="display:none;" title="点击退出管理员会话"></button>
       <button class="util-pill" id="cmd-open-btn" type="button" aria-label="快速跳转命令面板">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <span class="util-text-hide-sm">跳转</span>
@@ -1621,7 +1524,7 @@
   </div>
 </header>
 
-<!-- 主工作区：无营销题头、无冗余标题栏，二级分段与主数据首屏直出 -->
+<!-- 主工作区 -->
 <main class="workspace" id="workspace-main"></main>
 
 <!-- 移动端底部单手拇指五域导航栏 -->
@@ -1643,8 +1546,8 @@
     <span id="mtab-label-log">连接</span>
   </button>
   <button class="mtab-btn" id="mtab-comfy" data-domain="comfy" type="button">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
-    <span id="mtab-label-comfy">生图</span>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+    <span id="mtab-label-comfy">Comfy</span>
   </button>
 </nav>
 
@@ -1655,23 +1558,28 @@
   <button class="insp-btn" data-state="loading" type="button">加载</button>
   <button class="insp-btn" data-state="empty" type="button">空态</button>
   <button class="insp-btn" data-state="error" type="button">503错误</button>
-  <button class="insp-btn" id="insp-toggle-auth" type="button">切换锁</button>
+  <button class="insp-btn" id="insp-toggle-auth" type="button">切换管理员锁</button>
 </aside>
 
 <!-- ⌘K 全局命令面板 -->
-<div class="backdrop" id="cmd-backdrop" role="dialog" aria-modal="true" aria-label="快速跳转">
+<div class="backdrop" id="cmd-backdrop" role="dialog" aria-modal="true" aria-label="快速跳转" style="align-items:flex-start;padding-top:10vh;">
   <div class="modal-card">
-    <input class="cmd-input" id="cmd-search-input" type="text" placeholder="输入模块或功能跳转（如：浪费、早报、股市、GitHub、Steam、Token、文生图）…" autocomplete="off">
+    <input class="cmd-input" id="cmd-search-input" type="text" placeholder="输入模块或功能跳转（如：浪费、早报、股市、vnstat、配额、故事成片）…" autocomplete="off">
     <div class="cmd-list" id="cmd-results"></div>
   </div>
 </div>
 
-<!-- 通用抽屉（往期早报 / Steam 查价 / 签发新 Token / 订阅二维码） -->
+<!-- 通用单保存弹窗（log 管理页用户设置单保存 / IP 备注编辑） -->
+<div class="backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-card" id="modal-card-content"></div>
+</div>
+
+<!-- 通用侧栏/底栏抽屉（往期早报 / Steam 查价 / Comfy 项目与作品库 / 高级模式说明） -->
 <div class="drawer-backdrop" id="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
   <div class="drawer-sheet">
     <div class="drawer-head">
       <strong id="drawer-title" style="font-size:15px;">详情</strong>
-      <button class="btn" id="drawer-close-btn" type="button" style="min-height:30px;padding:0 10px;">关闭 Esc</button>
+      <button class="btn btn-sm" id="drawer-close-btn" type="button">关闭 Esc</button>
     </div>
     <div class="drawer-body" id="drawer-body"></div>
   </div>
@@ -1683,7 +1591,6 @@
 (function () {
   'use strict';
 
-  /* ── SVG 图标与离线矢量封面生成器（100% 单文件零外链依赖） ── */
   var ICONS = {
     lock: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
     unlock: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="5" fill="currentColor"/></svg>',
@@ -1693,6 +1600,35 @@
     alert: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>',
     inbox: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 13h5l2 3h4l2-3h5"/></svg>'
   };
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function genUuid() {
+    var hex = '0123456789abcdef';
+    var out = '';
+    for (var i = 0; i < 36; i++) {
+      if (i === 8 || i === 13 || i === 18 || i === 23) out += '-';
+      else if (i === 14) out += '4';
+      else out += hex[Math.floor(Math.random() * 16)];
+    }
+    return out;
+  }
+
+  function genToken() {
+    return 'tok_' + Math.random().toString(36).slice(2, 10) + Math.floor(1000 + Math.random() * 8999).toString(16);
+  }
+
+  function maskStr(s, head, tail) {
+    s = String(s || '');
+    if (s.length <= head + tail) return s;
+    return s.slice(0, head) + '****' + s.slice(-tail);
+  }
 
   function makeCoverSvg(bg1, bg2, label, sub) {
     return '<svg viewBox="0 0 248 164" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">' +
@@ -1705,51 +1641,52 @@
       '</svg>';
   }
 
-  function makeArtworkSvg(seed, title, ratio) {
+  function makeSceneSvg(seed, title, badgeText, subtitleOverlay) {
     var palettes = [
-      ['#1b2a4a', '#3d6cb9', '#f4d19b'],
-      ['#1f2421', '#216869', '#9cc5a1'],
-      ['#2d1e2f', '#5c3c6e', '#e8b4b8'],
+      ['#152238', '#2c5364', '#f4d19b'],
+      ['#1d2421', '#216869', '#9cc5a1'],
+      ['#291e2e', '#523a68', '#e8b4b8'],
       ['#1c252c', '#3a506b', '#8ecae6'],
-      ['#262322', '#63372c', '#f2e5d7']
+      ['#282220', '#63372c', '#f2e5d7']
     ];
     var p = palettes[Math.abs(seed) % palettes.length];
-    return '<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">' +
+    var subBar = subtitleOverlay
+      ? '<rect x="120" y="388" width="560" height="36" rx="8" fill="rgba(0,0,0,0.62)"/>' +
+        '<text x="400" y="411" text-anchor="middle" fill="#ffffff" font-family="-apple-system,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="16" font-weight="500">' + esc(subtitleOverlay) + '</text>'
+      : '';
+    var badgeW = Math.max(150, (badgeText || 'COMFY OUTPUT').length * 8 + 26);
+    var bottomTitle = subtitleOverlay
+      ? ''
+      : '<text x="28" y="424" fill="rgba(255,255,255,0.88)" font-family="-apple-system,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="15" font-weight="600">' + esc(title || '') + '</text>';
+    return '<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">' +
       '<defs>' +
-      '<linearGradient id="art' + seed + '" x1="0" y1="0" x2="1" y2="1">' +
+      '<linearGradient id="sc' + seed + '" x1="0" y1="0" x2="1" y2="1">' +
       '<stop offset="0%" stop-color="' + p[0] + '"/><stop offset="58%" stop-color="' + p[1] + '"/><stop offset="100%" stop-color="' + p[0] + '"/></linearGradient>' +
-      '<radialGradient id="orb' + seed + '" cx="65%" cy="38%" r="48%">' +
-      '<stop offset="0%" stop-color="' + p[2] + '" stop-opacity="0.92"/><stop offset="45%" stop-color="' + p[1] + '" stop-opacity="0.35"/><stop offset="100%" stop-color="' + p[0] + '" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="gl' + seed + '" cx="64%" cy="36%" r="48%">' +
+      '<stop offset="0%" stop-color="' + p[2] + '" stop-opacity="0.88"/><stop offset="48%" stop-color="' + p[1] + '" stop-opacity="0.32"/><stop offset="100%" stop-color="' + p[0] + '" stop-opacity="0"/></radialGradient>' +
       '</defs>' +
-      '<rect width="800" height="500" fill="url(#art' + seed + ')"/>' +
-      '<rect width="800" height="500" fill="url(#orb' + seed + ')"/>' +
-      '<path d="M0 390 Q 210 310 410 365 T 800 330 L 800 500 L 0 500 Z" fill="rgba(10,12,16,0.46)"/>' +
-      '<path d="M0 430 Q 280 365 520 415 T 800 385 L 800 500 L 0 500 Z" fill="rgba(8,9,12,0.72)"/>' +
-      '<circle cx="520" cy="188" r="64" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>' +
-      '<text x="36" y="454" fill="rgba(255,255,255,0.9)" font-family="-apple-system,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="18" font-weight="600">' + esc(title) + '</text>' +
-      '<text x="36" y="476" fill="rgba(255,255,255,0.58)" font-family="ui-monospace,SF Mono,monospace" font-size="13">ComfyUI · ' + esc(ratio) + ' · Seed ' + seed + '</text>' +
+      '<rect width="800" height="450" fill="url(#sc' + seed + ')"/>' +
+      '<rect width="800" height="450" fill="url(#gl' + seed + ')"/>' +
+      '<path d="M0 340 Q 220 275 420 322 T 800 295 L 800 450 L 0 450 Z" fill="rgba(10,12,16,0.48)"/>' +
+      '<circle cx="512" cy="166" r="54" fill="none" stroke="rgba(255,255,255,0.26)" stroke-width="1.5"/>' +
+      '<rect x="24" y="22" width="' + badgeW + '" height="28" rx="6" fill="rgba(0,0,0,0.52)"/>' +
+      '<text x="36" y="41" fill="#ffffff" font-family="ui-monospace,SF Mono,monospace" font-size="12" font-weight="600">' + esc(badgeText || 'COMFY OUTPUT') + '</text>' +
+      bottomTitle +
+      subBar +
       '</svg>';
   }
 
-  function esc(s) {
-    return String(s == null ? '' : s)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
-
-  /* ── 真实业务数据集（严格对标四站 + Hub 四页签全部既有字段与交互） ── */
+  /* ── 全站真实数据集（严格按用户既有生产功能 1:1 对齐，零臆造） ── */
   var DATA = {
     waste: [
-      { id: 'w1', title: 'Google Developer Program 月度云赠金 ($100)', cat: 'Google 权益', left: '14 小时后截止当月申领', level: 'urgent', value: '$100.00', desc: 'Ultra 20x 订阅主账号每月赠金，需确认已自动应用到 GCP 结算账号；漏领当月不补。', action: '标记本月已核销', claimed: false },
-      { id: 'w2', title: 'Epic 本周限免《Ghostrunner 2》', cat: '限免窗口', left: '2 天 18 小时后恢复原价', level: 'warn', value: '省 ¥168', desc: '周四 23:00 轮换下架，入库即永久保留。', action: '跳至低价页领取', jump: { domain: 'price', sub: 'epic' } },
-      { id: 'w3', title: 'Claude Max / Cursor 快速请求月度余量', cat: '周期清零', left: '4 天后账单日重置', level: 'warn', value: '余 186 次 (37%)', desc: '月底未消耗完的 Fast Requests 不滚存，适合集中跑夜间代码质检与批量重构。', action: '已知悉', claimed: false },
-      { id: 'w4', title: '爱奇艺黄金 VIP 连续包年自动扣费预警', cat: '续费拦截', left: '6 天后自动扣款 ¥238', level: 'urgent', value: '¥238.00', desc: '首年特惠 ¥148 到期，次年恢复 ¥238，建议提前在支付端关闭自动续费。', action: '标记已关续费', claimed: false }
+      { id: 'w1', title: 'Google Developer Program 月度云赠金 ($100)', left: '14 小时后截止当月申领', level: 'urgent', value: '$100.00', desc: 'Ultra 20x 订阅主账号每月赠金，需确认已自动应用到 GCP 结算账号；漏领当月不补。', action: '标记本月已核销', claimed: false },
+      { id: 'w2', title: 'Epic 本周限免《Ghostrunner 2》', left: '2 天 18 小时后恢复原价', level: 'warn', value: '省 ¥168', desc: '周四 23:00 轮换下架，入库即永久保留。', action: '跳至低价页领取', jump: { domain: 'price', sub: 'epic' } },
+      { id: 'w3', title: 'Claude Max / Cursor 快速请求月度余量', left: '4 天后账单日重置', level: 'warn', value: '余 186 次 (37%)', desc: '月底未消耗完的 Fast Requests 不滚存，适合集中跑夜间代码质检与批量重构。', action: '已知悉', claimed: false },
+      { id: 'w4', title: '爱奇艺黄金 VIP 连续包年自动扣费预警', left: '6 天后自动扣款 ¥238', level: 'urgent', value: '¥238.00', desc: '首年特惠 ¥148 到期，次年恢复 ¥238，建议提前在支付端关闭自动续费。', action: '标记已关续费', claimed: false }
     ],
     wasteCalm: [
-      { title: 'GCP Standard 网络层每月前 200 GB 免费出站', meta: '当月已用 64.2 GB · 剩 135.8 GB · 次月 1 日重置' },
-      { title: 'GCP 2026-02 批次 $100 云赠金 1 年有效期', meta: '剩余 $12.40 · 2027-02-04 到期（系统优先抵扣最早批次）' },
+      { title: 'GCP Standard 网络层每月前 200 GB 免费出站', meta: '当月已用 96.4 GB · 剩 103.6 GB · 次月 1 日重置' },
+      { title: 'GCP 2026-02 批次 $100 云赠金 1 年有效期', meta: '剩余 $12.40 · 2027-02-04 到期（FIFO 优先抵扣）' },
       { title: '域名 xiaojj.pro 注册续费周期', meta: '剩余 241 天 · 自动续费正常开启' }
     ],
     googleBatches: [
@@ -1758,30 +1695,30 @@
       { batch: '2026-02 最早滚存批次', issued: '2026-02-04', expires: '2027-02-04', total: '$100.00', remain: '$12.40', status: '优先消耗' }
     ],
     productsMerged: [
-      { name: 'AI 早报', desc: '现查 10 个权威科技 RSS + AI 选稿写摘要，零缓存不拿旧闻充数', oldHost: '原 1.xiaojj.pro/news.html', target: { domain: 'news', sub: 'briefing' } },
+      { name: 'AI 早报', desc: '现查 10 个权威科技 RSS + AI 选稿写摘要，18–46s 实时生成零回退', oldHost: '原 1.xiaojj.pro/news.html', target: { domain: 'news', sub: 'briefing' } },
       { name: '全球股市板块', desc: '美股 11 大行业 ETF 与全球 10 大股指，新浪源实时现查红涨绿跌', oldHost: '原 1.xiaojj.pro/stock.html', target: { domain: 'news', sub: 'stock' } },
-      { name: 'GitHub 趋势', desc: '新星榜、热榜与 11 垂直分类实时查询，附涨星徽章与夜间 AI 点评', oldHost: '原 1.xiaojj.pro/github.html', target: { domain: 'news', sub: 'github' } },
-      { name: '降价雷达', desc: 'Apple / Steam / Epic / Google Play / 精选会员 6-Tab 全局折扣榜', oldHost: '原 price.xiaojj.pro', target: { domain: 'price', sub: 'all' } },
-      { name: '连接与订阅管理 🔒', desc: '实时连接分流审计、个人流量看板、一人一 Token 订阅签发与吊销', oldHost: '原 log.xiaojj.pro', target: { domain: 'log', sub: 'overview' } },
-      { name: 'ComfyUI 生图工作台 🔒', desc: '受鉴权门保护的文生图 / 图生图 / 工作流预设三模式 GPU 入口', oldHost: '原 comfy.xiaojj.pro', target: { domain: 'comfy', sub: 'txt2img' } }
+      { name: 'GitHub 趋势', desc: '新星榜、热榜与 11 垂直分类实时查询，失败 503 不回退静态快照', oldHost: '原 1.xiaojj.pro/github.html', target: { domain: 'news', sub: 'github' } },
+      { name: '降价雷达', desc: 'Apple / Steam / Epic / Google Play / 其他 6-Tab 全局折扣好价流', oldHost: '原 price.xiaojj.pro', target: { domain: 'price', sub: 'all' } },
+      { name: '连接记录与管理 🔒', desc: '用量自查页、vnstat 近 14 天流量、IP 备注、一人一 Token + GCP UUID 管理（订阅保持 feed 域）', oldHost: '原 log.xiaojj.pro', target: { domain: 'log', sub: 'traffic' } },
+      { name: 'Comfy 生成入口 🔒', desc: '极简三模式（视频 / 图片 / 故事成片六步流程）、G4→A100→L4 一键启动与作品库持久化', oldHost: '原 comfy.xiaojj.pro', target: { domain: 'comfy', sub: 'story' } }
     ],
     productsExternal: [
-      { name: '个人主页', desc: 'xiaojj.pro 主站门户与公开作品索引', host: 'xiaojj.pro', url: 'https://xiaojj.pro/' },
-      { name: '电影发现', desc: 'TMDB 高分片单检索与流媒体片源发现（保持独立子站）', host: 'video.xiaojj.pro', url: 'https://video.xiaojj.pro/' },
-      { name: '鸡仔电视浏览器', desc: 'Android TV 大屏遥控器原生浏览器，支持短链下载最新 APK', host: 'tv.xiaojj.pro', url: 'https://tv.xiaojj.pro/' },
-      { name: '图像工具矩阵', desc: 'pic / img (Gemini) / moss 生图独立实验站', host: 'pic · img · moss.xiaojj.pro', url: 'https://pic.xiaojj.pro/' }
+      { name: '个人主页', desc: 'xiaojj.pro 主站门户（保留不动）', host: 'xiaojj.pro', url: 'https://xiaojj.pro/' },
+      { name: '订阅分发服务', desc: '客户端订阅拉取专用域名（保持独立不动）', host: 'feed.xiaojj.pro', url: 'https://feed.xiaojj.pro/' },
+      { name: '鸡仔电视浏览器', desc: 'Android TV 大屏浏览器与 APK 下载（news 仓库保留不动）', host: 'tv.xiaojj.pro', url: 'https://tv.xiaojj.pro/' },
+      { name: '图像工具与电影站', desc: 'pic / img / moss / video 保持独立运行', host: 'pic · video.xiaojj.pro', url: 'https://pic.xiaojj.pro/' }
     ],
     opsServices: [
-      { name: 'mu-node 实时早报与日志网关', host: '/api/news/briefing-live · /api/log/*', latency: '42 ms', ok: true, detail: '流式反代超时阈值 90s，无静态回退' },
-      { name: '行情与 GitHub 趋势 Serverless 代理', host: '/api/stock/sectors · /api/github/trending', latency: '118 ms', ok: true, detail: '服务端持有 GITHUB_TOKEN，限流诚实返回 503' },
-      { name: 'GCP us-west1-b 免费机节点 (e2-micro)', host: 'Standard 网络层 · Debian 12 · 30GB 标准盘', latency: '138 ms', ok: true, detail: 'Always Free 额度内 $0，公网 IP 由 $100 赠金抵扣' },
-      { name: 'ComfyUI 远程推理节点 (RTX 4090 24GB)', host: '/api/comfy/* 同源鉴权反代', latency: '65 ms', ok: true, detail: '原“链接即权限”已收敛至服务端环境变量注入' },
-      { name: 'GitHub Actions 每日低价巡检 & 夜间质检', host: 'daily-update.yml · price-watch.yml', latency: '08:00 / 09:00 BJT', ok: true, detail: '今日点评全覆盖，低价 5 源数据已同步' }
+      { name: 'Vercel 项目 jj-hub（hub.xiaojj.pro 主落点）', host: '前端统一壳 + Serverless BFF 网关', latency: '28 ms', detail: '承载合并后全部 UI、同源鉴权会话与行情/GitHub/Steam API' },
+      { name: 'mu-node 实时早报引擎', host: 'CORS 直连 / Edge 心跳流式透传', latency: '18.4 s (生成)', detail: '避开普通函数超时上限，18–46 秒实时选稿不中断，失败 503 零静态回退' },
+      { name: 'GCP 443 SNI 分流网关 · log 后端', host: 'vnstat + UUID 配额守护（feed 域订阅不动）', latency: '136 ms', detail: 'jj-hub Node BFF 验 Cookie 后注入管理密钥指定 SNI 回源 GCP' },
+      { name: 'GCP 443 SNI 分流网关 · comfy 后端', host: 'G4 → A100 → L4 调度 + HTTP 短轮询状态', latency: '142 ms', detail: '短请求提交任务 + 2s 轮询替代 WebSocket，大视频签名票据直下' },
+      { name: 'xiaoxiehang/news 定时巡检管线', host: 'daily-update.yml · price-watch.yml · tv', latency: '08:00 BJT', detail: '原仓保留不动，持续产出低价 JSON 与 GitHub 夜间 AI 点评' }
     ],
     opsAccounts: [
-      { item: 'Google AI Ultra 20x 主账号', masked: 'jj.u20x****@gmail.com', plain: 'jj.u20x.master@gmail.com', note: 'GCP 结算账号 01A8••-••9F21 绑定中，自动领 $100 赠金已开' },
-      { item: 'Vercel & GitHub 部署凭据', masked: 'xiaoxiehang · GH_TOKEN (****8c1a)', plain: 'xiaoxiehang · Server Env 托管（前端零暴露）', note: '仅注入 Serverless 运行时环境变量' },
-      { item: '域名与 DNS 托管 (xiaojj.pro)', masked: 'Cloudflare Zone ****4e90', plain: 'Cloudflare Zone 7b21f09a4e90 (TTL 60s 迁移预备)', note: '合并验收满 7 天后清理 1/price/log/comfy 4 条记录' }
+      { item: 'Google AI Ultra 20x 主账号', masked: 'jj.u20x****@gmail.com', plain: 'jj.u20x.master@gmail.com', note: 'GCP 结算账号绑定中，每月 $100 赠金自动抵扣 e2-micro IP 与流量' },
+      { item: 'Vercel jj-hub 服务端环境变量', masked: 'HUB_ADMIN_HASH · GITHUB_TOKEN · GCP_CA', plain: '仅存于 Vercel Project Env（前端包零密钥）', note: '构建阶段执行静态包密钥正则扫描门禁' },
+      { item: '域名收口清单 (xiaojj.pro)', masked: '待下线：1 / price / log / comfy', plain: '并行验证全绿后直接解绑四域名；保留主站/hub/feed/tv/pic', note: '后端保留，异常可 1–2 分钟重新绑定域名秒回退' }
     ],
     briefings: {
       '2026-12-31': {
@@ -1792,27 +1729,17 @@
           { title: 'Linux 6.19 内核合入新一代 GPU 页表异步迁移补丁，统一内存推理吞吐提升 24%', summary: '改善高并发小批次推理下的 PCIe 往返停顿，开源推理引擎 vLLM 与 llama.cpp 已在主干分支提供适配开关。', cat: '底层算力', src: 'LWN.net' },
           { title: 'DeepSeek 开源插件化智能体执行框架 deepseek-harness，支持零侵入工具编排', summary: '将提示词路由、工具沙盒、回滚快照拆分为标准协议层，方便工程团队在不绑死单一模型的前提下拼装内部研发流水线。', cat: '开源工程', src: 'GitHub / TechCrunch' },
           { title: 'Apple 在 WebKit 实验分支默认开启 WebGPU 浮点子组加速，端侧多模态推理提速明显', summary: 'Safari 技术预览版实测 4B 视觉语言模型首字延迟缩短至 310ms，浏览器端本地隐私计算体验进一步逼近原生应用。', cat: '端侧模型', src: 'WebKit Blog' },
-          { title: 'Cloudflare Workers 新增跨区域有状态队列事务保证，简化全实时无缓存网关架构', summary: '支持边缘节点直连源站长耗时 SSE 流式透传而无需额外心跳保活，适合 30 秒以上的实时 AI 摘要聚合链路。', cat: '云原生', src: 'Cloudflare Blog' },
+          { title: 'Cloudflare 与主流边缘网关完善长耗时 AI 流式心跳规范，消除 30 秒首包截断痛点', summary: '通过前导合法空白字节保活连接，适合 20–45 秒实时 RSS 聚合与大模型摘要管线。', cat: '云原生', src: 'Cloudflare Blog' },
           { title: 'Valve 公布 Steam 年度技术盘点：Proton 兼容层已支持超 94% 热门 PC 游戏即开即玩', summary: 'Linux 与掌机生态占比稳步抬升，HDR 与低延迟帧生成管线在桌面端趋于成熟。', cat: '硬件生态', src: 'Ars Technica' }
         ]
       },
       '2026-12-30': {
         label: '2026年12月30日 · 往期归档',
-        meta: '历史归档快照 · 4 条精选',
-        items: [
-          { title: 'OpenAI 更新 Responses API 结构化输出严格模式，复杂 JSON Schema 首包延迟下降 40%', summary: '在服务端预编译语法状态机，减少长字段工具调用中的重试开销。', cat: '大模型 API', src: 'OpenAI Dev' },
-          { title: 'PostgreSQL 18 向量与全文混合索引基准测试出炉，亿级文档毫秒级召回无需外挂引擎', summary: '中小型知识库应用可进一步收敛技术栈，减少双写同步故障面。', cat: '数据库', src: 'Postgres Weekly' },
-          { title: '纯 C 实现的轻量 MoE 推理运行时 Colibri 登上 GitHub 新星榜首', summary: '无需庞大 Python 依赖即可在消费级笔记本上分层流式加载混合专家权重。', cat: '开源工程', src: 'GitHub Trending' },
-          { title: 'Google Cloud 更新标准网络层计费细则：维持每月 200GB 免费出站额度不变', summary: 'e2-micro 免费区（us-west1 / us-central1 / us-east1）继续保持 Always Free 长期零主机费。', cat: '云基建', src: 'GCP Release Notes' }
-        ]
-      },
-      '2026-12-29': {
-        label: '2026年12月29日 · 往期归档',
         meta: '历史归档快照 · 3 条精选',
         items: [
-          { title: 'Rust 2026 年度异步生态复盘：原生 async closure 在主流 Web 框架完成全面落地', summary: '中间件与连接池生命周期表达大幅简化，编译耗时平均下降 15%。', cat: '编程语言', src: 'Rust Blog' },
-          { title: 'ComfyUI 发布轻量化无头 API 工作流校验器，阻止缺失节点任务提前占用显存队列', summary: '方便自建前端工作台在提交 Prompt 前做毫秒级静态拓扑体检。', cat: 'AIGC 工具', src: 'Comfy Org' },
-          { title: 'Tailwind 与原生 CSS 变量嵌套在主流浏览器达成 98% 覆盖率，无构建单文件应用回潮', summary: '越来越多内部工具回归零构建原生 CSS + ES Modules 架构以换取极致加载速度。', cat: '前端工程', src: 'CSS Tricks' }
+          { title: 'OpenAI 更新结构化输出严格模式，复杂 JSON Schema 首包延迟下降 40%', summary: '服务端预编译语法状态机，减少长字段工具调用中的重试开销。', cat: '大模型 API', src: 'OpenAI Dev' },
+          { title: '纯 C 实现的轻量 MoE 推理运行时 Colibri 登上 GitHub 新星榜首', summary: '无需庞大 Python 依赖即可在消费级笔记本上分层流式加载混合专家权重。', cat: '开源工程', src: 'GitHub Trending' },
+          { title: 'Google Cloud 维持标准网络层每月 200GB 免费出站与美区三地域 e2-micro 免费策略', summary: 'Always Free 实例长期零主机费，公网 IPv4 费用可由开发者计划赠金抵扣。', cat: '云基建', src: 'GCP Release Notes' }
         ]
       }
     },
@@ -1863,15 +1790,14 @@
       { full_name: 'JustVugg/colibri', cats: ['rising', 'leaderboard', 'ai'], stars: 9680, gain: 1120, forks: 540, lang: 'C', langColor: '#555555', created_days: 14, created_at: '2026-12-17', updated_at: '2026-12-31', desc: 'Pure C runtime for streaming large Mixture-of-Experts models on consumer laptops.', insight: { what: '用纯 C 在普通硬件上运行大型 MoE 模型。', why: '零 Python 依赖即可流式跑大模型，硬件门槛极低', who: '本地部署与端侧推理开发者' } },
       { full_name: 'openclaw/openclaw', cats: ['rising', 'leaderboard', 'ai-apps'], stars: 26300, gain: 890, forks: 2180, lang: 'Python', langColor: '#3572A5', created_days: 26, created_at: '2026-12-05', updated_at: '2026-12-31', desc: 'Cross-platform autonomous desktop & terminal task agent with human-in-the-loop checkpoints.', insight: { what: '跨系统、跨平台执行任务的 AI 助手。', why: '大家正关注能动手做事的 AI，而不只是聊天', who: '想试用 AI 自动处理日常任务的人' } },
       { full_name: 'DietrichGebert/ponytail', cats: ['rising', 'devtools', 'ai-apps'], stars: 5410, gain: 430, forks: 260, lang: 'Rust', langColor: '#dea584', created_days: 52, created_at: '2026-11-09', updated_at: '2026-12-30', desc: 'Guardrails and complexity budget analyzer that keeps coding agents from over-engineering.', insight: { what: '引导 AI 代理少写不必要代码的开发工具。', why: 'AI 写代码越来越快，控制复杂度反而更重要', who: '担心 AI 过度设计的开发者' } },
-      { full_name: 'obra/superpowers', cats: ['leaderboard', 'ai-apps', 'devtools'], stars: 31200, gain: 510, forks: 2890, lang: 'TypeScript', langColor: '#2b7489', created_days: 85, created_at: '2026-10-07', updated_at: '2026-12-31', desc: 'Structured engineering workflows, TDD habits and skill packs for coding agents.', insight: { what: '给 AI 代理使用的开发技能与工作方法框架。', why: '大家想让编程代理做事更有章法', who: '重度使用 AI 辅助开发的工程师' } },
       { full_name: 'react/react', cats: ['frontend-mobile', 'leaderboard'], stars: 234500, gain: 190, forks: 47800, lang: 'JavaScript', langColor: '#f1e05a', created_days: 4000, created_at: '2013-05-24', updated_at: '2026-12-31', desc: 'The library for web and native user interfaces.', insight: { what: '构建网页和原生应用界面的组件库。', why: '前端应用广泛使用，编译器进展持续牵动生态', who: '前端与跨端界面开发者' } },
-      { full_name: 'apache/iggy', cats: ['backend-infra'], stars: 12800, gain: 240, forks: 780, lang: 'Rust', langColor: '#dea584', created_days: 420, created_at: '2025-11-05', updated_at: '2026-12-31', desc: 'Persistent message streaming platform written in Rust supporting QUIC, TCP and HTTP.', insight: { what: '基于 Rust 与 io_uring 构建的超低延迟消息流引擎。', why: '高吞吐低尾延迟，适合实时日志与行情管道', who: '后端基建与分布式系统工程师' } },
-      { full_name: 'godotengine/godot', cats: ['game'], stars: 96400, gain: 310, forks: 21500, lang: 'C++', langColor: '#f34b7d', created_days: 3800, created_at: '2014-01-04', updated_at: '2026-12-31', desc: 'Godot Engine – Multi-platform 2D and 3D game engine.', insight: { what: '开源跨平台 2D/3D 游戏引擎。', why: '轻量无版税，独立游戏团队采用率持续攀升', who: '独立游戏与交互图形开发者' } },
-      { full_name: 'GoldenCheetah/GoldenCheetah', cats: ['healthcare'], stars: 4620, gain: 65, forks: 1120, lang: 'C++', langColor: '#f34b7d', created_days: 3200, created_at: '2015-06-12', updated_at: '2026-12-29', desc: ' Cycling and triathlon performance physiology & power data analysis software.', insight: { what: '骑行与耐力运动生理功率数据分析软件。', why: '本地隐私优先，指标专业度超越多数付费订阅', who: '耐力运动爱好者与健康数据研究者' } },
-      { full_name: 'freqtrade/freqtrade', cats: ['fintech'], stars: 34800, gain: 175, forks: 6900, lang: 'Python', langColor: '#3572A5', created_days: 2400, created_at: '2019-05-18', updated_at: '2026-12-31', desc: 'Free, open source quantitative backtesting and automated trading framework.', insight: { what: '开源量化策略回测与实盘风控框架。', why: '回测链路完整，社区策略验证工具成熟', who: '量化交易学习者与金融科技开发者' } },
-      { full_name: 'freeCodeCamp/freeCodeCamp', cats: ['education'], stars: 412000, gain: 340, forks: 39200, lang: 'TypeScript', langColor: '#2b7489', created_days: 3600, created_at: '2014-12-24', updated_at: '2026-12-31', desc: 'Open-source codebase and curriculum for learning to code for free.', insight: { what: '免费学编程、数学和计算机基础的课程平台。', why: '免费且闯关实践完整，适合系统规划自学路线', who: '想系统入门编程与全栈开发的人' } },
-      { full_name: 'showlab/Code2Video', cats: ['research'], stars: 3890, gain: 220, forks: 310, lang: 'Python', langColor: '#3572A5', created_days: 60, created_at: '2026-11-01', updated_at: '2026-12-28', desc: 'ICML 2026 implementation for programmatic academic animation and scientific visualization.', insight: { what: '通过代码确定性生成学术原理演示动画的科研工具。', why: '比纯黑盒视频模型更可控、公式零幻觉', who: '科研论文作者与技术科普创作者' } },
-      { full_name: 'team-spotube/spotube', cats: ['media'], stars: 36900, gain: 280, forks: 1620, lang: 'Dart', langColor: '#00B4AB', created_days: 900, created_at: '2024-06-10', updated_at: '2026-12-30', desc: 'Lightweight cross-platform open-source music client with native desktop lyrics.', insight: { what: '轻量级跨平台开源桌面与移动音乐播放器。', why: '内存占用仅 Electron 方案五分之一', who: '追求清爽无广告听歌体验的用户' } }
+      { full_name: 'apache/iggy', cats: ['backend-infra'], stars: 12800, gain: 240, forks: 780, lang: 'Rust', langColor: '#dea584', created_days: 420, created_at: '2025-11-05', updated_at: '2026-12-31', desc: 'Persistent message streaming platform written in Rust supporting QUIC, TCP and HTTP.', insight: { what: '基于 Rust 构建的超低延迟持久化消息流引擎。', why: '高吞吐低尾延迟，适合实时日志与行情管道', who: '后端基建工程师' } },
+      { full_name: 'godotengine/godot', cats: ['game'], stars: 96400, gain: 310, forks: 21500, lang: 'C++', langColor: '#f34b7d', created_days: 3800, created_at: '2014-01-04', updated_at: '2026-12-31', desc: 'Godot Engine – Multi-platform 2D and 3D game engine.', insight: { what: '开源跨平台 2D/3D 游戏引擎。', why: '轻量无版税，独立团队采用率高', who: '游戏开发者' } },
+      { full_name: 'GoldenCheetah/GoldenCheetah', cats: ['healthcare'], stars: 4620, gain: 65, forks: 1120, lang: 'C++', langColor: '#f34b7d', created_days: 3200, created_at: '2015-06-12', updated_at: '2026-12-29', desc: 'Cycling and triathlon performance physiology & power data analysis software.', insight: { what: '耐力运动生理功率数据分析软件。', why: '本地隐私优先，指标专业', who: '运动表现分析者' } },
+      { full_name: 'freqtrade/freqtrade', cats: ['fintech'], stars: 34800, gain: 175, forks: 6900, lang: 'Python', langColor: '#3572A5', created_days: 2400, created_at: '2019-05-18', updated_at: '2026-12-31', desc: 'Open source quantitative backtesting and trading framework.', insight: { what: '开源量化策略回测与风控框架。', why: '回测链路完整', who: '金融科技开发者' } },
+      { full_name: 'freeCodeCamp/freeCodeCamp', cats: ['education'], stars: 412000, gain: 340, forks: 39200, lang: 'TypeScript', langColor: '#2b7489', created_days: 3600, created_at: '2014-12-24', updated_at: '2026-12-31', desc: 'Open-source codebase and curriculum for learning to code for free.', insight: { what: '免费学编程与计算机基础的课程平台。', why: '闯关实践完整', who: '自学编程者' } },
+      { full_name: 'showlab/Code2Video', cats: ['research'], stars: 3890, gain: 220, forks: 310, lang: 'Python', langColor: '#3572A5', created_days: 60, created_at: '2026-11-01', updated_at: '2026-12-28', desc: 'ICML 2026 programmatic academic animation and scientific visualization.', insight: { what: '代码确定性生成学术原理动画工具。', why: '公式零幻觉', who: '科研论文作者' } },
+      { full_name: 'team-spotube/spotube', cats: ['media'], stars: 36900, gain: 280, forks: 1620, lang: 'Dart', langColor: '#00B4AB', created_days: 900, created_at: '2024-06-10', updated_at: '2026-12-30', desc: 'Lightweight cross-platform open-source music client.', insight: { what: '轻量跨平台开源音乐客户端。', why: '内存占用极低', who: '桌面听歌用户' } }
     ],
     deals: [
       { name: 'Ghostrunner 2（Epic 限免）', cat: 'epic', disc: 100, price: '免费', regions: '', was: '¥168', note: '本周限免 · 免费领至 01月02日 23:00', url: 'https://store.epicgames.com/', cover: makeCoverSvg('#18181c', '#3c3c46', 'GHOSTRUNNER 2', 'EPIC FREE · -100%') },
@@ -1884,84 +1810,208 @@
       { name: '荒野大镖客：救赎 2 Red Dead 2', cat: 'steam', disc: 75, price: '¥69.75', regions: '国区史低', was: '¥279', note: '好评 92.6% · 85.5万条评价 · 开放世界必入档', url: 'https://store.steampowered.com/app/1174180/', cover: makeCoverSvg('#3d1e10', '#8c3b1a', 'RED DEAD II', 'STEAM · -75%') },
       { name: 'Cyberpunk 2077 赛博朋克 2077', cat: 'steam', disc: 70, price: '¥89.4', regions: '国区特惠', was: '¥298', note: '好评 87.6% · 89.1万条评价 · 2.2 版本完整体验', url: 'https://store.steampowered.com/app/1091500/', cover: makeCoverSvg('#222a35', '#3b5268', 'CYBERPUNK', 'STEAM · -70%') },
       { name: 'Infuse Pro Mac / iOS 年度买断特惠', cat: 'apple', disc: 50, price: '¥48', regions: '国区 · 美区 $6.99', was: '¥98', note: 'Apple 生态全能杜比视界播放器半价促销', url: 'https://apps.apple.com/', cover: makeCoverSvg('#1d1d1f', '#424245', 'INFUSE PRO', 'MAC / IOS · -50%') },
-      { name: '爱奇艺黄金 VIP 连续包年（手机/电脑）', cat: 'other', disc: 38, price: '¥148', regions: '官方直充', was: '¥238', note: '上榜理由：立减 ¥90，到账后记得随手关次年自动续费', url: 'https://www.iqiyi.com/vip/', cover: makeCoverSvg('#134e4a', '#0f766e', '黄金 VIP 年卡', 'MEMBERSHIP · -38%') },
-      { name: 'Dredge 渔帆暗涌（Epic 假日特惠）', cat: 'epic', disc: 50, price: '¥55', regions: '国区平史低', was: '¥110', note: '克苏鲁风海钓冒险，支持云存档', url: 'https://store.epicgames.com/', cover: makeCoverSvg('#102a43', '#243b53', 'DREDGE', 'EPIC · -50%') }
+      { name: 'Dredge 渔帆暗涌（Epic 假日特惠）', cat: 'epic', disc: 50, price: '¥55', regions: '国区平史低', was: '¥110', note: '克苏鲁风海钓冒险，支持云存档', url: 'https://store.epicgames.com/', cover: makeCoverSvg('#102a43', '#243b53', 'DREDGE', 'EPIC · -50%') },
+      { name: '爱奇艺黄金 VIP 连续包年（手机/电脑）', cat: 'other', disc: 38, price: '¥148', regions: '官方直充', was: '¥238', note: '上榜理由：立减 ¥90，到账后记得随手关次年自动续费', url: 'https://www.iqiyi.com/vip/', cover: makeCoverSvg('#134e4a', '#0f766e', '黄金 VIP 年卡', 'MEMBERSHIP · -38%') }
     ],
-    logs: [
-      { time: '09:04:18', user: 'JJ-主力设备', host: 'api.anthropic.com:443', rule: 'RULE-SET,ai-llm', node: 'us-west1-gcp', proto: 'TLS/TCP', up: '48.2 KB', down: '612.0 KB', rtt: '136 ms', mode: 'proxy' },
-      { time: '09:04:15', user: 'JJ-主力设备', host: 'api.github.com:443', rule: 'DOMAIN-SUFFIX,github.com', node: 'us-west1-gcp', proto: 'H2/TLS', up: '14.6 KB', down: '284.5 KB', rtt: '141 ms', mode: 'proxy' },
-      { time: '09:04:09', user: 'iPad-Pro', host: 'googlevideo.com:443', rule: 'GEOSITE,youtube', node: 'us-west1-gcp', proto: 'QUIC/UDP', up: '120 KB', down: '18.4 MB', rtt: '148 ms', mode: 'proxy' },
-      { time: '09:03:54', user: 'Studio-Mac', host: 'hq.sinajs.cn:443', rule: 'GEOIP,CN', node: 'DIRECT', proto: 'TLS/TCP', up: '2.1 KB', down: '9.8 KB', rtt: '18 ms', mode: 'direct' },
-      { time: '09:03:41', user: 'JJ-主力设备', host: 'app-measurement.com:443', rule: 'RULE-SET,reject-telemetry', node: 'REJECT', proto: 'TCP', up: '0 B', down: '0 B', rtt: '—', mode: 'block' },
-      { time: '09:03:28', user: 'Studio-Mac', host: 'developers.google.com:443', rule: 'DOMAIN-SUFFIX,google.com', node: 'us-west1-gcp', proto: 'H2/TLS', up: '22.0 KB', down: '540.2 KB', rtt: '139 ms', mode: 'proxy' }
+
+    /* ── log 域真实数据：vnstat 近 14 天、连接 IP + 备注、一人一 token + GCP UUID、节点勾选（默认只GCP）、配额（默认10/0不限/超限自动停用） ── */
+    vnstat14d: [
+      { date: '12-18', short: '18', rx: 2.14, tx: 2.31 },
+      { date: '12-19', short: '19', rx: 3.05, tx: 3.22 },
+      { date: '12-20', short: '20', rx: 4.18, tx: 4.46 },
+      { date: '12-21', short: '21', rx: 3.82, tx: 3.98 },
+      { date: '12-22', short: '22', rx: 2.60, tx: 2.74 },
+      { date: '12-23', short: '23', rx: 2.95, tx: 3.10 },
+      { date: '12-24', short: '24', rx: 3.44, tx: 3.62 },
+      { date: '12-25', short: '25', rx: 4.50, tx: 4.78 },
+      { date: '12-26', short: '26', rx: 3.12, tx: 3.29 },
+      { date: '12-27', short: '27', rx: 4.86, tx: 5.14 },
+      { date: '12-28', short: '28', rx: 3.64, tx: 3.81 },
+      { date: '12-29', short: '29', rx: 2.78, tx: 2.94 },
+      { date: '12-30', short: '30', rx: 4.02, tx: 4.28 },
+      { date: '12-31 (今日)', short: '31', rx: 3.31, tx: 3.53 }
     ],
-    tokens: [
-      { id: 't1', alias: 'JJ-主力设备 (Mac + iPhone)', masked: 'sub_****9c4e', usedGb: 48.6, limitGb: 200, devices: 3, expire: '长期有效', active: true },
-      { id: 't2', alias: 'Studio-Mac 桌面工作站', masked: 'sub_****3a18', usedGb: 26.4, limitGb: 150, devices: 1, expire: '2027-06-30', active: true },
-      { id: 't3', alias: 'iPad-Pro 客厅影音', masked: 'sub_****7d02', usedGb: 61.2, limitGb: 100, devices: 1, expire: '2027-03-31', active: true },
-      { id: 't4', alias: '临时测试分享号 #04', masked: 'sub_****5f91', usedGb: 19.8, limitGb: 20, devices: 0, expire: '2027-01-05', active: false }
+    availableNodes: [
+      { id: 'GCP', name: 'GCP (us-west1 主节点)', isDefault: true },
+      { id: 'JP-Edge', name: 'JP 备用节点', isDefault: false },
+      { id: 'HK-Relay', name: 'HK 备用节点', isDefault: false }
     ],
-    comfyPresets: [
-      { id: 'flux-photo', name: 'Flux.1 Dev 写实光影', desc: '28 步自然光质感，适合人物/静物/建筑摄影' },
-      { id: 'upscale-4x', name: '4× 超清细节精修', desc: 'Tiled Diffusion + 高频纹理无损放大管线' },
-      { id: 'control-line', name: 'ControlNet 线稿结构', desc: '严格保持构图轮廓与透视，快速上色渲染' },
-      { id: 'product-clean', name: '产品白底柔光棚拍', desc: '自动去杂背景 + 苹果风漫反射商业布光' }
+    logUsers: [
+      { id: 'u1', name: 'JJ-主力自用', token: 'tok_jjmain9c4e', uuid: 'c4a8f1e2-61b0-4d3a-9c12-08f77e2b91a3', nodes: ['GCP', 'JP-Edge'], quotaGb: 0, usedGb: 86.42, status: 'active' },
+      { id: 'u2', name: '小林 (iPhone + Mac)', token: 'tok_xiaolin3a18', uuid: '7b19d04a-3e88-41f0-a711-19c408d25e2c', nodes: ['GCP'], quotaGb: 10, usedGb: 4.28, status: 'active' },
+      { id: 'u3', name: '阿杰-测试号', token: 'tok_ajie7d02', uuid: '91e3a6bc-5201-48c9-b014-6d82e1390f44', nodes: ['GCP'], quotaGb: 10, usedGb: 10.00, status: 'auto_disabled' },
+      { id: 'u4', name: '访客备用-04', token: 'tok_guest5f91', uuid: '2d70c815-9a14-43e2-8f60-51a9c30788b1', nodes: ['GCP'], quotaGb: 10, usedGb: 1.85, status: 'disabled' }
+    ],
+    ipRecords: [
+      { id: 'ip1', ip: '114.242.186.41', remark: '北京联通家宽路由器', user: 'JJ-主力自用', uuidTail: '91a3', node: 'GCP', traffic: '42.6 GB', conns: 1842, lastSeen: '10:02:14 在线' },
+      { id: 'ip2', ip: '223.104.39.118', remark: 'iPhone 16 Pro 移动5G', user: 'JJ-主力自用', uuidTail: '91a3', node: 'GCP', traffic: '11.4 GB', conns: 624, lastSeen: '09:58:03 在线' },
+      { id: 'ip3', ip: '183.192.64.205', remark: '上海电信工位 Wi-Fi', user: '小林 (iPhone + Mac)', uuidTail: '5e2c', node: 'GCP', traffic: '4.28 GB', conns: 319, lastSeen: '09:51:47 在线' },
+      { id: 'ip4', ip: '120.236.112.79', remark: '', user: '阿杰-测试号', uuidTail: '0f44', node: 'GCP', traffic: '10.00 GB', conns: 910, lastSeen: '昨日 22:16 (已超限停用)' }
+    ],
+
+    /* ── comfy 域真实数据：视频 / 图片 / 故事成片六步流程 + 项目与作品库持久化 ── */
+    comfyProjects: [
+      {
+        id: 'proj-rain',
+        title: '《雨夜便利店的橘猫》',
+        updatedAt: '12-31 09:55',
+        step: 2, // 1..6
+        aspect: '16:9',
+        style: '电影纪实暖光',
+        idea: '深夜暴雨的城市街角，年轻建筑师林默走进24小时便利店避雨，在暖黄橱窗边遇到一只不怕人的橘猫，一人一猫静静看着窗外车灯划过雨幕。',
+        shots: [
+          { id: 's1', dur: '4s · 远景', visual: '雨夜街角24小时便利店透出暖黄灯光，湿漉漉的柏油路反射霓虹车流', line: '凌晨一点的暴雨，把整座城市浇得只剩这一格亮光。', kfSeed: 401, kfOk: true, clipPct: 100 },
+          { id: 's2', dur: '5s · 中景', visual: '林默收起滴水的透明长柄伞推门而入，风铃轻响，肩头微湿', line: '推开门的时候，白天的图纸和改不完的方案终于被关在了门外。', kfSeed: 402, kfOk: true, clipPct: 100 },
+          { id: 's3', dur: '4s · 特写', visual: '窗边吧台椅上蜷着一只圆脸橘猫，抬头眯眼望向林默，尾巴轻轻拍了下桌面', line: '原来今晚加班避雨的，不止我一个。', kfSeed: 403, kfOk: true, clipPct: 100 },
+          { id: 's4', dur: '5s · 双人近景', visual: '林默捧着热豆浆坐到窗边，橘猫凑近嗅了嗅，窗外雨珠滑落模糊了远处的车灯', line: '雨还没停，但好像也不用急着赶路了。', kfSeed: 404, kfOk: false, clipPct: 68 }
+        ],
+        roles: [
+          { id: 'r1', name: '林默（青年建筑师）', look: '27岁东亚男性，深灰防风外套微湿，细框眼镜，神情温和略带疲惫', seed: 701, locked: true },
+          { id: 'r2', name: '阿橘（便利店橘猫）', look: '毛色蓬松的暖橘色虎斑短毛猫，白爪尖，琥珀色圆眼，红色小铃铛项圈', seed: 702, locked: true }
+        ],
+        mix: { subtitle: '底部白字细黑边（中文字幕）', voice: '青年温润男声旁白 · 1.0x', bgm: '雨声白噪音 + 极简木吉他轻音乐 (-14dB)', ready: true }
+      },
+      {
+        id: 'proj-mountain',
+        title: '《云海山脊日出纪事》',
+        updatedAt: '12-30 21:40',
+        step: 6,
+        aspect: '16:9',
+        style: '航拍自然风光',
+        idea: '破晓前后的高山云海，第一缕金光刺破云层照亮山脊行者的剪影。',
+        shots: [
+          { id: 'm1', dur: '5s · 航拍远景', visual: '墨蓝色翻涌云海之上露出一线金红晨曦', line: '海拔三千两百米，风在等第一道光。', kfSeed: 811, kfOk: true, clipPct: 100 },
+          { id: 'm2', dur: '5s · 逆光近景', visual: '登山者站在山脊岩石上望向远方日出，金光勾勒轮廓', line: '所有夜里的跋涉，都在这一刻有了答案。', kfSeed: 812, kfOk: true, clipPct: 100 }
+        ],
+        roles: [
+          { id: 'mr1', name: '山脊行者', look: '冲锋衣与登山杖剪影，晨风吹动衣角', seed: 821, locked: true }
+        ],
+        mix: { subtitle: '电影宽银幕小字号字幕', voice: '沉稳纪实旁白 · 0.95x', bgm: '恢弘大提琴与山风环境音 (-12dB)', ready: true }
+      }
+    ],
+    comfyAssets: [
+      { id: 'a1', type: '故事成片', title: '《云海山脊日出纪事》完整成片 (含字幕配音BGM)', spec: 'MP4 · 16:9 · 00:10 · L4 生成', seed: 811, ext: 'mp4' },
+      { id: 'a2', type: '视频', title: '礁石海岸慢镜头巨浪拍击飞沫', spec: 'MP4 · 16:9 · 00:05 · G4 生成', seed: 309, ext: 'mp4' },
+      { id: 'a3', type: '图片', title: '阳极氧化铝极简桌面晨光静物', spec: 'PNG · 2048×1152 · A100 生成', seed: 518, ext: 'png' }
     ]
   };
 
-  /* ── 全局响应式交互状态 ── */
+  /* ── 全局交互状态 ── */
   var STATE = {
     domain: 'hub',          // hub | news | price | log | comfy
     sub: {
       hub: 'waste',         // waste | google | products | ops
       news: 'briefing',     // briefing | stock | github
       price: 'all',         // all | apple | steam | epic | play | other
-      log: 'overview',      // overview | records | tokens
-      comfy: 'txt2img'      // txt2img | img2img | workflow
+      log: 'selfcheck',     // 未登录默认 selfcheck | admin-gate；管理员态 traffic | users | selfcheck
+      comfy: 'story'        // video | image | story (极简生成页三模式)
     },
     viewState: 'normal',    // normal | loading | empty | error
-    authRole: 'locked',     // locked | sub | admin  (连接与生图鉴权门状态)
-    authGateTab: 'admin',   // admin | sub
+    authRole: 'locked',     // locked | admin
     theme: 'light',
+
     wasteCalmOpen: false,
     googleBatchOpen: false,
     opsUnmasked: false,
+
     briefingDate: '2026-12-31',
     loadingSeconds: 4,
     stockGroup: 'sectors',
     ghCategory: 'rising',
     ghCreated: 'all',
     priceQuery: '',
-    logQuery: '',
-    logModeFilter: 'all',
-    logLivePaused: false,
-    comfyPrompt: '极简苹果设计工作室桌面，晨光穿过百叶窗洒在阳极氧化铝笔记本与陶瓷咖啡杯上，浅景深，自然胶片颗粒',
-    comfyRatio: '16:9',
-    comfyDenoise: '0.62',
-    comfyRefIndex: 0,
-    comfyPreset: 'flux-photo',
-    comfyAdvOpen: false,
-    comfyGenerating: false,
-    comfyStep: 0,
-    comfySelectedArt: 0,
-    comfyGallery: [
-      { seed: 849201, title: '晨光百叶窗与铝合金桌面静物', ratio: '16:9' },
-      { seed: 512094, title: '北欧极简玻璃建筑暮色倒影', ratio: '16:9' },
-      { seed: 339182, title: '微距机械腕表机芯柔光棚拍', ratio: '3:4' },
-      { seed: 774105, title: '云海山脊极简几何光影插画', ratio: '1:1' }
-    ]
+
+    /* log 域状态 */
+    selfCheckInput: 'tok_xiaolin3a18',
+    selfCheckResultToken: 'tok_xiaolin3a18',
+    vnSelectedIdx: 13,      // 默认选中第 14 天（今日 12-31）
+    ipSearchQuery: '',
+    editingUserId: null,    // 设置弹窗正在编辑的用户 ID（'new' 表示新建）
+    editingIpId: null,
+
+    /* comfy 域状态 */
+    gpuState: 'running',    // stopped | booting | running
+    gpuTier: 'G4',          // G4 | A100 | L4（按 G4 -> A100 -> L4 顺序分配）
+    gpuBootLog: '已按 G4 → A100 → L4 优先级分配 G4 (24GB) 实例',
+    gpuSimulateFallback: false,
+    videoPrompt: '海边黑色玄武岩礁石，清晨金色阳光下慢镜头海浪拍击飞溅水雾，电影广角镜头缓慢推进',
+    videoAspect: '16:9',
+    videoDur: '5s',
+    videoHasRef: false,
+    imagePrompt: '极简工业设计工作室桌面，晨光穿过百叶窗洒在银色笔记本与白瓷咖啡杯上，柔和自然光影',
+    imageAspect: '16:9',
+    imageBatch: '1',
+    activeProjectId: 'proj-rain',
+    activeJob: null         // { id, modeLabel, pct, restored } — 同步 sessionStorage 演示刷新恢复进度
   };
 
   var loadingInterval = null;
+  var pollTimer = null;
 
-  /* ── URL Hash 与查询参数解析（支持直接深链与截图自动化） ── */
+  /* ── 任务进度持久化与刷新恢复（sessionStorage） ── */
+  function saveActiveJobToStorage() {
+    try {
+      if (STATE.activeJob) {
+        sessionStorage.setItem('hub_comfy_active_job', JSON.stringify(STATE.activeJob));
+      } else {
+        sessionStorage.removeItem('hub_comfy_active_job');
+      }
+    } catch (e) {}
+  }
+
+  function restoreActiveJobFromStorage() {
+    try {
+      var raw = sessionStorage.getItem('hub_comfy_active_job');
+      if (raw) {
+        var j = JSON.parse(raw);
+        if (j && j.pct < 100) {
+          j.restored = true;
+          STATE.activeJob = j;
+          startJobPolling();
+        }
+      }
+    } catch (e) {}
+  }
+
+  function startJobPolling() {
+    clearInterval(pollTimer);
+    if (!STATE.activeJob) return;
+    pollTimer = setInterval(function () {
+      if (!STATE.activeJob) { clearInterval(pollTimer); return; }
+      STATE.activeJob.pct = Math.min(100, STATE.activeJob.pct + 18);
+      saveActiveJobToStorage();
+      if (STATE.activeJob.pct >= 100) {
+        clearInterval(pollTimer);
+        var doneLabel = STATE.activeJob.modeLabel;
+        DATA.comfyAssets.unshift({
+          id: 'a' + Date.now(),
+          type: STATE.sub.comfy === 'video' ? '视频' : (STATE.sub.comfy === 'image' ? '图片' : '故事成片'),
+          title: doneLabel,
+          spec: (STATE.sub.comfy === 'image' ? 'PNG · ' : 'MP4 · ') + STATE.gpuTier + ' 生成 · 刚刚',
+          seed: Math.floor(200 + Math.random() * 700),
+          ext: STATE.sub.comfy === 'image' ? 'png' : 'mp4'
+        });
+        STATE.activeJob = null;
+        saveActiveJobToStorage();
+        render();
+        showToast('生成完成并已持久化至作品库：' + doneLabel);
+      } else {
+        render();
+      }
+    }, 450);
+  }
+
+  /* ── URL Hash 与参数同步 ── */
   function syncFromLocation() {
+    try {
+      var savedAuth = sessionStorage.getItem('hub_admin_session');
+      if (savedAuth === 'admin' || savedAuth === 'locked') STATE.authRole = savedAuth;
+    } catch (e) {}
     var params = new URLSearchParams(window.location.search);
-    if (params.get('theme') === 'dark' || params.get('theme') === 'light') {
-      STATE.theme = params.get('theme');
-    }
-    if (params.get('auth') === 'admin' || params.get('auth') === 'sub' || params.get('auth') === 'locked') {
+    if (params.get('theme') === 'dark' || params.get('theme') === 'light') STATE.theme = params.get('theme');
+    if (params.get('auth') === 'admin' || params.get('auth') === 'locked') {
       STATE.authRole = params.get('auth');
+      if (STATE.authRole === 'admin' && STATE.sub.log === 'selfcheck') STATE.sub.log = 'traffic';
     }
     if (['normal', 'loading', 'empty', 'error'].indexOf(params.get('state')) !== -1) {
       STATE.viewState = params.get('state');
@@ -1970,7 +2020,6 @@
       var insp = document.getElementById('inspector-bar');
       if (insp) insp.classList.add('is-hidden');
     }
-
     var hash = (window.location.hash || '').replace(/^#\/?/, '');
     if (hash) {
       var parts = hash.split('/');
@@ -1986,9 +2035,7 @@
   function updateHashQuietly() {
     var target = '#/' + STATE.domain + '/' + STATE.sub[STATE.domain];
     if (window.location.hash !== target) {
-      try {
-        history.replaceState(null, '', window.location.pathname + window.location.search + target);
-      } catch (e) {}
+      try { history.replaceState(null, '', window.location.pathname + window.location.search + target); } catch (e) {}
     }
   }
 
@@ -1998,13 +2045,27 @@
     el.textContent = msg;
     el.classList.add('is-visible');
     clearTimeout(showToast._t);
-    showToast._t = setTimeout(function () {
-      el.classList.remove('is-visible');
-    }, 2200);
+    showToast._t = setTimeout(function () { el.classList.remove('is-visible'); }, 2300);
   }
 
-  /* ── 主题与顶栏状态更新 ── */
+  function triggerDownload(filename, summaryText) {
+    try {
+      var blob = new Blob([summaryText], { type: 'text/plain;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    } catch (e) {}
+    showToast('已触发结果下载：' + filename);
+  }
+
+  /* ── 顶栏与外观同步 ── */
   function applyChromeState() {
+    try { sessionStorage.setItem('hub_admin_session', STATE.authRole); } catch (e) {}
     document.documentElement.setAttribute('data-theme', STATE.theme);
     var themeWrap = document.getElementById('theme-icon-wrap');
     if (themeWrap) themeWrap.innerHTML = STATE.theme === 'dark' ? ICONS.sun : ICONS.moon;
@@ -2020,34 +2081,29 @@
       if (m) m.classList.toggle('is-active', STATE.domain === d);
     });
 
-    var logUnlocked = STATE.authRole === 'admin' || STATE.authRole === 'sub';
-    var comfyUnlocked = STATE.authRole === 'admin';
-
+    var isAdmin = STATE.authRole === 'admin';
     var lockLog = document.getElementById('nav-lock-log');
     var lockComfy = document.getElementById('nav-lock-comfy');
     if (lockLog) {
-      lockLog.innerHTML = logUnlocked ? ICONS.unlock : ICONS.lock;
-      lockLog.classList.toggle('is-unlocked', logUnlocked);
+      lockLog.innerHTML = isAdmin ? ICONS.unlock : ICONS.lock;
+      lockLog.classList.toggle('is-unlocked', isAdmin);
     }
     if (lockComfy) {
-      lockComfy.innerHTML = comfyUnlocked ? ICONS.unlock : ICONS.lock;
-      lockComfy.classList.toggle('is-unlocked', comfyUnlocked);
+      lockComfy.innerHTML = isAdmin ? ICONS.unlock : ICONS.lock;
+      lockComfy.classList.toggle('is-unlocked', isAdmin);
     }
 
     var mLockSvg = ' <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" style="vertical-align:-1px;"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
     var mLog = document.getElementById('mtab-label-log');
     var mComfy = document.getElementById('mtab-label-comfy');
-    if (mLog) mLog.innerHTML = logUnlocked ? '连接' : '连接' + mLockSvg;
-    if (mComfy) mComfy.innerHTML = comfyUnlocked ? '生图' : '生图' + mLockSvg;
+    if (mLog) mLog.innerHTML = isAdmin ? '连接' : '连接' + mLockSvg;
+    if (mComfy) mComfy.innerHTML = isAdmin ? 'Comfy' : 'Comfy' + mLockSvg;
 
     var sessBtn = document.getElementById('session-status-btn');
     if (sessBtn) {
-      if (STATE.authRole === 'admin') {
+      if (isAdmin) {
         sessBtn.style.display = '';
-        sessBtn.textContent = '管理员态 · 锁定';
-      } else if (STATE.authRole === 'sub') {
-        sessBtn.style.display = '';
-        sessBtn.textContent = '个人订阅态 · 退出';
+        sessBtn.textContent = '管理员已登录 · 锁定';
       } else {
         sessBtn.style.display = 'none';
       }
@@ -2061,14 +2117,13 @@
     if (sr) sr.textContent = 'hub.xiaojj.pro · ' + STATE.domain + ' · ' + STATE.sub[STATE.domain];
   }
 
-  /* ── 公共状态视图（加载 / 空 / 503 诚实报错） ── */
   function renderAbnormalState(contextName, isRealtimeNoFallback) {
     if (STATE.viewState === 'loading') {
       if (STATE.domain === 'news' && STATE.sub.news === 'briefing') {
         return '<div class="state-card">' +
           '<div class="state-icon"><span class="status-dot"></span></div>' +
           '<div class="state-title">正在现查 10 个权威 RSS 源并生成摘要…</div>' +
-          '<p class="state-desc">实时调取源站与大模型选稿，已等待 <b class="mono" id="live-elapsed-num">' + STATE.loadingSeconds + '</b> 秒。遵循零缓存策略，请稍候。</p>' +
+          '<p class="state-desc">实时调取源站与大模型选稿，已等待 <b class="mono" id="live-elapsed-num">' + STATE.loadingSeconds + '</b> 秒。零缓存不读旧闻，请稍候。</p>' +
           '</div>';
       }
       return '<div class="panel">' +
@@ -2080,18 +2135,18 @@
     if (STATE.viewState === 'empty') {
       return '<div class="state-card">' +
         '<div class="state-icon">' + ICONS.inbox + '</div>' +
-        '<div class="state-title">' + esc(contextName) + '暂无匹配项</div>' +
-        '<p class="state-desc">当前筛选条件下没有记录，可重置筛选或切换到其他分页查看。</p>' +
-        '<button class="btn" type="button" data-action="reset-normal">恢复默认列表</button>' +
+        '<div class="state-title">' + esc(contextName) + '暂无匹配数据</div>' +
+        '<p class="state-desc">当前筛选条件下无记录，可重置筛选或切换分页查看。</p>' +
+        '<button class="btn" type="button" data-action="reset-normal">恢复默认视图</button>' +
         '</div>';
     }
     if (STATE.viewState === 'error') {
       var msg = isRealtimeNoFallback
-        ? '上游实时接口返回 HTTP 503（超时或触发配额限流）。遵循诚实报错原则，绝不回退旧静态快照充数。'
-        : '同源反向代理网关暂时无法连接后端服务（HTTP 503），请检查上游节点状态后重试。';
+        ? '上游实时接口返回 HTTP 503（超时或触发配额限流）。严格遵循诚实报错原则，绝不回退旧静态快照充数。'
+        : 'Vercel jj-hub BFF 网关暂时无法连通上游服务（HTTP 503），请确认后端状态后重试。';
       return '<div class="state-card">' +
         '<div class="state-icon is-err">' + ICONS.alert + '</div>' +
-        '<div class="state-title">' + esc(contextName) + ' · 接口暂不可用 (503)</div>' +
+        '<div class="state-title">' + esc(contextName) + ' · 服务暂不可用 (503)</div>' +
         '<p class="state-desc">' + esc(msg) + '</p>' +
         '<button class="btn btn-primary" type="button" data-action="reset-normal">立即重试请求</button>' +
         '</div>';
@@ -2099,7 +2154,6 @@
     return '';
   }
 
-  /* ── 二级分段栏渲染助手 ── */
   function renderSegmented(domain, tabs, rightHtml) {
     var cur = STATE.sub[domain];
     var btns = tabs.map(function (t) {
@@ -2117,7 +2171,7 @@
   }
 
   /* ==========================================================================
-     1. 总览域 (Hub 既有四页签：会浪费的 / Google额度 / 产品入口 / 运维与账号)
+     1. 总览域 (会浪费的 / Google 额度 / 产品入口 / 运维与账号)
      ========================================================================== */
   function renderHubDomain() {
     var pendingWaste = DATA.waste.filter(function (w) { return !w.claimed; }).length;
@@ -2127,7 +2181,7 @@
       { id: 'products', name: '产品入口', count: 10 },
       { id: 'ops', name: '运维与账号' }
     ];
-    var right = '<span class="live-meta"><span class="status-dot"></span><span>noindex 私有工作台 · 2026-12-31</span></span>';
+    var right = '<span class="live-meta"><span class="status-dot"></span><span>jj-hub · noindex 私有工作台</span></span>';
     var top = renderSegmented('hub', tabs, right);
     var abn = renderAbnormalState('总览 · ' + STATE.sub.hub, false);
     if (abn) return top + abn;
@@ -2142,16 +2196,10 @@
           : '<button class="btn ' + (w.claimed ? '' : 'btn-primary') + '" type="button" data-waste-toggle="' + w.id + '">' + (w.claimed ? '撤销标记' : esc(w.action)) + '</button>';
         return '<div class="list-row" style="' + (w.claimed ? 'opacity:0.58' : '') + '">' +
           '<div class="row-main">' +
-            '<div class="row-title-line">' +
-              '<span class="tag ' + tagCls + '">' + esc(statusText) + '</span>' +
-              '<span class="row-title">' + esc(w.title) + '</span>' +
-            '</div>' +
+            '<div class="row-title-line"><span class="tag ' + tagCls + '">' + esc(statusText) + '</span><span class="row-title">' + esc(w.title) + '</span></div>' +
             '<p class="row-sub">' + esc(w.desc) + '</p>' +
           '</div>' +
-          '<div class="row-side">' +
-            '<span class="mono" style="font-weight:600;font-size:14px;">' + esc(w.value) + '</span>' +
-            btnHtml +
-          '</div>' +
+          '<div class="row-side"><span class="mono" style="font-weight:600;font-size:14px;">' + esc(w.value) + '</span>' + btnHtml + '</div>' +
         '</div>';
       }).join('');
 
@@ -2160,8 +2208,7 @@
         DATA.wasteCalm.map(function (c) {
           return '<div class="list-row"><div class="row-main"><span class="row-title" style="font-size:14px;">' + esc(c.title) + '</span></div>' +
             '<div class="row-side"><span class="live-meta">' + esc(c.meta) + '</span></div></div>';
-        }).join('') +
-        '</div>'
+        }).join('') + '</div>'
       ) : '';
 
       return top +
@@ -2196,19 +2243,19 @@
             '<div class="stat-kicker">ULTRA 20X · GCP 云赠金可用池（FIFO 抵扣）</div>' +
             '<div class="stat-big">$188.40 <span>/ 3 笔生效批次</span></div>' +
             '<div class="progress-track"><div class="progress-fill is-good" style="width:78%"></div></div>' +
-            '<p class="row-sub" style="font-size:12.5px;">本月公网 IPv4 已抵扣 $3.52（预计全月 $3.65），实际银行卡应付金额 <b>$0.00</b>。</p>' +
+            '<p class="row-sub" style="font-size:12.5px;">本月公网 IPv4 已抵扣 $3.52（预计全月 $3.65），银行卡应付 <b>$0.00</b>。</p>' +
           '</div>' +
           '<div class="stat-card">' +
             '<div class="stat-kicker">STANDARD 标准网络层 · 月度免费出站流量</div>' +
-            '<div class="stat-big">64.2 GB <span>/ 200 GB 免费线</span></div>' +
-            '<div class="progress-track"><div class="progress-fill" style="width:32.1%"></div></div>' +
-            '<p class="row-sub" style="font-size:12.5px;">剩余 135.8 GB 免费额度；即便超出后 $96.35 赠金仍可覆盖约 1133 GB。</p>' +
+            '<div class="stat-big">96.4 GB <span>/ 200 GB 免费线</span></div>' +
+            '<div class="progress-track"><div class="progress-fill" style="width:48.2%"></div></div>' +
+            '<p class="row-sub" style="font-size:12.5px;">剩余 103.6 GB 免费出站额度；超出部分亦由每月 $100 云赠金自动抵扣。</p>' +
           '</div>' +
         '</div>' +
         '<div class="panel">' +
-          '<div class="panel-head"><span class="panel-title">Google 资源分项核对</span><span class="tag tag-green">Always Free 合规</span></div>' +
-          '<div class="list-row"><div class="row-main"><div class="row-title-line"><span class="row-title">Compute Engine · e2-micro 免费实例</span><span class="tag tag-green">$0 永久免费层</span></div><p class="row-sub">区域 us-west1-b（俄勒冈）· 30 GB 标准永久性磁盘 · 结算账号下唯一实例</p></div><div class="row-side"><a class="btn" href="/gcp-node.html" target="_blank" rel="noopener">查看部署教程 ↗</a></div></div>' +
-          '<div class="list-row"><div class="row-main"><div class="row-title-line"><span class="row-title">Google AI Ultra 20x · Gemini & AI Studio 配额</span><span class="tag tag-blue">主账号生效中</span></div><p class="row-sub">Developer Program 自动应用每月 $100 赠金已勾选（Always use this billing account）</p></div><div class="row-side"><span class="mono" style="color:var(--green);font-weight:600;">正常抵扣</span></div></div>' +
+          '<div class="panel-head"><span class="panel-title">Google 云与算力资源核对</span><span class="tag tag-green">Always Free 合规</span></div>' +
+          '<div class="list-row"><div class="row-main"><div class="row-title-line"><span class="row-title">Compute Engine · e2-micro 节点与 443 SNI 网关</span><span class="tag tag-green">$0 永久免费层</span></div><p class="row-sub">us-west1-b · 30 GB 标准盘 · 承载节点代理及 log/comfy 后端服务</p></div><div class="row-side"><a class="btn" href="/gcp-node.html" target="_blank" rel="noopener">查看部署教程 ↗</a></div></div>' +
+          '<div class="list-row"><div class="row-main"><div class="row-title-line"><span class="row-title">ComfyUI GPU 按需实例池（G4 → A100 → L4）</span><span class="tag tag-blue">按优先级弹性拉起</span></div><p class="row-sub">极简三模式生图/视频时一键按 G4 → A100 → L4 顺序分配，闲置释放省额度</p></div><div class="row-side"><button class="btn" type="button" data-jump-domain="comfy" data-jump-sub="story">去 Comfy →</button></div></div>' +
         '</div>' +
         '<div class="disclosure">' +
           '<button class="disclosure-btn" type="button" data-action="toggle-google-batch">' +
@@ -2236,13 +2283,12 @@
       }).join('');
 
       return top +
-        '<div style="margin-bottom:10px;font-size:12.5px;font-weight:600;color:var(--ink-3);">已整合进 hub.xiaojj.pro（验收通过后原 4 个子域名下线）</div>' +
+        '<div style="margin-bottom:10px;font-size:12.5px;font-weight:600;color:var(--ink-3);">已整合进 hub.xiaojj.pro（并行验证全绿后直接解绑 1 / price / log / comfy 四个子域名）</div>' +
         '<div class="product-grid" style="margin-bottom:22px;">' + mergedCards + '</div>' +
-        '<div style="margin-bottom:10px;font-size:12.5px;font-weight:600;color:var(--ink-3);">保持独立运行的站点与工具</div>' +
+        '<div style="margin-bottom:10px;font-size:12.5px;font-weight:600;color:var(--ink-3);">保持独立不变的服务域名（主站 / feed / tv / pic / video）</div>' +
         '<div class="product-grid">' + extCards + '</div>';
     }
 
-    // ops: 运维与账号
     var svcRows = DATA.opsServices.map(function (s) {
       return '<div class="list-row">' +
         '<div class="row-main">' +
@@ -2262,14 +2308,14 @@
     }).join('');
 
     return top +
-      '<div class="panel"><div class="panel-head"><span class="panel-title">上游服务与定时管线健康度（后端零搬家，同源反代接入）</span><span class="live-meta">全部在线</span></div>' + svcRows + '</div>' +
-      '<div class="panel"><div class="panel-head"><span class="panel-title">核心账号与凭据台账（默认脱敏渐进披露）</span>' +
-      '<button class="btn" type="button" data-action="toggle-ops-mask" style="min-height:28px;padding:0 10px;font-size:12px;">' +
-      (showPlain ? '隐藏脱敏字段' : '验证管理员显示完整标识') + '</button></div>' + accRows + '</div>';
+      '<div class="panel"><div class="panel-head"><span class="panel-title">架构拓扑与上游健康度（Vercel jj-hub + GCP 443 SNI + news 定时管线）</span><span class="live-meta">全部在线</span></div>' + svcRows + '</div>' +
+      '<div class="panel"><div class="panel-head"><span class="panel-title">核心账号与收口台账（默认脱敏渐进披露）</span>' +
+      '<button class="btn btn-sm" type="button" data-action="toggle-ops-mask">' +
+      (showPlain ? '隐藏脱敏字段' : '管理员显示完整说明') + '</button></div>' + accRows + '</div>';
   }
 
   /* ==========================================================================
-     2. 资讯域 (原 1.xiaojj.pro：AI 早报 / 全球股市 / GitHub 趋势)
+     2. 资讯域 (原 1.xiaojj.pro：早报 / 股市 / GitHub 趋势)
      ========================================================================== */
   function renderNewsDomain() {
     var tabs = [
@@ -2288,7 +2334,7 @@
       right = '<span class="live-meta"><span class="tag tag-red">红涨</span><span class="tag tag-green">绿跌</span><span>新浪源实时现查</span></span>' +
         '<button class="btn" type="button" data-action="refresh-toast">刷新行情</button>';
     } else {
-      right = '<span class="live-meta"><span class="status-dot"></span><span>实时直连 GitHub API · 零缓存</span></span>';
+      right = '<span class="live-meta"><span class="status-dot"></span><span>实时直连 GitHub API · 失败 503 零静态回退</span></span>';
     }
 
     var top = renderSegmented('news', tabs, right);
@@ -2326,19 +2372,17 @@
         return '<div class="stock-row">' +
           '<div class="stock-heat" style="width:' + heatW + '%;background:' + heatBg + ';"></div>' +
           '<span class="mono" style="color:var(--ink-3);font-size:12.5px;">#' + (i + 1) + '</span>' +
-          '<div class="row-main"><div class="row-title-line"><span class="row-title" style="font-size:15px;">' + esc(it.name) + '</span><span class="tag mono">' + esc(it.code) + '</span><span class="mono" style="font-size:11px;color:var(--ink-3);">' + esc(it.cur) + '</span></div></div>' +
+          '<div class="row-main"><div class="row-title-line"><span class="row-title">' + esc(it.name) + '</span><span class="tag mono">' + esc(it.code) + '</span><span class="mono" style="font-size:11px;color:var(--ink-3);">' + esc(it.cur) + '</span></div></div>' +
           '<div class="stock-quote"><span class="stock-price">' + it.price.toFixed(2) + '</span><span class="stock-chg ' + dir + '">' + sign + it.chg.toFixed(2) + '%</span></div>' +
         '</div>';
       }).join('');
       return top + pills + '<div class="panel">' + rows + '</div>';
     }
 
-    // GitHub 趋势 (13 分类 + 新星榜专属创建时间二级渐进筛选)
     var catPills = '<div class="pill-strip" aria-label="GitHub 13 个分类">' +
       DATA.ghCategories.map(function (c) {
         return '<button class="filter-pill ' + (STATE.ghCategory === c.id ? 'is-active' : '') + '" type="button" data-gh-cat="' + c.id + '">' + esc(c.name) + '</button>';
-      }).join('') +
-    '</div>';
+      }).join('') + '</div>';
 
     var createdBar = '';
     if (STATE.ghCategory === 'rising') {
@@ -2347,8 +2391,7 @@
         '<span class="live-meta" style="margin-right:6px;">新星榜创建时间：</span>' +
         opts.map(function (o) {
           return '<button class="filter-pill ' + (STATE.ghCreated === o[0] ? 'is-active' : '') + '" style="min-height:28px;font-size:12px;padding:0 10px;" type="button" data-gh-created="' + o[0] + '">' + o[1] + '</button>';
-        }).join('') +
-      '</div>';
+        }).join('') + '</div>';
     }
 
     var repos = DATA.ghRepos.filter(function (r) {
@@ -2375,18 +2418,9 @@
         : '';
       return '<div class="list-row">' +
         '<div class="row-main">' +
-          '<div class="row-title-line">' +
-            badge +
-            '<a class="row-title mono" href="https://github.com/' + esc(r.full_name) + '" target="_blank" rel="noopener noreferrer" style="font-size:15px;">' + esc(r.full_name) + ' ↗</a>' +
-          '</div>' +
-          '<p class="row-sub">' + esc(r.desc) + '</p>' +
-          ins +
-          '<div class="row-meta">' +
-            '<span><i class="lang-dot" style="background:' + r.langColor + '"></i>' + esc(r.lang) + '</span>' +
-            '<span class="mono">Forks ' + fmt(r.forks) + '</span>' +
-            '<span class="mono">创建 ' + esc(r.created_at) + '</span>' +
-            '<span class="mono">更新 ' + esc(r.updated_at) + '</span>' +
-          '</div>' +
+          '<div class="row-title-line">' + badge + '<a class="row-title mono" href="https://github.com/' + esc(r.full_name) + '" target="_blank" rel="noopener noreferrer">' + esc(r.full_name) + ' ↗</a></div>' +
+          '<p class="row-sub">' + esc(r.desc) + '</p>' + ins +
+          '<div class="row-meta"><span><i class="lang-dot" style="background:' + r.langColor + '"></i>' + esc(r.lang) + '</span><span class="mono">Forks ' + fmt(r.forks) + '</span><span class="mono">创建 ' + esc(r.created_at) + '</span><span class="mono">更新 ' + esc(r.updated_at) + '</span></div>' +
         '</div>' +
         '<div class="row-side" style="flex-direction:column;align-items:flex-end;gap:4px;">' +
           '<span class="mono" style="font-weight:700;font-size:15px;">★ ' + fmt(r.stars) + '</span>' +
@@ -2399,7 +2433,7 @@
   }
 
   /* ==========================================================================
-     3. 低价域 (原 price.xiaojj.pro：6-Tab 好价雷达 + Steam 实时查价代理)
+     3. 低价域 (原 price.xiaojj.pro：6-Tab 好价雷达)
      ========================================================================== */
   function renderPriceDomain() {
     var counts = { all: DATA.deals.length, apple: 0, steam: 0, epic: 0, play: 0, other: 0 };
@@ -2413,7 +2447,6 @@
       { id: 'play', name: 'Google Play', count: counts.play },
       { id: 'other', name: '其他', count: counts.other }
     ];
-
     var right = '<input class="input-box" id="price-search-input" type="search" placeholder="筛选名称或评价…" value="' + esc(STATE.priceQuery) + '" style="width:176px;">' +
       '<button class="btn" type="button" data-action="open-steam-lookup">Steam 实时查价</button>';
 
@@ -2439,306 +2472,740 @@
 
     var cards = filtered.map(function (it) {
       return '<a class="deal-card" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' +
-        '<div class="deal-thumb">' +
-          it.cover +
+        '<div class="deal-thumb">' + it.cover +
           '<span class="deal-rank ' + (it.globalRank <= 3 ? 'is-top3' : '') + '">#' + it.globalRank + '</span>' +
           '<span class="deal-disc">-' + it.disc + '%</span>' +
         '</div>' +
         '<div class="deal-body">' +
           '<div class="deal-name">' + esc(it.name) + '</div>' +
           '<div class="deal-note">' + esc(it.note) + '</div>' +
-          '<div class="deal-prices">' +
-            '<span class="deal-now">' + esc(it.price) + '</span>' +
+          '<div class="deal-prices"><span class="deal-now">' + esc(it.price) + '</span>' +
             (it.regions ? '<span class="deal-region">' + esc(it.regions) + '</span>' : '') +
             (it.was ? '<span class="deal-was">' + esc(it.was) + '</span>' : '') +
           '</div>' +
-        '</div>' +
-      '</a>';
+        '</div></a>';
     }).join('');
 
     return top + '<div class="deals-grid">' + cards + '</div>';
   }
 
   /* ==========================================================================
-     4. 连接域 (原 log.xiaojj.pro：鉴权门 + 流量与订阅 / 连接记录 / 一人一Token管理)
+     4. 连接域 (原 log.xiaojj.pro 真实功能对等：
+        用量自查页 + 管理员鉴权门 + vnstat 近14天柱图 + IP备注 +
+        一人一Token & 一人一GCP UUID + 节点勾选默认只GCP + 配额默认10GB/0不限/超限自动停用 + 设置弹窗单保存；
+        订阅链接保持在 feed.xiaojj.pro 独立分发不动)
      ========================================================================== */
-  function renderAuthGate(targetName, desc, allowSubToken) {
-    var modeSwitch = allowSubToken ? (
-      '<div class="segmented" style="width:100%;margin-bottom:16px;" role="tablist">' +
-        '<button class="seg-btn" style="flex:1;justify-content:center;" type="button" aria-selected="' + (STATE.authGateTab === 'admin' ? 'true' : 'false') + '" data-gate-tab="admin">管理员控制台</button>' +
-        '<button class="seg-btn" style="flex:1;justify-content:center;" type="button" aria-selected="' + (STATE.authGateTab === 'sub' ? 'true' : 'false') + '" data-gate-tab="sub">个人 Token 自助查询</button>' +
-      '</div>'
-    ) : '';
+  function renderSelfCheckView() {
+    var matched = null;
+    DATA.logUsers.forEach(function (u) {
+      if (u.token === STATE.selfCheckResultToken) matched = u;
+    });
 
-    var isSub = allowSubToken && STATE.authGateTab === 'sub';
+    var resHtml = '';
+    if (!matched) {
+      resHtml = '<div class="state-card" style="padding:36px 20px;"><div class="state-title">未找到该 Token</div><p class="state-desc">请核对你的个人订阅 Token，或点击下方示例快速切换不同配额状态查看。</p></div>';
+    } else {
+      var isUnlimited = matched.quotaGb === 0;
+      var pct = isUnlimited ? 28 : Math.min(100, Math.round((matched.usedGb / matched.quotaGb) * 100));
+      var statusBadge = '';
+      var barCls = '';
+      if (matched.status === 'auto_disabled') {
+        statusBadge = '<span class="tag tag-red">已超限自动停用</span>';
+        barCls = 'is-err';
+      } else if (matched.status === 'disabled') {
+        statusBadge = '<span class="tag tag-amber">管理员已停用</span>';
+        barCls = 'is-warn';
+      } else if (isUnlimited) {
+        statusBadge = '<span class="tag tag-blue">正常启用 · 不限流量</span>';
+        barCls = 'is-good';
+      } else {
+        statusBadge = '<span class="tag tag-green">正常启用</span>';
+      }
+
+      var feedUrl = 'https://feed.xiaojj.pro/' + matched.token;
+      resHtml = '<div class="panel" style="margin-top:14px;">' +
+        '<div class="panel-head"><span class="panel-title">个人用量自查结果（仅返回当前 Token 本人配额状态）</span>' + statusBadge + '</div>' +
+        '<div style="padding:20px;">' +
+          '<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">' +
+            '<div class="stat-big">' + matched.usedGb.toFixed(2) + ' GB <span>/ ' + (isUnlimited ? '不限流量 (配额 0)' : matched.quotaGb + '.00 GB 配额') + '</span></div>' +
+            '<span class="mono" style="font-size:12.5px;color:var(--ink-2);">标识：' + esc(matched.name) + ' · 开通节点：' + esc(matched.nodes.join(', ')) + '</span>' +
+          '</div>' +
+          '<div class="progress-track"><div class="progress-fill ' + barCls + '" style="width:' + pct + '%"></div></div>' +
+          (matched.status === 'auto_disabled'
+            ? '<p style="font-size:12.5px;color:var(--red);margin-top:6px;">当前已用流量达到 ' + matched.quotaGb + ' GB 配额上限，系统已自动停用该 UUID 节点权限。</p>'
+            : '<p style="font-size:12.5px;color:var(--ink-3);margin-top:6px;">' + (isUnlimited ? '当前 Token 配额设为 0（无上限）。' : '剩余可用流量 ' + Math.max(0, matched.quotaGb - matched.usedGb).toFixed(2) + ' GB，超出上限将自动停用。') + '</p>') +
+          '<div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--hairline);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">' +
+            '<div style="min-width:0;"><div style="font-size:12px;color:var(--ink-3);margin-bottom:3px;">专属订阅链接（托管于 feed.xiaojj.pro，保持原有域名不动）</div>' +
+            '<code class="mono" style="font-size:12.5px;word-break:break-all;">https://feed.xiaojj.pro/' + esc(maskStr(matched.token, 6, 4)) + '</code></div>' +
+            '<button class="btn btn-primary" type="button" data-copy-text="' + esc(feedUrl) + '">复制 feed 订阅链接</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }
+
+    return '<div class="selfcheck-card">' +
+      '<div class="panel" style="padding:20px;">' +
+        '<div style="font-size:15px;font-weight:600;margin-bottom:4px;">用量自查页</div>' +
+        '<p class="row-sub" style="font-size:13px;margin-bottom:14px;">输入一人一专属 Token 自查当前流量与配额状态（无法查看全机 vnstat、连接 IP 记录与他人账户）。</p>' +
+        '<form id="selfcheck-form" style="display:flex;gap:8px;flex-wrap:wrap;">' +
+          '<input class="input-box mono" id="selfcheck-token-inp" type="text" value="' + esc(STATE.selfCheckInput) + '" placeholder="输入个人订阅 Token…" style="flex:1;min-width:200px;">' +
+          '<button class="btn btn-primary" type="submit">查询用量</button>' +
+        '</form>' +
+        '<div class="chip-row" style="margin-top:10px;">' +
+          '<span style="font-size:12px;color:var(--ink-3);padding:4px 0;">快速体验三种配额态：</span>' +
+          '<button class="mini-chip" type="button" data-fill-selfcheck="tok_xiaolin3a18">默认 10GB 正常态</button>' +
+          '<button class="mini-chip" type="button" data-fill-selfcheck="tok_jjmain9c4e">填 0 不限流量态</button>' +
+          '<button class="mini-chip" type="button" data-fill-selfcheck="tok_ajie7d02">10GB 超限自动停用态</button>' +
+        '</div>' +
+      '</div>' +
+      resHtml +
+    '</div>';
+  }
+
+  function renderAdminGateCard(title, desc) {
     return '<div class="auth-gate-wrap">' +
       '<div class="auth-icon">' + ICONS.shield + '</div>' +
-      '<div class="auth-title">' + esc(targetName) + '</div>' +
+      '<div class="auth-title">' + esc(title) + '</div>' +
       '<p class="auth-desc">' + esc(desc) + '</p>' +
-      modeSwitch +
-      '<form id="auth-gate-form">' +
+      '<form id="admin-login-form">' +
         '<div class="auth-field">' +
-          '<label for="auth-secret-input">' + (isSub ? '个人专属订阅 Token（仅可查本人用量与连接）' : 'Hub 管理员访问口令（服务端 HttpOnly 会话签发）') + '</label>' +
-          '<input class="input-box" id="auth-secret-input" type="password" placeholder="' + (isSub ? '输入 sub_xxxxxxxx…' : '输入管理员口令…') + '" autocomplete="off" style="width:100%;height:40px;">' +
+          '<label for="admin-pass-input">管理员口令（POST /api/auth/login 签发 HttpOnly 会话）</label>' +
+          '<input class="input-box" id="admin-pass-input" type="password" placeholder="输入管理员口令…" autocomplete="off" style="width:100%;height:40px;">' +
         '</div>' +
-        '<button class="btn btn-primary" type="submit" style="width:100%;min-height:40px;">' + (isSub ? '验证个人 Token 进入' : '验证管理员身份并解锁') + '</button>' +
+        '<button class="btn btn-primary" type="submit" style="width:100%;min-height:40px;">验证管理员口令并进入</button>' +
       '</form>' +
-      '<div class="auth-demo-box">' +
-        '<span class="auth-note">样板交互验收快捷入口（生产环境走 POST /api/auth/login，前端零硬编码密钥）：</span>' +
-        '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
-          '<button class="btn" type="button" data-demo-unlock="admin" style="flex:1;">体验管理员解锁（全权限）</button>' +
-          (allowSubToken ? '<button class="btn" type="button" data-demo-unlock="sub" style="flex:1;">体验单用户 Token 态</button>' : '') +
-        '</div>' +
+      '<div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--hairline);display:flex;align-items:center;justify-content:space-between;gap:10px;">' +
+        '<span style="font-size:12px;color:var(--ink-3);">样板交互验收快捷解锁（前端零硬编码密钥）：</span>' +
+        '<button class="btn btn-sm" type="button" data-action="unlock-admin-demo">一键体验管理员态</button>' +
       '</div>' +
     '</div>';
   }
 
   function renderLogDomain() {
-    if (STATE.authRole === 'locked') {
-      return renderAuthGate(
-        '连接记录与订阅管理 · 鉴权门',
-        '合并进 hub.xiaojj.pro 后严禁裸奔公开。管理员口令可管理全局一人一 Token 配额；个人 Token 仅展示本人流量与专属订阅链接。',
-        true
-      );
+    var isAdmin = STATE.authRole === 'admin';
+
+    if (!isAdmin) {
+      if (['selfcheck', 'admin-gate'].indexOf(STATE.sub.log) === -1) STATE.sub.log = 'selfcheck';
+      var publicTabs = [
+        { id: 'selfcheck', name: '用量自查页' },
+        { id: 'admin-gate', name: '连接记录与管理后台' }
+      ];
+      var topPub = renderSegmented('log', publicTabs, '<span class="live-meta">订阅分发保持 feed.xiaojj.pro 不动</span>');
+      var abnPub = renderAbnormalState('连接 · 用量自查', false);
+      if (abnPub) return topPub + abnPub;
+      return topPub + (STATE.sub.log === 'selfcheck'
+        ? renderSelfCheckView()
+        : renderAdminGateCard('log 管理与连接记录 · 管理员鉴权门', '查看 GCP 服务器 vnstat 流量面板、连接 IP 备注以及管理一人一 Token / GCP UUID 配额需验证管理员会话。'));
     }
 
-    var isAdmin = STATE.authRole === 'admin';
-    if (!isAdmin && STATE.sub.log === 'tokens') STATE.sub.log = 'overview';
-
-    var tabs = [
-      { id: 'overview', name: '流量与订阅' },
-      { id: 'records', name: '连接记录', count: DATA.logs.length }
+    if (['traffic', 'users', 'selfcheck'].indexOf(STATE.sub.log) === -1) STATE.sub.log = 'traffic';
+    var adminTabs = [
+      { id: 'traffic', name: '流量与连接记录', count: DATA.ipRecords.length },
+      { id: 'users', name: '用户与配额管理', count: DATA.logUsers.length },
+      { id: 'selfcheck', name: '用量自查页' }
     ];
-    if (isAdmin) tabs.push({ id: 'tokens', name: '订阅管理 (一人一Token)', count: DATA.tokens.length });
+    var rightAdmin = '<span class="live-meta"><span class="status-dot"></span><span>GCP 443 SNI 回源已认证 · feed 域不动</span></span>' +
+      (STATE.sub.log === 'users' ? '<button class="btn btn-primary" type="button" data-open-user-modal="new">+ 新增用户</button>' : '');
 
-    var right = '<span class="live-meta"><span class="status-dot"></span><span>' + (isAdmin ? '管理员会话 · 全局视图' : '个人订阅态 · 仅本人数据隔离') + '</span></span>' +
-      (isAdmin && STATE.sub.log === 'tokens' ? '<button class="btn btn-primary" type="button" data-action="open-new-token">+ 签发新 Token</button>' : '');
-
-    var top = renderSegmented('log', tabs, right);
-    var abn = renderAbnormalState('连接与订阅', false);
+    var top = renderSegmented('log', adminTabs, rightAdmin);
+    var abn = renderAbnormalState('连接与订阅管理', false);
     if (abn) return top + abn;
 
-    var sub = STATE.sub.log;
-    if (sub === 'overview') {
-      var days = [['12-25', 38], ['12-26', 52], ['12-27', 44], ['12-28', 76], ['12-29', 61], ['12-30', 84], ['今日', 49]];
-      var bars = '<div class="bars-7d" aria-label="近7日流量趋势">' +
-        days.map(function (d) {
-          return '<div class="bar-col"><div class="bar-stick" style="height:' + d[1] + '%"></div><span class="bar-lbl">' + d[0] + '</span></div>';
-        }).join('') +
-      '</div>';
-
-      return top +
-        '<div class="two-col-grid">' +
-          '<div class="stat-card">' +
-            '<div class="stat-kicker">当月订阅周期已用流量（JJ-主力设备 · sub_****9c4e）</div>' +
-            '<div class="stat-big">48.6 GB <span>/ 200.0 GB</span></div>' +
-            '<div class="progress-track"><div class="progress-fill" style="width:24.3%"></div></div>' +
-            '<div class="row-meta" style="margin-top:8px;"><span>上行 6.2 GB</span><span>下行 42.4 GB</span><span>在线设备 3 / 5 台</span><span>19 天后重置</span></div>' +
-          '</div>' +
-          '<div class="stat-card">' +
-            '<div class="stat-kicker">近 7 日流量消耗分布（GB）</div>' +
-            bars +
-          '</div>' +
-        '</div>' +
-        '<div class="panel">' +
-          '<div class="panel-head"><span class="panel-title">专属一人一 Token 订阅导入（请勿外传，泄露可随时重置）</span><span class="tag mono">sub_****9c4e</span></div>' +
-          '<div class="list-row">' +
-            '<div class="row-main"><span class="row-title" style="font-size:14.5px;">客户端一键拉取地址</span><p class="row-sub">支持 Clash Verge Rev / Mihomo、Shadowrocket、Sing-box 自适应下发分流配置</p></div>' +
-            '<div class="row-side" style="flex-wrap:wrap;">' +
-              '<button class="btn btn-primary" type="button" data-copy-sub="Clash Verge">复制 Clash 订阅</button>' +
-              '<button class="btn" type="button" data-copy-sub="Shadowrocket / 通用">复制通用 URI</button>' +
-              '<button class="btn" type="button" data-action="open-sub-qr">二维码</button>' +
-            '</div>' +
-          '</div>' +
-        '</div>';
+    if (STATE.sub.log === 'selfcheck') {
+      return top + renderSelfCheckView();
     }
 
-    if (sub === 'records') {
-      var filterBar = '<div class="subbar" style="margin-top:-4px;">' +
-        '<div class="pill-strip" style="margin-bottom:0;">' +
-          [['all', '全部连接'], ['proxy', '代理出站'], ['direct', '规则直连'], ['block', '隐私拦截']].map(function (m) {
-            return '<button class="filter-pill ' + (STATE.logModeFilter === m[0] ? 'is-active' : '') + '" style="min-height:30px;font-size:12.5px;" type="button" data-log-mode="' + m[0] + '">' + m[1] + '</button>';
-          }).join('') +
-        '</div>' +
-        '<div class="subbar-right">' +
-          '<input class="input-box" id="log-search-input" type="search" placeholder="搜目标域名 / 节点…" value="' + esc(STATE.logQuery) + '" style="width:180px;height:32px;">' +
-          '<button class="btn" type="button" data-action="toggle-log-pause" style="min-height:32px;">' + (STATE.logLivePaused ? '▶ 恢复实时流' : '⏸ 暂停刷新') + '</button>' +
-        '</div>' +
-      '</div>';
+    if (STATE.sub.log === 'traffic') {
+      var total14 = 0;
+      var maxDay = 0.1;
+      DATA.vnstat14d.forEach(function (d) {
+        var sum = d.rx + d.tx;
+        total14 += sum;
+        if (sum > maxDay) maxDay = sum;
+      });
+      var selDay = DATA.vnstat14d[STATE.vnSelectedIdx] || DATA.vnstat14d[13];
+      var selTotal = (selDay.rx + selDay.tx).toFixed(2);
 
-      var q = STATE.logQuery.trim().toLowerCase();
-      var list = DATA.logs.filter(function (l) {
-        if (!isAdmin && l.user !== 'JJ-主力设备') return false;
-        if (STATE.logModeFilter !== 'all' && l.mode !== STATE.logModeFilter) return false;
-        if (q && (l.host.toLowerCase().indexOf(q) === -1 && l.node.toLowerCase().indexOf(q) === -1 && l.rule.toLowerCase().indexOf(q) === -1)) return false;
-        return true;
+      var barsHtml = DATA.vnstat14d.map(function (d, idx) {
+        var tot = d.rx + d.tx;
+        var hPct = Math.max(12, Math.round((tot / maxDay) * 100));
+        return '<button class="vn-col ' + (idx === STATE.vnSelectedIdx ? 'is-selected' : '') + '" type="button" data-vn-idx="' + idx + '" aria-label="' + d.date + ' 流量 ' + tot.toFixed(2) + ' GB">' +
+          '<span class="vn-val">' + tot.toFixed(1) + '</span>' +
+          '<div class="vn-bar-wrap"><div class="vn-bar" style="height:' + hPct + '%"></div></div>' +
+          '<span class="vn-date">' + esc(d.short) + '</span>' +
+        '</button>';
+      }).join('');
+
+      var q = STATE.ipSearchQuery.trim().toLowerCase();
+      var ipList = DATA.ipRecords.filter(function (r) {
+        if (!q) return true;
+        return r.ip.indexOf(q) !== -1 || r.remark.toLowerCase().indexOf(q) !== -1 || r.user.toLowerCase().indexOf(q) !== -1;
       });
 
-      var trs = list.map(function (l) {
-        var modeTag = l.mode === 'proxy' ? '<span class="tag tag-blue">' + esc(l.node) + '</span>'
-          : (l.mode === 'direct' ? '<span class="tag tag-green">DIRECT</span>' : '<span class="tag tag-red">REJECT</span>');
+      var ipRows = ipList.map(function (r) {
+        var remarkCell = '<button class="remark-btn ' + (r.remark ? '' : 'is-empty') + '" type="button" data-edit-ip="' + r.id + '">' +
+          '<span>' + esc(r.remark || '+ 添加 IP 备注') + '</span>' +
+          '<span style="opacity:0.6;">✎</span></button>';
         return '<tr>' +
-          '<td class="mono">' + esc(l.time) + '</td>' +
-          '<td>' + esc(l.user) + '</td>' +
-          '<td class="mono" style="font-weight:600;">' + esc(l.host) + '</td>' +
-          '<td class="mono" style="color:var(--ink-2);">' + esc(l.rule) + '</td>' +
-          '<td>' + modeTag + '</td>' +
-          '<td class="mono">' + esc(l.proto) + '</td>' +
-          '<td class="mono">↑' + esc(l.up) + ' / ↓' + esc(l.down) + '</td>' +
-          '<td class="mono">' + esc(l.rtt) + '</td>' +
+          '<td class="mono" style="font-weight:600;">' + esc(r.ip) + '</td>' +
+          '<td>' + remarkCell + '</td>' +
+          '<td>' + esc(r.user) + '</td>' +
+          '<td class="mono" style="color:var(--ink-2);">****-' + esc(r.uuidTail) + '</td>' +
+          '<td><span class="tag tag-blue">' + esc(r.node) + '</span></td>' +
+          '<td class="mono">' + esc(r.traffic) + ' (' + r.conns + ' 次)</td>' +
+          '<td class="mono" style="color:var(--ink-2);">' + esc(r.lastSeen) + '</td>' +
         '</tr>';
       }).join('');
 
-      return top + filterBar +
-        '<div class="panel"><div class="log-table-wrap"><table class="clean-table">' +
-        '<thead><tr><th>时间</th><th>订阅标识</th><th>目标主机</th><th>命中规则</th><th>出站</th><th>协议</th><th>上下行流量</th><th>延迟</th></tr></thead>' +
-        '<tbody>' + (trs || '<tr><td colspan="8" style="text-align:center;padding:32px;color:var(--ink-3);">暂无匹配连接记录</td></tr>') + '</tbody>' +
-        '</table></div></div>';
+      return top +
+        '<div class="panel">' +
+          '<div class="panel-head">' +
+            '<span class="panel-title">vnstat 服务器网卡流量面板（近 14 天每日柱状 · GCP ens4）</span>' +
+            '<span class="mono" style="font-size:12.5px;color:var(--ink-1);">选中 <b>' + esc(selDay.date) + '</b>：总计 <b>' + selTotal + ' GB</b>（RX ' + selDay.rx.toFixed(2) + ' / TX ' + selDay.tx.toFixed(2) + ' GB）· 14天累计 ' + total14.toFixed(1) + ' GB</span>' +
+          '</div>' +
+          '<div class="vnstat-chart" role="group" aria-label="vnstat 近14天每日流量柱状图">' + barsHtml + '</div>' +
+        '</div>' +
+        '<div class="panel">' +
+          '<div class="panel-head">' +
+            '<span class="panel-title">连接客户端记录与 IP 备注（点击任意备注可直接编辑保存）</span>' +
+            '<input class="input-box" id="ip-search-inp" type="search" placeholder="搜 IP / 备注 / 用户…" value="' + esc(STATE.ipSearchQuery) + '" style="width:196px;height:30px;font-size:12.5px;">' +
+          '</div>' +
+          '<div class="log-table-wrap"><table class="clean-table">' +
+            '<thead><tr><th>客户端 IP</th><th>IP 备注</th><th>归属用户</th><th>GCP UUID</th><th>节点</th><th>累计流量 / 连接</th><th>最近活跃</th></tr></thead>' +
+            '<tbody>' + (ipRows || '<tr><td colspan="7" style="text-align:center;padding:28px;color:var(--ink-3);">无匹配连接 IP</td></tr>') + '</tbody>' +
+          '</table></div>' +
+        '</div>';
     }
 
-    // tokens: 一人一 Token 订阅管理 (仅管理员)
-    var tokenRows = DATA.tokens.map(function (t) {
-      var pct = Math.min(100, Math.round((t.usedGb / t.limitGb) * 100));
-      var barCls = pct >= 90 ? 'is-warn' : '';
+    // users: 一人一 Token + 一人一 GCP UUID + 节点勾选(默认只GCP) + 配额默认10GB/0不限/超限自动停用 + 设置弹窗单保存
+    var userRows = DATA.logUsers.map(function (u) {
+      var isUnlim = u.quotaGb === 0;
+      var pct = isUnlim ? 22 : Math.min(100, Math.round((u.usedGb / u.quotaGb) * 100));
+      var stTag = u.status === 'active'
+        ? '<span class="tag tag-green">启用中</span>'
+        : (u.status === 'auto_disabled' ? '<span class="tag tag-red">超限自动停用</span>' : '<span class="tag tag-amber">已停用</span>');
+      var barCls = u.status === 'auto_disabled' ? 'is-err' : (isUnlim ? 'is-good' : (pct >= 85 ? 'is-warn' : ''));
+      var nodeTags = u.nodes.map(function (n) { return '<span class="tag tag-blue">' + esc(n) + '</span>'; }).join('');
+      var feedLink = 'https://feed.xiaojj.pro/' + u.token;
+
       return '<div class="list-row">' +
         '<div class="row-main">' +
           '<div class="row-title-line">' +
-            '<span class="row-title" style="font-size:15px;">' + esc(t.alias) + '</span>' +
-            '<span class="tag mono">' + esc(t.masked) + '</span>' +
-            (t.active ? '<span class="tag tag-green">启用中 · ' + t.devices + ' 台在线</span>' : '<span class="tag tag-red">已停用</span>') +
+            '<span class="row-title">' + esc(u.name) + '</span>' +
+            stTag +
+            nodeTags +
           '</div>' +
-          '<div style="max-width:340px;margin-top:8px;">' +
+          '<div class="row-meta" style="margin-top:4px;">' +
+            '<span class="mono">Token: ' + esc(maskStr(u.token, 6, 4)) + '</span>' +
+            '<span class="mono">GCP UUID: ' + esc(maskStr(u.uuid, 8, 4)) + '</span>' +
+          '</div>' +
+          '<div style="max-width:380px;margin-top:8px;">' +
             '<div style="display:flex;justify-content:space-between;font-size:12px;color:var(--ink-2);" class="mono">' +
-              '<span>已用 ' + t.usedGb.toFixed(1) + ' / ' + t.limitGb + ' GB (' + pct + '%)</span><span>有效期：' + esc(t.expire) + '</span>' +
+              '<span>已用 ' + u.usedGb.toFixed(2) + ' GB</span>' +
+              '<span>配额：' + (isUnlim ? '0 (不限流量)' : u.quotaGb + ' GB' + (u.status === 'auto_disabled' ? ' · 已触发自动停用' : '')) + '</span>' +
             '</div>' +
             '<div class="progress-track" style="margin:5px 0 0;"><div class="progress-fill ' + barCls + '" style="width:' + pct + '%"></div></div>' +
           '</div>' +
         '</div>' +
         '<div class="row-side">' +
-          '<button class="btn" type="button" data-token-copy="' + t.id + '">复制订阅</button>' +
-          '<button class="btn" type="button" data-token-rotate="' + t.id + '">重置 Token</button>' +
-          '<button class="btn ' + (t.active ? 'btn-danger' : 'btn-primary') + '" type="button" data-token-toggle="' + t.id + '">' + (t.active ? '停用' : '启用') + '</button>' +
+          '<button class="btn" type="button" data-copy-text="' + esc(feedLink) + '">复制 feed 订阅</button>' +
+          '<button class="btn" type="button" data-open-user-modal="' + u.id + '">设置</button>' +
+          '<button class="btn ' + (u.status === 'active' ? 'btn-danger' : 'btn-primary') + '" type="button" data-toggle-user="' + u.id + '">' +
+            (u.status === 'active' ? '停用' : '启用') +
+          '</button>' +
         '</div>' +
       '</div>';
     }).join('');
 
-    return top + '<div class="panel"><div class="panel-head"><span class="panel-title">一人一 Token 独立配额与订阅凭据管理</span><span class="live-meta">重置 Token 后旧订阅链接立即失效</span></div>' + tokenRows + '</div>';
+    return top +
+      '<div class="panel">' +
+        '<div class="panel-head">' +
+          '<span class="panel-title">一人一 Token + 一人一 GCP UUID 管理（配额默认 10GB · 填 0 不限 · 超限自动停用 · 默认仅保留 GCP 节点）</span>' +
+          '<span class="live-meta">点击「设置」在单保存弹窗内集中修改</span>' +
+        '</div>' +
+        userRows +
+      '</div>';
+  }
+
+  /* ── log 管理页「设置弹窗单保存」与「IP 备注编辑弹窗」 ── */
+  function openUserSettingsModal(userId) {
+    STATE.editingUserId = userId;
+    var isNew = userId === 'new';
+    var u = isNew ? {
+      id: 'new',
+      name: '',
+      token: genToken(),
+      uuid: genUuid(),
+      nodes: ['GCP'], // 默认只勾选 GCP
+      quotaGb: 10     // 配额默认 10GB
+    } : DATA.logUsers.filter(function (x) { return x.id === userId; })[0];
+    if (!u) return;
+
+    var nodeChecks = DATA.availableNodes.map(function (nd) {
+      var checked = u.nodes.indexOf(nd.id) !== -1;
+      return '<label class="check-pill">' +
+        '<input type="checkbox" name="modal-node" value="' + esc(nd.id) + '" ' + (checked ? 'checked' : '') + '>' +
+        '<span>' + esc(nd.name) + (nd.isDefault ? ' (默认)' : '') + '</span>' +
+      '</label>';
+    }).join('');
+
+    document.getElementById('modal-card-content').innerHTML =
+      '<form id="user-single-save-form">' +
+        '<div class="modal-head">' +
+          '<strong id="modal-title" style="font-size:15.5px;">' + (isNew ? '新增用户（一人一 Token + GCP UUID）' : '用户设置 · ' + esc(u.name)) + '</strong>' +
+          '<button class="btn btn-sm" type="button" data-action="close-modal">关闭</button>' +
+        '</div>' +
+        '<div class="modal-body" style="display:flex;flex-direction:column;gap:14px;">' +
+          '<div>' +
+            '<label class="form-label" for="mu-name">用户名称 / 备注</label>' +
+            '<input class="input-box" id="mu-name" type="text" required value="' + esc(u.name) + '" placeholder="例如：小林-主力机" style="width:100%;">' +
+          '</div>' +
+          '<div>' +
+            '<div class="form-label"><span>专属订阅 Token（对应 feed.xiaojj.pro 订阅）</span><button class="btn-ghost" type="button" data-action="regen-modal-token" style="font-size:12px;">重新生成</button></div>' +
+            '<input class="input-box mono" id="mu-token" type="text" readonly value="' + esc(u.token) + '" style="width:100%;background:var(--surface-2);">' +
+          '</div>' +
+          '<div>' +
+            '<div class="form-label"><span>专属 GCP 节点 UUID（一人一 UUID 独立统计与停用）</span><button class="btn-ghost" type="button" data-action="regen-modal-uuid" style="font-size:12px;">重新生成</button></div>' +
+            '<input class="input-box mono" id="mu-uuid" type="text" readonly value="' + esc(u.uuid) + '" style="width:100%;background:var(--surface-2);font-size:12.5px;">' +
+          '</div>' +
+          '<div>' +
+            '<label class="form-label" for="mu-quota"><span>流量配额上限 (GB)</span><span style="font-weight:400;color:var(--ink-3);">默认 10 GB · 填 0 为不限流量 · 超限自动停用</span></label>' +
+            '<input class="input-box mono" id="mu-quota" type="number" min="0" step="1" required value="' + u.quotaGb + '" style="width:100%;">' +
+          '</div>' +
+          '<div>' +
+            '<div class="form-label"><span>订阅保留节点（默认只勾选 GCP）</span></div>' +
+            '<div class="check-group">' + nodeChecks + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="modal-foot">' +
+          '<button class="btn" type="button" data-action="close-modal">取消</button>' +
+          '<button class="btn btn-primary" type="submit">保存</button>' +
+        '</div>' +
+      '</form>';
+    document.getElementById('modal-backdrop').classList.add('is-open');
+  }
+
+  function openIpRemarkModal(ipId) {
+    STATE.editingIpId = ipId;
+    var rec = DATA.ipRecords.filter(function (x) { return x.id === ipId; })[0];
+    if (!rec) return;
+    document.getElementById('modal-card-content').innerHTML =
+      '<form id="ip-remark-form">' +
+        '<div class="modal-head">' +
+          '<strong id="modal-title" style="font-size:15.5px;">编辑 IP 备注 · ' + esc(rec.ip) + '</strong>' +
+          '<button class="btn btn-sm" type="button" data-action="close-modal">关闭</button>' +
+        '</div>' +
+        '<div class="modal-body">' +
+          '<label class="form-label" for="ip-remark-inp">客户端 IP 备注说明（关联用户：' + esc(rec.user) + '）</label>' +
+          '<input class="input-box" id="ip-remark-inp" type="text" value="' + esc(rec.remark) + '" placeholder="例如：家里联通宽带 / 手机 5G 热点…" style="width:100%;">' +
+        '</div>' +
+        '<div class="modal-foot">' +
+          '<button class="btn" type="button" data-action="close-modal">取消</button>' +
+          '<button class="btn btn-primary" type="submit">保存</button>' +
+        '</div>' +
+      '</form>';
+    document.getElementById('modal-backdrop').classList.add('is-open');
+  }
+
+  function closeModal() {
+    document.getElementById('modal-backdrop').classList.remove('is-open');
   }
 
   /* ==========================================================================
-     5. 生图域 (原 comfy.xiaojj.pro：鉴权门 + 文生图 / 图生图 / 工作流预设 三模式)
+     5. Comfy 域 (原 comfy.xiaojj.pro 真实极简生成页：
+        三模式：视频 / 图片 / 故事成片；
+        一键启动按 G4 → A100 → L4 分配；
+        故事六步流程：故事构思 → 剧本确认可编辑 → 角色定妆 → 关键帧确认 → 逐镜生成 → 拼接字幕配音BGM；
+        项目与作品库持久化、刷新恢复任务进度、结果下载、高级模式入口)
      ========================================================================== */
-  function renderComfyDomain() {
-    if (STATE.authRole !== 'admin') {
-      return renderAuthGate(
-        'ComfyUI 生成入口 · 访问鉴权门',
-        '原 comfy.xiaojj.pro 为“链接即权限”私有入口。合并后由 Hub 鉴权门统一保护，上游 GPU 地址与 Capability Token 仅保留在服务端反代层，杜绝前端泄露。',
-        false
-      );
+  function getActiveProject() {
+    return DATA.comfyProjects.filter(function (p) { return p.id === STATE.activeProjectId; })[0] || DATA.comfyProjects[0];
+  }
+
+  function bootGpuInstance(simulateFallback) {
+    if (STATE.gpuState === 'booting') return;
+    STATE.gpuState = 'booting';
+    STATE.gpuBootLog = '正在按 G4 → A100 → L4 顺序探测算力：尝试分配首选 G4…';
+    render();
+    setTimeout(function () {
+      if (simulateFallback) {
+        STATE.gpuBootLog = 'G4 当前满载 → 自动顺位尝试 A100…';
+        render();
+        setTimeout(function () {
+          STATE.gpuState = 'running';
+          STATE.gpuTier = 'A100';
+          STATE.gpuBootLog = 'G4 满载，已按 G4 → A100 → L4 顺位成功分配 A100 (40GB)';
+          render();
+          showToast('实例启动成功：已顺位分配 A100');
+        }, 550);
+      } else {
+        STATE.gpuState = 'running';
+        STATE.gpuTier = 'G4';
+        STATE.gpuBootLog = '已按 G4 → A100 → L4 优先级成功分配首选 G4 (24GB)';
+        render();
+        showToast('实例启动成功：已分配首选 G4');
+      }
+    }, 520);
+  }
+
+  function startComfyJob(label) {
+    if (STATE.gpuState !== 'running') {
+      bootGpuInstance(false);
     }
+    STATE.activeJob = {
+      id: 'JOB-' + Math.floor(1000 + Math.random() * 8999),
+      modeLabel: label,
+      pct: 22,
+      restored: false
+    };
+    saveActiveJobToStorage();
+    render();
+    startJobPolling();
+  }
 
-    var tabs = [
-      { id: 'txt2img', name: '文生图' },
-      { id: 'img2img', name: '图生图' },
-      { id: 'workflow', name: '工作流预设' }
+  function renderStorySixSteps(proj) {
+    var stepsMeta = [
+      { n: 1, name: '故事构思' },
+      { n: 2, name: '剧本确认(可编辑)' },
+      { n: 3, name: '角色定妆' },
+      { n: 4, name: '关键帧确认' },
+      { n: 5, name: '逐镜生成' },
+      { n: 6, name: '拼接字幕配音BGM' }
     ];
-    var right = '<span class="live-meta"><span class="status-dot"></span><span class="mono">RTX 4090 · VRAM 11.4/24GB · 队列就绪</span></span>';
-    var top = renderSegmented('comfy', tabs, right);
-    var abn = renderAbnormalState('ComfyUI 推理网关', false);
-    if (abn) return top + abn;
 
-    var mode = STATE.sub.comfy;
-    var modeExtraHtml = '';
-    if (mode === 'img2img') {
-      var refArt = STATE.comfyGallery[STATE.comfyRefIndex] || STATE.comfyGallery[0];
-      modeExtraHtml = '<div class="form-group">' +
-        '<div class="form-label"><span>参考底图（上传至同源 /api/comfy/upload）</span><button class="btn-ghost" type="button" data-action="cycle-ref-img" style="font-size:12px;">切换示例底图</button></div>' +
-        '<div class="dropzone"><div class="drop-thumb">' + makeArtworkSvg(refArt.seed, '', '1:1') + '</div>' +
-        '<div style="min-width:0;"><div style="font-size:13px;font-weight:600;">已载入：' + esc(refArt.title) + '</div><div style="font-size:12px;color:var(--ink-3);">支持 PNG / WebP 拖拽替换 · 服务端自动剥离 EXIF</div></div></div>' +
-      '</div>' +
-      '<div class="form-group">' +
-        '<div class="form-label"><span>重绘幅度 (Denoise)</span><span class="mono" id="denoise-val">' + esc(STATE.comfyDenoise) + '</span></div>' +
-        '<input type="range" id="comfy-denoise-range" min="0.15" max="0.95" step="0.01" value="' + esc(STATE.comfyDenoise) + '" style="width:100%;accent-color:var(--accent);">' +
+    var stepper = '<div class="story-stepper" role="tablist" aria-label="故事成片六步流程">' +
+      stepsMeta.map(function (s) {
+        var cls = proj.step === s.n ? 'is-active' : (proj.step > s.n ? 'is-done' : '');
+        return '<button class="step-pill ' + cls + '" type="button" data-story-step="' + s.n + '">' +
+          '<span class="step-num">' + (proj.step > s.n ? '✓' : s.n) + '</span>' +
+          '<span>' + esc(s.name) + '</span>' +
+        '</button>';
+      }).join('') +
+    '</div>';
+
+    var body = '';
+    if (proj.step === 1) {
+      body = '<div class="panel" style="padding:20px;">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">' +
+          '<strong>第 1 步 · 故事构思与成片参数（项目已自动持久化：' + esc(proj.title) + '）</strong>' +
+          '<span class="tag tag-blue">共 ' + proj.shots.length + ' 镜草稿已保存</span>' +
+        '</div>' +
+        '<div class="two-col-grid" style="margin-bottom:12px;">' +
+          '<div><label class="form-label" for="st-title-inp">项目名称</label><input class="input-box" id="st-title-inp" type="text" value="' + esc(proj.title) + '" style="width:100%;"></div>' +
+          '<div><label class="form-label">成片画幅与基调</label><div class="opt-grid">' +
+            ['16:9', '9:16'].map(function (a) {
+              return '<button class="opt-btn ' + (proj.aspect === a ? 'is-active' : '') + '" type="button" data-proj-aspect="' + a + '">' + a + '</button>';
+            }).join('') +
+            '<span class="tag" style="height:35px;justify-content:center;">' + esc(proj.style) + '</span>' +
+          '</div></div>' +
+        '</div>' +
+        '<div class="form-group">' +
+          '<label class="form-label" for="st-idea-inp">故事梗概 / 核心情节</label>' +
+          '<textarea class="prompt-area" id="st-idea-inp">' + esc(proj.idea) + '</textarea>' +
+        '</div>' +
+        '<div style="display:flex;justify-content:flex-end;gap:10px;">' +
+          '<button class="btn btn-primary" type="button" data-story-step="2">生成分镜剧本 → 进入第 2 步（剧本确认）</button>' +
+        '</div>' +
       '</div>';
-    } else if (mode === 'workflow') {
-      modeExtraHtml = '<div class="form-group">' +
-        '<div class="form-label"><span>服务端受管工作流管线（仅传模板 ID，不暴露底层节点 JSON）</span></div>' +
-        '<div class="preset-cards">' +
-          DATA.comfyPresets.map(function (p) {
-            return '<button class="preset-card ' + (STATE.comfyPreset === p.id ? 'is-active' : '') + '" type="button" data-comfy-preset="' + p.id + '">' +
-              '<strong>' + esc(p.name) + '</strong><span>' + esc(p.desc) + '</span></button>';
-          }).join('') +
+    } else if (proj.step === 2) {
+      var shotEditors = proj.shots.map(function (sh, idx) {
+        return '<div class="shot-card">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+            '<span class="tag tag-blue mono">镜头 #' + (idx + 1) + ' · ' + esc(sh.dur) + '</span>' +
+            (proj.shots.length > 1 ? '<button class="btn-ghost" type="button" data-del-shot="' + idx + '" style="font-size:12px;color:var(--red);">删除此镜</button>' : '') +
+          '</div>' +
+          '<div><label class="form-label">画面与运镜描述（可直接编辑）</label>' +
+            '<textarea class="prompt-area" data-shot-visual="' + idx + '" style="min-height:64px;font-size:13px;">' + esc(sh.visual) + '</textarea></div>' +
+          '<div><label class="form-label">配音台词 / 字幕旁白（可直接编辑）</label>' +
+            '<input class="input-box" type="text" data-shot-line="' + idx + '" value="' + esc(sh.line) + '" style="width:100%;font-size:13px;"></div>' +
+        '</div>';
+      }).join('');
+
+      body = '<div class="panel" style="padding:18px;">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">' +
+          '<div><strong>第 2 步 · 剧本确认（分镜画面与台词均可在线编辑，实时持久化）</strong><div style="font-size:12.5px;color:var(--ink-3);">项目：' + esc(proj.title) + ' · 修改任意分镜后自动保存</div></div>' +
+          '<div style="display:flex;gap:8px;">' +
+            '<button class="btn" type="button" data-action="add-story-shot">+ 新增分镜</button>' +
+            '<button class="btn btn-primary" type="button" data-story-step="3">确认剧本 → 进入角色定妆</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="shot-grid">' + shotEditors + '</div>' +
+      '</div>';
+    } else if (proj.step === 3) {
+      var roleCards = proj.roles.map(function (rl, idx) {
+        return '<div class="shot-card">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+            '<strong>' + esc(rl.name) + '</strong>' +
+            '<span class="tag ' + (rl.locked ? 'tag-green' : 'tag-amber') + '">' + (rl.locked ? '定妆已锁定 ✓' : '待确认') + '</span>' +
+          '</div>' +
+          '<div class="shot-preview">' + makeSceneSvg(rl.seed, rl.name, 'CHARACTER SHEET', '') + '</div>' +
+          '<input class="input-box" type="text" data-role-look="' + idx + '" value="' + esc(rl.look) + '" style="width:100%;font-size:12.5px;">' +
+          '<div style="display:flex;justify-content:space-between;gap:8px;">' +
+            '<button class="btn btn-sm" type="button" data-reroll-role="' + idx + '">重新生成定妆</button>' +
+            '<button class="btn btn-sm ' + (rl.locked ? '' : 'btn-primary') + '" type="button" data-lock-role="' + idx + '">' + (rl.locked ? '解除锁定' : '确认锁定定妆') + '</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+
+      body = '<div class="panel" style="padding:18px;">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">' +
+          '<strong>第 3 步 · 角色定妆（锁定跨镜头人物/主体外观一致性）</strong>' +
+          '<div style="display:flex;gap:8px;"><button class="btn" type="button" data-story-step="2">← 返回改剧本</button><button class="btn btn-primary" type="button" data-story-step="4">确认角色定妆 → 生成关键帧</button></div>' +
+        '</div>' +
+        '<div class="shot-grid">' + roleCards + '</div>' +
+      '</div>';
+    } else if (proj.step === 4) {
+      var kfCards = proj.shots.map(function (sh, idx) {
+        return '<div class="shot-card">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+            '<span class="mono" style="font-size:12.5px;font-weight:600;">镜头 #' + (idx + 1) + ' 首帧关键帧</span>' +
+            '<span class="tag ' + (sh.kfOk ? 'tag-green' : 'tag-amber') + '">' + (sh.kfOk ? '已确认 ✓' : '待确认') + '</span>' +
+          '</div>' +
+          '<div class="shot-preview">' + makeSceneSvg(sh.kfSeed, sh.visual.slice(0, 18) + '…', 'KEYFRAME #' + (idx + 1), '') + '</div>' +
+          '<p style="font-size:12.5px;color:var(--ink-2);">' + esc(sh.visual) + '</p>' +
+          '<div style="display:flex;justify-content:space-between;gap:8px;">' +
+            '<button class="btn btn-sm" type="button" data-reroll-kf="' + idx + '">重绘此关键帧</button>' +
+            '<button class="btn btn-sm ' + (sh.kfOk ? '' : 'btn-primary') + '" type="button" data-confirm-kf="' + idx + '">' + (sh.kfOk ? '已确认' : '确认此帧') + '</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+
+      body = '<div class="panel" style="padding:18px;">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">' +
+          '<strong>第 4 步 · 关键帧确认（确认无误后再投递逐镜视频生成，避免浪费 GPU 算力）</strong>' +
+          '<div style="display:flex;gap:8px;"><button class="btn" type="button" data-story-step="3">← 返回角色定妆</button><button class="btn btn-primary" type="button" data-story-step="5">确认全部关键帧 → 逐镜生成</button></div>' +
+        '</div>' +
+        '<div class="shot-grid">' + kfCards + '</div>' +
+      '</div>';
+    } else if (proj.step === 5) {
+      var clipCards = proj.shots.map(function (sh, idx) {
+        var done = sh.clipPct >= 100;
+        return '<div class="shot-card">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+            '<span class="mono" style="font-size:12.5px;font-weight:600;">镜头 #' + (idx + 1) + ' (' + esc(sh.dur) + ')</span>' +
+            '<span class="tag ' + (done ? 'tag-green' : 'tag-blue') + ' mono">' + (done ? '100% 已生成' : 'HTTP轮询进度 ' + sh.clipPct + '%') + '</span>' +
+          '</div>' +
+          '<div class="shot-preview">' + makeSceneSvg(sh.kfSeed + 10, '动态镜头 #' + (idx + 1), 'MOTION CLIP · ' + STATE.gpuTier, '') + '</div>' +
+          '<div class="progress-track" style="margin:2px 0;"><div class="progress-fill ' + (done ? 'is-good' : '') + '" style="width:' + sh.clipPct + '%"></div></div>' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+            '<span style="font-size:12px;color:var(--ink-3);">台词：' + esc(sh.line.slice(0, 16)) + '…</span>' +
+            '<button class="btn btn-sm" type="button" data-rerun-clip="' + idx + '">' + (done ? '重跑本镜' : '加速完成') + '</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+
+      body = '<div class="panel" style="padding:18px;">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">' +
+          '<div><strong>第 5 步 · 逐镜视频生成（实例：' + esc(STATE.gpuTier) + ' · 支持刷新页面自动恢复进度）</strong><div style="font-size:12.5px;color:var(--ink-3);">经 /api/comfy/jobs/:id 每 2 秒轻量轮询同步进度</div></div>' +
+          '<div style="display:flex;gap:8px;"><button class="btn" type="button" data-action="simulate-refresh-recover">模拟刷新恢复进度</button><button class="btn btn-primary" type="button" data-story-step="6">进入第 6 步（拼接字幕配音BGM）→</button></div>' +
+        '</div>' +
+        '<div class="shot-grid">' + clipCards + '</div>' +
+      '</div>';
+    } else {
+      // Step 6: 拼接字幕配音BGM + 结果下载
+      var firstShot = proj.shots[0] || { kfSeed: 401, line: '成片字幕预览' };
+      body = '<div class="comfy-layout">' +
+        '<div class="panel" style="padding:18px;">' +
+          '<strong style="display:block;margin-bottom:12px;">第 6 步 · 拼接成片（字幕 · 配音 · BGM 混音合成）</strong>' +
+          '<div class="form-group"><label class="form-label">时间轴字幕叠印</label><input class="input-box" id="mix-sub-inp" type="text" value="' + esc(proj.mix.subtitle) + '" style="width:100%;"></div>' +
+          '<div class="form-group"><label class="form-label">角色与旁白配音 (TTS)</label><input class="input-box" id="mix-voice-inp" type="text" value="' + esc(proj.mix.voice) + '" style="width:100%;"></div>' +
+          '<div class="form-group"><label class="form-label">背景音乐 (BGM 与人声闪避)</label><input class="input-box" id="mix-bgm-inp" type="text" value="' + esc(proj.mix.bgm) + '" style="width:100%;"></div>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;">' +
+            '<button class="btn" type="button" data-action="remux-story" style="flex:1;">重新合成音画</button>' +
+            '<button class="btn btn-primary" type="button" data-download-story="' + esc(proj.title) + '" style="flex:1.3;">下载故事成片 (.mp4)</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="stage-box">' +
+          '<div class="canvas-frame">' +
+            makeSceneSvg(firstShot.kfSeed, proj.title + ' · 全片 ' + proj.shots.length + ' 镜已拼接', 'FINAL FILM · SUB+TTS+BGM', firstShot.line) +
+          '</div>' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;flex-wrap:wrap;gap:8px;">' +
+            '<div><div style="font-size:14px;font-weight:600;">' + esc(proj.title) + ' · 完整故事成片</div><div class="mono" style="font-size:12px;color:var(--ink-3);">共 ' + proj.shots.length + ' 镜无缝拼接 · 已含字幕轨 + 配音轨 + BGM · 已自动归档至作品库</div></div>' +
+            '<button class="btn btn-primary btn-sm" type="button" data-download-story="' + esc(proj.title) + '">下载 .mp4</button>' +
+          '</div>' +
         '</div>' +
       '</div>';
     }
 
-    var advHtml = STATE.comfyAdvOpen ? (
-      '<div style="padding-top:10px;border-top:1px solid var(--hairline);margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:10px;">' +
-        '<div><label class="form-label">采样步数 Steps</label><input class="input-box mono" type="text" value="28" style="width:100%;"></div>' +
-        '<div><label class="form-label">引导系数 CFG</label><input class="input-box mono" type="text" value="3.5" style="width:100%;"></div>' +
-        '<div><label class="form-label">采样器 Sampler</label><input class="input-box mono" type="text" value="euler_ancestral" style="width:100%;"></div>' +
-        '<div><label class="form-label">随机种子 Seed</label><input class="input-box mono" type="text" value="-1 (随机)" style="width:100%;"></div>' +
+    return stepper + body;
+  }
+
+  function renderComfyLibraryPanel() {
+    var projCards = DATA.comfyProjects.map(function (p) {
+      var cur = p.id === STATE.activeProjectId && STATE.sub.comfy === 'story';
+      return '<div class="lib-card ' + (cur ? 'is-current' : '') + '">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">' +
+          '<strong style="font-size:13.5px;">' + esc(p.title) + '</strong>' +
+          '<span class="tag ' + (p.step === 6 ? 'tag-green' : 'tag-blue') + '">第 ' + p.step + '/6 步</span>' +
+        '</div>' +
+        '<div style="font-size:12px;color:var(--ink-2);">' + p.shots.length + ' 个分镜 · ' + esc(p.aspect) + ' · 更新于 ' + esc(p.updatedAt) + '</div>' +
+        '<div style="display:flex;gap:6px;margin-top:4px;">' +
+          '<button class="btn btn-sm" type="button" data-load-project="' + p.id + '" style="flex:1;">' + (cur ? '当前打开中' : '恢复此项目') + '</button>' +
+          (p.step === 6 ? '<button class="btn btn-sm btn-primary" type="button" data-download-story="' + esc(p.title) + '">下载成片</button>' : '') +
+        '</div>' +
+      '</div>';
+    }).join('');
+
+    var assetCards = DATA.comfyAssets.slice(0, 3).map(function (a) {
+      return '<div class="lib-card">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">' +
+          '<span class="tag">' + esc(a.type) + '</span>' +
+          '<span class="mono" style="font-size:11px;color:var(--ink-3);">' + esc(a.spec) + '</span>' +
+        '</div>' +
+        '<strong style="font-size:13.5px;">' + esc(a.title) + '</strong>' +
+        '<button class="btn btn-sm" type="button" data-download-asset="' + esc(a.title) + '.' + a.ext + '">下载结果 (.' + a.ext + ')</button>' +
+      '</div>';
+    }).join('');
+
+    return '<div class="panel" style="margin-top:16px;">' +
+      '<div class="panel-head"><span class="panel-title">项目与作品库（服务端持久化 · 跨设备/刷新随时恢复进度与下载）</span><span class="live-meta">' + DATA.comfyProjects.length + ' 个故事项目 · ' + DATA.comfyAssets.length + ' 件成品</span></div>' +
+      '<div class="library-grid">' + projCards + assetCards + '</div>' +
+    '</div>';
+  }
+
+  function renderComfyDomain() {
+    if (STATE.authRole !== 'admin') {
+      return renderAdminGateCard(
+        'Comfy 极简生成页 · 访问鉴权门',
+        '原 comfy.xiaojj.pro 为“链接即权限”入口。合并进 hub.xiaojj.pro 后前置管理员鉴权门，GCP 算力一键启动与视频/图片/故事成片接口由服务端注入凭证，前端零裸奔链接。'
+      );
+    }
+
+    if (['video', 'image', 'story'].indexOf(STATE.sub.comfy) === -1) STATE.sub.comfy = 'story';
+    var tabs = [
+      { id: 'video', name: '视频' },
+      { id: 'image', name: '图片' },
+      { id: 'story', name: '故事成片', count: '6步' }
+    ];
+
+    var gpuWidget = '';
+    if (STATE.gpuState === 'stopped') {
+      gpuWidget = '<span class="gpu-pill"><span class="status-dot is-off"></span><span>算力未启动</span></span>' +
+        '<button class="btn btn-primary" type="button" data-action="boot-gpu">一键启动 (G4→A100→L4)</button>' +
+        '<button class="btn" type="button" data-action="boot-gpu-fallback" title="演示 G4 满载顺位回退分配 A100">模拟顺位分配</button>';
+    } else if (STATE.gpuState === 'booting') {
+      gpuWidget = '<span class="gpu-pill"><span class="status-dot is-warn"></span><span class="mono">' + esc(STATE.gpuBootLog) + '</span></span>';
+    } else {
+      gpuWidget = '<span class="gpu-pill" title="' + esc(STATE.gpuBootLog) + '"><span class="status-dot"></span><span class="mono">实例就绪 · ' + esc(STATE.gpuTier) + ' (G4→A100→L4)</span></span>' +
+        '<button class="btn btn-sm" type="button" data-action="stop-gpu">释放实例</button>';
+    }
+
+    var right = gpuWidget +
+      '<button class="btn btn-sm" type="button" data-action="open-comfy-library">作品库 (' + (DATA.comfyProjects.length + DATA.comfyAssets.length) + ')</button>' +
+      '<button class="btn btn-sm" type="button" data-action="open-advanced-comfy">高级模式 ↗</button>';
+
+    var top = renderSegmented('comfy', tabs, right);
+    var abn = renderAbnormalState('Comfy 生成网关', false);
+    if (abn) return top + abn;
+
+    var recoveryHtml = STATE.activeJob ? (
+      '<div class="recovery-banner">' +
+        '<div><strong>' + (STATE.activeJob.restored ? '已从持久化状态自动恢复任务 ' : '任务进行中 ') + esc(STATE.activeJob.id) + '</strong> · ' + esc(STATE.activeJob.modeLabel) + '（HTTP 2s 短轮询进度 <b class="mono">' + STATE.activeJob.pct + '%</b>）</div>' +
+        '<span class="tag tag-blue mono">刷新不丢进度</span>' +
       '</div>'
     ) : '';
 
-    var curArt = STATE.comfyGallery[STATE.comfySelectedArt] || STATE.comfyGallery[0];
-    var overlayHtml = STATE.comfyGenerating ? (
-      '<div class="gen-overlay">' +
-        '<div style="font-size:14px;font-weight:600;">正在采样推理 · 第 <span class="mono">' + STATE.comfyStep + ' / 28</span> 步</div>' +
-        '<div class="progress-track" style="width:220px;background:rgba(255,255,255,0.2);"><div class="progress-fill" style="width:' + Math.round((STATE.comfyStep / 28) * 100) + '%"></div></div>' +
-        '<div class="mono" style="font-size:11.5px;opacity:0.75;">/api/comfy/ws 实时进度透传中</div>' +
-      '</div>'
-    ) : '';
+    var mode = STATE.sub.comfy;
+    if (mode === 'story') {
+      return top + recoveryHtml + renderStorySixSteps(getActiveProject()) + renderComfyLibraryPanel();
+    }
 
-    return top +
-      '<div class="comfy-layout">' +
-        '<div class="panel" style="padding:18px;">' +
-          modeExtraHtml +
-          '<div class="form-group">' +
-            '<div class="form-label"><span>画面提示词 Prompt</span><span style="font-weight:400;color:var(--ink-3);">⌘Enter 生成</span></div>' +
-            '<textarea class="prompt-area" id="comfy-prompt-input">' + esc(STATE.comfyPrompt) + '</textarea>' +
-            '<div class="chip-row">' +
-              '<button class="mini-chip" type="button" data-prompt-preset="极简苹果风铝合金桌面晨光静物，柔焦胶片感">晨光桌面</button>' +
-              '<button class="mini-chip" type="button" data-prompt-preset="雨夜东京极简玻璃书店暖光橱窗，35mm 纪实摄影">雨夜书店</button>' +
-              '<button class="mini-chip" type="button" data-prompt-preset="白色陶瓷耳机工业设计产品棚拍，纯净漫反射光影">工业棚拍</button>' +
+    if (mode === 'video') {
+      var overlayV = STATE.activeJob ? (
+        '<div class="gen-overlay"><div style="font-weight:600;">视频渲染中 · <span class="mono">' + STATE.activeJob.pct + '%</span></div>' +
+        '<div class="progress-track" style="width:220px;background:rgba(255,255,255,0.2);"><div class="progress-fill" style="width:' + STATE.activeJob.pct + '%"></div></div>' +
+        '<div class="mono" style="font-size:12px;opacity:0.8;">实例 ' + esc(STATE.gpuTier) + ' · 刷新页面可自动恢复</div></div>'
+      ) : '';
+
+      return top + recoveryHtml +
+        '<div class="comfy-layout">' +
+          '<div class="panel" style="padding:18px;">' +
+            '<div class="form-group">' +
+              '<div class="form-label"><span>视频画面与运动描述</span><span style="font-weight:400;color:var(--ink-3);">极简视频模式</span></div>' +
+              '<textarea class="prompt-area" id="comfy-video-prompt">' + esc(STATE.videoPrompt) + '</textarea>' +
+              '<div class="chip-row">' +
+                '<button class="mini-chip" type="button" data-video-preset="海边黑色玄武岩礁石，清晨阳光下慢镜头巨浪拍击水雾">礁石慢镜海浪</button>' +
+                '<button class="mini-chip" type="button" data-video-preset="雨夜城市街角便利店暖光橱窗，车灯流光划过湿润路面">雨夜街角推镜</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="form-group">' +
+              '<div class="form-label"><span>参考首帧图（可选）</span><button class="btn-ghost" type="button" data-action="toggle-video-ref" style="font-size:12px;">' + (STATE.videoHasRef ? '移除首帧' : '+ 载入示例首帧') + '</button></div>' +
+              '<div style="font-size:12.5px;color:var(--ink-2);padding:10px 12px;border-radius:var(--radius-sm);background:var(--surface-2);">' +
+                (STATE.videoHasRef ? '已挂载参考首帧：海岸晨光基准帧.png（按首帧构图延展动态）' : '未指定首帧（直接由文本生成动态视频片段）') +
+              '</div>' +
+            '</div>' +
+            '<div class="two-col-grid" style="margin-bottom:16px;">' +
+              '<div><div class="form-label">画幅</div><div class="opt-grid">' +
+                ['16:9', '9:16'].map(function (r) {
+                  return '<button class="opt-btn ' + (STATE.videoAspect === r ? 'is-active' : '') + '" type="button" data-video-aspect="' + r + '">' + r + '</button>';
+                }).join('') +
+              '</div></div>' +
+              '<div><div class="form-label">时长</div><div class="opt-grid">' +
+                ['5s', '8s'].map(function (d) {
+                  return '<button class="opt-btn ' + (STATE.videoDur === d ? 'is-active' : '') + '" type="button" data-video-dur="' + d + '">' + d + '</button>';
+                }).join('') +
+              '</div></div>' +
+            '</div>' +
+            '<button class="btn btn-primary" type="button" data-action="run-comfy-video" style="width:100%;min-height:42px;">生成视频</button>' +
+          '</div>' +
+          '<div class="stage-box">' +
+            '<div class="canvas-frame">' +
+              makeSceneSvg(309, STATE.videoPrompt.slice(0, 22) + '…', 'VIDEO · ' + STATE.videoAspect + ' · ' + STATE.videoDur, '') +
+              overlayV +
+            '</div>' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;flex-wrap:wrap;gap:8px;">' +
+              '<div><div style="font-size:13.5px;font-weight:600;">当前视频结果预览</div><div class="mono" style="font-size:12px;color:var(--ink-3);">' + esc(STATE.videoAspect) + ' · ' + esc(STATE.videoDur) + ' · 签名临时票据直下（避开 Vercel 4.5MB 限制）</div></div>' +
+              '<div style="display:flex;gap:8px;">' +
+                '<button class="btn btn-sm" type="button" data-action="simulate-refresh-recover">模拟刷新恢复</button>' +
+                '<button class="btn btn-primary btn-sm" type="button" data-download-asset="comfy-video.mp4">下载视频 (.mp4)</button>' +
+              '</div>' +
             '</div>' +
           '</div>' +
+        '</div>' + renderComfyLibraryPanel();
+    }
+
+    // image: 极简图片生成页
+    var overlayI = STATE.activeJob ? (
+      '<div class="gen-overlay"><div style="font-weight:600;">图片生成中 · <span class="mono">' + STATE.activeJob.pct + '%</span></div>' +
+      '<div class="progress-track" style="width:220px;background:rgba(255,255,255,0.2);"><div class="progress-fill" style="width:' + STATE.activeJob.pct + '%"></div></div></div>'
+    ) : '';
+
+    return top + recoveryHtml +
+      '<div class="comfy-layout">' +
+        '<div class="panel" style="padding:18px;">' +
           '<div class="form-group">' +
-            '<div class="form-label"><span>画幅比例</span></div>' +
-            '<div class="ratio-grid">' +
+            '<div class="form-label"><span>图片画面描述</span><span style="font-weight:400;color:var(--ink-3);">极简图片模式</span></div>' +
+            '<textarea class="prompt-area" id="comfy-image-prompt">' + esc(STATE.imagePrompt) + '</textarea>' +
+          '</div>' +
+          '<div class="form-group">' +
+            '<div class="form-label">画幅比例</div>' +
+            '<div class="opt-grid">' +
               ['1:1', '3:4', '16:9', '9:16'].map(function (r) {
-                return '<button class="ratio-btn ' + (STATE.comfyRatio === r ? 'is-active' : '') + '" type="button" data-comfy-ratio="' + r + '">' + r + '</button>';
+                return '<button class="opt-btn ' + (STATE.imageAspect === r ? 'is-active' : '') + '" type="button" data-image-aspect="' + r + '">' + r + '</button>';
               }).join('') +
             '</div>' +
           '</div>' +
           '<div class="form-group" style="margin-bottom:16px;">' +
-            '<button class="btn-ghost" type="button" data-action="toggle-comfy-adv" style="font-size:12.5px;padding:4px 0;">' +
-              (STATE.comfyAdvOpen ? '收起采样高级参数 −' : '展开采样高级参数（Steps / CFG / Seed）+') +
-            '</button>' +
-            advHtml +
+            '<div class="form-label">单次生成张数</div>' +
+            '<div class="opt-grid">' +
+              [['1', '1 张'], ['4', '4 张连抽']].map(function (b) {
+                return '<button class="opt-btn ' + (STATE.imageBatch === b[0] ? 'is-active' : '') + '" type="button" data-image-batch="' + b[0] + '">' + b[1] + '</button>';
+              }).join('') +
+            '</div>' +
           '</div>' +
-          '<button class="btn btn-primary" id="comfy-run-btn" type="button" data-action="run-comfy" style="width:100%;min-height:44px;font-size:14.5px;" ' + (STATE.comfyGenerating ? 'disabled' : '') + '>' +
-            (STATE.comfyGenerating ? '队列生成中…' : '开始生成 (' + (mode === 'txt2img' ? '文生图' : mode === 'img2img' ? '图生图' : '工作流') + ')') +
-          '</button>' +
+          '<button class="btn btn-primary" type="button" data-action="run-comfy-image" style="width:100%;min-height:42px;">生成图片</button>' +
         '</div>' +
-
         '<div class="stage-box">' +
           '<div class="canvas-frame">' +
-            makeArtworkSvg(curArt.seed, curArt.title, curArt.ratio) +
-            overlayHtml +
+            makeSceneSvg(518, STATE.imagePrompt.slice(0, 22) + '…', 'IMAGE · ' + STATE.imageAspect, '') +
+            overlayI +
           '</div>' +
-          '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:12px;">' +
-            '<div style="min-width:0;"><div style="font-size:13.5px;font-weight:600;">' + esc(curArt.title) + '</div><div class="mono" style="font-size:12px;color:var(--ink-3);">比例 ' + esc(curArt.ratio) + ' · Seed ' + curArt.seed + ' · 同源代理输出</div></div>' +
-            '<button class="btn" type="button" data-action="reuse-comfy-seed">复用此参数</button>' +
-          '</div>' +
-          '<div class="history-strip" aria-label="最近生成记录">' +
-            STATE.comfyGallery.slice(0, 4).map(function (g, idx) {
-              return '<button class="hist-item ' + (idx === STATE.comfySelectedArt ? 'is-active' : '') + '" type="button" data-comfy-hist="' + idx + '" aria-label="查看生成记录 ' + (idx + 1) + '">' +
-                makeArtworkSvg(g.seed, '', g.ratio) + '</button>';
-            }).join('') +
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;flex-wrap:wrap;gap:8px;">' +
+            '<div><div style="font-size:13.5px;font-weight:600;">高清图片输出</div><div class="mono" style="font-size:12px;color:var(--ink-3);">比例 ' + esc(STATE.imageAspect) + ' · 自动持久化至作品库</div></div>' +
+            '<button class="btn btn-primary btn-sm" type="button" data-download-asset="comfy-image.png">下载原图 (.png)</button>' +
           '</div>' +
         '</div>' +
-      '</div>';
+      '</div>' + renderComfyLibraryPanel();
   }
 
   /* ── 主渲染调度 ── */
@@ -2765,7 +3232,6 @@
     }
   }
 
-  /* ── 抽屉打开与关闭 ── */
   function openDrawer(title, bodyHtml) {
     document.getElementById('drawer-title').textContent = title;
     document.getElementById('drawer-body').innerHTML = bodyHtml;
@@ -2775,25 +3241,22 @@
     document.getElementById('drawer-backdrop').classList.remove('is-open');
   }
 
-  /* ── ⌘K 命令面板 ── */
+  /* ── ⌘K 命令面板条目 ── */
   var CMD_ITEMS = [
     { label: '总览 · 会浪费的（临期权益与续费预警）', domain: 'hub', sub: 'waste', hint: 'Hub 1' },
     { label: '总览 · Google 额度（Ultra 20x $100 赠金与免费机）', domain: 'hub', sub: 'google', hint: 'Hub 2' },
     { label: '总览 · 产品入口（全站收口目录）', domain: 'hub', sub: 'products', hint: 'Hub 3' },
-    { label: '总览 · 运维与账号（节点健康与脱敏台账）', domain: 'hub', sub: 'ops', hint: 'Hub 4' },
+    { label: '总览 · 运维与账号（架构拓扑与脱敏台账）', domain: 'hub', sub: 'ops', hint: 'Hub 4' },
     { label: '资讯 · AI 早报（实时 RSS 选稿摘要）', domain: 'news', sub: 'briefing', hint: '原 1 站' },
     { label: '资讯 · 全球股市板块（美股 11 板块 + 全球 10 股指）', domain: 'news', sub: 'stock', hint: '原 1 站' },
     { label: '资讯 · GitHub 趋势（13 分类实时榜 + AI 点评）', domain: 'news', sub: 'github', hint: '原 1 站' },
-    { label: '低价 · 全部好价榜单', domain: 'price', sub: 'all', hint: '原 price 站' },
-    { label: '低价 · Steam 特惠与史低', domain: 'price', sub: 'steam', hint: '原 price 站' },
-    { label: '低价 · Apple App Store 跨区降价', domain: 'price', sub: 'apple', hint: '原 price 站' },
-    { label: '低价 · Epic 每周限免', domain: 'price', sub: 'epic', hint: '原 price 站' },
-    { label: '连接 · 流量面板与订阅导入 🔒', domain: 'log', sub: 'overview', hint: '原 log 站' },
-    { label: '连接 · 实时连接分流记录 🔒', domain: 'log', sub: 'records', hint: '原 log 站' },
-    { label: '连接 · 一人一 Token 订阅管理 🔒', domain: 'log', sub: 'tokens', hint: '管理员' },
-    { label: '生图 · ComfyUI 文生图工作台 🔒', domain: 'comfy', sub: 'txt2img', hint: '原 comfy 站' },
-    { label: '生图 · ComfyUI 图生图重绘 🔒', domain: 'comfy', sub: 'img2img', hint: '原 comfy 站' },
-    { label: '生图 · ComfyUI 受管工作流预设 🔒', domain: 'comfy', sub: 'workflow', hint: '原 comfy 站' }
+    { label: '低价 · 6-Tab 好价雷达', domain: 'price', sub: 'all', hint: '原 price 站' },
+    { label: '连接 · 个人 Token 用量自查页（feed 域订阅）', domain: 'log', sub: 'selfcheck', hint: '原 log 站' },
+    { label: '连接 · vnstat 近 14 天流量与 IP 备注 🔒', domain: 'log', sub: 'traffic', hint: '管理员' },
+    { label: '连接 · 一人一 Token + GCP UUID 配额管理 🔒', domain: 'log', sub: 'users', hint: '管理员' },
+    { label: 'Comfy · 故事成片六步流程（剧本→定妆→关键帧→逐镜→拼接）🔒', domain: 'comfy', sub: 'story', hint: '原 comfy 站' },
+    { label: 'Comfy · 极简视频生成（G4→A100→L4）🔒', domain: 'comfy', sub: 'video', hint: '原 comfy 站' },
+    { label: 'Comfy · 极简图片生成 🔒', domain: 'comfy', sub: 'image', hint: '原 comfy 站' }
   ];
 
   function openCmd() {
@@ -2818,41 +3281,16 @@
     }).join('') || '<div style="padding:20px;text-align:center;color:var(--ink-3);font-size:13px;">无匹配功能</div>';
   }
 
-  /* ── ComfyUI 模拟队列推理 ── */
-  function triggerComfyGenerate() {
-    if (STATE.comfyGenerating) return;
-    var pEl = document.getElementById('comfy-prompt-input');
-    if (pEl && pEl.value.trim()) STATE.comfyPrompt = pEl.value.trim();
-    STATE.comfyGenerating = true;
-    STATE.comfyStep = 2;
-    render();
-    var timer = setInterval(function () {
-      STATE.comfyStep += 7;
-      if (STATE.comfyStep >= 28) {
-        clearInterval(timer);
-        STATE.comfyGenerating = false;
-        var newSeed = Math.floor(100000 + Math.random() * 899999);
-        STATE.comfyGallery.unshift({
-          seed: newSeed,
-          title: STATE.comfyPrompt.slice(0, 20) + (STATE.comfyPrompt.length > 20 ? '…' : ''),
-          ratio: STATE.comfyRatio
-        });
-        STATE.comfySelectedArt = 0;
-        render();
-        showToast('生图完成 · Seed ' + newSeed);
-      } else {
-        render();
-      }
-    }, 360);
-  }
-
-  /* ── 事件委托（全站真实可点） ── */
+  /* ── 全站点击事件委托 ── */
   document.addEventListener('click', function (e) {
     var t = e.target;
 
     var domBtn = t.closest('[data-domain]');
     if (domBtn) {
       STATE.domain = domBtn.getAttribute('data-domain');
+      if (STATE.domain === 'log' && STATE.authRole === 'admin' && STATE.sub.log === 'admin-gate') {
+        STATE.sub.log = 'traffic';
+      }
       STATE.viewState = 'normal';
       render();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2873,26 +3311,17 @@
       return;
     }
 
-    if (t.closest('#cmd-open-btn')) {
-      openCmd();
-      return;
-    }
-
-    if (t === document.getElementById('cmd-backdrop')) {
-      closeCmd();
-      return;
-    }
-
-    if (t === document.getElementById('drawer-backdrop') || t.closest('#drawer-close-btn')) {
-      closeDrawer();
-      return;
-    }
+    if (t.closest('#cmd-open-btn')) { openCmd(); return; }
+    if (t === document.getElementById('cmd-backdrop')) { closeCmd(); return; }
+    if (t === document.getElementById('modal-backdrop') || t.closest('[data-action="close-modal"]')) { closeModal(); return; }
+    if (t === document.getElementById('drawer-backdrop') || t.closest('#drawer-close-btn')) { closeDrawer(); return; }
 
     if (t.closest('#session-status-btn')) {
       STATE.authRole = 'locked';
       STATE.opsUnmasked = false;
+      if (STATE.domain === 'log') STATE.sub.log = 'selfcheck';
       render();
-      showToast('已退出受保护会话并重新上锁');
+      showToast('已退出管理员会话并重新上锁');
       return;
     }
 
@@ -2914,8 +3343,9 @@
 
     if (t.closest('#insp-toggle-auth')) {
       STATE.authRole = STATE.authRole === 'admin' ? 'locked' : 'admin';
+      if (STATE.authRole === 'admin' && STATE.domain === 'log') STATE.sub.log = 'traffic';
       render();
-      showToast(STATE.authRole === 'admin' ? '已切换为：管理员已鉴权态' : '已切换为：未鉴权锁屏拦截态');
+      showToast(STATE.authRole === 'admin' ? '已切换为：管理员已解锁态' : '已切换为：未登录锁屏态');
       return;
     }
 
@@ -2934,7 +3364,12 @@
     var cmdIt = t.closest('[data-cmd-domain]');
     if (cmdIt) {
       STATE.domain = cmdIt.getAttribute('data-cmd-domain');
-      STATE.sub[STATE.domain] = cmdIt.getAttribute('data-cmd-sub');
+      var cs = cmdIt.getAttribute('data-cmd-sub');
+      if (STATE.domain === 'log' && STATE.authRole !== 'admin' && (cs === 'traffic' || cs === 'users')) {
+        STATE.sub.log = 'admin-gate';
+      } else {
+        STATE.sub[STATE.domain] = cs;
+      }
       STATE.viewState = 'normal';
       closeCmd();
       render();
@@ -2944,50 +3379,20 @@
     var wToggle = t.closest('[data-waste-toggle]');
     if (wToggle) {
       var wid = wToggle.getAttribute('data-waste-toggle');
-      DATA.waste.forEach(function (w) {
-        if (w.id === wid) w.claimed = !w.claimed;
-      });
+      DATA.waste.forEach(function (w) { if (w.id === wid) w.claimed = !w.claimed; });
       render();
       showToast('已更新临期权益状态');
       return;
     }
 
-    var gateTab = t.closest('[data-gate-tab]');
-    if (gateTab) {
-      STATE.authGateTab = gateTab.getAttribute('data-gate-tab');
-      render();
-      return;
-    }
-
-    var demoUnlock = t.closest('[data-demo-unlock]');
-    if (demoUnlock) {
-      STATE.authRole = demoUnlock.getAttribute('data-demo-unlock');
-      render();
-      showToast(STATE.authRole === 'admin' ? '管理员会话已建立（HttpOnly Cookie 模拟）' : '个人订阅 Token 已验证（数据隔离态）');
-      return;
-    }
-
     var stockGrp = t.closest('[data-stock-grp]');
-    if (stockGrp) {
-      STATE.stockGroup = stockGrp.getAttribute('data-stock-grp');
-      render();
-      return;
-    }
+    if (stockGrp) { STATE.stockGroup = stockGrp.getAttribute('data-stock-grp'); render(); return; }
 
     var ghCat = t.closest('[data-gh-cat]');
-    if (ghCat) {
-      STATE.ghCategory = ghCat.getAttribute('data-gh-cat');
-      STATE.ghCreated = 'all';
-      render();
-      return;
-    }
+    if (ghCat) { STATE.ghCategory = ghCat.getAttribute('data-gh-cat'); STATE.ghCreated = 'all'; render(); return; }
 
     var ghCr = t.closest('[data-gh-created]');
-    if (ghCr) {
-      STATE.ghCreated = ghCr.getAttribute('data-gh-created');
-      render();
-      return;
-    }
+    if (ghCr) { STATE.ghCreated = ghCr.getAttribute('data-gh-created'); render(); return; }
 
     var archPick = t.closest('[data-archive-date]');
     if (archPick) {
@@ -2998,80 +3403,184 @@
       return;
     }
 
-    var logMode = t.closest('[data-log-mode]');
-    if (logMode) {
-      STATE.logModeFilter = logMode.getAttribute('data-log-mode');
+    /* log 域交互 */
+    var fillSc = t.closest('[data-fill-selfcheck]');
+    if (fillSc) {
+      var tk = fillSc.getAttribute('data-fill-selfcheck');
+      STATE.selfCheckInput = tk;
+      STATE.selfCheckResultToken = tk;
       render();
       return;
     }
 
-    var copySub = t.closest('[data-copy-sub]');
-    if (copySub) {
-      var clientName = copySub.getAttribute('data-copy-sub');
+    var copyBtn = t.closest('[data-copy-text]');
+    if (copyBtn) {
+      var txt = copyBtn.getAttribute('data-copy-text');
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText('https://hub.xiaojj.pro/api/sub/v1?client=' + encodeURIComponent(clientName)).catch(function () {});
+        navigator.clipboard.writeText(txt).catch(function () {});
       }
-      showToast('已复制 ' + clientName + ' 专属订阅地址（Token 已隐藏保护）');
+      showToast('已复制 feed 域订阅链接：' + maskStr(txt, 26, 4));
       return;
     }
 
-    var tokCopy = t.closest('[data-token-copy]');
-    if (tokCopy) {
-      showToast('已复制该成员的一人一 Token 专属订阅链接');
+    var vnBar = t.closest('[data-vn-idx]');
+    if (vnBar) {
+      STATE.vnSelectedIdx = parseInt(vnBar.getAttribute('data-vn-idx'), 10) || 0;
+      render();
       return;
     }
 
-    var tokRotate = t.closest('[data-token-rotate]');
-    if (tokRotate) {
-      var tid = tokRotate.getAttribute('data-token-rotate');
-      var hex = Math.floor(4096 + Math.random() * 60000).toString(16);
-      DATA.tokens.forEach(function (tk) {
-        if (tk.id === tid) tk.masked = 'sub_****' + hex;
+    var editIpBtn = t.closest('[data-edit-ip]');
+    if (editIpBtn) {
+      openIpRemarkModal(editIpBtn.getAttribute('data-edit-ip'));
+      return;
+    }
+
+    var userModalBtn = t.closest('[data-open-user-modal]');
+    if (userModalBtn) {
+      openUserSettingsModal(userModalBtn.getAttribute('data-open-user-modal'));
+      return;
+    }
+
+    var toggleUserBtn = t.closest('[data-toggle-user]');
+    if (toggleUserBtn) {
+      var uid = toggleUserBtn.getAttribute('data-toggle-user');
+      DATA.logUsers.forEach(function (u) {
+        if (u.id === uid) {
+          if (u.status === 'active') {
+            u.status = 'disabled';
+          } else {
+            if (u.quotaGb > 0 && u.usedGb >= u.quotaGb) {
+              u.status = 'auto_disabled';
+              showToast('该用户已用流量达 ' + u.quotaGb + 'GB 配额上限，请先在「设置」调高配额或填 0 不限');
+            } else {
+              u.status = 'active';
+              showToast('已启用用户：' + u.name);
+            }
+          }
+        }
       });
       render();
-      showToast('已重置为新 Token (sub_****' + hex + ')，旧链接立即作废');
       return;
     }
 
-    var tokToggle = t.closest('[data-token-toggle]');
-    if (tokToggle) {
-      var tid2 = tokToggle.getAttribute('data-token-toggle');
-      DATA.tokens.forEach(function (tk) {
-        if (tk.id === tid2) tk.active = !tk.active;
-      });
-      render();
-      showToast('已更新该 Token 启用状态');
-      return;
-    }
-
-    var presetPrompt = t.closest('[data-prompt-preset]');
-    if (presetPrompt) {
-      STATE.comfyPrompt = presetPrompt.getAttribute('data-prompt-preset');
+    /* Comfy 域交互 */
+    var storyStepBtn = t.closest('[data-story-step]');
+    if (storyStepBtn) {
+      var nextStep = parseInt(storyStepBtn.getAttribute('data-story-step'), 10) || 1;
+      var proj = getActiveProject();
+      proj.step = nextStep;
+      proj.updatedAt = '刚刚';
       render();
       return;
     }
 
-    var ratioBtn = t.closest('[data-comfy-ratio]');
-    if (ratioBtn) {
-      STATE.comfyRatio = ratioBtn.getAttribute('data-comfy-ratio');
+    var projAsp = t.closest('[data-proj-aspect]');
+    if (projAsp) {
+      getActiveProject().aspect = projAsp.getAttribute('data-proj-aspect');
       render();
       return;
     }
 
-    var presetCard = t.closest('[data-comfy-preset]');
-    if (presetCard) {
-      STATE.comfyPreset = presetCard.getAttribute('data-comfy-preset');
+    var delShot = t.closest('[data-del-shot]');
+    if (delShot) {
+      var sIdx = parseInt(delShot.getAttribute('data-del-shot'), 10);
+      var p2 = getActiveProject();
+      if (p2.shots.length > 1) p2.shots.splice(sIdx, 1);
       render();
       return;
     }
 
-    var histBtn = t.closest('[data-comfy-hist]');
-    if (histBtn) {
-      STATE.comfySelectedArt = parseInt(histBtn.getAttribute('data-comfy-hist'), 10) || 0;
+    var rerollRole = t.closest('[data-reroll-role]');
+    if (rerollRole) {
+      var rIdx = parseInt(rerollRole.getAttribute('data-reroll-role'), 10);
+      var rl = getActiveProject().roles[rIdx];
+      if (rl) { rl.seed += 17; rl.locked = false; }
+      render();
+      showToast('已重新生成角色定妆照');
+      return;
+    }
+
+    var lockRole = t.closest('[data-lock-role]');
+    if (lockRole) {
+      var rIdx2 = parseInt(lockRole.getAttribute('data-lock-role'), 10);
+      var rl2 = getActiveProject().roles[rIdx2];
+      if (rl2) rl2.locked = !rl2.locked;
       render();
       return;
     }
 
+    var rerollKf = t.closest('[data-reroll-kf]');
+    if (rerollKf) {
+      var kIdx = parseInt(rerollKf.getAttribute('data-reroll-kf'), 10);
+      var sh = getActiveProject().shots[kIdx];
+      if (sh) { sh.kfSeed += 23; sh.kfOk = false; }
+      render();
+      showToast('已重绘镜头 #' + (kIdx + 1) + ' 关键帧');
+      return;
+    }
+
+    var confirmKf = t.closest('[data-confirm-kf]');
+    if (confirmKf) {
+      var kIdx2 = parseInt(confirmKf.getAttribute('data-confirm-kf'), 10);
+      var sh2 = getActiveProject().shots[kIdx2];
+      if (sh2) sh2.kfOk = !sh2.kfOk;
+      render();
+      return;
+    }
+
+    var rerunClip = t.closest('[data-rerun-clip]');
+    if (rerunClip) {
+      var cIdx = parseInt(rerunClip.getAttribute('data-rerun-clip'), 10);
+      var sh3 = getActiveProject().shots[cIdx];
+      if (sh3) {
+        sh3.clipPct = sh3.clipPct >= 100 ? 35 : 100;
+        if (sh3.clipPct < 100) startComfyJob(getActiveProject().title + ' · 镜头 #' + (cIdx + 1));
+      }
+      render();
+      return;
+    }
+
+    var loadProj = t.closest('[data-load-project]');
+    if (loadProj) {
+      STATE.activeProjectId = loadProj.getAttribute('data-load-project');
+      STATE.sub.comfy = 'story';
+      closeDrawer();
+      render();
+      showToast('已从作品库恢复项目：' + getActiveProject().title);
+      return;
+    }
+
+    var dlStory = t.closest('[data-download-story]');
+    if (dlStory) {
+      var stName = dlStory.getAttribute('data-download-story');
+      triggerDownload(stName + '-故事成片.mp4', 'ComfyUI Story Film Package: ' + stName);
+      return;
+    }
+
+    var dlAsset = t.closest('[data-download-asset]');
+    if (dlAsset) {
+      var fName = dlAsset.getAttribute('data-download-asset');
+      triggerDownload(fName, 'ComfyUI Generated Output: ' + fName);
+      return;
+    }
+
+    var vPre = t.closest('[data-video-preset]');
+    if (vPre) { STATE.videoPrompt = vPre.getAttribute('data-video-preset'); render(); return; }
+
+    var vAsp = t.closest('[data-video-aspect]');
+    if (vAsp) { STATE.videoAspect = vAsp.getAttribute('data-video-aspect'); render(); return; }
+
+    var vDur = t.closest('[data-video-dur]');
+    if (vDur) { STATE.videoDur = vDur.getAttribute('data-video-dur'); render(); return; }
+
+    var iAsp = t.closest('[data-image-aspect]');
+    if (iAsp) { STATE.imageAspect = iAsp.getAttribute('data-image-aspect'); render(); return; }
+
+    var iBat = t.closest('[data-image-batch]');
+    if (iBat) { STATE.imageBatch = iBat.getAttribute('data-image-batch'); render(); return; }
+
+    /* 通用 data-action 分发 */
     var actEl = t.closest('[data-action]');
     if (actEl) {
       var act = actEl.getAttribute('data-action');
@@ -3088,11 +3597,22 @@
         if (STATE.authRole !== 'admin') {
           STATE.authRole = 'admin';
           STATE.opsUnmasked = true;
-          showToast('已通过管理员会话校验并展示完整台账');
+          showToast('已验证管理员会话并展开完整说明');
         } else {
           STATE.opsUnmasked = !STATE.opsUnmasked;
         }
         render();
+      } else if (act === 'unlock-admin-demo') {
+        STATE.authRole = 'admin';
+        if (STATE.domain === 'log') STATE.sub.log = 'traffic';
+        render();
+        showToast('管理员会话已建立（HttpOnly Cookie 模拟）');
+      } else if (act === 'regen-modal-token') {
+        var tkInp = document.getElementById('mu-token');
+        if (tkInp) tkInp.value = genToken();
+      } else if (act === 'regen-modal-uuid') {
+        var uuInp = document.getElementById('mu-uuid');
+        if (uuInp) uuInp.value = genUuid();
       } else if (act === 'open-archive') {
         var archHtml = Object.keys(DATA.briefings).map(function (d) {
           var b = DATA.briefings[d];
@@ -3103,100 +3623,172 @@
         openDrawer('往期早报归档', archHtml);
       } else if (act === 'copy-briefing') {
         var cur = DATA.briefings[STATE.briefingDate];
-        var txt = cur.label + ' AI 早报\n\n' + cur.items.map(function (p, i) { return (i + 1) + '. ' + p.title + '\n   ' + p.summary; }).join('\n');
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(function () {});
+        var bTxt = cur.label + ' AI 早报\n\n' + cur.items.map(function (p, i) { return (i + 1) + '. ' + p.title + '\n   ' + p.summary; }).join('\n');
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(bTxt).catch(function () {});
         showToast('今日早报全文已复制到剪贴板');
       } else if (act === 'refresh-toast') {
-        showToast('已现查上游实时行情，共 21 项最新报价');
+        showToast('已现查新浪源实时行情，共 21 项最新报价');
       } else if (act === 'clear-price-filter') {
         STATE.priceQuery = '';
         STATE.sub.price = 'all';
         render();
       } else if (act === 'open-steam-lookup') {
-        openDrawer('Steam 实时查价代理 (/api/price/steam-price)',
-          '<p style="font-size:13px;color:var(--ink-2);margin-bottom:12px;">浏览器直调 Steam 官方接口会被 CORS 拦截，统一经同源 Serverless 代理查询国区实时现价：</p>' +
+        openDrawer('Steam 实时查价 (/api/steam-price)',
+          '<p style="font-size:13px;color:var(--ink-2);margin-bottom:12px;">经 jj-hub Serverless 代理查询 Steam 国区实时现价：</p>' +
           '<div style="display:flex;gap:8px;margin-bottom:14px;"><input class="input-box mono" id="steam-appid-inp" type="text" value="2050650" placeholder="输入 Steam AppID" style="flex:1;"><button class="btn btn-primary" type="button" data-action="exec-steam-lookup">查询</button></div>' +
           '<div id="steam-lookup-res" class="panel" style="padding:14px;font-size:13px;">AppID <b>2050650</b> · Resident Evil 4<br><span class="mono" style="color:var(--green);font-weight:700;">国区现价 ¥49.50 (-75%)</span> · 原价 ¥198.00</div>'
         );
       } else if (act === 'exec-steam-lookup') {
         var v = (document.getElementById('steam-appid-inp') || {}).value || '1174180';
         var box = document.getElementById('steam-lookup-res');
-        if (box) box.innerHTML = 'AppID <b>' + esc(v) + '</b> · 实时代理返回 200 OK<br><span class="mono" style="color:var(--green);font-weight:700;">国区特惠价 ¥69.75 (-75%)</span> · Cache-Control: s-maxage=300';
-      } else if (act === 'toggle-log-pause') {
-        STATE.logLivePaused = !STATE.logLivePaused;
+        if (box) box.innerHTML = 'AppID <b>' + esc(v) + '</b> · 实时返回 200 OK<br><span class="mono" style="color:var(--green);font-weight:700;">国区特惠价 ¥69.75 (-75%)</span>';
+      } else if (act === 'boot-gpu') {
+        bootGpuInstance(false);
+      } else if (act === 'boot-gpu-fallback') {
+        STATE.gpuState = 'stopped';
+        bootGpuInstance(true);
+      } else if (act === 'stop-gpu') {
+        STATE.gpuState = 'stopped';
         render();
-      } else if (act === 'open-sub-qr') {
-        openDrawer('专属订阅二维码（阅后即焚）',
-          '<div style="text-align:center;padding:16px;">' +
-          '<svg width="168" height="168" viewBox="0 0 120 120" style="border:1px solid var(--hairline);border-radius:12px;padding:12px;background:#fff;">' +
-          '<rect x="10" y="10" width="28" height="28" fill="none" stroke="#1d1d1f" stroke-width="6"/><rect x="18" y="18" width="12" height="12" fill="#1d1d1f"/>' +
-          '<rect x="82" y="10" width="28" height="28" fill="none" stroke="#1d1d1f" stroke-width="6"/><rect x="90" y="18" width="12" height="12" fill="#1d1d1f"/>' +
-          '<rect x="10" y="82" width="28" height="28" fill="none" stroke="#1d1d1f" stroke-width="6"/><rect x="18" y="90" width="12" height="12" fill="#1d1d1f"/>' +
-          '<path d="M50 14h8v8h-8zM64 22h8v14h-8zM48 48h24v24H48zM16 52h18v8H16zM84 54h22v8H84zM52 86h16v20H52zM82 84h24v22H82z" fill="#1d1d1f"/>' +
-          '</svg>' +
-          '<p style="font-size:12.5px;color:var(--ink-2);margin-top:12px;">使用 Shadowrocket 或 Clash 扫码直接导入 sub_****9c4e</p></div>'
+        showToast('已释放 GPU 实例停止计费');
+      } else if (act === 'toggle-video-ref') {
+        STATE.videoHasRef = !STATE.videoHasRef;
+        render();
+      } else if (act === 'run-comfy-video') {
+        startComfyJob('视频：' + STATE.videoPrompt.slice(0, 14) + '…');
+      } else if (act === 'run-comfy-image') {
+        startComfyJob('图片：' + STATE.imagePrompt.slice(0, 14) + '…');
+      } else if (act === 'add-story-shot') {
+        var pj = getActiveProject();
+        pj.shots.push({
+          id: 's' + Date.now(),
+          dur: '4s · 新镜头',
+          visual: '推门走出便利店，黎明微光映在雨后积水路面上',
+          line: '雨停了，新的一天刚刚开始。',
+          kfSeed: Math.floor(410 + Math.random() * 500),
+          kfOk: false,
+          clipPct: 0
+        });
+        render();
+        showToast('已新增分镜 #' + pj.shots.length);
+      } else if (act === 'remux-story') {
+        var pj2 = getActiveProject();
+        var subV = (document.getElementById('mix-sub-inp') || {}).value;
+        var voiV = (document.getElementById('mix-voice-inp') || {}).value;
+        var bgmV = (document.getElementById('mix-bgm-inp') || {}).value;
+        if (subV) pj2.mix.subtitle = subV;
+        if (voiV) pj2.mix.voice = voiV;
+        if (bgmV) pj2.mix.bgm = bgmV;
+        startComfyJob(pj2.title + ' · 拼接字幕配音BGM');
+      } else if (act === 'simulate-refresh-recover') {
+        STATE.activeJob = {
+          id: 'JOB-8842',
+          modeLabel: getActiveProject().title + ' · 逐镜渲染任务',
+          pct: 46,
+          restored: true
+        };
+        saveActiveJobToStorage();
+        render();
+        startJobPolling();
+        showToast('已模拟页面刷新：从持久化状态自动恢复任务进度 46%');
+      } else if (act === 'open-comfy-library') {
+        var libHtml = DATA.comfyProjects.map(function (p) {
+          return '<div class="panel" style="padding:12px;margin-bottom:10px;">' +
+            '<div style="display:flex;justify-content:space-between;"><strong>' + esc(p.title) + '</strong><span class="tag tag-blue">第 ' + p.step + '/6 步</span></div>' +
+            '<div style="font-size:12px;color:var(--ink-3);margin:4px 0 8px;">' + p.shots.length + ' 镜 · 更新于 ' + esc(p.updatedAt) + '</div>' +
+            '<button class="btn btn-sm btn-primary" type="button" data-load-project="' + p.id + '">切换并恢复进度</button></div>';
+        }).join('');
+        openDrawer('项目与作品库持久化', libHtml);
+      } else if (act === 'open-advanced-comfy') {
+        openDrawer('ComfyUI 高级模式入口',
+          '<p style="font-size:13px;color:var(--ink-2);line-height:1.6;margin-bottom:14px;">高级模式面向低频底层节点调试需求。进入时由当前已认证的管理员会话签发短期单次通行票据跳转至受保护的底层节点画布，绝不向公网裸奔无鉴权链接。</p>' +
+          '<div class="panel" style="padding:14px;font-size:12.5px;margin-bottom:14px;" class="mono">' +
+            '当前绑定实例：<b>' + esc(STATE.gpuTier) + '</b> (状态: ' + esc(STATE.gpuState) + ')<br>' +
+            '鉴权保护：<b>hub_admin_sid 已校验</b>' +
+          '</div>' +
+          '<button class="btn btn-primary" type="button" onclick="document.getElementById(\'drawer-backdrop\').classList.remove(\'is-open\');" style="width:100%;">确认（演练完成）</button>'
         );
-      } else if (act === 'open-new-token') {
-        openDrawer('签发新的一人一 Token 订阅',
-          '<form id="new-token-form" style="display:flex;flex-direction:column;gap:12px;">' +
-          '<div><label class="form-label">设备或成员备注名</label><input class="input-box" id="nt-alias" type="text" placeholder="例如：MacBook-Air 出差机" required style="width:100%;"></div>' +
-          '<div><label class="form-label">月度流量配额 (GB)</label><input class="input-box mono" id="nt-limit" type="number" value="100" min="5" max="2000" style="width:100%;"></div>' +
-          '<div><label class="form-label">到期时间</label><input class="input-box mono" id="nt-exp" type="text" value="2027-12-31" style="width:100%;"></div>' +
-          '<button class="btn btn-primary" type="submit" style="min-height:40px;margin-top:4px;">立即签发独立 Token</button>' +
-          '</form>'
-        );
-      } else if (act === 'toggle-comfy-adv') {
-        STATE.comfyAdvOpen = !STATE.comfyAdvOpen;
-        render();
-      } else if (act === 'cycle-ref-img') {
-        STATE.comfyRefIndex = (STATE.comfyRefIndex + 1) % STATE.comfyGallery.length;
-        render();
-      } else if (act === 'run-comfy') {
-        triggerComfyGenerate();
-      } else if (act === 'reuse-comfy-seed') {
-        var g = STATE.comfyGallery[STATE.comfySelectedArt];
-        STATE.comfyPrompt = g.title;
-        STATE.comfyRatio = g.ratio;
-        render();
-        showToast('已将 Seed ' + g.seed + ' 与比例回填至左侧工作台');
       }
     }
   });
 
-  /* 表单与实时输入监听 */
+  /* 表单提交处理（用量自查 / 管理员登录 / 用户设置弹窗单保存 / IP 备注保存） */
   document.addEventListener('submit', function (e) {
-    if (e.target && e.target.id === 'auth-gate-form') {
+    if (e.target && e.target.id === 'selfcheck-form') {
       e.preventDefault();
-      var inp = document.getElementById('auth-secret-input');
-      if (!inp || !inp.value.trim()) {
-        showToast('请输入验证口令，或点击下方样板体验按钮');
+      var inp = document.getElementById('selfcheck-token-inp');
+      STATE.selfCheckInput = (inp && inp.value.trim()) || '';
+      STATE.selfCheckResultToken = STATE.selfCheckInput;
+      render();
+      showToast('已更新用量自查结果');
+    } else if (e.target && e.target.id === 'admin-login-form') {
+      e.preventDefault();
+      var pInp = document.getElementById('admin-pass-input');
+      if (!pInp || !pInp.value.trim()) {
+        showToast('请输入管理员口令，或点击下方一键体验按钮');
         return;
       }
-      STATE.authRole = (STATE.domain === 'log' && STATE.authGateTab === 'sub') ? 'sub' : 'admin';
+      STATE.authRole = 'admin';
+      if (STATE.domain === 'log') STATE.sub.log = 'traffic';
       render();
-      showToast('验证通过 · 已建立受保护会话');
-    } else if (e.target && e.target.id === 'new-token-form') {
+      showToast('管理员验证通过 · 会话已建立');
+    } else if (e.target && e.target.id === 'user-single-save-form') {
       e.preventDefault();
-      var alias = (document.getElementById('nt-alias') || {}).value || '新增设备';
-      var lim = parseInt((document.getElementById('nt-limit') || {}).value, 10) || 100;
-      var exp = (document.getElementById('nt-exp') || {}).value || '长期有效';
-      var hex = Math.floor(4096 + Math.random() * 60000).toString(16);
-      DATA.tokens.unshift({
-        id: 't' + Date.now(),
-        alias: alias,
-        masked: 'sub_****' + hex,
-        usedGb: 0,
-        limitGb: lim,
-        devices: 0,
-        expire: exp,
-        active: true
+      var nameVal = (document.getElementById('mu-name') || {}).value || '未命名用户';
+      var tokenVal = (document.getElementById('mu-token') || {}).value || genToken();
+      var uuidVal = (document.getElementById('mu-uuid') || {}).value || genUuid();
+      var quotaRaw = parseInt((document.getElementById('mu-quota') || {}).value, 10);
+      var quotaVal = isNaN(quotaRaw) || quotaRaw < 0 ? 10 : quotaRaw;
+      var checkedNodes = [];
+      document.querySelectorAll('input[name="modal-node"]:checked').forEach(function (cb) {
+        checkedNodes.push(cb.value);
       });
-      closeDrawer();
+      if (!checkedNodes.length) checkedNodes = ['GCP'];
+
+      if (STATE.editingUserId === 'new') {
+        DATA.logUsers.unshift({
+          id: 'u' + Date.now(),
+          name: nameVal,
+          token: tokenVal,
+          uuid: uuidVal,
+          nodes: checkedNodes,
+          quotaGb: quotaVal,
+          usedGb: 0,
+          status: 'active'
+        });
+        showToast('已保存新增用户：' + nameVal + '（配额 ' + (quotaVal === 0 ? '不限' : quotaVal + 'GB') + ' · 节点 ' + checkedNodes.join(',') + '）');
+      } else {
+        DATA.logUsers.forEach(function (u) {
+          if (u.id === STATE.editingUserId) {
+            u.name = nameVal;
+            u.token = tokenVal;
+            u.uuid = uuidVal;
+            u.nodes = checkedNodes;
+            u.quotaGb = quotaVal;
+            if (quotaVal > 0 && u.usedGb >= quotaVal) {
+              u.status = 'auto_disabled';
+            } else if (u.status === 'auto_disabled' && (quotaVal === 0 || u.usedGb < quotaVal)) {
+              u.status = 'active';
+            }
+          }
+        });
+        showToast('设置已单次保存生效');
+      }
+      closeModal();
       render();
-      showToast('已签发一人一 Token：sub_****' + hex);
+    } else if (e.target && e.target.id === 'ip-remark-form') {
+      e.preventDefault();
+      var remVal = ((document.getElementById('ip-remark-inp') || {}).value || '').trim();
+      DATA.ipRecords.forEach(function (r) {
+        if (r.id === STATE.editingIpId) r.remark = remVal;
+      });
+      closeModal();
+      render();
+      showToast('IP 备注已保存');
     }
   });
 
+  /* 实时文本编辑绑定（包括故事第 2 步剧本可编辑、角色特征编辑、搜索框） */
   document.addEventListener('input', function (e) {
     var t = e.target;
     if (t.id === 'cmd-search-input') {
@@ -3207,22 +3799,33 @@
       render();
       var np = document.getElementById('price-search-input');
       if (np) { np.focus(); try { np.setSelectionRange(pos, pos); } catch (err) {} }
-    } else if (t.id === 'log-search-input') {
-      STATE.logQuery = t.value;
+    } else if (t.id === 'ip-search-inp') {
+      STATE.ipSearchQuery = t.value;
       var pos2 = t.selectionStart;
       render();
-      var nl = document.getElementById('log-search-input');
-      if (nl) { nl.focus(); try { nl.setSelectionRange(pos2, pos2); } catch (err) {} }
-    } else if (t.id === 'comfy-denoise-range') {
-      STATE.comfyDenoise = t.value;
-      var dv = document.getElementById('denoise-val');
-      if (dv) dv.textContent = t.value;
-    } else if (t.id === 'comfy-prompt-input') {
-      STATE.comfyPrompt = t.value;
+      var ni = document.getElementById('ip-search-inp');
+      if (ni) { ni.focus(); try { ni.setSelectionRange(pos2, pos2); } catch (err) {} }
+    } else if (t.id === 'comfy-video-prompt') {
+      STATE.videoPrompt = t.value;
+    } else if (t.id === 'comfy-image-prompt') {
+      STATE.imagePrompt = t.value;
+    } else if (t.id === 'st-title-inp') {
+      getActiveProject().title = t.value;
+    } else if (t.id === 'st-idea-inp') {
+      getActiveProject().idea = t.value;
+    } else if (t.hasAttribute('data-shot-visual')) {
+      var svIdx = parseInt(t.getAttribute('data-shot-visual'), 10);
+      if (getActiveProject().shots[svIdx]) getActiveProject().shots[svIdx].visual = t.value;
+    } else if (t.hasAttribute('data-shot-line')) {
+      var slIdx = parseInt(t.getAttribute('data-shot-line'), 10);
+      if (getActiveProject().shots[slIdx]) getActiveProject().shots[slIdx].line = t.value;
+    } else if (t.hasAttribute('data-role-look')) {
+      var rlIdx = parseInt(t.getAttribute('data-role-look'), 10);
+      if (getActiveProject().roles[rlIdx]) getActiveProject().roles[rlIdx].look = t.value;
     }
   });
 
-  /* 键盘可达性：⌘K / Ctrl+K 命令面板、Esc 关闭浮层、⌘Enter 生图、左右方向键切换分段Tab、1-5 切主导航 */
+  /* 键盘快捷键 */
   document.addEventListener('keydown', function (e) {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
@@ -3231,12 +3834,8 @@
     }
     if (e.key === 'Escape') {
       closeCmd();
+      closeModal();
       closeDrawer();
-      return;
-    }
-    if ((e.metaKey || e.ctrlKey) && e.key === 'Enter' && STATE.domain === 'comfy' && STATE.authRole === 'admin') {
-      e.preventDefault();
-      triggerComfyGenerate();
       return;
     }
     var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
@@ -3268,6 +3867,7 @@
   });
 
   syncFromLocation();
+  restoreActiveJobFromStorage();
   render();
 })();
 </script>
