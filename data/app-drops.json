@@ -1,33 +1,6 @@
 {
- "date": "2027-01-01",
+ "date": "2027-01-02",
  "drops": [
-  {
-   "id": 1239299402,
-   "name": "Street Fighter IV CE",
-   "prices": {
-    "US": {
-     "label": "美区",
-     "symbol": "$",
-     "price": 0.99,
-     "hist_max": 4.99,
-     "currency": "USD"
-    },
-    "HK": {
-     "label": "港区",
-     "symbol": "HK$",
-     "price": 8.0,
-     "hist_max": 40.0,
-     "currency": "HKD"
-    }
-   },
-   "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/37/b7/9d/37b79d48-f250-0a7a-b93e-e840975c4694/AppIcon-0-0-1x_U007emarketing-0-9-0-85-220.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/us/app/street-fighter-iv-ce/id1239299402?uo=4",
-   "region": "US",
-   "discount": 80,
-   "original_price": 4.99,
-   "is_free": false
-  },
   {
    "id": 6833608280,
    "name": "FarView 远迹:看更大的世界，去更远的地方",
@@ -46,6 +19,33 @@
    "region": "CN",
    "discount": 79,
    "original_price": 28.0,
+   "is_free": false
+  },
+  {
+   "id": 6670749900,
+   "name": "再戰江湖 - 金庸群俠傳MOD復刻",
+   "prices": {
+    "US": {
+     "label": "美区",
+     "symbol": "$",
+     "price": 0.29,
+     "hist_max": 0.99,
+     "currency": "USD"
+    },
+    "HK": {
+     "label": "港区",
+     "symbol": "HK$",
+     "price": 2.0,
+     "hist_max": 8.0,
+     "currency": "HKD"
+    }
+   },
+   "platform": "ios",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ef/dd/23/efdd23f6-0a3d-f631-e20b-68825b17423c/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-0-0-0-GLES2_U002c0-512MB-85-220-0-0.png/256x256bb.jpg",
+   "url": "https://apps.apple.com/us/app/%E5%86%8D%E6%88%B0%E6%B1%9F%E6%B9%96-%E9%87%91%E5%BA%B8%E7%BE%A4%E4%BF%A0%E5%82%B3mod%E5%BE%A9%E5%88%BB/id6670749900?uo=4",
+   "region": "HK",
+   "discount": 75,
+   "original_price": 8.0,
    "is_free": false
   },
   {
@@ -80,67 +80,6 @@
    "region": "HK",
    "discount": 75,
    "original_price": 8.0,
-   "is_free": false
-  },
-  {
-   "id": 6823616626,
-   "name": "PoLab",
-   "prices": {
-    "CN": {
-     "label": "国区",
-     "symbol": "¥",
-     "price": 3.0,
-     "hist_max": 8.0,
-     "currency": "CNY"
-    },
-    "US": {
-     "label": "美区",
-     "symbol": "$",
-     "price": 0.99,
-     "hist_max": 0.99,
-     "currency": "USD"
-    },
-    "HK": {
-     "label": "港区",
-     "symbol": "HK$",
-     "price": 8.0,
-     "hist_max": 8.0,
-     "currency": "HKD"
-    }
-   },
-   "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/2d/58/47/2d5847b5-38f5-e995-8dc0-9b7d735d6ab9/AppIcon-0-0-1x_U007epad-0-1-85-220.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/cn/app/polab/id6823616626?uo=4",
-   "region": "CN",
-   "discount": 62,
-   "original_price": 8.0,
-   "is_free": false
-  },
-  {
-   "id": 1610947489,
-   "name": "Poppy Playtime Chapter 1",
-   "prices": {
-    "US": {
-     "label": "美区",
-     "symbol": "$",
-     "price": 1.49,
-     "hist_max": 2.99,
-     "currency": "USD"
-    },
-    "HK": {
-     "label": "港区",
-     "symbol": "HK$",
-     "price": 11.0,
-     "hist_max": 22.0,
-     "currency": "HKD"
-    }
-   },
-   "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple112/v4/40/e1/ab/40e1abb0-cfcb-1efb-2eac-f8b274028e8c/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-0-0-0-GLES2_U002c0-512MB-85-220-0-0.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/us/app/poppy-playtime-chapter-1/id1610947489?uo=4",
-   "region": "US",
-   "discount": 50,
-   "original_price": 2.99,
    "is_free": false
   },
   {
@@ -222,33 +161,6 @@
    "region": "US",
    "discount": 40,
    "original_price": 4.99,
-   "is_free": false
-  },
-  {
-   "id": 6502453075,
-   "name": "Balatro",
-   "prices": {
-    "US": {
-     "label": "美区",
-     "symbol": "$",
-     "price": 5.99,
-     "hist_max": 9.99,
-     "currency": "USD"
-    },
-    "HK": {
-     "label": "港区",
-     "symbol": "HK$",
-     "price": 45.0,
-     "hist_max": 75.0,
-     "currency": "HKD"
-    }
-   },
-   "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/15/e9/5b/15e95bce-1dee-47dc-30b7-29920a1b5e16/iOS_AppIcon_Premium-0-0-1x_U007epad-0-1-85-220.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/us/app/balatro/id6502453075?uo=4",
-   "region": "US",
-   "discount": 40,
-   "original_price": 9.99,
    "is_free": false
   },
   {
@@ -420,33 +332,6 @@
    "is_free": false
   },
   {
-   "id": 6450008138,
-   "name": "Strange Horticulture",
-   "prices": {
-    "US": {
-     "label": "美区",
-     "symbol": "$",
-     "price": 3.99,
-     "hist_max": 5.99,
-     "currency": "USD"
-    },
-    "HK": {
-     "label": "港区",
-     "symbol": "HK$",
-     "price": 28.0,
-     "hist_max": 38.0,
-     "currency": "HKD"
-    }
-   },
-   "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/0b/e2/34/0be2344a-74aa-645f-ccde-63f7f24cce9b/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/us/app/strange-horticulture/id6450008138?uo=4",
-   "region": "US",
-   "discount": 33,
-   "original_price": 5.99,
-   "is_free": false
-  },
-  {
    "id": 6743115658,
    "name": "TABS Pocket Edition",
    "prices": {
@@ -521,53 +406,6 @@
    "is_free": false
   },
   {
-   "id": 1668755109,
-   "name": "Brotato:Premium",
-   "prices": {
-    "US": {
-     "label": "美区",
-     "symbol": "$",
-     "price": 3.49,
-     "hist_max": 4.99,
-     "currency": "USD"
-    },
-    "HK": {
-     "label": "港区",
-     "symbol": "HK$",
-     "price": 28.0,
-     "hist_max": 38.0,
-     "currency": "HKD"
-    }
-   },
-   "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a6/7d/88/a67d885d-b882-a298-f856-be1692e72a74/AppIcon-1x_U007emarketing-0-8-0-85-220-0.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/us/app/brotato-premium/id1668755109?uo=4",
-   "region": "US",
-   "discount": 30,
-   "original_price": 4.99,
-   "is_free": false
-  },
-  {
-   "id": 1584313012,
-   "name": "笼中窥梦",
-   "prices": {
-    "CN": {
-     "label": "国区",
-     "symbol": "¥",
-     "price": 18.0,
-     "hist_max": 25.0,
-     "currency": "CNY"
-    }
-   },
-   "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/0d/e0/66/0de0660e-222b-b9bc-66d8-5fb98d4567a0/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-0-0-0-GLES2_U002c0-512MB-85-220-0-0.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/cn/app/%E7%AC%BC%E4%B8%AD%E7%AA%A5%E6%A2%A6/id1584313012?uo=4",
-   "region": "CN",
-   "discount": 28,
-   "original_price": 25.0,
-   "is_free": false
-  },
-  {
    "id": 1614200925,
    "name": "部落与弯刀",
    "prices": {
@@ -582,6 +420,26 @@
    "platform": "ios",
    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/6a/e7/53/6ae75343-ca8a-ae19-49b5-e4d2ab65c23f/AppIcon-1x_U007emarketing-0-8-0-85-220-0.png/256x256bb.jpg",
    "url": "https://apps.apple.com/cn/app/%E9%83%A8%E8%90%BD%E4%B8%8E%E5%BC%AF%E5%88%80/id1614200925?uo=4",
+   "region": "CN",
+   "discount": 28,
+   "original_price": 25.0,
+   "is_free": false
+  },
+  {
+   "id": 6738571698,
+   "name": "心灵渡船-灵魂摆渡人正版移植手游",
+   "prices": {
+    "CN": {
+     "label": "国区",
+     "symbol": "¥",
+     "price": 18.0,
+     "hist_max": 25.0,
+     "currency": "CNY"
+    }
+   },
+   "platform": "ios",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/b6/99/31/b69931eb-67d9-0d79-a61a-6f19e8a2ca94/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/256x256bb.jpg",
+   "url": "https://apps.apple.com/cn/app/%E5%BF%83%E7%81%B5%E6%B8%A1%E8%88%B9-%E7%81%B5%E9%AD%82%E6%91%86%E6%B8%A1%E4%BA%BA%E6%AD%A3%E7%89%88%E7%A7%BB%E6%A4%8D%E6%89%8B%E6%B8%B8/id6738571698?uo=4",
    "region": "CN",
    "discount": 28,
    "original_price": 25.0,
@@ -672,33 +530,6 @@
    "region": "CN",
    "discount": 20,
    "original_price": 15.0,
-   "is_free": false
-  },
-  {
-   "id": 6742472194,
-   "name": "Tale of Immortal",
-   "prices": {
-    "US": {
-     "label": "美区",
-     "symbol": "$",
-     "price": 7.99,
-     "hist_max": 9.99,
-     "currency": "USD"
-    },
-    "HK": {
-     "label": "港区",
-     "symbol": "HK$",
-     "price": 52.0,
-     "hist_max": 58.0,
-     "currency": "HKD"
-    }
-   },
-   "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/5c/10/cc/5c10cc42-6c03-a3e1-4edb-09c0a72627ec/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/us/app/tale-of-immortal/id6742472194?uo=4",
-   "region": "US",
-   "discount": 20,
-   "original_price": 9.99,
    "is_free": false
   },
   {
@@ -856,6 +687,36 @@
    "platform": "ios",
    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/5f/e8/9e/5fe89eb9-fd91-1dc0-21bb-45e8592bcbf3/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/256x256bb.jpg",
    "url": "https://apps.apple.com/cn/app/liveatc-air-radio/id317809458?uo=4"
+  },
+  {
+   "id": 335709058,
+   "name": "Stylebook",
+   "prices": {
+    "CN": {
+     "label": "国区",
+     "symbol": "¥",
+     "price": 38.0,
+     "hist_max": 38.0,
+     "currency": "CNY"
+    },
+    "US": {
+     "label": "美区",
+     "symbol": "$",
+     "price": 4.99,
+     "hist_max": 4.99,
+     "currency": "USD"
+    },
+    "HK": {
+     "label": "港区",
+     "symbol": "HK$",
+     "price": 38.0,
+     "hist_max": 38.0,
+     "currency": "HKD"
+    }
+   },
+   "platform": "ios",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/04/93/f1/0493f14c-b0ca-afc0-8258-acc3b36acdbc/AppIcon-0-0-1x_U007emarketing-0-5-85-220.png/256x256bb.jpg",
+   "url": "https://apps.apple.com/cn/app/stylebook/id335709058?uo=4"
   },
   {
    "id": 357404131,
@@ -1038,8 +899,8 @@
    "url": "https://apps.apple.com/cn/app/skyview/id404990064?uo=4"
   },
   {
-   "id": 432791399,
-   "name": "Cloud Baby Monitor",
+   "id": 415038787,
+   "name": "Photo Measures",
    "prices": {
     "CN": {
      "label": "国区",
@@ -1054,11 +915,48 @@
      "price": 6.99,
      "hist_max": 6.99,
      "currency": "USD"
+    },
+    "HK": {
+     "label": "港区",
+     "symbol": "HK$",
+     "price": 58.0,
+     "hist_max": 58.0,
+     "currency": "HKD"
     }
    },
    "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/5f/32/ee/5f32eeb3-1664-cc2e-9074-03f4281147a8/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/cn/app/cloud-baby-monitor/id432791399?uo=4"
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/4c/be/5d/4cbe5d74-bb0a-4c86-9f60-e67d345b1144/AppIcon-1x_U007emarketing-0-9-0-85-220-0.png/256x256bb.jpg",
+   "url": "https://apps.apple.com/cn/app/photo-measures/id415038787?uo=4"
+  },
+  {
+   "id": 415592340,
+   "name": "圣经工具(和合本修订版)",
+   "prices": {
+    "CN": {
+     "label": "国区",
+     "symbol": "¥",
+     "price": 38.0,
+     "hist_max": 38.0,
+     "currency": "CNY"
+    },
+    "US": {
+     "label": "美区",
+     "symbol": "$",
+     "price": 5.99,
+     "hist_max": 5.99,
+     "currency": "USD"
+    },
+    "HK": {
+     "label": "港区",
+     "symbol": "HK$",
+     "price": 48.0,
+     "hist_max": 48.0,
+     "currency": "HKD"
+    }
+   },
+   "platform": "ios",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d7/fa/d6/d7fad662-9ee5-66a5-490e-560f6cda495b/AppIcon-0-0-1x_U007emarketing-0-5-85-220.png/256x256bb.jpg",
+   "url": "https://apps.apple.com/cn/app/%E5%9C%A3%E7%BB%8F%E5%B7%A5%E5%85%B7-%E5%92%8C%E5%90%88%E6%9C%AC%E4%BF%AE%E8%AE%A2%E7%89%88/id415592340?uo=4"
   },
   {
    "id": 432850619,
@@ -1089,6 +987,36 @@
    "platform": "ios",
    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/6d/22/19/6d221987-26f4-6c94-3025-8fbf0dfb6f2a/AppIcon-0-0-1x_U007epad-0-1-85-220.png/256x256bb.jpg",
    "url": "https://apps.apple.com/cn/app/fl-studio-mobile/id432850619?uo=4"
+  },
+  {
+   "id": 435871950,
+   "name": "HappyCow - Vegan Food Near You",
+   "prices": {
+    "CN": {
+     "label": "国区",
+     "symbol": "¥",
+     "price": 38.0,
+     "hist_max": 38.0,
+     "currency": "CNY"
+    },
+    "US": {
+     "label": "美区",
+     "symbol": "$",
+     "price": 4.99,
+     "hist_max": 4.99,
+     "currency": "USD"
+    },
+    "HK": {
+     "label": "港区",
+     "symbol": "HK$",
+     "price": 38.0,
+     "hist_max": 38.0,
+     "currency": "HKD"
+    }
+   },
+   "platform": "ios",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/20/74/8f/20748fd8-7ae5-e527-8dd5-0fef2d79dfc6/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/256x256bb.jpg",
+   "url": "https://apps.apple.com/cn/app/happycow-vegan-food-near-you/id435871950?uo=4"
   },
   {
    "id": 449735650,
@@ -1137,36 +1065,6 @@
    "url": "https://apps.apple.com/us/app/flick-home-run/id454086751?uo=4"
   },
   {
-   "id": 469338840,
-   "name": "飞常准PRO-全球航班查询机票酒店预订",
-   "prices": {
-    "CN": {
-     "label": "国区",
-     "symbol": "¥",
-     "price": 1.0,
-     "hist_max": 1.0,
-     "currency": "CNY"
-    },
-    "US": {
-     "label": "美区",
-     "symbol": "$",
-     "price": 0.99,
-     "hist_max": 0.99,
-     "currency": "USD"
-    },
-    "HK": {
-     "label": "港区",
-     "symbol": "HK$",
-     "price": 8.0,
-     "hist_max": 8.0,
-     "currency": "HKD"
-    }
-   },
-   "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f3/64/48/f3644832-60d7-5f99-6ffe-a65961dd427d/AppIconPro-0-0-1x_U007emarketing-0-8-0-85-220.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/cn/app/%E9%A3%9E%E5%B8%B8%E5%87%86pro-%E5%85%A8%E7%90%83%E8%88%AA%E7%8F%AD%E6%9F%A5%E8%AF%A2%E6%9C%BA%E7%A5%A8%E9%85%92%E5%BA%97%E9%A2%84%E8%AE%A2/id469338840?uo=4"
-  },
-  {
    "id": 479516143,
    "name": "Minecraft: Play with Friends!",
    "prices": {
@@ -1188,59 +1086,6 @@
    "platform": "ios",
    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d6/db/8d/d6db8ddf-4c14-6966-97c8-8bca2e3fcb18/AppIcon-0-0-1x_U007emarketing-0-10-0-85-220.png/256x256bb.jpg",
    "url": "https://apps.apple.com/us/app/minecraft-play-with-friends/id479516143?uo=4"
-  },
-  {
-   "id": 483247714,
-   "name": "蒙哥英语原版阅读器 (Meerkat Reader)",
-   "prices": {
-    "CN": {
-     "label": "国区",
-     "symbol": "¥",
-     "price": 22.0,
-     "hist_max": 22.0,
-     "currency": "CNY"
-    },
-    "US": {
-     "label": "美区",
-     "symbol": "$",
-     "price": 2.99,
-     "hist_max": 2.99,
-     "currency": "USD"
-    },
-    "HK": {
-     "label": "港区",
-     "symbol": "HK$",
-     "price": 22.0,
-     "hist_max": 22.0,
-     "currency": "HKD"
-    }
-   },
-   "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple122/v4/2d/d4/86/2dd48640-28ea-b8e2-71e3-6d2c6d465c1d/AppIcon-1x_U007emarketing-0-7-0-85-220.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/cn/app/%E8%92%99%E5%93%A5%E8%8B%B1%E8%AF%AD%E5%8E%9F%E7%89%88%E9%98%85%E8%AF%BB%E5%99%A8-meerkat-reader/id483247714?uo=4"
-  },
-  {
-   "id": 491231653,
-   "name": "大富翁 4 Fun",
-   "prices": {
-    "US": {
-     "label": "美区",
-     "symbol": "$",
-     "price": 1.99,
-     "hist_max": 1.99,
-     "currency": "USD"
-    },
-    "HK": {
-     "label": "港区",
-     "symbol": "HK$",
-     "price": 18.0,
-     "hist_max": 18.0,
-     "currency": "HKD"
-    }
-   },
-   "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d2/17/05/d21705fa-fa4a-6041-bf59-3f79165d9ab0/AppIcon-1x_U007emarketing-0-6-85-220-0.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/us/app/%E5%A4%A7%E5%AF%8C%E7%BF%81-4-fun/id491231653?uo=4"
   },
   {
    "id": 497716362,
@@ -1271,6 +1116,66 @@
    "platform": "ios",
    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/63/6b/76/636b7670-6ed6-1e98-1d93-821fad802a56/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/256x256bb.jpg",
    "url": "https://apps.apple.com/cn/app/tonalenergy-%E8%B0%83%E9%9F%B3%E5%99%A8-%E8%8A%82%E6%8B%8D%E5%99%A8/id497716362?uo=4"
+  },
+  {
+   "id": 505367096,
+   "name": "世界迷雾",
+   "prices": {
+    "CN": {
+     "label": "国区",
+     "symbol": "¥",
+     "price": 198.0,
+     "hist_max": 198.0,
+     "currency": "CNY"
+    },
+    "US": {
+     "label": "美区",
+     "symbol": "$",
+     "price": 30.0,
+     "hist_max": 30.0,
+     "currency": "USD"
+    },
+    "HK": {
+     "label": "港区",
+     "symbol": "HK$",
+     "price": 228.0,
+     "hist_max": 228.0,
+     "currency": "HKD"
+    }
+   },
+   "platform": "ios",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d3/74/d5/d374d547-c42c-59b7-0fbf-0fcd8d7558d0/AppIcon-0-0-1x_U007epad-0-1-85-220.png/256x256bb.jpg",
+   "url": "https://apps.apple.com/cn/app/%E4%B8%96%E7%95%8C%E8%BF%B7%E9%9B%BE/id505367096?uo=4"
+  },
+  {
+   "id": 510119487,
+   "name": "AnatomyMapp",
+   "prices": {
+    "CN": {
+     "label": "国区",
+     "symbol": "¥",
+     "price": 148.0,
+     "hist_max": 148.0,
+     "currency": "CNY"
+    },
+    "US": {
+     "label": "美区",
+     "symbol": "$",
+     "price": 19.99,
+     "hist_max": 19.99,
+     "currency": "USD"
+    },
+    "HK": {
+     "label": "港区",
+     "symbol": "HK$",
+     "price": 148.0,
+     "hist_max": 148.0,
+     "currency": "HKD"
+    }
+   },
+   "platform": "ios",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/34/d5/f2/34d5f2ce-2384-d466-6dc2-1e256fd059cb/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/256x256bb.jpg",
+   "url": "https://apps.apple.com/cn/app/anatomymapp/id510119487?uo=4"
   },
   {
    "id": 519411018,
@@ -1326,36 +1231,6 @@
    "url": "https://apps.apple.com/us/app/plague-inc/id525818839?uo=4"
   },
   {
-   "id": 530425820,
-   "name": "东方财富领先版-财经资讯&股票开户",
-   "prices": {
-    "CN": {
-     "label": "国区",
-     "symbol": "¥",
-     "price": 1.0,
-     "hist_max": 1.0,
-     "currency": "CNY"
-    },
-    "US": {
-     "label": "美区",
-     "symbol": "$",
-     "price": 0.99,
-     "hist_max": 0.99,
-     "currency": "USD"
-    },
-    "HK": {
-     "label": "港区",
-     "symbol": "HK$",
-     "price": 8.0,
-     "hist_max": 8.0,
-     "currency": "HKD"
-    }
-   },
-   "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/3e/d9/c5/3ed9c500-1480-afa4-1c1b-e2720809b6ab/AppIcon-0-0-1x_U007epad-0-11-0-sRGB-85-220.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/cn/app/%E4%B8%9C%E6%96%B9%E8%B4%A2%E5%AF%8C%E9%A2%86%E5%85%88%E7%89%88-%E8%B4%A2%E7%BB%8F%E8%B5%84%E8%AE%AF-%E8%82%A1%E7%A5%A8%E5%BC%80%E6%88%B7/id530425820?uo=4"
-  },
-  {
    "id": 549105915,
    "name": "True Skate",
    "prices": {
@@ -1377,6 +1252,52 @@
    "platform": "ios",
    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/5c/5f/86/5c5f8606-6e87-acbc-ab68-54b258676a4e/AppIcon-1x_U007emarketing-0-11-0-85-220-0.png/256x256bb.jpg",
    "url": "https://apps.apple.com/us/app/true-skate/id549105915?uo=4"
+  },
+  {
+   "id": 550067264,
+   "name": "Cafeteria Nipponica",
+   "prices": {
+    "US": {
+     "label": "美区",
+     "symbol": "$",
+     "price": 1.99,
+     "hist_max": 1.99,
+     "currency": "USD"
+    },
+    "HK": {
+     "label": "港区",
+     "symbol": "HK$",
+     "price": 18.0,
+     "hist_max": 18.0,
+     "currency": "HKD"
+    }
+   },
+   "platform": "ios",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/d9/06/1e/d9061e7f-77b3-b41a-492c-8742ed260ce4/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-0-0-0-GLES2_U002c0-512MB-85-220-0-0.png/256x256bb.jpg",
+   "url": "https://apps.apple.com/us/app/cafeteria-nipponica/id550067264?uo=4"
+  },
+  {
+   "id": 555583948,
+   "name": "Gus on the Go: Cantonese",
+   "prices": {
+    "US": {
+     "label": "美区",
+     "symbol": "$",
+     "price": 3.99,
+     "hist_max": 3.99,
+     "currency": "USD"
+    },
+    "HK": {
+     "label": "港区",
+     "symbol": "HK$",
+     "price": 32.0,
+     "hist_max": 32.0,
+     "currency": "HKD"
+    }
+   },
+   "platform": "ios",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/92/18/ac/9218ac53-98eb-6af1-3211-7366a48e6b11/AppIcon-0-0-1x_U007epad-0-1-85-220.png/256x256bb.jpg",
+   "url": "https://apps.apple.com/us/app/gus-on-the-go-cantonese/id555583948?uo=4"
   },
   {
    "id": 563718995,
@@ -1425,36 +1346,6 @@
    "url": "https://apps.apple.com/us/app/pou/id575154654?uo=4"
   },
   {
-   "id": 577628510,
-   "name": "TeamSpeak 3",
-   "prices": {
-    "CN": {
-     "label": "国区",
-     "symbol": "¥",
-     "price": 8.0,
-     "hist_max": 8.0,
-     "currency": "CNY"
-    },
-    "US": {
-     "label": "美区",
-     "symbol": "$",
-     "price": 0.99,
-     "hist_max": 0.99,
-     "currency": "USD"
-    },
-    "HK": {
-     "label": "港区",
-     "symbol": "HK$",
-     "price": 8.0,
-     "hist_max": 8.0,
-     "currency": "HKD"
-    }
-   },
-   "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/2f/68/c1/2f68c132-4533-d431-35b1-0a7447ba2d0c/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/cn/app/teamspeak-3/id577628510?uo=4"
-  },
-  {
    "id": 578448682,
    "name": "Grand Theft Auto: Vice City",
    "prices": {
@@ -1476,29 +1367,6 @@
    "platform": "ios",
    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple113/v4/57/01/fd/5701fd72-a6a2-35db-0710-30a0fb014cc6/AppIcon-0-1x_U007emarketing-85-220-4.png/256x256bb.jpg",
    "url": "https://apps.apple.com/us/app/grand-theft-auto-vice-city/id578448682?uo=4"
-  },
-  {
-   "id": 578665578,
-   "name": "Threema. The Secure Messenger",
-   "prices": {
-    "US": {
-     "label": "美区",
-     "symbol": "$",
-     "price": 6.99,
-     "hist_max": 6.99,
-     "currency": "USD"
-    },
-    "HK": {
-     "label": "港区",
-     "symbol": "HK$",
-     "price": 58.0,
-     "hist_max": 58.0,
-     "currency": "HKD"
-    }
-   },
-   "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/51/78/98/517898df-593f-5717-c4bf-0e54fcb9cad3/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-85-220.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/us/app/threema-the-secure-messenger/id578665578?uo=4"
   },
   {
    "id": 586149216,
@@ -1561,6 +1429,29 @@
    "url": "https://apps.apple.com/cn/app/kingdom-rush-frontiers-%E5%A1%94%E9%98%B2%E5%8F%B2%E8%AF%97%E5%86%92%E9%99%A9/id598581396?uo=4"
   },
   {
+   "id": 600626116,
+   "name": "Papa's Burgeria To Go!",
+   "prices": {
+    "US": {
+     "label": "美区",
+     "symbol": "$",
+     "price": 0.99,
+     "hist_max": 0.99,
+     "currency": "USD"
+    },
+    "HK": {
+     "label": "港区",
+     "symbol": "HK$",
+     "price": 8.0,
+     "hist_max": 8.0,
+     "currency": "HKD"
+    }
+   },
+   "platform": "ios",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple114/v4/74/6f/8c/746f8c3d-f8d0-ce82-ba77-47bac118aa39/AppIcon-1x_U007emarketing-0-0-GLES2_U002c0-512MB-sRGB-0-0-0-85-220-0-0-0-6.png/256x256bb.jpg",
+   "url": "https://apps.apple.com/us/app/papas-burgeria-to-go/id600626116?uo=4"
+  },
+  {
    "id": 623592465,
    "name": "Heads Up!",
    "prices": {
@@ -1607,8 +1498,24 @@
    "url": "https://apps.apple.com/us/app/geometry-dash/id625334537?uo=4"
   },
   {
-   "id": 635819133,
-   "name": "Castle Raid 2",
+   "id": 640364616,
+   "name": "Terraria",
+   "prices": {
+    "US": {
+     "label": "美区",
+     "symbol": "$",
+     "price": 2.99,
+     "hist_max": 4.99,
+     "currency": "USD"
+    }
+   },
+   "platform": "ios",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d3/a1/b5/d3a1b5b8-883f-bd91-7813-95e7b81a3adf/AppIcon-1x_U007emarketing-0-8-0-85-220-0.png/256x256bb.jpg",
+   "url": "https://apps.apple.com/us/app/terraria/id640364616?uo=4"
+  },
+  {
+   "id": 691121579,
+   "name": "AdBlock",
    "prices": {
     "US": {
      "label": "美区",
@@ -1626,24 +1533,8 @@
     }
    },
    "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple116/v4/87/52/88/875288ce-0488-3ed9-d632-cabfeefaea78/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/us/app/castle-raid-2/id635819133?uo=4"
-  },
-  {
-   "id": 640364616,
-   "name": "Terraria",
-   "prices": {
-    "US": {
-     "label": "美区",
-     "symbol": "$",
-     "price": 2.99,
-     "hist_max": 4.99,
-     "currency": "USD"
-    }
-   },
-   "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d3/a1/b5/d3a1b5b8-883f-bd91-7813-95e7b81a3adf/AppIcon-1x_U007emarketing-0-8-0-85-220-0.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/us/app/terraria/id640364616?uo=4"
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple125/v4/2f/5a/65/2f5a653b-9f28-f6ab-0f51-8ad087fbbace/app-icon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-0-0-0-GLES2_U002c0-512MB-85-220-0-0.png/256x256bb.jpg",
+   "url": "https://apps.apple.com/us/app/adblock/id691121579?uo=4"
   },
   {
    "id": 763692274,
@@ -1780,52 +1671,6 @@
    "platform": "ios",
    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple124/v4/44/d1/bb/44d1bb03-8871-ff83-c212-5c55b0f335a6/AppIcon-1x_U007emarketing-0-0-GLES2_U002c0-512MB-sRGB-0-0-0-85-220-0-0-0-6.png/256x256bb.jpg",
    "url": "https://apps.apple.com/us/app/papas-freezeria-to-go/id824305459?uo=4"
-  },
-  {
-   "id": 837860959,
-   "name": "Mini Metro",
-   "prices": {
-    "US": {
-     "label": "美区",
-     "symbol": "$",
-     "price": 3.99,
-     "hist_max": 3.99,
-     "currency": "USD"
-    },
-    "HK": {
-     "label": "港区",
-     "symbol": "HK$",
-     "price": 32.0,
-     "hist_max": 32.0,
-     "currency": "HKD"
-    }
-   },
-   "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f8/51/c8/f851c84d-1e54-e03e-5eb3-d9f187a5d284/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/us/app/mini-metro/id837860959?uo=4"
-  },
-  {
-   "id": 882362024,
-   "name": "Ace Attorney: Dual Destinies",
-   "prices": {
-    "US": {
-     "label": "美区",
-     "symbol": "$",
-     "price": 0.49,
-     "hist_max": 0.49,
-     "currency": "USD"
-    },
-    "HK": {
-     "label": "港区",
-     "symbol": "HK$",
-     "price": 3.0,
-     "hist_max": 3.0,
-     "currency": "HKD"
-    }
-   },
-   "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c8/08/e3/c808e3b9-1899-7a06-517b-8ebb1c802ff5/iOSAppIconEng-0-0-1x_U007emarketing-0-7-85-220.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/us/app/ace-attorney-dual-destinies/id882362024?uo=4"
   },
   {
    "id": 891194610,
@@ -2146,6 +1991,36 @@
    "url": "https://apps.apple.com/us/app/five-nights-at-freddys-2/id941143328?uo=4"
   },
   {
+   "id": 949490225,
+   "name": "Print to Size – 匹配打印",
+   "prices": {
+    "CN": {
+     "label": "国区",
+     "symbol": "¥",
+     "price": 22.0,
+     "hist_max": 22.0,
+     "currency": "CNY"
+    },
+    "US": {
+     "label": "美区",
+     "symbol": "$",
+     "price": 2.99,
+     "hist_max": 2.99,
+     "currency": "USD"
+    },
+    "HK": {
+     "label": "港区",
+     "symbol": "HK$",
+     "price": 22.0,
+     "hist_max": 22.0,
+     "currency": "HKD"
+    }
+   },
+   "platform": "ios",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/15/d6/ac/15d6ac70-0778-fa3b-7b38-e8f89ef7a224/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-85-220.png/256x256bb.jpg",
+   "url": "https://apps.apple.com/cn/app/print-to-size-%E5%8C%B9%E9%85%8D%E6%89%93%E5%8D%B0/id949490225?uo=4"
+  },
+  {
    "id": 952625011,
    "name": "每日精選-國家地理每日精選",
    "prices": {
@@ -2243,36 +2118,6 @@
    "platform": "ios",
    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/52/ca/a1/52caa126-18de-d239-7ee0-b80401b566b6/AppIcon-1x_U007emarketing-0-7-0-85-220.png/256x256bb.jpg",
    "url": "https://apps.apple.com/cn/app/%E8%81%9A%E7%88%86implosion/id982227026?uo=4"
-  },
-  {
-   "id": 1010311475,
-   "name": "QuickBend: Conduit Bending",
-   "prices": {
-    "CN": {
-     "label": "国区",
-     "symbol": "¥",
-     "price": 48.0,
-     "hist_max": 48.0,
-     "currency": "CNY"
-    },
-    "US": {
-     "label": "美区",
-     "symbol": "$",
-     "price": 6.99,
-     "hist_max": 6.99,
-     "currency": "USD"
-    },
-    "HK": {
-     "label": "港区",
-     "symbol": "HK$",
-     "price": 58.0,
-     "hist_max": 58.0,
-     "currency": "HKD"
-    }
-   },
-   "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/bc/17/38/bc1738d8-13f3-8e83-4c4d-56d472e71a5a/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/cn/app/quickbend-conduit-bending/id1010311475?uo=4"
   },
   {
    "id": 1012298403,
@@ -2432,36 +2277,6 @@
    "platform": "ios",
    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/3c/74/18/3c7418cd-251e-6bd5-b6ab-0cab1885cc12/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/256x256bb.jpg",
    "url": "https://apps.apple.com/cn/app/heartwatch-%E5%BF%83%E7%8E%87%E7%9B%91%E6%B5%8B%E4%B8%8E%E5%BF%83%E8%84%8F%E5%81%A5%E5%BA%B7/id1062745479?uo=4"
-  },
-  {
-   "id": 1076480192,
-   "name": "Photo Manager Pro",
-   "prices": {
-    "CN": {
-     "label": "国区",
-     "symbol": "¥",
-     "price": 22.0,
-     "hist_max": 22.0,
-     "currency": "CNY"
-    },
-    "US": {
-     "label": "美区",
-     "symbol": "$",
-     "price": 2.99,
-     "hist_max": 2.99,
-     "currency": "USD"
-    },
-    "HK": {
-     "label": "港区",
-     "symbol": "HK$",
-     "price": 22.0,
-     "hist_max": 22.0,
-     "currency": "HKD"
-    }
-   },
-   "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/cd/b9/2b/cdb92b6f-6b28-e697-c262-17a6fe41d7d1/AppIcon-PM_PRO-0-0-1x_U007epad-0-1-0-85-220.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/cn/app/photo-manager-pro/id1076480192?uo=4"
   },
   {
    "id": 1077639630,
@@ -2648,6 +2463,36 @@
    "url": "https://apps.apple.com/us/app/bloons-td-6/id1118115766?uo=4"
   },
   {
+   "id": 1129429340,
+   "name": "RaceChrono Pro",
+   "prices": {
+    "CN": {
+     "label": "国区",
+     "symbol": "¥",
+     "price": 148.0,
+     "hist_max": 148.0,
+     "currency": "CNY"
+    },
+    "US": {
+     "label": "美区",
+     "symbol": "$",
+     "price": 19.99,
+     "hist_max": 19.99,
+     "currency": "USD"
+    },
+    "HK": {
+     "label": "港区",
+     "symbol": "HK$",
+     "price": 148.0,
+     "hist_max": 148.0,
+     "currency": "HKD"
+    }
+   },
+   "platform": "ios",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/cd/77/8c/cd778cd9-0359-33e5-25a6-57293f55ccc9/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/256x256bb.jpg",
+   "url": "https://apps.apple.com/cn/app/racechrono-pro/id1129429340?uo=4"
+  },
+  {
    "id": 1134805859,
    "name": "迷失岛",
    "prices": {
@@ -2676,6 +2521,22 @@
    "platform": "ios",
    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/2b/7c/4c/2b7c4c7e-555c-1071-5ba4-4e23e3850691/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/256x256bb.jpg",
    "url": "https://apps.apple.com/cn/app/%E8%BF%B7%E5%A4%B1%E5%B2%9B/id1134805859?uo=4"
+  },
+  {
+   "id": 1150534552,
+   "name": "Clue: Classic Edition",
+   "prices": {
+    "US": {
+     "label": "美区",
+     "symbol": "$",
+     "price": 5.99,
+     "hist_max": 5.99,
+     "currency": "USD"
+    }
+   },
+   "platform": "ios",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/2f/e1/ef/2fe1efae-5af7-d3ad-9196-ae2237038ce9/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/256x256bb.jpg",
+   "url": "https://apps.apple.com/us/app/clue-classic-edition/id1150534552?uo=4"
   },
   {
    "id": 1152396902,
@@ -2770,36 +2631,6 @@
    "url": "https://apps.apple.com/cn/app/%E6%B4%BB%E4%B8%8B%E5%8E%BB-%E4%B8%A7%E5%B0%B8%E9%A2%98%E6%9D%90%E6%9C%AB%E6%97%A5%E7%94%9F%E5%AD%98%E5%86%92%E9%99%A9%E6%B8%B8%E6%88%8F/id1169282239?uo=4"
   },
   {
-   "id": 1210584625,
-   "name": "Audyssey MultEQ Editor app",
-   "prices": {
-    "CN": {
-     "label": "国区",
-     "symbol": "¥",
-     "price": 148.0,
-     "hist_max": 148.0,
-     "currency": "CNY"
-    },
-    "US": {
-     "label": "美区",
-     "symbol": "$",
-     "price": 19.99,
-     "hist_max": 19.99,
-     "currency": "USD"
-    },
-    "HK": {
-     "label": "港区",
-     "symbol": "HK$",
-     "price": 148.0,
-     "hist_max": 148.0,
-     "currency": "HKD"
-    }
-   },
-   "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/49/61/7e/49617e40-594c-4dc4-0c83-caa53b1d4abd/AppIcon-0-0-1x_U007emarketing-0-10-0-sRGB-85-220.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/cn/app/audyssey-multeq-editor-app/id1210584625?uo=4"
-  },
-  {
    "id": 1217732174,
    "name": "TA - 一对一聊天，遇见对的人",
    "prices": {
@@ -2816,27 +2647,27 @@
    "url": "https://apps.apple.com/cn/app/ta-%E4%B8%80%E5%AF%B9%E4%B8%80%E8%81%8A%E5%A4%A9-%E9%81%87%E8%A7%81%E5%AF%B9%E7%9A%84%E4%BA%BA/id1217732174?uo=4"
   },
   {
-   "id": 1227608370,
-   "name": "Ace Attorney INVESTIGATIONS",
+   "id": 1230231705,
+   "name": "The Witness",
    "prices": {
     "US": {
      "label": "美区",
      "symbol": "$",
-     "price": 0.99,
-     "hist_max": 0.99,
+     "price": 9.99,
+     "hist_max": 9.99,
      "currency": "USD"
     },
     "HK": {
      "label": "港区",
      "symbol": "HK$",
-     "price": 10.0,
-     "hist_max": 10.0,
+     "price": 88.0,
+     "hist_max": 88.0,
      "currency": "HKD"
     }
    },
    "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/f3/7e/5d/f37e5d2b-170e-9eff-e455-d7e96c8d1bd3/AppIcon-1x_U007emarketing-0-7-0-85-220-0.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/us/app/ace-attorney-investigations/id1227608370?uo=4"
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/5c/68/a2/5c68a225-1efb-556d-df0f-ef66b8518a95/AppIcon-0-0-1x_U007emarketing-0-9-0-85-220.png/256x256bb.jpg",
+   "url": "https://apps.apple.com/us/app/the-witness/id1230231705?uo=4"
   },
   {
    "id": 1238778050,
@@ -2853,105 +2684,6 @@
    "platform": "ios",
    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/d3/ff/c3/d3ffc3c3-6aa8-d97b-005b-9170d1429238/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-0-0-0-GLES2_U002c0-512MB-85-220-0-0.png/256x256bb.jpg",
    "url": "https://apps.apple.com/cn/app/%E7%BA%AA%E5%BF%B5%E7%A2%91%E8%B0%B72/id1238778050?uo=4"
-  },
-  {
-   "id": 1239299402,
-   "name": "Street Fighter IV CE",
-   "prices": {
-    "US": {
-     "label": "美区",
-     "symbol": "$",
-     "price": 0.99,
-     "hist_max": 4.99,
-     "currency": "USD"
-    },
-    "HK": {
-     "label": "港区",
-     "symbol": "HK$",
-     "price": 8.0,
-     "hist_max": 40.0,
-     "currency": "HKD"
-    }
-   },
-   "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/37/b7/9d/37b79d48-f250-0a7a-b93e-e840975c4694/AppIcon-0-0-1x_U007emarketing-0-9-0-85-220.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/us/app/street-fighter-iv-ce/id1239299402?uo=4"
-  },
-  {
-   "id": 1241909999,
-   "name": "WorkOutDoors",
-   "prices": {
-    "CN": {
-     "label": "国区",
-     "symbol": "¥",
-     "price": 58.0,
-     "hist_max": 58.0,
-     "currency": "CNY"
-    },
-    "US": {
-     "label": "美区",
-     "symbol": "$",
-     "price": 8.99,
-     "hist_max": 8.99,
-     "currency": "USD"
-    },
-    "HK": {
-     "label": "港区",
-     "symbol": "HK$",
-     "price": 68.0,
-     "hist_max": 68.0,
-     "currency": "HKD"
-    }
-   },
-   "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/4d/6e/51/4d6e5100-2cc9-d2c9-fbed-9cbc67ddd821/AppIcon-0-0-1x_U007emarketing-0-6-0-0-GLES2_U002c0-85-220.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/cn/app/workoutdoors/id1241909999?uo=4"
-  },
-  {
-   "id": 1248661960,
-   "name": "Ace Attorney Spirit of Justice",
-   "prices": {
-    "US": {
-     "label": "美区",
-     "symbol": "$",
-     "price": 0.49,
-     "hist_max": 0.49,
-     "currency": "USD"
-    },
-    "HK": {
-     "label": "港区",
-     "symbol": "HK$",
-     "price": 3.0,
-     "hist_max": 3.0,
-     "currency": "HKD"
-    }
-   },
-   "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b1/13/a2/b113a277-444a-de32-268e-b4412ed434c4/iOSAppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/us/app/ace-attorney-spirit-of-justice/id1248661960?uo=4"
-  },
-  {
-   "id": 1253855339,
-   "name": "Rusty Lake Paradise",
-   "prices": {
-    "US": {
-     "label": "美区",
-     "symbol": "$",
-     "price": 2.99,
-     "hist_max": 2.99,
-     "currency": "USD"
-    },
-    "HK": {
-     "label": "港区",
-     "symbol": "HK$",
-     "price": 22.0,
-     "hist_max": 22.0,
-     "currency": "HKD"
-    }
-   },
-   "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple124/v4/04/e8/db/04e8db96-435a-1344-7117-2a2206927cb1/AppIcon-1x_U007emarketing-0-0-GLES2_U002c0-512MB-sRGB-0-0-0-85-220-0-0-0-3.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/us/app/rusty-lake-paradise/id1253855339?uo=4"
   },
   {
    "id": 1261944766,
@@ -3012,36 +2744,6 @@
    "platform": "ios",
    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple125/v4/42/e4/0b/42e40bed-ba27-1450-9463-da43e44010d3/AppIcon-1x_U007emarketing-0-9-85-220.png/256x256bb.jpg",
    "url": "https://apps.apple.com/cn/app/%E8%89%BE%E5%B8%8C-icey/id1271620263?uo=4"
-  },
-  {
-   "id": 1286255182,
-   "name": "Filmlike",
-   "prices": {
-    "CN": {
-     "label": "国区",
-     "symbol": "¥",
-     "price": 8.0,
-     "hist_max": 8.0,
-     "currency": "CNY"
-    },
-    "US": {
-     "label": "美区",
-     "symbol": "$",
-     "price": 0.99,
-     "hist_max": 0.99,
-     "currency": "USD"
-    },
-    "HK": {
-     "label": "港区",
-     "symbol": "HK$",
-     "price": 8.0,
-     "hist_max": 8.0,
-     "currency": "HKD"
-    }
-   },
-   "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/bf/61/9b/bf619b61-5ed3-7e8f-6eba-5441d03abfbe/AppIcon-0-0-1x_U007emarketing-0-11-0-sRGB-85-220.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/cn/app/filmlike/id1286255182?uo=4"
   },
   {
    "id": 1329434099,
@@ -3106,6 +2808,29 @@
    "url": "https://apps.apple.com/cn/app/%E5%96%B5%E6%96%AF%E5%BF%AB%E8%B7%91/id1361473095?uo=4"
   },
   {
+   "id": 1373567447,
+   "name": "Loon",
+   "prices": {
+    "US": {
+     "label": "美区",
+     "symbol": "$",
+     "price": 7.99,
+     "hist_max": 7.99,
+     "currency": "USD"
+    },
+    "HK": {
+     "label": "港区",
+     "symbol": "HK$",
+     "price": 58.0,
+     "hist_max": 58.0,
+     "currency": "HKD"
+    }
+   },
+   "platform": "ios",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4a/11/48/4a114870-ff63-a268-ac70-e922a3adda6c/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/256x256bb.jpg",
+   "url": "https://apps.apple.com/us/app/loon/id1373567447?uo=4"
+  },
+  {
    "id": 1392608717,
    "name": "Papa's Scooperia To Go!",
    "prices": {
@@ -3127,22 +2852,6 @@
    "platform": "ios",
    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple124/v4/ed/e0/6f/ede06fd5-fd4e-963a-d639-92ca492fb096/AppIcon-1x_U007emarketing-0-0-GLES2_U002c0-512MB-sRGB-0-0-0-85-220-0-0-0-6.png/256x256bb.jpg",
    "url": "https://apps.apple.com/us/app/papas-scooperia-to-go/id1392608717?uo=4"
-  },
-  {
-   "id": 1400579543,
-   "name": "imo video calls and chat HD",
-   "prices": {
-    "US": {
-     "label": "美区",
-     "symbol": "$",
-     "price": 6.99,
-     "hist_max": 6.99,
-     "currency": "USD"
-    }
-   },
-   "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/99/1f/5a/991f5a62-5ef2-bc92-afee-f55c4b8f8407/AppIcon-1x_U007emarketing-0-5-0-85-220-0.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/us/app/imo-video-calls-and-chat-hd/id1400579543?uo=4"
   },
   {
    "id": 1406710800,
@@ -3189,29 +2898,6 @@
    "platform": "ios",
    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a0/47/d2/a047d23d-47a5-70f6-970e-f6e1a27c2c30/AppIcon-1x_U007emarketing-0-10-0-85-220-0.png/256x256bb.jpg",
    "url": "https://apps.apple.com/cn/app/%E9%80%83%E8%84%B1%E8%80%85-%E5%9B%B0%E5%A2%83%E7%AA%81%E5%9B%B4/id1437479513?uo=4"
-  },
-  {
-   "id": 1439187947,
-   "name": "Rebel Inc.",
-   "prices": {
-    "US": {
-     "label": "美区",
-     "symbol": "$",
-     "price": 1.99,
-     "hist_max": 1.99,
-     "currency": "USD"
-    },
-    "HK": {
-     "label": "港区",
-     "symbol": "HK$",
-     "price": 18.0,
-     "hist_max": 18.0,
-     "currency": "HKD"
-    }
-   },
-   "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/be/d6/9c/bed69cd0-23ed-b1ef-4988-4a637d29be7e/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/us/app/rebel-inc/id1439187947?uo=4"
   },
   {
    "id": 1439262206,
@@ -3265,29 +2951,6 @@
    "platform": "ios",
    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a9/6c/62/a96c6213-ee70-6a57-2871-17011b9b3940/AppIcon-0-0-1x_U007emarketing-0-5-0-sRGB-85-220.png/256x256bb.jpg",
    "url": "https://apps.apple.com/cn/app/%E6%97%B6%E9%97%B4%E8%A7%84%E5%88%92%E5%B1%80-%E5%80%92%E8%AE%A1%E6%97%B6%E4%B8%8E%E6%8F%90%E9%86%92%E4%BA%8B%E9%A1%B9/id1439723850?uo=4"
-  },
-  {
-   "id": 1439886655,
-   "name": "Cultist Simulator",
-   "prices": {
-    "US": {
-     "label": "美区",
-     "symbol": "$",
-     "price": 6.99,
-     "hist_max": 6.99,
-     "currency": "USD"
-    },
-    "HK": {
-     "label": "港区",
-     "symbol": "HK$",
-     "price": 58.0,
-     "hist_max": 58.0,
-     "currency": "HKD"
-    }
-   },
-   "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/61/3c/54/613c54da-6dd5-d7db-512d-10b9dd56f6da/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/us/app/cultist-simulator/id1439886655?uo=4"
   },
   {
    "id": 1444761746,
@@ -3557,36 +3220,6 @@
    "url": "https://apps.apple.com/us/app/religion-inc-god-simulator/id1484622401?uo=4"
   },
   {
-   "id": 1490656387,
-   "name": "Incognito — 私密浏览器",
-   "prices": {
-    "CN": {
-     "label": "国区",
-     "symbol": "¥",
-     "price": 3.0,
-     "hist_max": 3.0,
-     "currency": "CNY"
-    },
-    "US": {
-     "label": "美区",
-     "symbol": "$",
-     "price": 0.99,
-     "hist_max": 0.99,
-     "currency": "USD"
-    },
-    "HK": {
-     "label": "港区",
-     "symbol": "HK$",
-     "price": 2.0,
-     "hist_max": 2.0,
-     "currency": "HKD"
-    }
-   },
-   "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a0/3a/80/a03a803e-1c69-5dde-9890-995a456df058/AppIcon-0-0-1x_U007epad-0-0-0-1-0-sRGB-0-0-85-220.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/cn/app/incognito-%E7%A7%81%E5%AF%86%E6%B5%8F%E8%A7%88%E5%99%A8/id1490656387?uo=4"
-  },
-  {
    "id": 1491530147,
    "name": "Slay the Spire",
    "prices": {
@@ -3624,6 +3257,29 @@
    "platform": "ios",
    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple124/v4/b5/e8/32/b5e83260-6b43-653b-83b9-bf24086dc342/AppIcon-1x_U007emarketing-0-9-0-85-220.png/256x256bb.jpg",
    "url": "https://apps.apple.com/us/app/richman10/id1503486239?uo=4"
+  },
+  {
+   "id": 1504952058,
+   "name": "Papa's Sushiria To Go!",
+   "prices": {
+    "US": {
+     "label": "美区",
+     "symbol": "$",
+     "price": 1.99,
+     "hist_max": 1.99,
+     "currency": "USD"
+    },
+    "HK": {
+     "label": "港区",
+     "symbol": "HK$",
+     "price": 18.0,
+     "hist_max": 18.0,
+     "currency": "HKD"
+    }
+   },
+   "platform": "ios",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple123/v4/fa/eb/01/faeb0149-1797-7be7-21be-579ba1dcf779/AppIcon-1x_U007emarketing-0-0-GLES2_U002c0-512MB-sRGB-0-0-0-85-220-0-0-0-6.png/256x256bb.jpg",
+   "url": "https://apps.apple.com/us/app/papas-sushiria-to-go/id1504952058?uo=4"
   },
   {
    "id": 1512751689,
@@ -3727,6 +3383,36 @@
    "url": "https://apps.apple.com/us/app/maylikewallpaper-best-hiapk/id1531654315?uo=4"
   },
   {
+   "id": 1531679862,
+   "name": "GENKI Vocab for 3rd Ed.",
+   "prices": {
+    "CN": {
+     "label": "国区",
+     "symbol": "¥",
+     "price": 48.0,
+     "hist_max": 48.0,
+     "currency": "CNY"
+    },
+    "US": {
+     "label": "美区",
+     "symbol": "$",
+     "price": 6.99,
+     "hist_max": 6.99,
+     "currency": "USD"
+    },
+    "HK": {
+     "label": "港区",
+     "symbol": "HK$",
+     "price": 58.0,
+     "hist_max": 58.0,
+     "currency": "HKD"
+    }
+   },
+   "platform": "ios",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/68/62/e0/6862e095-859b-1bfc-ba55-e7fe20fce810/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/256x256bb.jpg",
+   "url": "https://apps.apple.com/cn/app/genki-vocab-for-3rd-ed/id1531679862?uo=4"
+  },
+  {
    "id": 1544190466,
    "name": "避难所：生存",
    "prices": {
@@ -3775,9 +3461,16 @@
    "url": "https://apps.apple.com/cn/app/%E6%89%93%E9%87%91%E4%BC%A0%E5%A5%87-%E5%AE%98%E6%96%B9%E6%AD%A3%E7%89%88-%E6%90%AC%E7%A0%96%E5%9B%9E%E6%94%B6%E6%B0%B8%E4%B8%8D%E5%85%B3%E6%9C%8D%E8%B6%85%E7%88%86%E5%8A%A0%E5%BC%BA%E7%89%88-%E4%BC%A0%E5%A5%87%E7%8E%8B%E8%80%85%E9%9C%B8%E4%B8%9A/id1551263854?uo=4"
   },
   {
-   "id": 1551579024,
-   "name": "Burger Bistro Story",
+   "id": 1551595310,
+   "name": "GENKI Kanji for 3rd Ed.",
    "prices": {
+    "CN": {
+     "label": "国区",
+     "symbol": "¥",
+     "price": 48.0,
+     "hist_max": 48.0,
+     "currency": "CNY"
+    },
     "US": {
      "label": "美区",
      "symbol": "$",
@@ -3794,8 +3487,8 @@
     }
    },
    "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/84/59/63/845963cb-7b03-c16e-82b8-ac7d9db5834a/AppIcon-0-0-1x_U007emarketing-0-5-85-220.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/us/app/burger-bistro-story/id1551579024?uo=4"
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b3/6d/d5/b36dd582-bdd6-4978-d405-71369f990651/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/256x256bb.jpg",
+   "url": "https://apps.apple.com/cn/app/genki-kanji-for-3rd-ed/id1551595310?uo=4"
   },
   {
    "id": 1551596643,
@@ -3812,6 +3505,22 @@
    "platform": "ios",
    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/7b/64/72/7b647258-5b4b-36af-c170-1e2038163930/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/256x256bb.jpg",
    "url": "https://apps.apple.com/cn/app/%E6%A8%A1%E6%8B%9F%E5%9C%B0%E9%93%81/id1551596643?uo=4"
+  },
+  {
+   "id": 1557637265,
+   "name": "家园、异星与猎人",
+   "prices": {
+    "CN": {
+     "label": "国区",
+     "symbol": "¥",
+     "price": 1.0,
+     "hist_max": 1.0,
+     "currency": "CNY"
+    }
+   },
+   "platform": "ios",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/25/74/b2/2574b23f-c227-0ab0-f6a0-d50d304574c8/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/256x256bb.jpg",
+   "url": "https://apps.apple.com/cn/app/%E5%AE%B6%E5%9B%AD-%E5%BC%82%E6%98%9F%E4%B8%8E%E7%8C%8E%E4%BA%BA/id1557637265?uo=4"
   },
   {
    "id": 1563932741,
@@ -3835,6 +3544,29 @@
    "platform": "ios",
    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/1f/cd/9c/1fcd9ce6-461d-ba5a-5761-cacda3d13b84/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/256x256bb.jpg",
    "url": "https://apps.apple.com/us/app/taboo/id1563932741?uo=4"
+  },
+  {
+   "id": 1566275194,
+   "name": "Forest Camp Story",
+   "prices": {
+    "US": {
+     "label": "美区",
+     "symbol": "$",
+     "price": 2.99,
+     "hist_max": 2.99,
+     "currency": "USD"
+    },
+    "HK": {
+     "label": "港区",
+     "symbol": "HK$",
+     "price": 22.0,
+     "hist_max": 22.0,
+     "currency": "HKD"
+    }
+   },
+   "platform": "ios",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/51/17/d0/5117d040-b537-dec1-c002-0f5065b3ec50/AppIcon-1x_U007emarketing-0-7-0-85-220.png/256x256bb.jpg",
+   "url": "https://apps.apple.com/us/app/forest-camp-story/id1566275194?uo=4"
   },
   {
    "id": 1576329230,
@@ -3890,7 +3622,7 @@
      "label": "国区",
      "symbol": "¥",
      "price": 18.0,
-     "hist_max": 25.0,
+     "hist_max": 18.0,
      "currency": "CNY"
     }
    },
@@ -3961,6 +3693,59 @@
    "url": "https://apps.apple.com/cn/app/%E7%82%AD%E7%82%AD%E8%83%8C%E5%8D%95%E8%AF%8D-%E5%9B%9B%E5%85%AD%E7%BA%A7%E8%80%83%E7%A0%94%E7%AD%89%E8%8B%B1%E8%AF%AD%E5%8D%95%E8%AF%8D%E5%AD%A6%E4%B9%A0/id1600873673?uo=4"
   },
   {
+   "id": 1603279883,
+   "name": "Yesterday For Old Reddit",
+   "prices": {
+    "CN": {
+     "label": "国区",
+     "symbol": "¥",
+     "price": 22.0,
+     "hist_max": 22.0,
+     "currency": "CNY"
+    },
+    "US": {
+     "label": "美区",
+     "symbol": "$",
+     "price": 2.99,
+     "hist_max": 2.99,
+     "currency": "USD"
+    },
+    "HK": {
+     "label": "港区",
+     "symbol": "HK$",
+     "price": 22.0,
+     "hist_max": 22.0,
+     "currency": "HKD"
+    }
+   },
+   "platform": "ios",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/19/fb/17/19fb1777-e1bf-5f4e-4f74-61e7d1a2196e/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/256x256bb.jpg",
+   "url": "https://apps.apple.com/cn/app/yesterday-for-old-reddit/id1603279883?uo=4"
+  },
+  {
+   "id": 1605095285,
+   "name": "BOKURA",
+   "prices": {
+    "US": {
+     "label": "美区",
+     "symbol": "$",
+     "price": 3.99,
+     "hist_max": 3.99,
+     "currency": "USD"
+    },
+    "HK": {
+     "label": "港区",
+     "symbol": "HK$",
+     "price": 32.0,
+     "hist_max": 32.0,
+     "currency": "HKD"
+    }
+   },
+   "platform": "ios",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d9/10/a8/d910a888-77c2-4bdb-57ad-6b0375a16460/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/256x256bb.jpg",
+   "url": "https://apps.apple.com/us/app/bokura/id1605095285?uo=4"
+  },
+  {
    "id": 1609910024,
    "name": "泰拉瑞亞",
    "prices": {
@@ -3984,14 +3769,14 @@
      "label": "美区",
      "symbol": "$",
      "price": 1.49,
-     "hist_max": 2.99,
+     "hist_max": 1.49,
      "currency": "USD"
     },
     "HK": {
      "label": "港区",
      "symbol": "HK$",
      "price": 11.0,
-     "hist_max": 22.0,
+     "hist_max": 11.0,
      "currency": "HKD"
     }
    },
@@ -4083,6 +3868,29 @@
    "platform": "ios",
    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple122/v4/26/1a/ad/261aadee-0546-e44e-e7aa-512c379488c8/AppIcon-1x_U007emarketing-0-7-0-85-220.png/256x256bb.jpg",
    "url": "https://apps.apple.com/cn/app/%E6%9E%81%E9%80%9F%E5%8F%98%E8%89%B2%E9%BE%99/id1626320298?uo=4"
+  },
+  {
+   "id": 1631790409,
+   "name": "Starri - Move to music",
+   "prices": {
+    "US": {
+     "label": "美区",
+     "symbol": "$",
+     "price": 2.99,
+     "hist_max": 2.99,
+     "currency": "USD"
+    },
+    "HK": {
+     "label": "港区",
+     "symbol": "HK$",
+     "price": 22.0,
+     "hist_max": 22.0,
+     "currency": "HKD"
+    }
+   },
+   "platform": "ios",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4a/1a/89/4a1a89dd-c86e-8ea8-e32e-99bfd00219ef/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/256x256bb.jpg",
+   "url": "https://apps.apple.com/us/app/starri-move-to-music/id1631790409?uo=4"
   },
   {
    "id": 1631859420,
@@ -4252,14 +4060,14 @@
     "US": {
      "label": "美区",
      "symbol": "$",
-     "price": 3.49,
+     "price": 4.99,
      "hist_max": 4.99,
      "currency": "USD"
     },
     "HK": {
      "label": "港区",
      "symbol": "HK$",
-     "price": 28.0,
+     "price": 38.0,
      "hist_max": 38.0,
      "currency": "HKD"
     }
@@ -4324,27 +4132,34 @@
    "url": "https://apps.apple.com/us/app/mega-man-x-dive-offline/id6446021269?uo=4"
   },
   {
-   "id": 6446826650,
-   "name": "Dream Town Island",
+   "id": 6447090616,
+   "name": "Whisper Notes - 离线AI语音识别转录成文字",
    "prices": {
+    "CN": {
+     "label": "国区",
+     "symbol": "¥",
+     "price": 18.0,
+     "hist_max": 18.0,
+     "currency": "CNY"
+    },
     "US": {
      "label": "美区",
      "symbol": "$",
-     "price": 6.99,
-     "hist_max": 6.99,
+     "price": 7.99,
+     "hist_max": 7.99,
      "currency": "USD"
     },
     "HK": {
      "label": "港区",
      "symbol": "HK$",
-     "price": 58.0,
-     "hist_max": 58.0,
+     "price": 38.0,
+     "hist_max": 38.0,
      "currency": "HKD"
     }
    },
    "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/a5/f1/14/a5f114e1-c7c9-3217-d13e-624bd4eb7b21/AppIcon-0-0-1x_U007emarketing-0-0-0-5-0-0-sRGB-0-0-0-GLES2_U002c0-512MB-85-220-0-0.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/us/app/dream-town-island/id6446826650?uo=4"
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a5/08/e6/a508e651-beaa-63c9-b899-6bea286de6f7/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-85-220.png/256x256bb.jpg",
+   "url": "https://apps.apple.com/cn/app/whisper-notes-%E7%A6%BB%E7%BA%BFai%E8%AF%AD%E9%9F%B3%E8%AF%86%E5%88%AB%E8%BD%AC%E5%BD%95%E6%88%90%E6%96%87%E5%AD%97/id6447090616?uo=4"
   },
   {
    "id": 6448477521,
@@ -4428,29 +4243,6 @@
    "platform": "ios",
    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/52/21/46/5221468f-2c43-80c3-a117-84de564442d9/AppIcon-0-0-1x_U007epad-0-11-0-85-220.png/256x256bb.jpg",
    "url": "https://apps.apple.com/us/app/death-stranding-directors-cut/id6449748961?uo=4"
-  },
-  {
-   "id": 6450008138,
-   "name": "Strange Horticulture",
-   "prices": {
-    "US": {
-     "label": "美区",
-     "symbol": "$",
-     "price": 3.99,
-     "hist_max": 5.99,
-     "currency": "USD"
-    },
-    "HK": {
-     "label": "港区",
-     "symbol": "HK$",
-     "price": 28.0,
-     "hist_max": 38.0,
-     "currency": "HKD"
-    }
-   },
-   "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/0b/e2/34/0be2344a-74aa-645f-ccde-63f7f24cce9b/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/us/app/strange-horticulture/id6450008138?uo=4"
   },
   {
    "id": 6456751953,
@@ -4575,27 +4367,27 @@
    "url": "https://apps.apple.com/us/app/dont-starve-together/id6474194438?uo=4"
   },
   {
-   "id": 6477660875,
-   "name": "High Sea Saga DX",
+   "id": 6478287619,
+   "name": "Exploding Kittens® 2",
    "prices": {
     "US": {
      "label": "美区",
      "symbol": "$",
-     "price": 6.99,
-     "hist_max": 6.99,
+     "price": 4.99,
+     "hist_max": 4.99,
      "currency": "USD"
     },
     "HK": {
      "label": "港区",
      "symbol": "HK$",
-     "price": 58.0,
-     "hist_max": 58.0,
+     "price": 32.0,
+     "hist_max": 32.0,
      "currency": "HKD"
     }
    },
    "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e6/85/fa/e685fa2e-0899-3f57-b48c-0af344f8d3da/AppIcon-1x_U007emarketing-0-7-0-85-220-0.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/us/app/high-sea-saga-dx/id6477660875?uo=4"
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a9/16/83/a91683cb-41f1-e94c-14b1-46f2c9ef5630/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/256x256bb.jpg",
+   "url": "https://apps.apple.com/us/app/exploding-kittens-2/id6478287619?uo=4"
   },
   {
    "id": 6478843819,
@@ -4687,14 +4479,14 @@
     "US": {
      "label": "美区",
      "symbol": "$",
-     "price": 5.99,
+     "price": 9.99,
      "hist_max": 9.99,
      "currency": "USD"
     },
     "HK": {
      "label": "港区",
      "symbol": "HK$",
-     "price": 45.0,
+     "price": 75.0,
      "hist_max": 75.0,
      "currency": "HKD"
     }
@@ -4718,29 +4510,6 @@
    "platform": "ios",
    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/33/c8/8c/33c88c5c-324e-09eb-40c9-1fe3da98d636/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/256x256bb.jpg",
    "url": "https://apps.apple.com/cn/app/%E5%A4%A7%E4%BE%A0%E7%AB%8B%E5%BF%97%E4%BC%A0/id6502489827?uo=4"
-  },
-  {
-   "id": 6502905107,
-   "name": "AListServer",
-   "prices": {
-    "US": {
-     "label": "美区",
-     "symbol": "$",
-     "price": 3.99,
-     "hist_max": 3.99,
-     "currency": "USD"
-    },
-    "HK": {
-     "label": "港区",
-     "symbol": "HK$",
-     "price": 32.0,
-     "hist_max": 32.0,
-     "currency": "HKD"
-    }
-   },
-   "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a0/fd/03/a0fd0362-8076-196e-c0fd-1c2cacee73f5/AppIcon-0-0-1x_U007epad-0-1-85-220.jpeg/256x256bb.jpg",
-   "url": "https://apps.apple.com/us/app/alistserver/id6502905107?uo=4"
   },
   {
    "id": 6504854196,
@@ -4782,27 +4551,27 @@
    "url": "https://apps.apple.com/us/app/animal-crossing-pocket-camp-c/id6547834967?uo=4"
   },
   {
-   "id": 6572290447,
-   "name": "Backpack Battles",
+   "id": 6553988080,
+   "name": "筑梦水乡-治愈解压建造",
    "prices": {
-    "US": {
-     "label": "美区",
-     "symbol": "$",
-     "price": 9.99,
-     "hist_max": 9.99,
-     "currency": "USD"
+    "CN": {
+     "label": "国区",
+     "symbol": "¥",
+     "price": 6.0,
+     "hist_max": 6.0,
+     "currency": "CNY"
     },
     "HK": {
      "label": "港区",
      "symbol": "HK$",
-     "price": 58.0,
-     "hist_max": 58.0,
+     "price": 8.0,
+     "hist_max": 8.0,
      "currency": "HKD"
     }
    },
    "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/8d/41/87/8d4187c3-ac82-25df-f403-2e963f39e4f3/AppIcon-0-0-1x_U007emarketing-0-6-0-85-220.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/us/app/backpack-battles/id6572290447?uo=4"
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/aa/34/19/aa3419d2-426e-9fd3-cb5b-2a177795bbb5/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/256x256bb.jpg",
+   "url": "https://apps.apple.com/cn/app/%E7%AD%91%E6%A2%A6%E6%B0%B4%E4%B9%A1-%E6%B2%BB%E6%84%88%E8%A7%A3%E5%8E%8B%E5%BB%BA%E9%80%A0/id6553988080?uo=4"
   },
   {
    "id": 6670385039,
@@ -4828,14 +4597,14 @@
      "label": "美区",
      "symbol": "$",
      "price": 0.29,
-     "hist_max": 0.29,
+     "hist_max": 0.99,
      "currency": "USD"
     },
     "HK": {
      "label": "港区",
      "symbol": "HK$",
      "price": 2.0,
-     "hist_max": 2.0,
+     "hist_max": 8.0,
      "currency": "HKD"
     }
    },
@@ -4883,34 +4652,20 @@
    "url": "https://apps.apple.com/cn/app/%E9%AC%BC%E8%B0%B7%E5%85%AB%E8%8D%92/id6737795387?uo=4"
   },
   {
-   "id": 6738342400,
-   "name": "Tampermonkey",
+   "id": 6738571698,
+   "name": "心灵渡船-灵魂摆渡人正版移植手游",
    "prices": {
     "CN": {
      "label": "国区",
      "symbol": "¥",
-     "price": 15.0,
-     "hist_max": 15.0,
+     "price": 18.0,
+     "hist_max": 25.0,
      "currency": "CNY"
-    },
-    "US": {
-     "label": "美区",
-     "symbol": "$",
-     "price": 2.99,
-     "hist_max": 2.99,
-     "currency": "USD"
-    },
-    "HK": {
-     "label": "港区",
-     "symbol": "HK$",
-     "price": 22.0,
-     "hist_max": 22.0,
-     "currency": "HKD"
     }
    },
    "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/73/9e/84/739e845c-3970-0174-ffef-75ec375a6706/AppIcon-0-0-1x_U007epad-0-1-85-220.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/cn/app/tampermonkey/id6738342400?uo=4"
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/b6/99/31/b69931eb-67d9-0d79-a61a-6f19e8a2ca94/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/256x256bb.jpg",
+   "url": "https://apps.apple.com/cn/app/%E5%BF%83%E7%81%B5%E6%B8%A1%E8%88%B9-%E7%81%B5%E9%AD%82%E6%91%86%E6%B8%A1%E4%BA%BA%E6%AD%A3%E7%89%88%E7%A7%BB%E6%A4%8D%E6%89%8B%E6%B8%B8/id6738571698?uo=4"
   },
   {
    "id": 6740115177,
@@ -5012,29 +4767,6 @@
    "url": "https://apps.apple.com/us/app/road-to-empress/id6741892043?uo=4"
   },
   {
-   "id": 6742472194,
-   "name": "Tale of Immortal",
-   "prices": {
-    "US": {
-     "label": "美区",
-     "symbol": "$",
-     "price": 7.99,
-     "hist_max": 9.99,
-     "currency": "USD"
-    },
-    "HK": {
-     "label": "港区",
-     "symbol": "HK$",
-     "price": 52.0,
-     "hist_max": 58.0,
-     "currency": "HKD"
-    }
-   },
-   "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/5c/10/cc/5c10cc42-6c03-a3e1-4edb-09c0a72627ec/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/us/app/tale-of-immortal/id6742472194?uo=4"
-  },
-  {
    "id": 6743115658,
    "name": "TABS Pocket Edition",
    "prices": {
@@ -5074,6 +4806,36 @@
    "url": "https://apps.apple.com/cn/app/%E7%9B%9B%E4%B8%96%E5%A4%A9%E4%B8%8B-%E5%A5%B3%E7%8E%8B%E7%9A%84%E6%B8%B8%E6%88%8F/id6743148949?uo=4"
   },
   {
+   "id": 6746705608,
+   "name": "AutoSnore: 鼾声记录器",
+   "prices": {
+    "CN": {
+     "label": "国区",
+     "symbol": "¥",
+     "price": 38.0,
+     "hist_max": 38.0,
+     "currency": "CNY"
+    },
+    "US": {
+     "label": "美区",
+     "symbol": "$",
+     "price": 4.99,
+     "hist_max": 4.99,
+     "currency": "USD"
+    },
+    "HK": {
+     "label": "港区",
+     "symbol": "HK$",
+     "price": 38.0,
+     "hist_max": 38.0,
+     "currency": "HKD"
+    }
+   },
+   "platform": "ios",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b3/f6/95/b3f69583-5d59-be31-99b4-92228ea153b3/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/256x256bb.jpg",
+   "url": "https://apps.apple.com/cn/app/autosnore-%E9%BC%BE%E5%A3%B0%E8%AE%B0%E5%BD%95%E5%99%A8/id6746705608?uo=4"
+  },
+  {
    "id": 6746777407,
    "name": "魔法工艺",
    "prices": {
@@ -5088,6 +4850,22 @@
    "platform": "ios",
    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/62/5b/18/625b1870-8a69-1e2b-b93a-1f94ab5ebd70/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/256x256bb.jpg",
    "url": "https://apps.apple.com/cn/app/%E9%AD%94%E6%B3%95%E5%B7%A5%E8%89%BA/id6746777407?uo=4"
+  },
+  {
+   "id": 6747717070,
+   "name": "VoidLink",
+   "prices": {
+    "CN": {
+     "label": "国区",
+     "symbol": "¥",
+     "price": 12.0,
+     "hist_max": 12.0,
+     "currency": "CNY"
+    }
+   },
+   "platform": "ios",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/6f/b4/85/6fb48560-aefc-170b-8b0e-fb9a8892b380/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/256x256bb.jpg",
+   "url": "https://apps.apple.com/cn/app/voidlink/id6747717070?uo=4"
   },
   {
    "id": 6747752407,
@@ -5191,36 +4969,6 @@
    "url": "https://apps.apple.com/us/app/demon-castle-story/id6749560544?uo=4"
   },
   {
-   "id": 6749824842,
-   "name": "Parachute Backup Mobile",
-   "prices": {
-    "CN": {
-     "label": "国区",
-     "symbol": "¥",
-     "price": 98.0,
-     "hist_max": 98.0,
-     "currency": "CNY"
-    },
-    "US": {
-     "label": "美区",
-     "symbol": "$",
-     "price": 14.99,
-     "hist_max": 14.99,
-     "currency": "USD"
-    },
-    "HK": {
-     "label": "港区",
-     "symbol": "HK$",
-     "price": 118.0,
-     "hist_max": 118.0,
-     "currency": "HKD"
-    }
-   },
-   "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ae/3e/0d/ae3e0dd3-2504-6f34-9c86-f92454af3d9d/Parachute-iOS-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-85-220.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/cn/app/parachute-backup-mobile/id6749824842?uo=4"
-  },
-  {
    "id": 6751309563,
    "name": "火山的女儿：再度重逢",
    "prices": {
@@ -5258,29 +5006,6 @@
    "platform": "ios",
    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/6c/1b/e8/6c1be83a-ac9c-dbc1-d649-ca62da11ed99/AppIcon-1x_U007emarketing-0-8-0-85-220-0.png/256x256bb.jpg",
    "url": "https://apps.apple.com/us/app/warhammer-survivors/id6752607219?uo=4"
-  },
-  {
-   "id": 6753077755,
-   "name": "How Many Dudes?",
-   "prices": {
-    "US": {
-     "label": "美区",
-     "symbol": "$",
-     "price": 9.99,
-     "hist_max": 9.99,
-     "currency": "USD"
-    },
-    "HK": {
-     "label": "港区",
-     "symbol": "HK$",
-     "price": 61.0,
-     "hist_max": 61.0,
-     "currency": "HKD"
-    }
-   },
-   "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c1/f9/9b/c1f99b0e-0c52-2825-bade-a279951c0dd2/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/us/app/how-many-dudes/id6753077755?uo=4"
   },
   {
    "id": 6753931080,
@@ -5322,52 +5047,6 @@
    "url": "https://apps.apple.com/us/app/cloverpit/id6754894237?uo=4"
   },
   {
-   "id": 6755046527,
-   "name": "Dome Keeper",
-   "prices": {
-    "US": {
-     "label": "美区",
-     "symbol": "$",
-     "price": 9.99,
-     "hist_max": 9.99,
-     "currency": "USD"
-    },
-    "HK": {
-     "label": "港区",
-     "symbol": "HK$",
-     "price": 88.0,
-     "hist_max": 88.0,
-     "currency": "HKD"
-    }
-   },
-   "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/86/46/7c/86467c39-336e-0d24-1cba-94cc8f3d20e1/AppIcon-0-0-1x_U007epad-0-11-0-85-220.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/us/app/dome-keeper/id6755046527?uo=4"
-  },
-  {
-   "id": 6755103808,
-   "name": "VoidLink - Extreme",
-   "prices": {
-    "US": {
-     "label": "美区",
-     "symbol": "$",
-     "price": 1.99,
-     "hist_max": 1.99,
-     "currency": "USD"
-    },
-    "HK": {
-     "label": "港区",
-     "symbol": "HK$",
-     "price": 15.0,
-     "hist_max": 15.0,
-     "currency": "HKD"
-    }
-   },
-   "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/4e/bc/0c/4ebc0c0a-251d-a4d5-3b6d-d838e3d1a135/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/us/app/voidlink-extreme/id6755103808?uo=4"
-  },
-  {
    "id": 6755228041,
    "name": "潜水员戴夫",
    "prices": {
@@ -5382,36 +5061,6 @@
    "platform": "ios",
    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/73/93/cb/7393cbc5-ee4c-7bbe-2109-cb8666c65c90/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/256x256bb.jpg",
    "url": "https://apps.apple.com/cn/app/%E6%BD%9C%E6%B0%B4%E5%91%98%E6%88%B4%E5%A4%AB/id6755228041?uo=4"
-  },
-  {
-   "id": 6755822636,
-   "name": "GIKA - 老手机相机",
-   "prices": {
-    "CN": {
-     "label": "国区",
-     "symbol": "¥",
-     "price": 12.0,
-     "hist_max": 12.0,
-     "currency": "CNY"
-    },
-    "US": {
-     "label": "美区",
-     "symbol": "$",
-     "price": 1.99,
-     "hist_max": 1.99,
-     "currency": "USD"
-    },
-    "HK": {
-     "label": "港区",
-     "symbol": "HK$",
-     "price": 8.0,
-     "hist_max": 8.0,
-     "currency": "HKD"
-    }
-   },
-   "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/18/4c/ae/184cae0c-c6c1-7527-a947-2b6a5204cc83/AppIcon-0-0-1x_U007ephone-0-0-0-1-0-0-85-220.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/cn/app/gika-%E8%80%81%E6%89%8B%E6%9C%BA%E7%9B%B8%E6%9C%BA/id6755822636?uo=4"
   },
   {
    "id": 6756371706,
@@ -5460,27 +5109,20 @@
    "url": "https://apps.apple.com/cn/app/%E9%AB%98%E5%A1%94%E6%97%85%E4%BA%BA-%E5%B7%B4%E5%88%AB%E5%A1%94%E5%9C%A3%E6%AD%8C/id6756657026?uo=4"
   },
   {
-   "id": 6756966178,
-   "name": "V2Box Pro - V2ray Client",
+   "id": 6757433259,
+   "name": "勇敢幻想-创新碰撞卡牌·放置三国挂机·新国风q版剪纸",
    "prices": {
-    "US": {
-     "label": "美区",
-     "symbol": "$",
-     "price": 2.99,
-     "hist_max": 2.99,
-     "currency": "USD"
-    },
-    "HK": {
-     "label": "港区",
-     "symbol": "HK$",
-     "price": 22.0,
-     "hist_max": 22.0,
-     "currency": "HKD"
+    "CN": {
+     "label": "国区",
+     "symbol": "¥",
+     "price": 1.0,
+     "hist_max": 1.0,
+     "currency": "CNY"
     }
    },
    "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/0f/0f/28/0f0f28b8-5bc4-8d83-20c7-2877d7d5f31d/V2boxPro-0-0-1x_U007epad-0-1-85-220.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/us/app/v2box-pro-v2ray-client/id6756966178?uo=4"
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/45/49/dc/4549dc4c-4855-0da2-3c4c-fb6b6bb17290/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/256x256bb.jpg",
+   "url": "https://apps.apple.com/cn/app/%E5%8B%87%E6%95%A2%E5%B9%BB%E6%83%B3-%E5%88%9B%E6%96%B0%E7%A2%B0%E6%92%9E%E5%8D%A1%E7%89%8C-%E6%94%BE%E7%BD%AE%E4%B8%89%E5%9B%BD%E6%8C%82%E6%9C%BA-%E6%96%B0%E5%9B%BD%E9%A3%8Eq%E7%89%88%E5%89%AA%E7%BA%B8/id6757433259?uo=4"
   },
   {
    "id": 6757729278,
@@ -5660,57 +5302,43 @@
    "url": "https://apps.apple.com/us/app/slots-daggers/id6762803589?uo=4"
   },
   {
-   "id": 6763063611,
-   "name": "Bills Must Be Paid",
+   "id": 6762813110,
+   "name": "Sifu",
    "prices": {
     "US": {
      "label": "美区",
      "symbol": "$",
-     "price": 5.99,
-     "hist_max": 5.99,
+     "price": 7.99,
+     "hist_max": 7.99,
      "currency": "USD"
     },
     "HK": {
      "label": "港区",
      "symbol": "HK$",
-     "price": 45.0,
-     "hist_max": 45.0,
+     "price": 48.0,
+     "hist_max": 48.0,
      "currency": "HKD"
     }
    },
    "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/dc/ad/ce/dcadce0c-0210-d03c-ac89-2b9ad76fbb97/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/us/app/bills-must-be-paid/id6763063611?uo=4"
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/50/3a/be/503abe1c-f51e-41cf-b7a9-8c04786d6916/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/256x256bb.jpg",
+   "url": "https://apps.apple.com/us/app/sifu/id6762813110?uo=4"
   },
   {
-   "id": 6763737180,
-   "name": "YoungPhoto - 氛围感构图相机",
+   "id": 6764310415,
+   "name": "Wobbly Life",
    "prices": {
-    "CN": {
-     "label": "国区",
-     "symbol": "¥",
-     "price": 15.0,
-     "hist_max": 15.0,
-     "currency": "CNY"
-    },
     "US": {
      "label": "美区",
      "symbol": "$",
-     "price": 1.99,
-     "hist_max": 1.99,
+     "price": 9.99,
+     "hist_max": 9.99,
      "currency": "USD"
-    },
-    "HK": {
-     "label": "港区",
-     "symbol": "HK$",
-     "price": 18.0,
-     "hist_max": 18.0,
-     "currency": "HKD"
     }
    },
    "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/b1/0f/f5/b10ff589-72c6-218a-5139-1034c8b28691/Ophoto-0-0-1x_U007ephone-0-1-0-sRGB-85-220.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/cn/app/youngphoto-%E6%B0%9B%E5%9B%B4%E6%84%9F%E6%9E%84%E5%9B%BE%E7%9B%B8%E6%9C%BA/id6763737180?uo=4"
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/e3/c0/fe/e3c0fe65-7fbb-e951-31cc-dfb10e5165bd/AppIcon-1x_U007emarketing-0-8-0-85-220-0.png/256x256bb.jpg",
+   "url": "https://apps.apple.com/us/app/wobbly-life/id6764310415?uo=4"
   },
   {
    "id": 6766922910,
@@ -5750,6 +5378,36 @@
    "platform": "ios",
    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ad/21/fe/ad21feac-4a5c-6aa2-6f95-7009a9d5c564/AppIcon-0-0-1x_U007emarketing-0-6-85-220.png/256x256bb.jpg",
    "url": "https://apps.apple.com/us/app/one-piece-grand-gourmet/id6771652722?uo=4"
+  },
+  {
+   "id": 6773193217,
+   "name": "密藏",
+   "prices": {
+    "CN": {
+     "label": "国区",
+     "symbol": "¥",
+     "price": 68.0,
+     "hist_max": 68.0,
+     "currency": "CNY"
+    },
+    "US": {
+     "label": "美区",
+     "symbol": "$",
+     "price": 9.99,
+     "hist_max": 9.99,
+     "currency": "USD"
+    },
+    "HK": {
+     "label": "港区",
+     "symbol": "HK$",
+     "price": 88.0,
+     "hist_max": 88.0,
+     "currency": "HKD"
+    }
+   },
+   "platform": "ios",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/1a/8a/38/1a8a38bb-64c4-4678-3650-0b0c9c3274d3/AppIcon-0-0-1x_U007epad-0-1-85-220.png/256x256bb.jpg",
+   "url": "https://apps.apple.com/cn/app/%E5%AF%86%E8%97%8F/id6773193217?uo=4"
   },
   {
    "id": 6773771860,
@@ -5833,7 +5491,7 @@
     }
    },
    "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/12/ab/a2/12aba2a7-7060-0ece-df3d-6f3ad6b3b4ca/AppIcon-0-0-1x_U007ephone-0-11-0-85-220.png/256x256bb.jpg",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/bf/de/53/bfde53fd-3184-a26c-bcd9-dd62f35e640b/AppIcon-0-0-1x_U007ephone-0-11-0-85-220.png/256x256bb.jpg",
    "url": "https://apps.apple.com/us/app/batomon-showdown/id6783953753?uo=4"
   },
   {
@@ -5860,36 +5518,6 @@
    "url": "https://apps.apple.com/us/app/fashion-mall-story/id6786246807?uo=4"
   },
   {
-   "id": 6786558255,
-   "name": "Engoo英语角",
-   "prices": {
-    "CN": {
-     "label": "国区",
-     "symbol": "¥",
-     "price": 8.0,
-     "hist_max": 8.0,
-     "currency": "CNY"
-    },
-    "US": {
-     "label": "美区",
-     "symbol": "$",
-     "price": 1.99,
-     "hist_max": 1.99,
-     "currency": "USD"
-    },
-    "HK": {
-     "label": "港区",
-     "symbol": "HK$",
-     "price": 18.0,
-     "hist_max": 18.0,
-     "currency": "HKD"
-    }
-   },
-   "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/57/d7/d1/57d7d120-12bf-d828-f528-59c2e4bebefc/AppIcon-0-0-1x_U007epad-0-1-85-220.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/cn/app/engoo%E8%8B%B1%E8%AF%AD%E8%A7%92/id6786558255?uo=4"
-  },
-  {
    "id": 6786938491,
    "name": "神战三国-全新超高颜值不肝不氪国风卡牌",
    "prices": {
@@ -5904,29 +5532,6 @@
    "platform": "ios",
    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/b0/7d/5c/b07d5c13-ac48-0935-fb40-86efae6f0ba9/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/256x256bb.jpg",
    "url": "https://apps.apple.com/cn/app/%E7%A5%9E%E6%88%98%E4%B8%89%E5%9B%BD-%E5%85%A8%E6%96%B0%E8%B6%85%E9%AB%98%E9%A2%9C%E5%80%BC%E4%B8%8D%E8%82%9D%E4%B8%8D%E6%B0%AA%E5%9B%BD%E9%A3%8E%E5%8D%A1%E7%89%8C/id6786938491?uo=4"
-  },
-  {
-   "id": 6787114414,
-   "name": "Titanium Court",
-   "prices": {
-    "US": {
-     "label": "美区",
-     "symbol": "$",
-     "price": 6.99,
-     "hist_max": 6.99,
-     "currency": "USD"
-    },
-    "HK": {
-     "label": "港区",
-     "symbol": "HK$",
-     "price": 58.0,
-     "hist_max": 58.0,
-     "currency": "HKD"
-    }
-   },
-   "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/6e/30/8d/6e308dd8-ceeb-5cfb-7a39-4b13ec96123b/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/us/app/titanium-court/id6787114414?uo=4"
   },
   {
    "id": 6788134172,
@@ -5950,6 +5555,36 @@
    "platform": "ios",
    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/14/de/91/14de9127-8958-6f84-abf8-8ed083360584/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/256x256bb.jpg",
    "url": "https://apps.apple.com/us/app/poppy-playtime-chapter-5/id6788134172?uo=4"
+  },
+  {
+   "id": 6790981988,
+   "name": "瑶光布星 - 中国星图与天文历法",
+   "prices": {
+    "CN": {
+     "label": "国区",
+     "symbol": "¥",
+     "price": 1.0,
+     "hist_max": 1.0,
+     "currency": "CNY"
+    },
+    "US": {
+     "label": "美区",
+     "symbol": "$",
+     "price": 0.99,
+     "hist_max": 0.99,
+     "currency": "USD"
+    },
+    "HK": {
+     "label": "港区",
+     "symbol": "HK$",
+     "price": 8.0,
+     "hist_max": 8.0,
+     "currency": "HKD"
+    }
+   },
+   "platform": "ios",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ea/16/3f/ea163fc5-c2bd-03d3-1f0f-1bb96146939b/AppIcon-0-0-1x_U007epad-0-1-85-220.png/256x256bb.jpg",
+   "url": "https://apps.apple.com/cn/app/%E7%91%B6%E5%85%89%E5%B8%83%E6%98%9F-%E4%B8%AD%E5%9B%BD%E6%98%9F%E5%9B%BE%E4%B8%8E%E5%A4%A9%E6%96%87%E5%8E%86%E6%B3%95/id6790981988?uo=4"
   },
   {
    "id": 6793744610,
@@ -6197,8 +5832,31 @@
     }
    },
    "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/47/37/b2/4737b2d8-0869-182b-cdde-3efd4bd7761f/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/256x256bb.jpg",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c1/6c/84/c16c848a-91ff-d91c-cde2-41ece9e400ac/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/256x256bb.jpg",
    "url": "https://apps.apple.com/cn/app/auday-watch%E5%85%A8%E5%A4%A9ai%E5%BD%95%E9%9F%B3/id6814210373?uo=4"
+  },
+  {
+   "id": 6815189922,
+   "name": "Plague Inc: The Board Game",
+   "prices": {
+    "US": {
+     "label": "美区",
+     "symbol": "$",
+     "price": 4.99,
+     "hist_max": 4.99,
+     "currency": "USD"
+    },
+    "HK": {
+     "label": "港区",
+     "symbol": "HK$",
+     "price": 38.0,
+     "hist_max": 38.0,
+     "currency": "HKD"
+    }
+   },
+   "platform": "ios",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d6/68/d8/d668d848-c42f-29dd-b4da-c32703711619/AppIcon-0-0-1x_U007epad-0-1-85-220.png/256x256bb.jpg",
+   "url": "https://apps.apple.com/us/app/plague-inc-the-board-game/id6815189922?uo=4"
   },
   {
    "id": 6816896250,
@@ -6277,20 +5935,50 @@
    "url": "https://apps.apple.com/cn/app/deck-man-cassette-player/id6817070335?uo=4"
   },
   {
+   "id": 6818211904,
+   "name": "中华星图",
+   "prices": {
+    "CN": {
+     "label": "国区",
+     "symbol": "¥",
+     "price": 6.0,
+     "hist_max": 6.0,
+     "currency": "CNY"
+    },
+    "US": {
+     "label": "美区",
+     "symbol": "$",
+     "price": 0.99,
+     "hist_max": 0.99,
+     "currency": "USD"
+    },
+    "HK": {
+     "label": "港区",
+     "symbol": "HK$",
+     "price": 8.0,
+     "hist_max": 8.0,
+     "currency": "HKD"
+    }
+   },
+   "platform": "ios",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/8b/45/86/8b4586af-6d97-182c-2842-71cbbe86b18a/AppIcon-0-0-1x_U007epad-0-1-85-220.png/256x256bb.jpg",
+   "url": "https://apps.apple.com/cn/app/%E4%B8%AD%E5%8D%8E%E6%98%9F%E5%9B%BE/id6818211904?uo=4"
+  },
+  {
    "id": 6819219526,
    "name": "Necromancer: Undead Legion RPG",
    "prices": {
     "US": {
      "label": "美区",
      "symbol": "$",
-     "price": 4.19,
+     "price": 5.99,
      "hist_max": 4.19,
      "currency": "USD"
     },
     "HK": {
      "label": "港区",
      "symbol": "HK$",
-     "price": 34.0,
+     "price": 48.0,
      "hist_max": 34.0,
      "currency": "HKD"
     }
@@ -6298,29 +5986,6 @@
    "platform": "ios",
    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/0e/b0/98/0eb098a9-5c40-40ce-c74b-fb9a33dbf70b/AppIcon-0-0-1x_U007emarketing-0-6-0-85-220.png/256x256bb.jpg",
    "url": "https://apps.apple.com/us/app/necromancer-undead-legion-rpg/id6819219526?uo=4"
-  },
-  {
-   "id": 6819721109,
-   "name": "Rupteur Sensor",
-   "prices": {
-    "US": {
-     "label": "美区",
-     "symbol": "$",
-     "price": 1.99,
-     "hist_max": 1.99,
-     "currency": "USD"
-    },
-    "HK": {
-     "label": "港区",
-     "symbol": "HK$",
-     "price": 18.0,
-     "hist_max": 18.0,
-     "currency": "HKD"
-    }
-   },
-   "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/f2/67/06/f2670649-6c7f-46e7-90b0-5cef27628c33/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/us/app/rupteur-sensor/id6819721109?uo=4"
   },
   {
    "id": 6819758319,
@@ -6344,29 +6009,6 @@
    "platform": "ios",
    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/7b/3c/b7/7b3cb784-73e1-8ee4-81c0-cefd34214435/AppIcon-0-0-1x_U007ephone-0-11-0-85-220.png/256x256bb.jpg",
    "url": "https://apps.apple.com/us/app/another-chess-game/id6819758319?uo=4"
-  },
-  {
-   "id": 6821789477,
-   "name": "ArmisChronicle",
-   "prices": {
-    "US": {
-     "label": "美区",
-     "symbol": "$",
-     "price": 2.99,
-     "hist_max": 2.99,
-     "currency": "USD"
-    },
-    "HK": {
-     "label": "港区",
-     "symbol": "HK$",
-     "price": 18.0,
-     "hist_max": 18.0,
-     "currency": "HKD"
-    }
-   },
-   "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/83/13/f7/8313f77d-fd90-f9d0-0d05-9ba61c2f73c4/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/us/app/armischronicle/id6821789477?uo=4"
   },
   {
    "id": 6822194774,
@@ -6482,36 +6124,13 @@
    "url": "https://apps.apple.com/us/app/ivypod/id6823045499?uo=4"
   },
   {
-   "id": 6823290213,
-   "name": "CozyBarn",
-   "prices": {
-    "US": {
-     "label": "美区",
-     "symbol": "$",
-     "price": 4.99,
-     "hist_max": 4.99,
-     "currency": "USD"
-    },
-    "HK": {
-     "label": "港区",
-     "symbol": "HK$",
-     "price": 38.0,
-     "hist_max": 38.0,
-     "currency": "HKD"
-    }
-   },
-   "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d3/4b/ee/d34bee58-a8ad-b652-e498-fe87371936de/AppIcon-0-0-1x_U007epad-0-1-85-220.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/us/app/cozybarn/id6823290213?uo=4"
-  },
-  {
-   "id": 6823616626,
-   "name": "PoLab",
+   "id": 6823620258,
+   "name": "3D星空-把星空装进你的口袋",
    "prices": {
     "CN": {
      "label": "国区",
      "symbol": "¥",
-     "price": 3.0,
+     "price": 8.0,
      "hist_max": 8.0,
      "currency": "CNY"
     },
@@ -6531,8 +6150,8 @@
     }
    },
    "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/2d/58/47/2d5847b5-38f5-e995-8dc0-9b7d735d6ab9/AppIcon-0-0-1x_U007epad-0-1-85-220.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/cn/app/polab/id6823616626?uo=4"
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/8c/14/7b/8c147b82-618a-100e-c20d-3d1d3f3a61a7/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/256x256bb.jpg",
+   "url": "https://apps.apple.com/cn/app/3d%E6%98%9F%E7%A9%BA-%E6%8A%8A%E6%98%9F%E7%A9%BA%E8%A3%85%E8%BF%9B%E4%BD%A0%E7%9A%84%E5%8F%A3%E8%A2%8B/id6823620258?uo=4"
   },
   {
    "id": 6825059363,
@@ -6554,7 +6173,7 @@
     }
    },
    "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/1b/a8/37/1ba83789-3c9b-f5d9-1ec8-0c811310dc8b/AppIcon-0-0-1x_U007epad-0-1-85-220.png/256x256bb.jpg",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/f1/cc/3c/f1cc3c5e-8bfc-fdff-2c21-566885dd42ff/AppIcon-0-0-1x_U007epad-0-1-85-220.png/256x256bb.jpg",
    "url": "https://apps.apple.com/us/app/hdd-drilling-simulator/id6825059363?uo=4"
   },
   {
@@ -6588,34 +6207,57 @@
    "url": "https://apps.apple.com/cn/app/%E5%A4%A9%E4%B8%B4%E6%B7%B7%E5%85%83/id6826134864?uo=4"
   },
   {
-   "id": 6826478625,
-   "name": "Pocket Mac Lab",
+   "id": 6826361199,
+   "name": "引擎声浪与汽车仪表盘",
    "prices": {
     "CN": {
      "label": "国区",
      "symbol": "¥",
-     "price": 38.0,
-     "hist_max": 38.0,
+     "price": 28.0,
+     "hist_max": 28.0,
      "currency": "CNY"
     },
     "US": {
      "label": "美区",
      "symbol": "$",
-     "price": 5.99,
-     "hist_max": 5.99,
+     "price": 3.99,
+     "hist_max": 3.99,
      "currency": "USD"
     },
     "HK": {
      "label": "港区",
      "symbol": "HK$",
-     "price": 48.0,
-     "hist_max": 48.0,
+     "price": 32.0,
+     "hist_max": 32.0,
      "currency": "HKD"
     }
    },
    "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a9/49/0d/a9490d58-d1a8-1f09-ace4-7562a78e227f/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/cn/app/pocket-mac-lab/id6826478625?uo=4"
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/54/e1/85/54e18579-a2d1-ef83-49b1-28977cfff96e/AppIcon-0-0-1x_U007ephone-0-2-85-220.png/256x256bb.jpg",
+   "url": "https://apps.apple.com/cn/app/%E5%BC%95%E6%93%8E%E5%A3%B0%E6%B5%AA%E4%B8%8E%E6%B1%BD%E8%BD%A6%E4%BB%AA%E8%A1%A8%E7%9B%98/id6826361199?uo=4"
+  },
+  {
+   "id": 6827752976,
+   "name": "Idol Tycoon: Be the Agency CEO",
+   "prices": {
+    "US": {
+     "label": "美区",
+     "symbol": "$",
+     "price": 0.49,
+     "hist_max": 0.49,
+     "currency": "USD"
+    },
+    "HK": {
+     "label": "港区",
+     "symbol": "HK$",
+     "price": 4.0,
+     "hist_max": 4.0,
+     "currency": "HKD"
+    }
+   },
+   "platform": "ios",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/17/7b/ea/177bea79-0c7d-4751-a0e3-f0b87767ffdc/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/256x256bb.jpg",
+   "url": "https://apps.apple.com/us/app/idol-tycoon-be-the-agency-ceo/id6827752976?uo=4"
   },
   {
    "id": 6828314184,
@@ -6641,34 +6283,34 @@
    "url": "https://apps.apple.com/us/app/shanhe-three-kingdoms/id6828314184?uo=4"
   },
   {
-   "id": 6828383349,
-   "name": "DuoFridge",
+   "id": 6828347986,
+   "name": "Ripple Player",
    "prices": {
     "CN": {
      "label": "国区",
      "symbol": "¥",
-     "price": 22.0,
-     "hist_max": 22.0,
+     "price": 38.0,
+     "hist_max": 38.0,
      "currency": "CNY"
     },
     "US": {
      "label": "美区",
      "symbol": "$",
-     "price": 2.99,
-     "hist_max": 2.99,
+     "price": 4.99,
+     "hist_max": 4.99,
      "currency": "USD"
     },
     "HK": {
      "label": "港区",
      "symbol": "HK$",
-     "price": 22.0,
-     "hist_max": 22.0,
+     "price": 38.0,
+     "hist_max": 38.0,
      "currency": "HKD"
     }
    },
    "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a8/94/31/a8943187-c125-a22a-b9c9-275147713e26/AppIcon-0-0-1x_U007epad-0-1-P3-85-220.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/cn/app/duofridge/id6828383349?uo=4"
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/6a/05/af/6a05afd6-8f1b-31bf-fa71-6ad44f05723d/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/256x256bb.jpg",
+   "url": "https://apps.apple.com/cn/app/ripple-player/id6828347986?uo=4"
   },
   {
    "id": 6828510797,
@@ -6773,7 +6415,7 @@
     }
    },
    "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/7c/3d/19/7c3d19ed-08ca-0553-7478-7a2caa064a79/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/256x256bb.jpg",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d4/24/35/d42435aa-940f-5759-468c-f7652e74a7e6/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/256x256bb.jpg",
    "url": "https://apps.apple.com/cn/app/tactly-%E7%8C%AB%E7%8C%AB%E9%99%AA%E4%BD%A0%E6%89%93%E5%AD%97%E7%9A%84%E9%94%AE%E7%9B%98/id6833069370?uo=4"
   },
   {
@@ -7074,6 +6716,29 @@
    "url": "https://apps.apple.com/cn/app/%E9%9F%A9%E5%89%A7%E5%9C%88-%E6%B5%B7%E9%87%8F%E7%83%AD%E9%97%A8%E6%8F%AD%E5%89%A7/id6842364940?uo=4"
   },
   {
+   "id": 6842945190,
+   "name": "修仙入魔記",
+   "prices": {
+    "US": {
+     "label": "美区",
+     "symbol": "$",
+     "price": 1.99,
+     "hist_max": 1.99,
+     "currency": "USD"
+    },
+    "HK": {
+     "label": "港区",
+     "symbol": "HK$",
+     "price": 18.0,
+     "hist_max": 18.0,
+     "currency": "HKD"
+    }
+   },
+   "platform": "ios",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d3/6c/7a/d36c7aae-3e64-cc10-8e9e-e72085a601ec/AppIcon-0-0-1x_U007ephone-0-11-0-85-220.png/256x256bb.jpg",
+   "url": "https://apps.apple.com/us/app/%E4%BF%AE%E4%BB%99%E5%85%A5%E9%AD%94%E8%A8%98/id6842945190?uo=4"
+  },
+  {
    "id": 6843055847,
    "name": "解图 · 像素还原",
    "prices": {
@@ -7157,36 +6822,6 @@
    "url": "https://apps.apple.com/cn/app/pawcat%E5%B0%8F%E7%8C%AB%E9%94%AE%E7%9B%98-%E8%90%8C%E5%AE%A0%E8%BE%93%E5%85%A5%E6%B3%95/id6844374167?uo=4"
   },
   {
-   "id": 6847053611,
-   "name": "共序助手",
-   "prices": {
-    "CN": {
-     "label": "国区",
-     "symbol": "¥",
-     "price": 6.0,
-     "hist_max": 6.0,
-     "currency": "CNY"
-    },
-    "US": {
-     "label": "美区",
-     "symbol": "$",
-     "price": 0.99,
-     "hist_max": 0.99,
-     "currency": "USD"
-    },
-    "HK": {
-     "label": "港区",
-     "symbol": "HK$",
-     "price": 8.0,
-     "hist_max": 8.0,
-     "currency": "HKD"
-    }
-   },
-   "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ba/c0/29/bac029c9-4efb-936c-bd9d-0b9b71ef69cb/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/cn/app/%E5%85%B1%E5%BA%8F%E5%8A%A9%E6%89%8B/id6847053611?uo=4"
-  },
-  {
    "id": 6847216906,
    "name": "Cinder Vigil",
    "prices": {
@@ -7208,6 +6843,29 @@
    "platform": "ios",
    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/54/ce/60/54ce60f8-13d5-941c-df4c-4f4b1a7f96c2/AppIcon-0-0-1x_U007epad-0-1-85-220.png/256x256bb.jpg",
    "url": "https://apps.apple.com/us/app/cinder-vigil/id6847216906?uo=4"
+  },
+  {
+   "id": 6848078802,
+   "name": "No Witnesses",
+   "prices": {
+    "US": {
+     "label": "美区",
+     "symbol": "$",
+     "price": 3.99,
+     "hist_max": 3.99,
+     "currency": "USD"
+    },
+    "HK": {
+     "label": "港区",
+     "symbol": "HK$",
+     "price": 32.0,
+     "hist_max": 32.0,
+     "currency": "HKD"
+    }
+   },
+   "platform": "ios",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b6/72/65/b67265ff-e2f6-4ff7-c6e9-4c10a5d36c40/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/256x256bb.jpg",
+   "url": "https://apps.apple.com/us/app/no-witnesses/id6848078802?uo=4"
   },
   {
    "id": 6850168516,
@@ -7270,20 +6928,27 @@
    "url": "https://apps.apple.com/cn/app/%E6%95%B2%E5%96%B5%E5%96%B5%E8%BE%93%E5%85%A5%E6%B3%95/id6850531982?uo=4"
   },
   {
-   "id": 6850783670,
-   "name": "轻壳-iPhone Duo用户专属截图工具",
+   "id": 6850550466,
+   "name": "六合・天數",
    "prices": {
-    "CN": {
-     "label": "国区",
-     "symbol": "¥",
-     "price": 3.0,
-     "hist_max": 3.0,
-     "currency": "CNY"
+    "US": {
+     "label": "美区",
+     "symbol": "$",
+     "price": 0.29,
+     "hist_max": 0.29,
+     "currency": "USD"
+    },
+    "HK": {
+     "label": "港区",
+     "symbol": "HK$",
+     "price": 2.0,
+     "hist_max": 2.0,
+     "currency": "HKD"
     }
    },
    "platform": "ios",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/1c/9c/e5/1c9ce58f-0432-9240-f2ee-8c72acf305d7/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/256x256bb.jpg",
-   "url": "https://apps.apple.com/cn/app/%E8%BD%BB%E5%A3%B3-iphone-duo%E7%94%A8%E6%88%B7%E4%B8%93%E5%B1%9E%E6%88%AA%E5%9B%BE%E5%B7%A5%E5%85%B7/id6850783670?uo=4"
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/76/08/25/76082593-c005-4850-7eed-75d6b3a16d81/AppIcon-0-0-1x_U007epad-0-1-85-220.png/256x256bb.jpg",
+   "url": "https://apps.apple.com/us/app/%E5%85%AD%E5%90%88-%E5%A4%A9%E6%95%B8/id6850550466?uo=4"
   },
   {
    "id": 6852348881,
@@ -7519,6 +7184,6 @@
    "url": "https://apps.apple.com/cn/app/pixelmator-pro/id1289583905?mt=12&uo=4"
   }
  ],
- "tracked_count": 277,
+ "tracked_count": 271,
  "fx_usd_cny": 7.2
 }
